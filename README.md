@@ -8,6 +8,11 @@ brownien, ainsi que les partiels et examens 2024–2027.
 *Lean 4 / Mathlib formalization of the M1 course on stochastic processes at
 ENS–PSL, including its exams.*
 
+**PDF du cours** : chaque [release](https://github.com/djalilchafai/prosto-lean/releases)
+fournit le PDF des notes de cours, compilé à partir des sources `tex/` de cette
+version, précédé d'une page de garde (`tex/github-cover.tex`) qui présente le
+dépôt. Page de l'auteur : <https://djalil.chafai.net/>.
+
 ## Contenu
 
 | Chemin | Contenu |
