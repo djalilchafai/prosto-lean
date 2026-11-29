@@ -1,0 +1,1172 @@
+\chapter{Rappels et compléments d'intégration et probabilité}
+
+%
+%
+
+\textbf{Prérequis :} cours d'intégration et probabilités de L3, à base
+d'intégrale de Lebesgue.
+
+\bigskip
+
+Les démonstrations non abordées dans ce chapitre se trouvent par exemple dans \cite{feller} et \cite{MR2977961}.
+
+\bigskip
+
+Dans toutes ces notes, les espaces $L^p$ sont, sauf mention explicite du
+contraire, relatifs à un espace de probabilité, par défaut noté
+$(\Omega,\mathcal{A},\mathbb{P})$ si nécessaire. En particulier, ils
+contiennent les constantes, et sont emboîtés.
+
+\section{Intégrale de Lebesgue}
+
+L'intégrale de Lebesgue a du succès car elle possède des théorèmes de
+convergence simples et efficaces : théorème de convergence monotone, lemme de
+Fatou, et théorème de convergence dominée. Elle est de plus bien adaptée aux
+probabilités car elle permet de mathématiser efficacement l'information avec
+la notion d'événement, de tribu, et d'indépendance (théorie de la mesure de
+Borel et axiomatique de Kolmogorov), mais aussi d'englober dans le même
+formalisme les mesures discrètes $\mu(A)=\sum_{i:a_i\in A}m_i$ et les mesures
+à densité $\mu(A)=\int_Af(x)\mathrm{d}x$, et leur combinaison, essentielle à
+la modélisation probabiliste. Le \ul{théorème de décomposition de Lebesgue}
+affirme que si $\mu$ est une mesure finie sur $\mathbb{R}$ munie de sa tribu
+borélienne, alors
+\[
+  \mu=\mu_{\mathrm{dens}}+\mu_{\mathrm{sing}}+\mu_{\mathrm{disc}},
+\]
+où $\mu_{\mathrm{dens}}$ est absolument continue par rapport à la mesure de
+Lebesgue (à densité), $\mu_{\mathrm{sing}}$ est sans atomes et singulière par
+rapport à la mesure de Lebesgue, et $\mu_{\mathrm{disc}}$ est discrète
+(purement atomique).
+
+Sur un groupe topologique localement compact séparé, muni de sa tribu
+borélienne, il existe à dilatation près une unique mesure de Radon non nulle
+invariante par translation à gauche, appelée \ul{mesure de Haar}. Sur
+$\mathbb{R}^d$ il s'agit de la \ul{mesure de Lebesgue}.
+
+\section{Variables aléatoires et lois}
+
+En général, les variables aléatoires interviennent à travers leur loi. Cela
+conduit aux  problèmes suivants :
+\begin{enumerate}
+\item Partant d'une loi $\mu$ sur un espace mesurable
+  $(E,\mathcal{E})$, construire un espace de probabilité
+  $(\Omega,\mathcal{A},\mathbb{P})$, et une variable aléatoire $X:\Omega\to E$
+  de loi $\mu$, les plus simples ou naturels possibles. La construction
+  canonique consiste à prendre
+  $(\Omega,\mathcal{A},\mathbb{P})=(E,\mathcal{E},\mu)$ et $X=\mathrm{Id}$.
+\item Même problème mais avec deux mesures de probabilité $\mu$ et $\nu$ sur
+  $(E,\mathcal{E})$ et $(F,\mathcal{F})$, et la construction d'un couple
+  $(X,Y)$ de variables aléatoires sur un même espace, de lois marginales $\mu$
+  et $\nu$. On parle de couplage. Lorsque dans une rédaction, on introduit une
+  variable aléatoire, puis une autre, indépendante, l'espace de probabilité
+  souvent implicite de définition de la première variable aléatoire ne suffit
+  plus forcément, et doit être élargi pour inclure la seconde, un couplage a
+  ainsi lieu, parfois à l'insu du lecteur, voire de l'auteur ! La construction
+  canonique consiste à considérer l'espace produit
+  $(\Omega,\mathcal{A},\mathbb{P})=(E\times
+  F,\mathcal{E}\otimes\mathcal{F},\mu\otimes\nu)$ ce qui réalise $X$ et $Y$
+  comme les deux projections canoniques, à marges indépendantes.
+\item Même problème mais avec la contrainte $X=f(U)$ où $U$ est une variable
+  aléatoire de loi uniforme sur $[0,1]$. Il s'agit de préciser à la fois $f$
+  et l'espace sur lequel $U$ est définie, et de minimiser la complexité
+  algorithmique d'évaluation de $f$. On parle de problème de la simulation. De
+  manière équivalente, on peut remplacer $U$ par une suite de v.a.i.i.d.\ de
+  loi de Bernoulli symétrique sur $\{0,1\}$ (bits).
+\end{enumerate}
+
+L'indépendance des variables est équivalente à la structure produit de leur
+loi jointe.
+
+\ul{Fondamental} : si $X:\Omega\to E$ est une variable aléatoire définie sur
+l'espace de probabilité $(\Omega,\mathcal{A},\mathbb{P})$ et à valeurs dans
+l'espace mesurable $(E,\mathcal{E})$ alors pour toute fonction
+$h:E\to\mathbb{R}$ mesurable, positive ou bornée,
+\[
+  \mathbb{E}(h(X))%
+  =\int_\Omega h(X(\omega))\mathbb{P}(\mathrm{d}\omega)%
+  =\int_E h(x)\mu(\mathrm{d}x)
+\]
+où $\mu$ est la \ul{loi} de $X$, mesure image de $\mathbb{P}$ par $X$. C'est
+une loi sur $(E,\mathcal{E})$. La formule consiste à réécrire la somme en
+regroupant par paquets correspondant aux valeurs prises par $X$. On parle de
+\ul{théorème ou lemme du transfert ou du transport}. La formule reste valable
+pour $h$ tel que $h(X)$ est intégrable.
+
+Dans toute la suite, les variables aléatoires (v.a.) sont par défaut réelles :
+$E=\mathbb{R}$, $\mathcal{E}$ est la tribu borélienne.
+
+\ul{Réflexes basiques} :
+\begin{itemize}
+\item sommes, intégrales, et espérances sont de même nature
+\item les probabilités sont des espérances comme les autres :
+  $\mathbb{P}(A)=\mathbb{E}(\mathbb{1}_A)$
+\item compter revient à sommer des indicatrices, diviser pour régner : $\mathbb{1}=\mathbb{1}_A+\mathbb{1}_{A^c}$
+\item théorème de Fubini\,--\,Tonelli pour commuter sommes/intégrales/espérances
+\end{itemize}
+
+\section{Inégalités de Markov, Cauchy\texorpdfstring{\,--\,}{--}Schwarz, Hölder, Jensen}
+
+\emph{Inégalité de Markov.} Si $X$ est une v.a. $\geq0$, $U(X)\geq0$, $U$
+croissante, alors pour tout $r>0$ tel que $U(r)>0$,
+\[
+  U(r)\mathbb{1}_{\{X\geq r\}}\leq U(X)
+  \quad\text{d'où}\quad
+  \mathbb{P}(X\geq r)\leq\frac{\mathbb{E}(U(X))}{U(r)}.
+\]
+Cela permet de contrôler la queue de distribution avec les moments.
+Réciproquement, si $U$ est $\mathcal{C}^1$, alors
+\[
+  \mathbb{E}(U(X))
+  =U(0)+\int_0^\infty U'(t)\mathbb{P}(X\geq t)\mathrm{d}t,
+  \quad\text{en particulier}\footnote{Lorsque $X$ est discrète : $\mathbb{P}(X\in\mathbb{N})=1$, cela donne
+$\mathbb{E}(X)=\sum_{n=0}^\infty\mathbb{P}(X>n)$.}\ %
+  \mathbb{E}(X)=\int_0^\infty\mathbb{P}(X\geq t)\mathrm{d}t.
+\]
+
+\emph{Inégalité de Cauchy\,--\,Schwarz.} Si $X,Y\in L^2$ alors
+\[
+  |\mathbb{E}(XY)|\leq\mathbb{E}(|X|^2)^{1/2}\mathbb{E}(|Y|^2)^{1/2},\quad
+  \text{dans $[0,\infty]$.}
+\]
+Égalité ssi $X$ et $Y$ sont colinéaires. Il s'agit d'une propriété typique des
+espaces de Hilbert, ici $L^2$.
+
+\emph{Inégalité de Hölder.} Si $r,p,q\in[1,+\infty]$ et $1/r=1/p+1/q$ alors
+$\|XY\|_r\leq\|X\|_p\|Y\|_q$ dans $[0,\infty]$, en particulier, si
+$r,p,q\in[1,+\infty)$ et $1/r=1/p+1/q$, alors (donne CS pour $r=1$ et $p=q=2$)
+\[
+  \mathbb{E}(|XY|^r)^{1/r}\leq\mathbb{E}(|X|^p)^{1/p}\mathbb{E}(|Y|^q)^{1/q},
+  \quad\text{dans $[0,\infty]$.}
+\]
+Comme $\mathbb{P}$ est une mesure finie, les constantes sont dans $\bigcap_pL^p$, donc
+$L^{p_2}\subset L^{p_1}$ si $p_1\leq p_2$, et
+$L^\infty\subset L^2\subset L^1$.
+
+\emph{Inégalité de Jensen.} Si $U:\mathbb{R}^d\to\mathbb{R}$ est convexe et
+$X\in L^1$ avec $U(X)\in L^1$ alors
+\[
+  U(\mathbb{E}(X))\leq\mathbb{E}(U(X)).
+\]
+Égalité, quand $U$ est strictement convexe, ssi $X$ est déterministe. Ex.\ :
+$U(x)=|x|^p$, $p>1$, $U(x)=\mathrm{e}^{cx}$, $c\in\mathbb{R}^*$.
+
+
+\section{Convergences}
+
+Soient ${(X_n)}_{n\geq1}$ et $X$ des v.a.\ définies sur un même espace de probabilité
+$(\Omega,\mathcal{A},\mathbb{P})$, de lois $\mu_n,\mu$ respectivement.
+
+\emph{Convergence presque sûre.} On dit que
+$X_n\overset{\mathrm{p.s.}}{\longrightarrow}X$ lorsque
+\[
+\mathbb{P}(\lim_{n\to\infty}X_n=X)=1
+\]
+c'est-à-dire\footnote{L'événement considéré est bien mesurable car l'espace
+  topologique $\mathbb{R}$ est à base dénombrable de voisinages.} que
+$\mathbb{P}(\{\omega\in\Omega:\lim_{n\to\infty}X_n(\omega)=X(\omega)\})=1$.
+Utilisé dans la loi forte des grands nombres.
+
+
+\emph{Convergence en probabilité.} On dit que
+$X_n\overset{\mathbb{P}}{\longrightarrow}X$ lorsque
+\[
+\forall\varepsilon>0,\quad
+\lim_{n\to\infty}
+\mathbb{P}(|X_n-X|\geq\varepsilon)=0,
+\]
+c.-à-d.\ que $\lim_{n\to\infty}
+\mathbb{P}(\{\omega\in\Omega:|X_n(\omega)-X(\omega)|\geq\varepsilon\})=0$.
+Utilisé dans la loi faible des grands nombres.
+
+\emph{Convergence en moyenne.} Pour tout $p\in[1,\infty)$, et tous ${(X_n)}$
+et $X$ dans $L^p$, la convergence en moyenne d'ordre $p$ est la convergence
+habituelle dans $L^p$ : $X_n\overset{L^p}{\longrightarrow} X$, c'est-à-dire
+$\lim_{n\to\infty}\mathbb{E}(|X_n-X|^p)=0$. En pratique, $p\in\{1,2,4\}$.
+
+\emph{Convergence en loi.} On dit que
+$X_n\overset{\mathrm{loi}}{\longrightarrow}X$, ou
+$X_n\overset{\mathrm{d}}{\longrightarrow}\mu$ (convergence en distribution),
+ou $\mu_n\overset{\text{étr.}}{\longrightarrow}\mu$ (convergence étroite)
+lorsque pour tout $f:\mathbb{R}\to\mathbb{R}$ continue et bornée,
+\[
+  \lim_{n\to\infty}\mathbb{E}(f(X_n))=\mathbb{E}(f(X)).
+\]
+Utilisé dans le théorème limite central. Il est possible de remplacer les
+fonctions test continues et bornées par diverses classes de fonctions tests,
+paramétriques ou pas, et on parle alors parfois de théorème de
+Portemanteau\footnote{Il s'agit d'un canular de Billingsley dans
+  \cite{MR2893652}, car ce théorème est en réalité dû à Alexandrov
+  semble-t-il.}. Dans le cas paramétrique, cela correspond alors à une
+convergence ponctuelle de transformée de la mesure.
+\begin{itemize}
+\item fonctions test $\mathcal{C}^\infty$ et à support compact.  
+\item fonctions trigonométriques $\mathrm{e}^{\mathrm{i}t\cdot}$,
+  $t\in\mathbb{R}$ (fonction caractéristique ou transformée de Fourier). 
+\item fonctions indicatrices $\mathbb{1}_{(-\infty,x]}$, $x$ point de
+  continuité de $F_X$ (fonction de répartition).
+\item fonctions exponentielles $\mathrm{e}^{-t\cdot}$, $t\in\mathbb{R}_+$
+  (transformée de Laplace, v.a.\ positives).
+\item fonctions géométriques $s^{\cdot}$, $s\in[0,1]$ (fonction génératrice,
+  v.a.\ discrètes sur $\mathbb{N}$).
+\end{itemize}
+En revanche, les classes suivantes ne conviennent pas pour la convergence en
+loi:
+\begin{itemize}
+\item fonctions mesurables et bornées (classe trop grande).
+\item polynômes (sauf cas spécial comme lois portées par un même compact par exemple).
+\end{itemize}
+La convergence en loi ne nécessite pas que les variables possèdent des
+moments. En revanche, la topologie de la convergence en loi renforcée par la
+convergence des moments absolus jusqu'à l'ordre $p$ correspond exactement à la
+convergence pour la distance de couplage de
+Kantorovich\,--\,Monge\,--\,Wasserstein, liée au transport optimal.
+  
+Attention, la convergence en moyenne d'ordre $p$ entraîne la convergence des
+moments jusqu'à l'ordre $p$. En revanche, ce n'est pas le cas des convergences
+presque sûre, en probabilité, et en loi en général. En particulier, la
+convergence de tous les moments est un mode de convergence spécial à
+distinguer des autres.
+
+Au contraire des autres types de convergence, la convergence en loi ne dépend
+pas de la loi du couple $(X_n,X)$ et n'utilise que les lois marginales. Le
+couplage n'est donc pas vu par ce type de convergence.
+
+\emph{Théorème de convergence monotone.} Si ${(X_n)}_{n\geq1}$ prend ses
+valeurs dans $[0,\infty]$ et $\nearrow$ alors
+\[
+  \mathbb{E}(\lim_{n\to\infty}X_n)
+  =\lim_{n\to\infty}\mathbb{E}(X_n)\in[0,\infty].
+\]
+%
+%
+
+\emph{Lemme de Fatou.} Si ${(X_n)}_{n\geq1}$ prend ses valeurs dans $[0,\infty]$ alors 
+\[
+  \mathbb{E}(\varliminf_{n\to\infty}X_n)
+  \leq
+  \varliminf_{n\to\infty}\mathbb{E}(X_n)\in[0,\infty].
+\]
+En particulier si $0\leq X_n\to X$ p.s.\ et ${(X_n)}$ bornée dans $L^1$ alors
+$\mathbb{E}(X)\leq\varliminf_{n\to\infty}\mathbb{E}(X_n)$, d'où $X\in L^1$.
+
+\emph{Théorème de convergence dominée.} Si
+$X_n\overset{\mathrm{p.s.}}{\longrightarrow}X$ et $\sup_n|X_n|\leq Y$,
+$\mathbb{E}(Y)<\infty$, alors 
+\[
+  X\in L^1\quad\text{et}\quad X_n\overset{L^1}{\longrightarrow} X,
+  \quad\text{et en particulier }
+  \lim_{n\to\infty}\mathbb{E}(X_n)=\mathbb{E}(\lim_{n\to\infty}X_n)=\mathbb{E}(X).
+\]
+%
+%
+
+%
+%
+%
+%
+
+\begin{theorem}{Relations entre convergences}{convergences}
+%
+  \begin{center}
+    \begin{tabular}{ccccc}
+      &
+      & \fbox{$L^p$} 
+      & \\
+      &
+      & $\Downarrow$
+      & \\
+      &
+      & \fbox{$L^1$} 
+      & \\
+      &
+      & $\Downarrow$
+      & \\
+      \fbox{\text{p.s.}}
+      & $\Rightarrow$
+      & \fbox{en $\mathbb{P}$}
+      & $\Rightarrow$
+      & \fbox{en loi} \\
+    \end{tabular}
+  \end{center}
+\end{theorem}
+
+Comment choisir entre les notions de convergence ? Cela dépend beaucoup des
+motivations et du contexte. Les plus fortes sont les convergences $L^p$ et
+p.s., tandis que la convergence en loi est la plus faible.
+
+\begin{proof}
+  L'inégalité de Hölder permet d'établir que la convergence en moyenne d'ordre
+  $q\geq1$ implique la convergence en moyenne d'ordre $1\leq p\leq q$ car en
+  notant $1/r=1/p-1/q$:
+  \[
+    \mathbb{E}(|X_n-X|^p)^{1/p}
+    \leq\mathbb{E}(|X_n-X|^q)^{1/q}\mathbb{E}(1^r)^{1/r}
+    =\mathbb{E}(|X_n-X|^q)^{1/q}.
+  \]
+  L'inégalité de Markov fait passer de la convergence en moyenne à la
+  convergence en probabilité:
+  \[
+    \mathbb{P}(|X_n-X|\geq\varepsilon)
+    \leq\frac{\mathbb{E}(|X_n-X|^p)}{\varepsilon^p}.
+  \]
+  On passe de la convergence presque sûre à la convergence en probabilité en
+  traduisant tout d'abord les quantificateurs $\forall$ et $\exists$ par $\cap$
+  et $\cup$ comme suit:
+  \(
+    \{\lim_{n\to\infty}X_n=X\}
+    =\cap_{k=1}^\infty\cup_{m=1}^\infty\cap_{n\geq m}\{|X_n-X|\leq 1/k\},
+  \)
+  puis en observant que par monotonie, pour tout $k$ fixé:
+  \[
+    1=\mathbb{P}(\lim_{n\to\infty}X_n=X)
+     \leq
+       \mathbb{P}(\cup_{m=1}^\infty\cap_{n\geq m}\{|X_n-X|\leq 1/k\})
+     =
+      \lim_{m\to\infty}\mathbb{P}(\cap_{n\geq m}\{|X_n-X|\leq 1/k\})
+     \leq\varliminf_{n\to\infty}\mathbb{P}(|X_n-X|\leq 1/k).
+  \]
+  Si $X_n\overset{\mathbb{P}}{\longrightarrow}X$ alors
+  $X_n\overset{\mathrm{loi}}{\longrightarrow}X$ car pour toute $f$ continue et
+  périodique ou à support compact, $f$ est uniformément continue par le
+  théorème de Heine, et donc pour tout $\eta>0$, il existe $\varepsilon>0$ tel
+  que $|f(x)-f(y)|\leq\eta$ si $|x-y|\leq\varepsilon$, d'où
+  \begin{align*}
+    |\mathbb{E}(f(X_n))-\mathbb{E}(f(X))|
+    &\leq\mathbb{E}(|f(X_n)-f(X)|)\\
+    &= \mathbb{E}(|f(X_n)-f(X)|\mathbb{1}_{|X_n-X|<\varepsilon})
+      + \mathbb{E}(|f(X_n)-f(X)|\mathbb{1}_{|X_n-X|\geq\varepsilon}) \\
+    &\leq \eta + 2\left\Vert f\right\Vert_\infty\mathbb{P}(|X_n-X|\geq\varepsilon).
+  \end{align*}
+  On peut donc choisir $\eta$ assez petit, ce qui donne $\varepsilon$, puis $n$
+  assez grand.
+
+  \emph{Raccourci.} Le théorème de convergence dominée permet de déduire la
+  convergence en loi de la convergence presque sûre sans passer par la
+  convergence en probabilité.
+\end{proof}
+
+\begin{remark}{Réciproques}{convegencesreciproques}
+  \begin{enumerate}
+  \item Si $X$ est constante (et égale p.s.\ à $c$) alors la convergence en
+    loi entraîne la convergence en probabilité: si
+    $f_{c,\varepsilon}:\mathbb{R}\to\mathbb{R}_+$ est continue bornée avec
+    $f_{c,\varepsilon}(c)=0$ et
+    $\mathbb{1}_{(c-\varepsilon,c+\varepsilon)^c}\leq f_{c,\varepsilon}$ alors
+  \[
+    \mathbb{P}(|X_n-X|\geq\varepsilon)
+    =\mathbb{E}(\mathbb{1}_{(c-\varepsilon,c+\varepsilon)^c}(X_n))
+    \leq \mathbb{E}(f_{c,\varepsilon}(X_n))
+    \to \mathbb{E}(f_{c,\varepsilon}(c))=0.
+  \]
+\item Si une suite converge en probabilité vers une variable aléatoire
+  intégrable, alors elle converge en moyenne d'ordre $1$ ssi elle est
+  uniformément intégrable (u.i.) cf.~section dédiée.
+\end{enumerate}
+\end{remark}
+
+\begin{example}{Contrexemples}{convergencescontrexemples}
+  \begin{enumerate}
+  \item\emph{Convergence en probabilité $\not\Rightarrow$ p.s.:} suite
+    tournante sur $[0,1]$. Posons $X_{m(m-1)/2+k+1}=\mathbb{1}_{[k,k+1)/m}(U)$
+    pour tous $0\leq k<m$ et $m\geq1$, où $U$ est uniforme sur $[0,1]$. Nous
+    avons alors $X_n\overset{\mathbb{P}}{\longrightarrow}0$ mais
+    ${(X_n)}_{n\geq1}$ ne converge pas p.s.\ car « presque tous les $\omega$
+    voient passer des $0$ et des $1$ une infinité de fois ». Autre exemple
+    moins artificiel : $X_n=1/(1+|S_n|)$ avec $S_n$ marche aléatoire simple,
+    qui converge en probabilité vers $0$ car $S_n$ s'étale, mais ne converge
+    pas p.s.\ en raison des retours à $0$ (récurrence).
+  \item\emph{Convergence en loi $\not\Rightarrow$ en probabilité.} Soit $G$
+    une v.a.\ de loi gaussienne $\mathcal{N}(0,1)$. Pour tout $n\geq1$, posons
+    $X_n=G$ et soit $X=-G$. La suite ${(X_n)}_{n\geq1}$ converge en loi vers
+    $X$. En revanche, elle ne converge pas en probabilité vers $X$, car
+    $\mathbb{P}(|X_n-X|\geq\varepsilon)=\mathbb{P}(2|G|\geq\varepsilon)\not\to0$
+    quand $n\to\infty$, pour tout $\varepsilon>0$.
+  \item\emph{Convergence en probabilité $\not\Rightarrow$ en moyenne}. Posons
+    $X_n=n\mathbb{1}_{[0,1/n]}(U)$ où $U$ uniforme sur $[0,1]$. Alors
+    $\mathbb{P}(|X_n-0|\geq\varepsilon)=\mathbb{P}(U\leq1/n)=1/n\to0$ pour
+    tout $\varepsilon>0$ et donc $X_n\overset{\mathbb{P}}{\longrightarrow}0$.
+    Cependant, comme nous avons
+    $\mathbb{E}(|X_n-0|)=n\int_0^1\mathbb{1}_{[0,1/n]}(u)\mathrm{d}u=1\not\to0$,
+    il vient que ${(X_n)}_{n\geq1}$ ne converge pas en moyenne vers $0$.
+  \end{enumerate}
+\end{example}
+
+\begin{remark}{Stabilités des convergences}{convergencestabilité}
+  Les convergences p.s., en probabilité, et en moyenne sont stables par
+  combinaisons linéaires finies. Les convergences p.s., en probabilité et en
+  loi sont stables par composition avec une fonction continue.
+\end{remark}
+
+\begin{remark}{Extension aux vecteurs aléatoires}{}
+  Les trois premiers types de convergence s'étendent naturellement aux
+  vecteurs aléatoires et au-delà, avec une distance ou une norme par exemple.
+\end{remark}
+
+\begin{remark}{Métriques}{}
+  Les convergences en moyenne d'ordre $p$, en probabilité, et en loi sont
+  métriques ou métrisables, tandis que la convergence p.s.\ n'est pas
+  métrisable en général.
+\end{remark}
+
+\section{Fonction caractéristique}
+
+La fonction caractéristique d'un vecteur aléatoire $X$ de $\mathbb{R}^d$ de
+loi $\mu$ est définie par
+\[
+  t\in\mathbb{R}^d\mapsto \varphi_X(t)
+  =\mathbb{E}(\mathrm{e}^{\mathrm{i}\langle t,X\rangle})
+  =\int\mathrm{e}^{\mathrm{i}\langle t,x\rangle}\mu(\mathrm{d}x).
+  %
+\]
+\begin{enumerate}
+\item Elle ne dépend que de la loi de $X$, et constitue sa transformée de Fourier.
+\item Elle est continue, bornée par $1$, et $\varphi(0)=1$.
+\item Elle caractérise la loi : $X$ et $Y$ de même loi ssi
+  $\varphi_X=\varphi_Y$ (tomographie, théorème de Cramér\,--\,Wold\footnote{Si
+    $X$ est un vecteur aléatoire de $\mathbb{R}^n$ alors
+    $\mathrm{proj}_{\mathbb{R}t}(X)=\langle t,X\rangle t$ pour tout
+    $t\in\mathbb{R}^n$ tel que $|t|=1$, et
+    $\varphi_X(t)=\varphi_{\langle\frac{t}{|t|},X\rangle}(|t|)$ pour tout
+    $t\in\mathbb{R}^n$, $t\neq0$.}).
+\item Elle caractérise la convergence en loi : $X_n\to X$ en loi ssi
+  $\varphi_{X_n}(t)\to\varphi_X(t)$ pour tout $t$.\\
+  De plus, si $\varphi_{X_n}(t)\to\varphi(t)$ pour tout $t$, avec $\varphi$
+  continue en $0$, alors il existe une variable aléatoire $X$ telle que
+  $\varphi_{X}=\varphi$ et $X_n\to X$ en loi (théorème de continuité de Cramér\,--\,Lévy).
+\item Elle caractérise l'indépendance :
+  $X$ et $Y$ indépendants ssi $\varphi_{(X,Y)}(s,t)=\varphi_X(s)\varphi_Y(t)$
+  pour tous $s,t$
+\item Elle est très commode pour les sommes de v.a.i.i.d.~:
+  $\varphi_{X_1+\cdots+X_n}(t)=\varphi_{X_1}(t)^n$.
+\item Si $X$ a un moment d'ordre $n$, alors $\varphi_X$ est
+  $\mathcal{C}^n(\mathbb{R},\mathbb{C})$, et
+  $\varphi_X^{(k)}(0)=\mathrm{i}^{k}\mathbb{E}(X^k)$ pour tout $k\leq n$.
+  Réciproquement, si $\varphi_X$ est dérivable $n$ fois en $0$, alors $X$
+  possède un moment d'ordre $n$ si $n$ est pair et d'ordre $n-1$ si $n$ est
+  impair. %
+  %
+\item C'est en fait le dual de $\mathbb{R}^n$ qui intervient pour transformer $X$ en
+  la v.a.\ $\langle t,X\rangle$ via $\ell(x)=\langle t,x\rangle$.
+\item Elle ne fait que tester la loi de $X$ sur les fonctions test
+  trigonométriques $x\mapsto\mathrm{e}^{\mathrm{i}\langle t,x\rangle}$. En
+  fonction du contexte, d'autres classes de fonctions tests conduisent à
+  d'autres transformées qui peuvent rendre des services similaires : fonction
+  de répartition et fonction de masse (indicatrices), fonction génératrice
+  (puissance), transformée de Laplace (exponentielle), transformée de
+  Cauchy\,--\,Stieltjes (inversion), etc.
+  %
+  %
+  %
+\end{enumerate}
+
+\section{Lemme de Borel\texorpdfstring{\,--\,}{--}Cantelli}
+
+Pour une suite ${(A_n)}_{n}$ d'événements d'un espace de probabilité
+$(\Omega,\mathcal{A},\mathbb{P})$, on pose
+\begin{align*}
+  \varliminf_nA_n
+  &=\cup_n\cap_{m\geq n}A_m
+	=\{\omega\in\Omega:\omega\in A_n\text{ à partir d'un certain rang sur $n$}\},\\
+  \varlimsup_nA_n
+  &=\cap_n\cup_{m\geq n}A_m
+    =\{\omega\in\Omega:\omega\in A_n\text{ pour une infinité de valeurs de $n$}\}.
+\end{align*}
+On a $(\varliminf_nA_n^c)^c=\varlimsup_nA_n$. D'autre part
+$\varlimsup_n\mathbb{1}_{A_n}=\mathbb{1}_{\varlimsup_nA_n}$
+et $\varliminf_n\mathbb{1}_{A_n}=\mathbb{1}_{\varliminf_nA_n}$.
+\begin{enumerate}
+\item (Cantelli) si $\sum_n\mathbb{P}(A_n)<\infty$ alors
+  $\mathbb{P}(\varlimsup_nA_n)=0$.
+\item (Loi du zéro-un de Borel)
+  si $\sum_n\mathbb{P}(A_n)=\infty$ et les ${(A_n)}_n$ sont \ul{indépendants}
+  alors $\mathbb{P}(\varlimsup A_n)=1$.
+\end{enumerate}
+Le lemme de Borel\,--\,Cantelli est un grand pourvoyeur de presque sûr. Mieux
+: si $X$ prend ses valeurs dans $[0,\infty]$ alors $\mathbb{E}(X)<\infty$
+implique $X<\infty$ p.s., et ceci permet d'établir la partie Cantelli:
+\[
+\sum_n\mathbb{P}(A_n)
+=\sum_n\mathbb{E}\mathbb{1}_{A_n}
+=\mathbb{E}\sum_n\mathbb{1}_{A_n}
+\quad\text{et}\quad
+\Bigl\{\sum_n\mathbb{1}_{A_n}=\infty\Bigr\}
+=\varlimsup_nA_n.
+\]
+%
+%
+%
+%
+%
+%
+%
+
+\begin{remark}{Convergence en probabilité sommable et convergence presque sûre}{psp}
+  Le lemme de Borel\,--\,Cantelli indique que la convergence en probabilité
+  sommable implique la convergence presque sûre : si
+  $\sum_n\mathbb{P}(|X_n-X|\geq\varepsilon)<\infty$ pour tout $\varepsilon>0$,
+  alors presque sûrement $|X_n-X|<\varepsilon$ pour $n$ assez grand, et donc,
+  en prenant $\varepsilon=1/k$, il vient que presque sûrement, $X_n\to X$. En
+  particulier, de toute suite convergeant en probabilité on peut extraire une
+  sous-suite convergeant presque sûrement.
+\end{remark}
+
+\begin{remark}{Presque sûr}{ps}
+  Beaucoup de comportements p.s.\ passent au bout du compte par les propriétés
+  élémentaires suivantes: si $X$ prend ses valeurs dans $[0,\infty]$ alors
+  $\mathbb{E}(X)=0$ implique $X=0$ p.s.\ tandis que $\mathbb{E}(X)<\infty$
+  implique $X<\infty$ p.s.
+\end{remark}
+
+\section{Loi des grands nombres, théorème limite central, loi du logarithme itéré}
+
+\emph{Loi forte des grands nombres (LGN).} Si $X\in L^1$ et $X_1,X_2,\ldots$ sont
+des copies i.i.d.\ de $X$ alors, avec $m=\mathbb{E}(X)$,
+\[
+  \frac{X_1+\cdots+X_n}{n}
+  \overset{\mathrm{p.s.}}{\underset{n\to\infty}{\longrightarrow}}
+  m
+  \quad\text{et}\quad
+  \frac{X_1+\cdots+X_n}{n}
+  \overset{L^1}{\underset{n\to\infty}{\longrightarrow}}
+  m.  
+\]
+
+\emph{Théorème limite central (TLC).} Si de plus $X\in L^2$, alors, avec
+$\sigma^2=\mathrm{Var}(X)=\mathbb{E}((X-m)^2)=\mathbb{E}(X^2)-m^2>0$,
+\[
+  \frac{\sqrt{n}}{\sigma}\Bigl(\frac{X_1+\cdots+X_n}{n}-m\Bigr)
+  =\frac{X_1-m+\cdots+X_n-m}{\sqrt{n}\sigma}
+  \overset{\mathrm{loi}}{\underset{n\to\infty}{\longrightarrow}}
+  \mathcal{N}(0,1).
+\]
+
+Ceci implique une loi faible des grands nombres :
+$\frac{X_1+\cdots+X_n}{n}\overset{\mathbb{P}}{\underset{n\to\infty}{\longrightarrow}}m$,
+par le lemme de Slutsky ci-dessous.
+
+\emph{Loi du logarithme itéré (LLI).} Sous les hypothèses et avec les notations du
+TLC, presque sûrement
+\[
+  \varlimsup_{n\to\infty}Z_n
+  %
+  =1
+  \quad\text{et}\quad
+  \varliminf_{n\to\infty}Z_n
+  %
+  =-1
+  \quad\text{où}\quad
+  Z_n=\frac{\sqrt{n}}{\sigma\sqrt{2\log\log(n)}}\Bigl(\frac{X_1+\cdots+X_n}{n}-m\Bigr).
+\]
+%
+Or par le TLC et le lemme de Slutsky,
+$Z_n\overset{\mathrm{loi}}{\underset{n\to\infty}{\longrightarrow}} \delta_0$,
+donc $Z_n\overset{\mathbb{P}}{\underset{n\to\infty}{\longrightarrow}}0$, et on
+peut donc extraire une sous-suite qui converge p.s.\ vers $0$. Ceci ne
+contredit pas la LLI, qui précise que les valeurs d'adhérence p.s.\ extrêmes
+sont $\pm1$.
+
+D'autres théorèmes limites, comme les principes de grandes déviations, sont
+présentés dans \cite{chafai}.
+
+\MARG{$1\to 2$}
+
+\section{Autour de la convergence en loi : lemme de Slutsky et méthode delta}
+
+La convergence en loi est stable par déformation continue\footnote{En anglais
+  on parle de \emph{continuous mapping theorem}.} : si $X_n\to X$ en loi alors
+$f(X_n)\to f(X)$ en loi, pour toute fonction continue $f$. En effet, cela
+découle du fait que $g\circ f\in\mathcal{C}_b$ pour tout $g\in\mathcal{C}_b$.
+
+\begin{theorem}{Lemme de Slutsky}{slutsky} 
+  Si $X_n\to X$ en \ul{loi} et $Y_n\to Y$ en \ul{loi} avec $Y$ \ul{constante} alors
+  $(X_n,Y_n)\to(X,Y)$ en \ul{loi}.
+\end{theorem}
+
+En particulier, $X_nY_n\overset{\mathrm{loi}}{\longrightarrow}XY$;
+$X_n+Y_n\overset{\mathrm{loi}}{\longrightarrow}X+Y$;
+$X_n/Y_n\overset{\mathrm{loi}}{\longrightarrow}X/Y$ si $Y_n,Y\neq0$. Cela permet
+notamment de remplacer une moyenne ou une variance par un estimateur empirique
+dans un théorème de convergence en loi comme le TLC, ce qui s'avère pratique
+pour fabriquer une région de confiance ou un test d'hypothèse statistique:
+\[
+  \frac{\sqrt{n}}{\widehat{\sigma}_n}\Bigl(\frac{X_1+\cdots+X_n}{n}-m\Bigr)
+  \limL{n}
+  \mathcal{N}(0,1)
+  \quad\text{pour tout estimateur}\quad
+  \widehat{\sigma}_n\limL{n}\sigma.
+\]
+
+\begin{proof}
+  Comme $Y$ est constante, $Y_n\to Y$ en probabilité, d'où, en utilisant
+  également la continuité uniforme de $u\mapsto\mathrm{e}^{\mathrm{i}u}$
+  (théorème de Heine), il vient, pour tous $s,t\in\mathbb{R}$ et tout
+  $\varepsilon>0$, avec le paramètre $\eta=\eta(\varepsilon)>0$ donné par la
+  continuité uniforme et pour $n\geq N(\eta,\varepsilon)$ où le seuil
+  $N(\eta,\varepsilon)$ est donné par la convergence en probabilité,
+  \[
+    |\mathbb{E}(\mathrm{e}^{\mathrm{i}tX_n+\mathrm{i}sY_n})-\mathbb{E}(\mathrm{e}^{\mathrm{i}tX_n+\mathrm{i}sY})|
+    \leq
+    %
+    2\mathbb{P}(|Y_n-Y|\geq\eta)
+    +\mathbb{E}(|\mathrm{e}^{\mathrm{i}sY_n}-\mathrm{e}^{\mathrm{i}sY}|\mathbb{1}_{|Y_n-Y|<\eta})
+    \leq2\varepsilon+\varepsilon,
+  \]
+  tandis que d'autre part, comme $Y$ est constante et $X_n\to X$ en loi,
+  \[
+    \mathbb{E}(\mathrm{e}^{\mathrm{i}tX_n+\mathrm{i}sY})
+    =
+    \mathbb{E}(\mathrm{e}^{\mathrm{i}tX_n})\mathbb{E}(\mathrm{e}^{\mathrm{i}sY})
+    \limN{n}
+    \mathbb{E}(\mathrm{e}^{\mathrm{i}sY})\mathbb{E}(\mathrm{e}^{\mathrm{i}tX})
+    =\mathbb{E}(\mathrm{e}^{\mathrm{i}tX+\mathrm{i}sY}).
+  \]
+  Cette preuve indique que le lemme se généralise au cas où $(X_n)$ et $(Y_n)$
+  ainsi que $X$ et $Y$ sont indépendantes.
+\end{proof}
+
+\begin{theorem}{Méthode delta}{delta}
+  Si $a_n(X_n-b_n)\xrightarrow[n\to\infty]{\mathrm{loi}} L$ avec
+  $a_n\to\infty$ et $b_n\to b$ déterministes, alors pour toute
+  $f\in\mathcal{C}^1(\mathbb{R},\mathbb{R})$,
+  \[
+    a_n(f(X_n)-f(b_n))\limL{n}\mathrm{Loi}(f'(b)Z)
+    \quad\text{où}\quad Z\sim L.
+  \]
+  Plus généralement, si $f\in\mathcal{C}^m(\mathbb{R},\mathbb{R})$, $m\geq1$,
+  $a_n(b_n-b)\to0$, et
+  $f^{(k)}(b)=0$ pour tout $1\leq k\leq m-1$, alors
+  \[
+    a_n^m(f(X_n)-f(b_n))\limL{n}\mathrm{Loi}\Bigl(\frac{f^{(m)}(b)}{m!}Z^m\Bigr)
+    \quad\text{où}\quad Z\sim L.
+  \]
+\end{theorem}
+Cela permet par exemple de déduire un résultat de fluctuation asymptotique à
+partir d'un autre, comme le TLC. 
+
+\begin{proof}
+  Le théorème des accroissements finis sous forme d'égalité
+  donne\footnote{Pour rendre $f'(Y_n)$ mesurable, considérer par exemple le
+    plus petit $Y_n$ réalisant l'égalité des accroissements finis.}
+  $f(X_n)-f(b_n)=f'(Y_n)(X_n-b_n)$ avec $Y_n$ v.a.\ à valeurs entre $X_n$ et
+  $b_n$. Comme $a_n\to\infty$ et $a_n(X_n-b_n)\to L$ en loi, le lemme de
+  Slutsky donne $(X_n-b_n)\to0$ en loi, donc en probabilité, donc $Y_n\to b$
+  en probabilité, donc $f'(Y_n)\to f'(b)$ en probabilité, et le lemme de
+  Slutsky à nouveau donne le résultat pour $m=1$. Même méthode pour $m\geq1$
+  avec une formule de Taylor.
+\end{proof}
+
+\section{Intégrabilité uniforme ou équi-intégrabilité}
+
+Pour toute variable aléatoire $X$, le théorème de convergence dominée indique
+que
+\[
+  X\in
+  L^1\quad\text{ssi}\quad\lim_{R\to+\infty}\mathbb{E}(|X|\mathbb{1}_{|X|\geq
+    R})=0.
+\]
+C'est une caractérisation de l'intégrabilité par troncaturabilité. Voici une
+version uniforme pour les familles de v.a.~:
+
+\begin{theoremd}{Familles uniformément intégrables (u.i.)}{ui}
+  Pour une famille ${(X_i)}_{i\in I}\subset L^1$, les propriétés suivantes
+  sont équivalentes :
+  \begin{enumerate}[(i)]
+  \item \textbf{(définition)} $\lim_{R\to+\infty}\sup_{i\in
+      I}\mathbb{E}(|X_i|\mathbb{1}_{|X_i|\geq R})=0$.
+  \item \textbf{(critère epsilon-delta)} bornitude dans $L^1$:
+    $\sup_{i\in I}\mathbb{E}(|X_i|)<\infty$, et $\forall\varepsilon>0$,
+    $\exists\delta>0$, $\forall A\in\mathcal{A}$,
+    \[
+      \mathbb{P}(A)\leq\delta\Rightarrow\sup_{i\in
+        I}\mathbb{E}(|X_i|\mathbb{1}_A)\leq\varepsilon.
+    \]
+  \item \textbf{(critère de de la Vallée Poussin)} il existe
+    $\varphi:\mathbb{R}_+\to\mathbb{R}_+$ mesurable telle que
+    \[
+      \lim_{x\to+\infty}\frac{\varphi(x)}{x}=+\infty
+      \quad\text{et}\quad
+      \sup_{i\in I}\mathbb{E}(\varphi(|X_i|))<\infty.
+    \]
+  \end{enumerate}
+  On dit alors que la famille ${(X_i)}_{i\in I}$ est \ul{uniformément
+    intégrable} (u.i.) ou \ul{équi-intégrable}.\\
+  De plus, dans ce cas, la propriété (iii) est réalisable avec $\varphi$ \ul{croissante},
+  \ul{convexe}, telle que $\varphi(x)\leq x^2$, $x\geq0$.
+\end{theoremd}
+
+Soit $\Phi$ l'ensemble des $\varphi:\mathbb{R}_+\to\mathbb{R}_+$ croissantes
+telles que $\lim_{x\to+\infty}\frac{\varphi(x)}{x}=+\infty$. Exemple :
+$x\mapsto x^p$, $p>1$.
+
+%
+%
+%
+
+Si ${(X_i)}_{i\in I}$ vérifie $\sup_{i\in I}\mathbb{E}(\varphi(|X_i|))<\infty$
+pour un $\varphi\in\Phi$, alors ${(X_i)}_{i\in I}$ est bornée dans $L^1$.
+
+\begin{proof}
+  \emph{Preuve de (i)$\Rightarrow$(ii).} Pour la bornitude dans $L^1$, pour tout
+  $i\in I$, et $R\geq0$ assez grand,
+  \[
+    \mathbb{E}(|X_i|)
+    =\mathbb{E}(|X_i|\mathbb{1}_{|X_i|<R})
+    +\mathbb{E}(|X_i|\mathbb{1}_{|X_i|\geq R})
+    \leq R+\sup_{i\in I}\mathbb{E}(|X_i|\mathbb{1}_{|X_i|\geq R})<\infty.
+  \]
+  Ensuite, par hypothèse, pour tout $\varepsilon>0$, il existe $R_\varepsilon$
+  tel que
+  $\sup_{i\in I}\mathbb{E}(|X_i|\mathbb{1}_{|X_i|\geq R})\leq\varepsilon$ pour
+  tout $R\geq R_\varepsilon$. Par conséquent, si $A\in\mathcal{A}$ vérifie
+  $\mathbb{P}(A)\leq \delta_\varepsilon=\varepsilon/R_\varepsilon$, alors
+  pour tout $i\in I$,
+  \[
+    \mathbb{E}(|X_i|\mathbb{1}_A)
+    =\mathbb{E}(|X_i|\mathbb{1}_{|X_i|<R_\varepsilon}\mathbb{1}_A)
+    +\mathbb{E}(|X_i|\mathbb{1}_{|X_i|\geq R_\varepsilon}\mathbb{1}_A)
+    \leq
+    R_\varepsilon\mathbb{P}(A)+\varepsilon\leq 2\varepsilon.
+  \]
+  \emph{Preuve de (ii)$\Rightarrow$(i).} Fixons $\varepsilon>0$, et soit
+  $\delta>0$ comme dans (ii). Comme ${(X_i)}_{i\in I}$ est bornée dans $L^1$,
+  pour tout $j\in I$, si $A_j=\{|X_j|\geq R\}$, alors, par l'inégalité de
+  Markov,
+  $\mathbb{P}(A_j)\leq R^{-1}\sup_{i\in I}\mathbb{E}(|X_i|)\leq \delta$ pour
+  $R$ assez grand, uniformément en $j\in I$, et l'hypothèse pour $A=A_j$ donne
+  $\lim_{R\to+\infty}\sup_{i,j\in I}\mathbb{E}(|X_i|\mathbb{1}_{|X_j|\geq
+    R})=0$.\\
+  \emph{Preuve de (iii)$\Rightarrow$(i).} Pour tout $\varepsilon>0$, comme
+  $\varphi\in\Phi$, par définition, il existe $R_\varepsilon\geq0$ tel que
+  $|x|\leq\varepsilon \varphi(|x|)$ si $|x|\geq R_\varepsilon$, d'où
+  \[
+    \sup_{i\in I}\mathbb{E}(|X_i|\mathbb{1}_{|X_i|\geq R_\varepsilon})
+    \leq
+    \varepsilon\sup_{i\in I}\mathbb{E}(\varphi(|X_i|)\mathbb{1}_{|X_i|\geq R_\varepsilon})
+    \leq 
+    \varepsilon\sup_{i\in I}\mathbb{E}(\varphi(|X_i|)).
+  \]
+  \emph{Preuve de (i)$\Rightarrow$(iii).} Pour une suite
+  ${(x_m)}_{m\geq1}\nearrow+\infty$ à déterminer, considérons la fonction
+  positive\footnote{Superposition de translatées de la fonction ReLU,
+    non-linéarité convexe élémentaire.}
+  \[
+    \varphi(x)=\sum_{m\geq 1} (x-x_m)_+.
+  \]
+  Elle est \ul{croissante} et \ul{convexe}. De plus, par convergence monotone (pour la
+  mesure de comptage),
+  \[
+    \frac{\varphi(x)}{x} = \sum_{m\geq1} \left(1-\frac{x_m}{x}\right)_+
+    \underset{x\to+\infty}{\nearrow} \sum_{m\geq1} 1=\infty.
+  \]
+  Il reste à observer qu'en choisissant $x_m$ grâce à l'hypothèse tel que
+  $\mathbb{E}(|X_i|\mathbb{1}_{|X_i|\geq x_m})\leq2^{-m}$, il vient
+  \[
+    \mathbb{E}(\varphi(|X_i|))
+    \leq \sum_{m\geq1}\mathbb{E}(|X_i|\mathbb{1}_{|X_i|\geq x_m})
+    \leq\sum_{m\geq1}2^{-m}=1<\infty.
+  \]
+  Il est possible de remplacer $2^{-m}$ par toute autre quantité sommable en
+  $m$. Enfin, en choisissant $x_m\geq m$, il y a au plus $\lfloor x\rfloor$
+  termes non nuls dans la somme qui définit $\varphi(x)$, tous majorés par
+  $x$, d'où $\varphi(x)\leq x^2$.
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+\end{proof}
+
+\begin{example}{Exemples de familles u.i}{exui}
+  \begin{itemize}
+  \item Toute partie finie de $L^1$ est u.i.\ par convergence dominée.
+  \item Plus généralement, si $|X_i|\leq X$ pour tout $i\in I$ avec $X\in L^1$
+    (domination\footnote{Cette domination pourrait s'écrire
+      $\sup_{i\in I}|X_i|\in L^1$ mais ce sup n'est pas forcément mesurable si
+      $I$ n'est pas dénombrable.}) alors ${(X_i)}_{i\in I}$ est u.i. En effet,
+    pour tout $i\in I$ et tout $R>0$,
+    $|X_i|\mathbb{1}_{|X_i|\geq R}\leq|X|\mathbb{1}_{|X|\geq R}$ donc
+    $\sup_{i\in I}\mathbb{E}(|X_i|\mathbb{1}_{|X_i|\geq R})
+    \leq\mathbb{E}(|X|\mathbb{1}_{|X|\geq R})\to0$ quand $R\to+\infty$ par
+    convergence dominée car $X\in L^1$.
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \item Le caractère u.i.\ est stable par réunion finie de familles u.i.,
+    également par prise d'enveloppe convexe, mais n'est pas stable par prise
+    d'espace vectoriel engendré en général.
+  \item ${(|X_i|)}_{i\in I}$ est u.i.\ ssi ${(X_i)}_{i\in I}$ est u.i.
+  \item Pour tout $p\geq1$, si $X\in L^p$ et $X_n\overset{L^p}{\to} X$, alors
+    ${(|X_n|^p)}_{n\geq1}\cup\{|X|^p\}$ et ${(|X_n-X|^p)}_{n\geq1}$ sont u.i.
+    En effet, pour tout $\varepsilon>0$, soit $n$ tel que
+    $\sup_{k\geq n}\mathbb{E}(|X_k-X|^p)\leq\varepsilon$. Soit $\delta>0$ du
+    critère epsilon-delta pour la famille finie
+    $\{|X_1-X|^p,\ldots,|X_n-X|^p\}$. Pour tout $A\in\mathcal{A}$ t.q.\
+    $\mathbb{P}(A)\leq\delta$,
+    \[
+      \sup_{n\geq1}\mathbb{E}(|X_n-X|^p\mathbb{1}_A)
+      \leq
+      \max\Bigl(\max_{k\leq n}\mathbb{E}(|X_k-X|^p\mathbb{1}_A)
+      ; \sup_{k\geq n}\mathbb{E}(|X_k-X|^p) \Bigr) \leq \varepsilon.
+    \]
+  \item Une famille bornée dans $L^p$ pour un réel $p>1$ est toujours u.i.,
+    conséquence du critère de de la Vallée Poussin. Ce critère est souvent
+    utilisé avec $p=2$ (second moment des v.a.). En revanche, une famille
+    bornée dans $L^1$ n'est pas forcément u.i., il manque quelque chose ! Les
+    martingales étudiées dans le chapitre \ref{ch:mart} fournissent de
+    multiples contrexemples en la matière.
+  \end{itemize}
+\end{example}
+
+\begin{remark}{Intégrabilité améliorée}{}
+  Le critère de de la Vallée Poussin pour la famille u.i.\ singleton $\{X\}$
+  indique que $X\in L^1$ implique que $\varphi(|X|)\in L^1$ pour un
+  $\varphi\in\Phi$. En d'autres termes, pour toute v.a., l'intégrabilité peut
+  être améliorée. Il n'y a pas de paradoxe car $\varphi$ dépend de $X$.
+  L'intégrabilité est une condition ouverte plutôt que fermée en quelque
+  sorte, et une instance élémentaire de ce phénomène est visible dans les
+  séries de Riemann : si $\sum_{n\geq1}n^{-s}<\infty$ pour un $s>0$ alors
+  $\sum_{n\geq1}n^{-s'}<\infty$ pour un $s'<s$, car la condition de
+  convergence $s>1$ est ouverte.
+\end{remark}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{theorem}{Convergence dominée améliorée}{cvdui}
+  Pour toute suite de v.a.\ ${(X_n)}_{n\geq1}$ dans $L^1$ et toute variable
+  aléatoire $X$,
+  \[
+    X\in L^1\text{ et }X_n\overset{ L^1}{\longrightarrow}X
+    \quad\text{ssi}\quad X_n\overset{\mathbb{P}}{\longrightarrow}X \text{ et }
+    {(X_n)}_{n\geq1}\text{ est u.i.}
+  \]
+  Plus généralement, pour tout $p\geq1$, toute suite de v.a.\
+  ${(X_n)}_{n\geq1}$ dans $L^p$ et toute variable aléatoire $X$,
+  \[
+    X\in L^p\text{ et }X_n\overset{L^p}{\longrightarrow}X
+    \quad\text{ssi}\quad
+    X_n\overset{\mathbb{P}}{\longrightarrow}X\text{ et }{(|X_n|^p)}_{n\geq1}\text{ est u.i.}
+  \]
+\end{theorem}
+
+Améliore le théorème de convergence dominée puisque ${(X_n)}_{n\geq1}$ est
+u.i.\ lorsque $\sup_n|X_n|\leq X$ avec $X\in L^1$.
+
+Ce théorème est dû à G.~Vitali tandis que le théorème de convergence dominée est
+dû à H.~Lebesgue.
+
+\begin{proof}
+  Supposons que $X\in L^1$ et $X_n\to X$ dans $L^1$. Alors comme déjà vu,
+  $X_n\to X$ en probabilité par l'inégalité de Markov, et
+  ${(X_n)}_{n\geq1}\cup\{X\}$ est u.i.\ (exemples de familles u.i.\ plus
+  haut).
+
+  Démontrons la réciproque. Supposons que $X_n\to X$ en probabilité et que
+  ${(X_n)}_{n\geq1}$ est u.i. Alors on sait que ${(X_n)}_{n\in\mathbb{N}}$ est
+  bornée dans $L^1$. Tout d'abord, nous avons $X\in L^1$ car en considérant
+  une sous-suite ${(X_{\varphi(n)})}_{n\in\mathbb{N}}$ convergeant p.s.\ qui peut
+  s'obtenir par exemple au moyen du lemme de Borel\,--\,Cantelli, il vient,
+  par le lemme de Fatou:
+  \[
+    \mathbb{E}(|X|)=\mathbb{E}(\liminf_{n\to\infty}|X_{\varphi(n)}|)
+    \leq\liminf_{n\to\infty}\mathbb{E}(|X_{\varphi(n)}|)
+    \leq\sup_{n\in\mathbb{N}}\mathbb{E}(|X_n|)<\infty.
+  \]
+  Ensuite, par le critère epsilon-delta, ${(X_n-X)}_{n\geq1}$ est u.i.\ car
+  ${(X_n)}_{n\geq1}$ est u.i.\ et $X\in L^1$. Alors en utilisant la
+  convergence en probabilité et le critère epsilon-delta, on obtient que pour
+  tout $\varepsilon>0$ et $n$ assez grand,
+  \[
+    \mathbb{E}(|X_n-X|)
+    =\mathbb{E}(|X_n-X|\mathbb{1}_{|X_n-X|\geq\varepsilon})
+    +\mathbb{E}(|X_n-X|\mathbb{1}_{|X_n-X|<\varepsilon})
+    \leq 2\varepsilon.
+  \]
+  
+  Démontrons enfin la version $L^p$. Si $X\in L^p$ et $X_n\to X$ dans $L^p$,
+  alors $X_n\to X$ en probabilité (inégalité de Markov), et
+  ${(|X_n|^p)}_{n\in\mathbb{N}}$ est u.i.\ (exemples de familles u.i.\ plus
+  haut). Réciproquement, supposons que $X_n\to X$ en probabilité et
+  ${(|X_n|^p)}_{n\geq1}$ est u.i. Alors $X\in L^p$ (procéder comme pour
+  $p=1$). De plus $|X_n-X|^p\to0$ en probabilité, et
+  ${(|X_n-X|^p)}_{n\in\mathbb{N}}$ est u.i.\ d'où $|X_n-X|^p\to0$ dans $L^1$
+  c'est-à-dire $X_n\to X$ dans $L^p$.
+\end{proof}
+
+\begin{remark}{Variables aléatoires ou lois}{}
+  Pour une famille ${(X_i)}_{i\in I}$ de v.a.\ dans $L^1$, être u.i.\ est une
+  propriété de la famille de leurs lois ${(\mu_i)}_{i\in I}$, $X_i\sim\mu_i$.
+  Les (i), (ii), et (iii) de la définition de u.i.\ se réécrivent comme suit
+  en termes de lois:
+  \begin{enumerate}[(i)]
+  \item (définition) $\displaystyle\lim_{R\to+\infty}\sup_{i\in I}\int_{|x|\geq R}|x|\mathrm{d}\mu_i(x)=0$.
+  \item ($\varepsilon-\delta$)
+    $\displaystyle\sup_{i\in I}\int|x|\mathrm{d}\mu_i(x)<\infty$ et
+    $\forall\varepsilon>0$, $\exists\delta>0$,
+    $\forall {(B_i)}_{i\in I}\subset\mathcal{B}_{\mathbb{R}}$,
+    $\displaystyle\sup_{i\in I}\mu_i(B_i)\leq\delta\Rightarrow\sup_{i\in
+      I}\int_{B_i}|x|\mathrm{d}\mu_i(x)\leq\varepsilon$.
+  \item (de la Vallée Poussin) il existe $\varphi:\mathbb{R}_+\to\mathbb{R}_+$ telle que
+    $\displaystyle\lim_{x\to+\infty}\frac{\varphi(x)}{x}=+\infty$ et
+    $\displaystyle\sup_{i\in I}\int\varphi(|x|)\mathrm{d}\mu_i(x)<\infty$.
+  \end{enumerate}
+\end{remark}
+
+\begin{remark}{Intégrabilité uniforme comme relative compacité}{}
+  En analyse fonctionnelle, l'intégrabilité uniforme est reliée à la relative
+  compacité pour une topologie faible sur $L^1$. Plus précisément, le
+  \ul{théorème de Dunford\,--\,Pettis}, dont une preuve se trouve par exemple
+  dans \cite{dellacherie-meyer}, affirme que pour toute famille
+  ${(X_i)}_{i\in I}\subset L^1$, les propriétés suivantes sont équivalentes :
+  \begin{itemize}
+  \item ${(X_i)}_{i\in I}$ est \ul{uniformément intégrable}.
+  \item ${(X_i)}_{i\in I}$ est \ul{relativement compacte} pour la
+    \ul{topologie faible} $\sigma(L^1,L^\infty)$.
+  \item ${(X_i)}_{i\in I}$ est \ul{relativement séquentiellement compacte} pour
+    la \ul{topologie faible} $\sigma(L^1,L^\infty)$.
+  \end{itemize}
+\end{remark}
+
+Si $\mu$ est une mesure de probabilité sur $\mathbb{R}$, alors comme
+$\mathbb{1}_{[-R,R]}\to\mathbb{1}_{\mathbb{R}}\equiv1$ ponctuellement quand
+$R\to\infty$, il vient par convergence dominée ou monotone que
+$\mu([-R,R])\to\mu(\mathbb{R})=1$, et donc $\mu([-R,R]^c)\to0$. 
+Par conséquent,
+pour tout $\varepsilon>0$, il existe un compact $K_\varepsilon$ de
+$\mathbb{R}$ tel que $\mu(K_\varepsilon^c)\leq\varepsilon$. Cette propriété,
+dite de \ul{tension}, a lieu pour toute mesure de probabilité sur tout
+espace topologique séparé localement compact et dénombrable à l'infini muni de sa
+tribu borélienne. Il s'agit de l'analogue pour le moment d'ordre $0$ de
+l'observation faite pour le moment d'ordre $1$ des v.a.\ intégrables :
+$\mathbb{E}(|X|\mathbb{1}_{|X|\geq R})\to0$ quand $R\to\infty$ et $X\in L^1$.
+Le théorème suivant affirme que la \ul{version uniforme de la tension 
+pour les familles de mesures de probabilité} possède
+une \ul{reformulation à la de la Vallée Poussin}.
+
+\begin{theorem}{Tension d'une famille de mesures de probabilité}{tension}
+  Soit ${(\mu_i)}_{i\in I}$ une famille de mesures de probabilité sur un
+  espace topologique séparé $E$ muni de sa tribu borélienne. Les deux
+  propriétés suivantes sont équivalentes, et on dit alors que
+  ${(\mu_i)}_{i\in I}$ est \ul{tendue} :
+  \begin{enumerate}[(i)]
+  \item pour tout $\varepsilon>0$, il existe un \ul{compact} 
+    $K_\varepsilon\subset E$ tel que $\displaystyle\sup_{i\in I}\mu_i(K_\varepsilon^c)\leq\varepsilon$.
+  \item il existe $\varphi:E\to[0,\infty]$ mesurable à \ul{ensembles de
+      sous-niveaux compacts} telle que
+    $\displaystyle\sup_{i\in I}\int\varphi\mathrm{d}\mu_i<\infty$.
+  \end{enumerate}
+\end{theorem}
+
+En considérant une v.a.\ $X_i\sim\mu_i$ pour tout $i\in I$, cela s'écrit
+$\sup_{i\in I}\mathbb{P}(X_i\not\in K_\varepsilon)\leq\varepsilon$
+et
+$\sup_{i\in I}\mathbb{E}(\varphi(X_i))<\infty$.
+
+%
+%
+La tension est à la convergence en loi ce que l'u.i.\ est à la convergence
+$L^1$, en quelque sorte.
+
+L'u.i.\ est un concept de tension fort lié à un moment d'ordre $1^+$.
+
+La tension est un concept important en théorie des probabilités à base de
+queue de distribution.
+
+\begin{proof}
+  Les ensembles de sous-niveau de $\varphi$ sont $\{x\in E:\varphi(x)\leq r\}$, $r\geq0$.
+  Si $E$ n'est pas compact alors il ne peut pas être un ensemble de
+  sous-niveau de $\varphi$ et donc $\varphi$ n'est pas bornée, tandis que si $E$ est
+  compact alors la seconde propriété a immédiatement lieu avec $\varphi$ constante.
+
+  \emph{Preuve de (ii)$\Rightarrow$(i).} Par l'inégalité de Markov, pour tout $r>0$,
+  \[
+    \sup_{i\in I}\mu_i(\{x\in E:\varphi(x)\leq r\}^c)
+    \leq \frac{1}{r}\sup_{i\in I}\int\varphi\mathrm{d}\mu_i=\frac{C}{r},
+  \]
+  qui conduit à prendre $r=r_\varepsilon=C/\varepsilon$ et
+  $K_\varepsilon=\{x\in E:\varphi(x)\leq r_\varepsilon\}$, pour tout $\varepsilon>0$.
+
+  \emph{Preuve de (i)$\Rightarrow$(ii).} Soit ${(\varepsilon_n)}_{n\geq1}$ une
+  suite de réels positifs telle que $\sum_n\varepsilon_n<\infty$. Soit
+  $K_{\varepsilon_n}$ le compact fourni par l'hypothèse. Considérons le
+  compact $K_n'=\cup_{k=1}^nK_{\varepsilon_k}$. Par construction, la suite
+  ${(K_n')}_{n\geq1}$ est croissante pour l'inclusion, et pour tout $i\in I$,
+  $\mu_i(K_n'^c)\leq\mu_i(K_{\varepsilon_n}^c)\leq\varepsilon_n$. Maintenant,
+  pour tout $x\in F=\cup_{n}K_n'$, il existe $n_x$ tel que $x\in K_m'$ pour
+  tout $m\geq n_x$, et donc $\sum_n \mathbb{1}_{K_n'^c}(x)\leq n_x-1<\infty$. Par
+  conséquent, si on définit
+  \[
+    \varphi=\sum_n\mathbb{1}_{K_n'^c}
+  \]
+  alors $\varphi<\infty$ sur $F$ tandis que $\varphi=\infty$ sur $F^c$, et $\varphi$ a des
+  ensembles de sous-niveau compacts car $\{x\in E:\varphi(x)\leq n-1\}=K_n'$
+  pour tout $n\geq1$. D'un autre côté, par définition de $K_n'$,
+  \[
+    \sup_{i\in I}\int\varphi\mathrm{d}\mu_i
+    \leq\sum_n\varepsilon_n<\infty.
+  \]
+\end{proof}
+
+\begin{remark}{Tension et relative compacité}{}
+  %
+  Le \ul{théorème de tension de Prokhorov} affirme que pour toute famille de
+  mesures de probabilité sur un espace polonais muni de sa tribu borélienne,
+  les propriétés suivantes sont équivalentes :
+  \begin{itemize}
+  \item la famille est \ul{tendue}.
+  \item la famille est \ul{relativement compacte} pour la \ul{topologie de la
+      convergence étroite}.
+  \end{itemize}
+  En pratique, il est courant d'utiliser ce théorème comme suit : si une suite
+  de mesures de probabilité est tendue, grâce à l'existence d'une fonction
+  $\varphi$ comme ci-dessus, alors il ne reste plus qu'à établir l'unicité de
+  la valeur d'adhérence de la suite pour montrer qu'elle converge étroitement.
+  Il s'agit de l'analogue du théorème de Bolzano\,--\,Weierstrass pour les
+  mesures de probabilité.
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[
+    >=Latex,
+    thick,
+    convergence/.style={
+        draw, rounded corners=2pt,
+        minimum width=17mm, minimum height=10mm,
+        inner sep=2mm
+    },
+    etiquette/.style={font=\scriptsize}
+]
+
+%
+\node[convergence] (proba) {CV en probabilité};
+\node[convergence, above=16mm of proba] (L1) {CV $L^1$};
+\node[convergence, above=16mm of L1] (Lp) {CV $L^p$, $p>1$};
+\node[convergence, left=27mm of proba] (ps) {CV p.s.};
+\node[convergence, right=27mm of proba] (loi) {CV en loi};
+
+%
+\draw[->]
+    ([xshift=-2mm]Lp.south)
+    -- ([xshift=-2mm]L1.north);
+
+\draw[->]
+    ([xshift=-2mm]L1.south)
+    -- ([xshift=-2mm]proba.north);
+
+\draw[->]
+    ([yshift=2mm]ps.east)
+    -- ([yshift=2mm]proba.west);
+
+\draw[->]
+    ([yshift=2mm]proba.east)
+    -- ([yshift=2mm]loi.west);
+
+%
+\draw[->, dashed]
+    ([xshift=2mm]L1.north)
+    -- node[right=2mm, etiquette] {$(|X_n|^p)$ u.i.}
+    ([xshift=2mm]Lp.south);
+
+\draw[->, dashed]
+    ([xshift=2mm]proba.north)
+    -- node[right=2mm, etiquette] {$(X_n)$ u.i.}
+    ([xshift=2mm]L1.south);
+
+\draw[->, dashed]
+    ([yshift=-2mm]proba.west)
+    -- node[below=2mm, etiquette] {sous-suite}
+    ([yshift=-2mm]ps.east);
+
+\draw[->, dashed]
+    ([yshift=-2mm]loi.west)
+    -- node[below=2mm, etiquette] {limite constante}
+    ([yshift=-2mm]proba.east);
+  \end{tikzpicture}
+\end{center}
+  
+\begin{papl}{}{}
+  \begin{enumerate}
+  \item Théorème de tension de Prokhorov \cite[Th.~25.10]{MR2893652}.
+  \item Inégalité maximale de Kolmogorov \cite[Th.~22.4]{MR2893652}.
+  \item TLC par méthode de remplacement de Lindeberg (couplage)
+    \cite{chafai-zitt}.
+  \item TLC par méthode de Stein (intégration par parties). %
+  \item Simulation de variables aléatoires \cite{bercu2007modelisation}.
+  \item Formule de Lévy\,--\,Khintchine, lois infiniment divisibles, lois stables \cite{MR2893652}.
+  \item Théorème d'extension de Carathéodory\,--\,Kolmogorov.
+  \item Problème des moments et caractérisation de la loi par les moments,
+    théorème de Stieltjes.
+  \item Loi du zéro-un de Kolmogorov, loi du zéro-un de Hewitt\,--\,Savage.
+  \end{enumerate}
+\end{papl}
+
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%

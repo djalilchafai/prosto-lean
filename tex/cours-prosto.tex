@@ -1,0 +1,358 @@
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\documentclass[10pt,final]{report}%
+%
+\usepackage[a4paper,margin=2.2cm,marginparwidth=2cm]{geometry}%
+\usepackage{fourier,amssymb,amsmath,amsthm,enumerate}%
+\usepackage[french]{babel}%
+\usepackage[tiny]{titlesec}%
+\usepackage[textsize=tiny]{todonotes}%
+\newcommand{\MARG}[1]{\todo[color=blue!20,noline]{#1}}%
+\usepackage{longtable}%
+\usepackage{graphicx}
+\graphicspath{{./graphicx/}} 
+\usepackage{tikz,pgfplots}%
+\usepgfplotslibrary{patchplots}%
+\usetikzlibrary{patterns, positioning, arrows, arrows.meta, matrix}%
+\pgfplotsset{compat=1.16}%
+\usepackage[hidelinks,unicode,hypertexnames=false,unicode=true]{hyperref}%
+\usepackage{tocbibind}%
+%
+\usepackage{soul}\setulcolor{darkgray}%
+\usepackage[listings,theorems,minted,skins,breakable]{tcolorbox}
+%
+\usepackage[titles]{tocloft}
+\cftsetpnumwidth{2em}
+\usepackage[stamp]{draftwatermark}%
+\SetWatermarkLightness{.95}%
+\SetWatermarkText{ébauche}%
+%
+\newtcolorbox{skipable}
+{
+  colframe = red!10,
+  title = {Ceci n'est pas abordé en priorité lors du cours oral},
+  fonttitle=\normalfont, breakable, compress page=all
+}
+\tcbset{separator sign = {.}, %
+  after title = {.}, %
+  colback= white,%
+  colbacktitle=blue!5,%
+  coltitle=black,%
+  colframe=blue!15,%
+  fonttitle=\bfseries, breakable}%
+\newtcbtheorem[number within=section]%
+{theorem}{Théorème}{}{th}%
+\newtcbtheorem[number within=section, use counter from=theorem]%
+{theoremd}{Théodéf}{}{th}%
+\newtcbtheorem[number within=section, use counter from=theorem]%
+{lemma}{Lemme}{}{le}%
+%
+%
+\newtcbtheorem[number within=section, use counter from=theorem]%
+{corollary}{Corollaire}{}{co}%
+\newtcbtheorem[number within=section, use counter from=theorem]%
+{definition}{Définition}{}{df}%
+%
+%
+\newtcbtheorem[number within=section, use counter from=theorem]%
+{remark}{Remarque}{}{rm}%
+\newtcbtheorem[number within=section, use counter from=theorem]%
+{example}{Exemple}{}{xp}%
+\newtcbtheorem[number within=section, use counter from=theorem]%
+{warn}{Remarque}{colframe=red!50}{wa}%
+\newtcbtheorem[number within=section, use counter from=theorem]%
+{tdm}{TD/DM}{colframe=green!50}{tdm}%
+\newtcbtheorem[number within=section, use counter from=theorem]%
+{papl}{Pour aller plus loin}{colframe=green!50}{papl}%
+\newtcbtheorem[number within=section, use counter from=theorem]
+{action}{Coding in action}{}{ac}
+%
+\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
+\allowdisplaybreaks
+%
+%
+\newcommand{\OL}[1]{\overline{#1}}
+\newcommand{\ds}[1]{{\displaystyle{#1}}}
+\newcommand{\BS}[1]{{\boldsymbol{#1}}}
+\newcommand{\NRM}[1]{{{\left\| #1\right\|}}} %
+\newcommand{\ABS}[1]{{\left|#1\right|}}
+\newcommand{\BRA}[1]{{\left\{#1\right\}}}
+\newcommand{\DP}[1]{{\left<#1\right>}}
+\newcommand{\SBRA}[1]{{\left[#1\right]}}
+\newcommand{\PAR}[1]{{\left(#1\right)}}
+\newcommand{\limPS}[1]{\overset{\mathrm{p.s.}}{\underset{#1\to\infty}{\longrightarrow}}}
+\newcommand{\limP}[1]{\overset{\mathbb{P}}{\underset{#1\to\infty}{\longrightarrow}}}
+\newcommand{\limL}[1]{\overset{\mathrm{loi}}{\underset{#1\to\infty}{\longrightarrow}}}
+\newcommand{\limN}[1]{\overset{}{\underset{#1\to\infty}{\longrightarrow}}}
+\newcommand{\VT}[1]{{\left\Vert#1\right\Vert}_{\mathrm{VT}}}
+\newcommand{\PENT}[1]{{\lfloor#1\rfloor}} %
+\newcommand{\PFRAC}[1]{{\{#1\}}} %
+\newcommand{\DVT}[2]{{\mathrm{d}_{\mathrm{VT}}(#1,#2)}}
+%
+\title{\sffamily Processus stochastiques (ou aléatoires)\\%
+  \rule{.6\textwidth}{.2em}\\[1em]%
+  \small Ébauche de notes de cours de M1}
+%
+\date{2026 -- 2027\\{\small Version compilée le \today}\\\vspace{\fill}%
+  \begingroup\boldmath%
+  \begin{gather*}
+    \mathbb{E}(M_{n+1}\mid\mathcal{F}_n)=M_n\\
+    \mathbb{E}(M_0)=\mathbb{E}(M_{n\wedge T})\\
+    X_{n+1}=f(X_n,\varepsilon_{n+1})\\
+    %
+    \mathbb{E}(f(N_{T+t}-N_T)\mid\mathcal{F}_T)=\mathbb{E}(f(N_t-N_0))\\
+    \sup_{s\in[0,t]}B_s\overset{\mathrm{d}}{=}|B_t|
+  \end{gather*}
+  \vspace{\fill}
+  \endgroup
+  \includegraphics[scale=.4,angle=90]{mas}\vspace{3em}}%
+\author{\small Département de mathématiques et applications (DMA)\\%
+  \small École normale supérieure -- PSL,  45 rue d'Ulm, Paris 5\ieme\\\includegraphics[width=10em]{Logo-ENS-PSL}}%
+%
+
+\begin{document}
+
+\maketitle
+\setcounter{page}{2} %
+
+{\small\tableofcontents}
+
+\clearpage
+
+\noindent Équipe pédagogique et contributions :
+\begin{itemize}
+\item
+  2026\,--\,2027 : Djalil Chafaï (cours), Gaspard Gomez (travaux dirigés)\\
+  2024\,--\,2025, 2025\,--\,2026 : Djalil Chafaï (cours), Alexis Metz--Donnadieu (travaux dirigés)\\
+  Ces notes ont bénéficié de relectures par Laëtitia Comminges et Arnaud Guyader\\
+  Ces notes ont bénéficié des questionnements de Sophie Klingler, Quentin
+  Palazon, Léo Raclot, Baptiste Daudin Clavaud, Emile Fresson, Esteban
+  Gueranger, Sami Hernoune, Clara Briand, et Tistou Noret.
+\end{itemize}
+
+\vfill
+
+Ces notes sont une introduction à l'étude mathématique de \ul{processus
+  stochastiques}, c'est-à-dire à l'évolution aléatoire au cours du temps d'un
+système au travers d'une succession d'étapes dans l'espace. La nature au sens
+large est une grande pourvoyeuse de processus stochastiques, pour ceux qui
+savent les voir. Ces notes introductives de niveau master se focalisent sur
+les processus à temps discret, avec quelques incursions dans l'univers des
+processus à temps continu, en évitant les complications liées à la dimension
+infinie. Le modèle le plus emblématique est peut-être celui des marches
+aléatoires, lié à une façon de faire des pas au hasard dans un espace donné.
+Il est possible de marcher sur un groupe, un graphe, etc. Les cas additifs les
+plus élémentaires sont connectés aux théorèmes limites standards sur les
+sommes de variables aléatoires indépendantes. Le cœur de ces notes est
+consacré à deux structures d'évolution importantes : les martingales et les
+chaînes de Markov, à temps discret, qui vont au-delà des sommes de variables
+indépendantes. Elles permettent de répondre aux questions naturelles du
+comportement asymptotique en temps long, et du comportement trajectoriel comme
+les temps d'atteinte par exemple. Les processus stochastiques sont liés à des
+équations d'évolution déterministes de lois, et donc aux systèmes dynamiques.
+Grâce au phénomène limite central, la limite d'échelle ou vision de loin d'une
+marche aléatoire est un mouvement brownien, objet incontournable des
+probabilités abordé dans un dernier chapitre. Ces notes de cours abordent
+également au passage les notions d'uniforme intégrabilité, d'espérance
+conditionnelle, de vecteurs gaussiens, de processus de Poisson, ainsi qu'une
+variété de modèles illustratifs issus de préoccupations concrètes.
+
+\vfill
+
+Les noms propres qui figurent dans ces notes sont avant tout des conventions
+sociales de nommage, souvent prises en l'honneur de contributeurs majeurs au
+domaine. Cependant, de nombreux contributeurs à la création, mise en forme et
+diffusion des concepts ne sont pas apparents, comme par exemple Richard Edler
+von Mises.
+
+\vfill
+
+Le prérequis incontournable est le cours d'intégration et probabilité de
+première année, premier semestre.
+
+\vfill
+
+Ces notes de cours sont librement inspirées d'une variété de références,
+données en bibliographie, ainsi que de considérations personnelles développées
+et accumulées au cours du temps, au fil du hasard et de la nécessité\ldots\ Le
+nombre de pages est volontairement limité. Les dessins qu'elles ne contiennent
+pas (encore ?) sont faits au tableau en cours. Le cours oral comprend également
+des commentaires improvisés qui ne figurent pas dans ces notes.
+
+\vfill
+
+«~\emph{They say that Understanding ought to work by the rules of right reason.
+  These rules are, or ought to be, contained in Logic; but the actual science
+  of Logic is conversant at present only with things either certain,
+  impossible, or entirely doubtful, none of which (fortunately) we have to
+  reason on. Therefore the true Logic for this world is the Calculus of
+  Probabilities, which takes account of the magnitude of the probability
+  (which is, or which ought to be in a reasonable man's mind). This branch of
+  Math., which is generally thought to favour gambling, dicing, and wagering,
+  and therefore highly immoral, is the only “Mathematics for Practical Men,”
+  as we ought to be.}~»
+\begin{flushright}
+  James Clerk Maxwell (1831\,---\,1879), Letter to Lewis Campbell (1850)\\
+  Extrait de \emph{The Life of James Clerk Maxwell}, par L. Campbell et W.
+  Garrett, Macmillan (1881) p.~80
+\end{flushright}
+
+«~\emph{If you ask me about my innermost conviction whether our century will
+  be called the century of iron or the century of steam or electricity, I
+  answer without hesitation: It will be called the century of the mechanical
+  view of Nature, the century of Darwin.}~»
+\begin{flushright}
+  Ludwig Boltzmann (1844\,--\,1906), Vienne (1886) Der zweite Hauptsatz der mechanischen Wärmetheorie\\
+  Tiré de \emph{Lecture at the Festive Session}, Imperial Academy of Sciences
+\end{flushright}
+
+«~\emph{Uhlenbeck's attitude to Wiener's work was brutally pragmatic and it is
+  summarized at the end of footnote 9 in his paper (written jointly with Ming
+  Chen Wang) “On the Theory of Brownian Motion II” (1945): the authors are
+  aware of the fact that in the mathematical literature, especially in papers
+  by N. Wiener, J. L Doob, and others [cf. for instance Doob (Annals of
+  Mathematics 43, 351 1942) also for further references], the notion of a
+  random (or stochastic) process has been defined in a much more refined way.
+  This allows [us], for instance, to determine in certain cases the
+  probability that the random function y(t) is of bounded variation or
+  continuous or differentiable, etc. However it seems to us that these
+  investigations have not helped in the solution of problems of direct
+  physical interest and we will therefore not try to give an account of them.}~»
+\begin{flushright}
+  Mark Kac (1914\,--\,1984) à propos de George Uhlenbeck (1900\,--\,1988)\\
+  Tiré de \emph{Enigmas of Chance : an autobiography} (1984)\label{qt:OU}
+\end{flushright}
+
+\vfill
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+\include{ch-orga}
+\include{ch-rappels}
+\include{ch-conditionnement}
+\include{ch-gaussiennes}
+\include{ch-martingales}
+\include{ch-markov}
+\include{ch-poisson}
+\include{ch-brownien}
+\appendix
+\include{ch-appendices}
+
+%
+\nocite{*}
+{\footnotesize
+  \bibliographystyle{abbrvfr}
+  \bibliography{cours-prosto}
+}
+
+\end{document}
+%
+%
+%
+%
+%

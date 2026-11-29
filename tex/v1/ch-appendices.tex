@@ -1,0 +1,374 @@
+\chapter{Variation totale sur espace au plus dénombrable}
+\label{ch:vt}
+
+Dans ce chapitre, $E$ est au plus dénombrable, muni de la topologie et de la tribu discrètes $\mathcal{P}(E)$.
+
+Si $\mu$ et $\nu$ sont des mesures de probabilité sur $E$, leur \ul{distance
+  en variation totale} est
+\[
+  \DVT{\mu}{\nu}= \sup_{A\subset{E}}|\mu(A)-\nu(A)|\in[0,1].
+\]
+Par abus de notation $\DVT{X}{Y}=\DVT{\mathrm{Loi}(X)}{\mathrm{Loi}(Y)}$ et
+$\DVT{X}{\mu}=\DVT{\mathrm{Loi}(X)}{\mu}$.
+
+Le nom vient du fait que $\DVT{\mu}{\nu}=\VT{\mu-\nu}$ où
+$\VT{\eta}=\sup_{A\subset{E}}|\eta(A)|$ est la norme en variation totale de la
+mesure signée $\eta$ de masse finie sur $E$. D'autre part, l'ensemble des
+mesures de probabilité sur $E$ est un sous-ensemble fermé de $\ell^1(E)$, et
+par la propriété (iii) ci-dessous,
+%
+$\DVT{\cdot}{\cdot}$ est bien une distance sur cet ensemble, qui en fait un
+espace métrique complet. Cet ensemble est également convexe.
+
+\section{Formulations alternatives}
+
+\begin{lemma}{Variation totale}{vt}\ %
+  \begin{enumerate}[(i)]
+  \item Le supremum dans $\displaystyle\DVT{\mu}{\nu}= \sup_{A\subset{E}}|\mu(A)-\nu(A)|$
+    est atteint pour $A=A_*=\{x\in E:\mu(x)\geq\nu(x)\}$.
+  \item
+    $\displaystyle\DVT{\mu}{\nu}=\tfrac{1}{2}\sup_{f:E\to[-1,1]}|\mu f-\nu f|$
+    et le supremum est atteint pour
+    $f=f_*=\mathbb{1}_{A_*}-\mathbb{1}_{A_*^c}$.
+  \item $\displaystyle\DVT{\mu}{\nu}=\tfrac{1}{2}\sum_{x\in
+      E}|\mu(x)-\nu(x)|=\frac{1}{2}\|\mu-\nu\|_{\ell^1(E)}$.
+  \item $\displaystyle\DVT{\mu}{\nu}=1-\sum_{x\in E}(\mu(x)\wedge\nu(x))$ et
+    en particulier $\DVT{\mu}{\nu}=1$ ssi $\mu$ et $\nu$ ont des supports
+    disjoints.
+  \item $\displaystyle\DVT{\mu}{\nu}=\min_{(X,Y)}\mathbb{P}(X\neq Y)$ où le
+    minimum porte sur les couples de v.a.\ sur $E\times E$ de lois marginales
+    $\mu$ et $\nu$.
+  \end{enumerate}
+\end{lemma}
+
+%
+%
+%
+
+\begin{proof}
+  L'équivalence entre (ii) et (iii) exprime la dualité $\ell^1(E)-\ell^\infty(E)$.
+  
+  L'égalité entre les membres de droite des formules (ii) et (iii) provient de
+  l'inégalité
+  \[
+  |\mu f-\nu f|
+  \leq \sum_{x\in E}|f(x)||\mu(x)-\nu(x)|
+  \leq \sup_{x\in E}|f(x)|\sum_{x\in E}|\mu(x)-\nu(x)|
+  \]
+  qui est saturée pour $f=\mathbb{1}_{A_*}-\mathbb{1}_{A_*^c}$. Pour (ii) et
+  (i), comme
+  $|\mu(A)-\nu(A)|=\frac{1}{2}|\mu f_A-\nu f_A|$
+  où $f_A=\mathbb{1}_A-\mathbb{1}_{A^c}$, il vient
+  \[
+    |\mu(A)-\nu(A)|
+    \leq \tfrac{1}{2}\sup_{f:E\to[-1,1]}|\mu f-\nu f|
+    = \tfrac{1}{2}\sum_{x\in E}|\mu(x)-\nu(x)|
+  \]
+  qui est saturée pour $A=A_*$ car, par définition de $A_*$,
+  \[
+    2|\mu(A_*)-\nu(A_*)|
+    =\mu(A_*)-\nu(A_*)+ \nu(A_*^c)-\mu(A_*^c)\\
+    =\sum_{x\in A_*}|\mu(x)-\nu(x)|+\sum_{x\in A_*^c}|\mu(x)-\nu(x)|.
+  \]
+  Pour (iv), il suffit d'observer que
+  \[
+  \sum_{x\in E}(\mu(x)\wedge\nu(x))
+  =\frac{1}{2}\sum_{x\in E}(\mu(x)+\nu(x)-|\mu(x)-\nu(x)|)=1-\DVT{\mu}{\nu}.
+  \]
+  Démontrons enfin (v). Soit $(X,Y)$ un couple de v.a.\ sur $E\times E$ de
+  lois marginales $\mu$ et $\nu$. Alors (iv) donne
+  \[
+    1-\DVT{\mu}{\nu}=\sum_{x\in E}(\mu(x)\wedge\nu(x))
+    \geq \sum_{x\in E}\mathbb{P}(X=x,Y=x)
+    =\mathbb{P}(X=Y)
+  \]
+  car $\mathbb{P}(X=x,Y=x)\leq \mu(x)\wedge\nu(x)$ pour tout $x\in E$. Il
+  suffit donc de construire un couple $(X,Y)$ réalisant l'égalité. Le cas
+  indépendant de loi $\mu\otimes\nu$ ne convient pas forcément. Posons
+  $p=1-\DVT{\mu}{\nu}\in[0,1]$ et distinguons trois cas.
+  \begin{itemize}
+  \item \emph{Cas où $p=0$}. On prend $(X,Y)$ avec $X$ et $Y$ indépendantes de
+    lois respectives $\mu$ et $\nu$. Puisque $\DVT{\mu}{\nu}=1$, $\mu$ et
+    $\nu$ ont des supports disjoints, d'où $\mathbb{P}(X=Y)=\sum_{x\in
+      E}\mu(x)\nu(x)=0$.
+  \item\emph{Cas où $p=1$}. Alors $\DVT{\mu}{\nu}=0$, d'où $\mu=\nu$. On prend
+    $(X,Y)$ où $X\sim\mu$ et $Y=X$.
+  \item\emph{Cas où $0<p<1$}. Soient $U,V,W$ des v.a.\ de lois
+    $p^{-1}(\mu\wedge\nu)$, $(1-p)^{-1}(\mu-(\mu\wedge\nu))$,
+    $(1-p)^{-1}(\nu-(\mu\wedge\nu))$. Notons que
+    $p=\sum_{x\in E}(\mu(x)\wedge\nu(x))$ par (iv). Soit $B$ une v.a.\ de loi
+    de Bernoulli $p\delta_1+(1-p)\delta_0$ indépendante du triplet $(U,V,W)$.
+    Posons $(X,Y)=(U,U)$ si $B=1$ et $(X,Y)=(V,W)$ si $B=0$. On a alors
+    $X\sim\mu$ et $Y\sim\nu$, et puisque les lois de $V$ et $W$ ont des
+    supports disjoints, on a $\mathbb{P}(V=W)=0$, et donc
+    $\mathbb{P}(X=Y)=\mathbb{P}(B=1)=p$.
+  \end{itemize}
+\end{proof}
+
+\section{Convergence étroite}
+
+\begin{lemma}{Variation totale et convergence étroite ou en loi}{vtcvl}
+  Soient $\mu,\mu_1,\mu_2,\ldots$ des lois sur $E$ au plus dénombrable. Les
+  propriétés suivantes sont équivalentes~:
+  \begin{enumerate}[(i)]
+  \item $\lim_{n\to\infty}\int f\mathrm{d}\mu_n=\int f\mathrm{d}\mu$ pour toute fonction
+    bornée $f:E\to\mathbb{R}$.
+  \item $\lim_{n\to\infty}\mu_n(x)=\mu(x)$ pour tout $x\in E$.
+  \item $\lim_{n\to\infty}\DVT{\mu_n}{\mu}=0$.
+  \item si $X_n\sim\mu_n$ pour tout $n$ alors $X_n\to\mu$ en loi.
+  \end{enumerate}
+\end{lemma}
+
+En revanche, si $\lim_{n\to\infty}\mu_n(x)$ existe pour tout $x$ alors la
+limite n'est pas forcément une loi lorsque $E$ est infini,
+car la masse peut alors se disperser à l'infini. Si par exemple $E=\mathbb{N}$
+alors $\frac{1}{n}(\delta_1+\cdots+\delta_n)\to0$.
+
+\begin{proof}
+  L'équivalence entre (i) et (iv) vient du fait que toute fonction
+  $E\to\mathbb{R}$ est continue. Pour déduire (i) de (iii), il suffit
+  d'utiliser l'expression variationnelle fonctionnelle de
+  $\DVT{\cdot}{\cdot}$. Pour déduire (ii) de (i) on peut prendre
+  $f=\mathbb{1}_{\{x\}}$. Pour déduire (iii) de (ii) on observe que pour tout
+  $A\subset E$,
+  \[
+  \sum_{x\in E}|\mu_n(x)-\mu(x)|
+  =\sum_{x\in A}|\mu_n(x)-\mu(x)|
+  +\sum_{x\in A^c}|\mu_n(x)-\mu(x)|.
+  \]
+  Grâce à (ii), si $A$ est fini, alors pour tout $\varepsilon>0$, il existe un
+  entier $N=N(A,\varepsilon)$ tel que le premier terme du membre de droite est
+  majoré par $\varepsilon$ pour tout $n\geq N$. Le second terme du membre de droite
+  peut se contrôler comme suit:
+  \[
+  \sum_{x\in A^c}|\mu_n(x)-\mu(x)| %
+  \leq \sum_{x\in A^c}\mu_n(x)+\sum_{x\in A^c}\mu(x).
+  \]
+  Puisqu'on a 
+  \(
+  \sum_{x\in A^c}\mu_n(x)
+  =\sum_{x\in A}\mu(x)-\sum_{x\in A}\mu_n(x)+\sum_{x\in A^c}\mu(x),
+  \)
+  on obtient
+  \[
+  \sum_{x\in A^c}|\mu_n(x)-\mu(x)| %
+  \leq \sum_{x\in A}|\mu_n(x)-\mu(x)|+2\sum_{x\in A^c}\mu(x).
+  \]
+  Puisque $\mu$ est une loi, pour tout $\varepsilon'>0$, on
+  peut choisir $A$ fini tel que $\mu(A^c)\leq\varepsilon'$. Ainsi, on obtient
+  \[
+  \lim_{n\to\infty}\sum_{x\in E}\ABS{\mu_n(x)-\mu(x)}=0,
+  \]
+  qui n'est rien d'autre que (iii) d'après le lemme \ref{le:vt}.
+\end{proof}
+
+\chapter{Modèles emblématiques issus de l'informatique, de la physique, et de la biologie}
+
+Ils font appel pour la plupart aux martingales et aux chaînes de Markov.
+
+Ils sont pratiquement tous étudiés dans \cite{MR3599925},
+\cite{bercu2007modelisation}, ou \cite{bodineau}.
+
+\begin{itemize}
+\item Marche aléatoire sur $\mathbb{Z}^d$
+\item Marche aléatoire sur $\mathbb{Z}/n\mathbb{Z}$
+\item Marche aléatoire sur l'hypercube discret $\{0,1\}^n$
+\item Marche aléatoire sur le groupe symétrique et battage de cartes
+\item Jeu de pile ou face et processus de Bernoulli, processus de Poisson
+\item Processus de branchement de Galton\,--\,Watson et de Yule
+\item Modèles de Wright\,--\,Fisher et de Moran
+\item Urnes d'Ehrenfest
+\item Urnes de Pólya
+\item Processus des restaurants chinois et loi d'Ewens, coalescent de Kingman
+\item Processus de vie et de mort, files d'attente $M/M/k$
+\item Processus de renouvellement, processus semi-markoviens, fiabilité des systèmes
+\item Processus de taille de fenêtre TCP
+\item Processus d'Ornstein\,--\,Uhlenbeck
+\item Processus auto-régressif
+\item Bandit à deux bras
+\item Algorithme du recuit simulé
+\item Algorithme du gradient stochastique
+\item Algorithme d'approximation stochastique de Robbins\,--\,Monro
+\item Estimateur à noyau
+\item Voyageur de commerce randomisé
+\item Percolation de premier passage
+\item Cascades de Mandelbrot
+\end{itemize}
+
+\chapter{Lexique bilingue}
+
+\begin{center}
+  \begin{tabular}{r|l}    
+    \textbf{Français} & \textbf{Anglais}\\\hline
+    si et seulement si (ssi) & if and only if (iff)\\
+    tribu & $\sigma$-field or $\sigma$-algebra (hence the notation
+            $\mathcal{F}$ and $\mathcal{A}$!)\\
+    indépendantes et identiquement distribuées (i.i.d.)
+                      & independent and identically distributed (i.i.d.)\\
+    théorème de l'application continue & continuous mapping theorem\\
+    règle de dérivation en chaîne & chain rule\\
+    uniformément intégrable (u.i.) & uniformly integrable (u.i.)\\
+    temps d'arrêt & stopping time\\
+    théorème d'arrêt & optional stopping theorem\\
+    inégalité maximale & maximal inequality\\
+    décomposition de Doob & Doob decomposition\\
+    crochet oblique & angle bracket\\
+    processus croissant & increasing process\\
+    espérance conditionnelle & conditional expectation\\
+    propriété d'emboîtement de l'espérance conditionnelle
+                      & tower property of conditional expectation\\
+    processus arrêté & stopped process\\
+    martingale rétrograde ou renversée & backward or reversed martingale\\
+    montées et descentes & upcrossings and downcrossings\\
+    théorème limite central (TLC) & central limit theorem (CLT)\\
+    loi (forte) des grands nombres (LGN) & (strong) law of large numbers (LLN)\\
+    loi du logarithme itéré (LLI) & law of the iterated logarithm (LIL)\\
+    chaîne de Markov (CM) & Markov chain (MC)\\
+    mouvement brownien (MB) & Brownian motion (BM)\\
+    Khintchine, Liapounov, et Tchebychev & Khinchin, Lyapunov, and
+                                           Chebyshev\\
+    marche paresseuse & lazy random walk\\
+    équation de bilan & balance equation\\
+    équation de bilan détaillé & detailed balance equation\\
+    file d'attente & queue (queuing process)
+  \end{tabular}
+\end{center}
+
+\chapter{Chronologie}
+
+\vspace*{-3em}
+
+Quelques personnages historiques ou contemporains liés à ces
+notes\footnote{Merci à Julien Guillod pour le partage de son code Tikz.}.
+
+\bigskip
+
+\begin{tikzpicture}[xscale=0.75,yscale=0.22]
+   %
+   \pgfmathsetmacro\yearscale{0.05}
+   \pgfmathsetmacro\barheight{0.8}
+   \pgfmathsetmacro\last{83}
+   %
+   \foreach \txt/\xstart/\xend [count=\xi] in {%
+    Hugo Duminil-Copin/1985/2030,
+    Martin Hairer/1975/2030,
+    Terence Tao/1975/2030,
+    Cédric Villani/1973/2030,
+    Stanislav Smirnov/1970/2030,
+    Alice Guionnet/1969/2030,
+    Wendelin Werner/1968/2030,
+    Olle Häggström/1967/2030,
+    Yuval Peres/1963/2030,
+    James Norris/1960/2030,
+    Jean-François Le Gall/1959/2030,
+    Michel Ledoux/1958/2030,
+    Laurent Saloff-Coste/1958/2030,
+    Gérard Ben Arous/1957/2030,
+    Russell Lyons/1957/2030,  
+    Pierre-Louis Lions/1956/2030,
+    Dominique Bakry/1954/2030,
+    Terence Lyons/1952/2030,
+    Michel Talagrand/1952/2030,
+    Richard Durrett/1951/2030,
+    Gilles Pisier/1950/2030,
+    Boris Tsirelson/1950/2020,
+    Marc Yor/1949/2014,
+    Bernard Maurey/1948/2030,
+    Persi Diaconis/1945/2030,
+    Jean Jacod/1944/2030,
+    Claude Dellacherie/1943/2030,
+    Srinivasa Varadhan/1940/2030,
+    David Williams/1938/2030,
+    Paul-André Meyer/1934/2003,
+    Jacques Neveu/1932/2016,
+    Harry Kesten/1931/2019,
+    Anatoliy Skorokhod/1930/2011,
+    Ruslan Leont'evich Stratonovich/1930/1997,
+    Klaus Krickeberg/1929/2025,
+    Patrick Billingsley/1925/2011,
+    J. Laurie Snell/1925/2011,
+    Lester Dubins/1920/2010,
+    John Hammersley/1920/2004,
+    Edwin Hewitt/1920/1999,
+    Leonard Jimmie Savage/1917/1971,
+    Wolfgang Döblin ou Vincent Doblin/1915/1940,
+    Kiyoshi Itō/1915/2008,
+    Mark Kac/1914/1984,
+    Paul Erdős/1913/1996,
+    Joseph Leo Doob/1910/2004,
+    Jean Ville/1910/1989,
+    Stanisław Ulam/1909/1984,
+    Andreï Kolmogorov/1903/1987,
+    John von Neumann/1903/1957,
+    Alexandre Khintchine/1894/1959,
+    Norbert Wiener/1894/1964,
+    George Pólya/1887/1985,
+    Paul Lévy/1886/1971,
+    Richard Edler von Mises/1883/1953,
+    Eugen Slutsky/1880/1948,
+    Albert Einstein/1879/1955,
+    Maurice Fréchet/1878/1973,
+    Jarl Waldemar Lindeberg/1876/1932,
+    Henri-Léon Lebesgue/1875/1941,
+    Giuseppe Vitali/1875/1932,
+    Marian Smoluchowski/1872/1917,
+    Paul Langevin/1872/1946,
+    Émile Borel/1871/1956,
+    Louis Bachelier/1870/1946,
+    Jean Perrin/1870/1942,
+    Charles-Jean de La Vallée Poussin/1866/1962,
+    Alexandre Liapounov/1857/1918,
+    Andreï Markov/1856/1922,
+    Henri Poincaré/1854/1912,
+    Ludwig Boltzmann/1844/1906,
+    James Clerk Maxwell/1831/1879,
+    Pafnouti Tchebychev/1821/1894,
+    Irénée-Jules Bienaymé/1796/1878,
+    Adolphe Quetelet/1796/1874,
+    Siméon Denis Poisson/1781/1840,
+    Robert Brown/1773/1858,
+    Pierre-Simon de Laplace/1749/1827,
+    Leonard Euler/1707/1783,
+    Thomas Bayes/1702/1761,
+    Daniel Bernoulli/1700/1782,
+    Abraham de Moivre/1667/1754,
+    Jacques ou Jacob Bernoulli/1654/1705      
+   }{%
+     %
+     \fill[fill=blue!30] (\xstart*\yearscale,-\xi-\barheight/2)
+rectangle (\xend*\yearscale,-\xi+\barheight/2);
+     %
+     \node [right=-3pt,font=\scriptsize] at (\xstart*\yearscale,-\xi)
+{\xstart};
+     \ifnum \xend<2030
+       \node [left=-3pt,font=\scriptsize] at (\xend*\yearscale,-\xi)
+{\xend};
+     \fi
+     %
+     \ifnum \xi>60
+     \node [right,font=\footnotesize] at (\xend*\yearscale,-\xi) {\txt};
+     \else
+     \node [left,font=\footnotesize] at (\xstart*\yearscale,-\xi) {\txt};
+     \fi
+   }
+
+   %
+   \draw [->] (1675*\yearscale,0) -- (2030*\yearscale,0);
+   \draw [->] (1675*\yearscale,-\last) -- (2030*\yearscale,-\last);
+   %
+   \foreach \year in {1675,1700,...,2025}{%
+     \draw (\year*\yearscale,0) ++(0,3pt) -- ++(0,-6pt) node[above] {\year};
+     \draw (\year*\yearscale,-\last) ++(0,3pt) -- ++(0,-6pt) node[below]
+{\year};
+     \draw[opacity=0.2] (\year*\yearscale,-\last) -- (\year*\yearscale,0);
+   }
+   %
+   \foreach \year in {1675,1680,...,2025}
+   \draw[opacity=0.1] (\year*\yearscale,-\last) -- (\year*\yearscale,0);
+\end{tikzpicture}
+
+%
+%
+%
+%
+%

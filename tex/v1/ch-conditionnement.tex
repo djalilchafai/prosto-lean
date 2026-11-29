@@ -1,0 +1,1357 @@
+\chapter{Conditionnement}
+
+L'espérance conditionnelle et la loi conditionnelle sont des concepts
+fondamentaux des probabilités. Ils sont partout dans les applications, y
+compris et de manière centrale dans les grands modèles de langages (LLM) de
+l'IA.
+
+\section{Espérance conditionnelle d'une variable par rapport à une tribu}
+
+\MARG{$2\to3$}
+
+\begin{center}
+\begin{tikzpicture}[thick,>=stealth]
+
+  %
+  \draw (0,0) rectangle (6,6);
+  \node at (5.45,5.45) {$\Omega$};
+
+  %
+  \def\potato{
+    (1.0,2.8)
+    .. controls (0.6,4.1) and (1.6,5.0) .. (2.8,4.6)
+    .. controls (4.1,5.1) and (5.3,4.2) .. (5.0,3.0)
+    .. controls (5.4,1.8) and (3.9,1.2) .. (2.8,1.6)
+    .. controls (1.5,1.2) and (0.7,1.7) .. cycle
+  }
+
+  %
+  \fill[orange!25] \potato;
+
+  %
+  \begin{scope}
+    \clip \potato;
+    \fill[orange!60]
+      (2.0,-1) -- (2.8,-1) -- (5.2,7) -- (4.4,7) -- cycle;
+  \end{scope}
+
+  %
+  \begin{scope}
+    \clip (0,0) rectangle (6,6);
+    \foreach \a in {-2.0,-1.2,-0.4,0.4,1.2,2.0,2.8,3.6,4.4,5.2}
+      \draw[thin] (\a,-1) -- (\a+2.4,7);
+  \end{scope}
+
+  %
+  \draw \potato;
+
+  %
+  \node at (3.15,4.0) {$\{Y=y\}$};
+
+  %
+
+  \begin{scope}[
+    every node/.style={
+      rotate={atan2(8,2.4)},
+      font=\small,
+      inner sep=1pt
+    }
+    ]
+    \node at (1.325,0.75) {$\{X=x_1\}$};
+    \node at (2.925,0.75) {$\{X=x\}$};
+    \node at (4.525,0.75) {$\{X=x_2\}$};
+  \end{scope}
+  
+  %
+  \node at (3,-0.55) {Loi conditionnelle : restriction et renormalisation,
+    $\mathbb{P}(X=x\mid Y=y)=\frac{\mathbb{P}(X=x,Y=y)}{\mathbb{P}(Y=y)}=\frac{|\mathrm{frite}|}{|\mathrm{patate}|}$.};
+  
+\end{tikzpicture}
+
+\end{center}
+
+Si $X$ et $Y$ sont deux v.a.\ \ul{discrètes} définies sur un même espace de
+probabilité $(\Omega,\mathcal{A},\mathbb{P})$, et $y$ tel que $\mathbb{P}(Y=y)>0$, la \ul{loi
+  conditionnelle} de $X$ sachant $\{Y=y\}$ est la loi
+$x\mapsto\mathbb{P}(X=x\mid Y=y)$, obtenue par \ul{restriction} et
+\ul{renormalisation}. L'\ul{espérance conditionnelle} de $X$ sachant $\{Y=y\}$
+est alors définie comme la \ul{moyenne} de la \ul{loi conditionnelle}
+:
+\[
+  \mathbb{E}(X\mid Y=y)=\sum_x x\mathbb{P}(X=x\mid Y=y)
+\]
+qui fait sens si $X$ est \ul{positive} ou si $X$ est \ul{intégrable}.
+L'interprétation de la \ul{quantité déterministe} $\mathbb{E}(X\mid Y=y)$ est
+une \ul{moyennisation de l'aléa résiduel} dans $X$ conditionnellement à
+$\{Y=y\}$. En notant $h(y)=\mathbb{E}(X\mid Y=y)$, on a
+\[
+  \mathbb{E}(X\mathbb{1}_{Y=y})
+  =\mathbb{E}(X\mid Y=y)\mathbb{P}(Y=y)
+  =\mathbb{E}(h(Y)\mathbb{1}_{Y=y}),\quad\text{pour tout $y$.}
+\]
+Comme $Y$ est discrète, la tribu $\sigma(Y)$ est engendrée par les atomes
+$\{Y=y\}$, d'où par linéarité
+\[
+  \mathbb{E}(X\mathbb{1}_B)
+  =\mathbb{E}(h(Y)\mathbb{1}_B),
+  \quad\text{pour tout $B\in\sigma(Y)$.}
+\]
+Ceci exprime le fait que la \ul{variable aléatoire}
+$\mathbb{E}(X\mid Y)=h(Y)$ est une \ul{approximation} $\sigma(Y)$-mesurable
+de $X$, \ul{au sens faible}. C'est ce qu'on appelle l'\ul{espérance
+  conditionnelle} de $X$ sachant $Y$ ou sachant $\sigma(Y)$. Comment la
+définir au-delà des variables discrètes ? Quelles sont ses propriétés ? C'est
+l'objet du reste de ce chapitre.
+
+Rappelons qu'une v.a.\ \ul{positive} prend ses valeurs dans $[0,+\infty]$.
+Dans ce cas, si $\mathbb{E}(X)=0$ alors $X=0$ p.s.
+
+Rappelons également que les éléments de $L^1$ sont des classes d'équivalence
+de v.a.\ pour l'égalité p.s.
+
+\begin{lemma}{Égalité au sens faible implique égalité presque sûre}{egalitefaible}
+  Si $X$ et $Y$ sont des v.a.\ \ul{positives ou intégrables}, définies sur un
+  même espace de probabilité $(\Omega,\mathcal{A},\mathbb{P})$,\\\ul{égales au
+    sens faible} : $\mathbb{E}(XZ)=\mathbb{E}(YZ)$ pour toute v.a.\
+  $Z=\mathbb{1}_A,A\in\mathcal{A}$, alors $X=Y$ p.s.
+\end{lemma}
+
+La multiplication par une indicatrice a l'avantage de préserver à la fois la
+positivité et l'intégrabilité. 
+
+\begin{proof}
+  Traitons le cas intégrable. Le choix $A=\{X\geq Y\}\in\mathcal{A}$, donne
+  $0=\mathbb{E}((X-Y)Z)=\mathbb{E}((X-Y)^+)$, d'où $(X-Y)^+=0$ p.s.\ d'où
+  $X\leq Y$ p.s., tandis que le choix $A=\{X\leq Y\}$ donne $(X-Y)^-=0$ p.s.\
+  d'où $X\geq Y$ p.s. Le cas positif se traite en considérant
+  $\{X\geq Y\}\cap\{Y\leq m\}$, puis en faisant $m\to\infty$.
+\end{proof}
+
+L'espérance conditionnelle émerge en se restreignant aux $Z$ mesurables pour
+une sous-tribu $\mathcal{B}$.
+
+\begin{theoremd}{Espérance conditionnelle}{espcon}
+  Soit $X$ une v.a.\ \ul{positive} (respectivement
+  \ul{intégrable}) sur $(\Omega,\mathcal{A},\mathbb{P})$, et soit
+  $\mathcal{B}$ une \ul{sous-tribu} de $\mathcal{A}$.\\Alors il \ul{existe}
+  une \ul{unique} v.a.\ $Y$ \ul{positive} (respectivement \ul{intégrable})
+  vérifiant les deux propriétés suivantes :
+  \begin{itemize}
+  \item (mesurabilité) $Y$ est $\mathcal{B}$-mesurable. 
+  \item (approximation) $\mathbb{E}(XZ)=\mathbb{E}(YZ)$ pour toute
+    v.a.\ $Z=\mathbb{1}_B,B\in\mathcal{B}$
+  \end{itemize}
+  Cette v.a.\ $Y$, notée $\mathbb{E}(X\mid\mathcal{B})$, est appelée
+  \ul{espérance conditionnelle de $X$ sachant $\mathcal{B}$}.
+\end{theoremd}
+
+Dans le cas où $X$ prend ses valeurs dans $[0,+\infty)$ et n'est pas intégrable, la v.a.\ $Y$ prend ses valeurs dans $[0,+\infty]$.
+
+Ce théorème exprime le fait que $\mathbb{E}(X\mid\mathcal{B})$ est %
+la meilleure approximation, au sens faible, de $X$ par une v.a.\
+$\mathcal{B}$-mesurable, au p.s. près. En particulier, si $X$ est
+$\mathcal{B}$-mesurable, alors $\mathbb{E}(X\mid\mathcal{B})=X$ p.s.
+
+Lorsque $Z=1$, on obtient
+$\mathbb{E}(\mathbb{E}(X\mid\mathcal{B}))=\mathbb{E}(X)$. En particulier
+$\mathbb{E}(\mathbb{E}(\mathbb{1}_A\mid\mathcal{B}))=\mathbb{P}(A)$ pour tout
+$A\in\mathcal{A}$. Cela rend naturel de poser
+$\mathbb{P}(A\mid\mathcal{B})=\mathbb{E}(\mathbb{1}_A\mid\mathcal{B})$, qui
+est une v.a.\ vérifiant
+$\mathbb{E}(\mathbb{P}(A\mid\mathcal{B}))=\mathbb{P}(A)$.
+
+Le lemme \ref{le:egalitefaible} fournit immédiatement l'unicité p.s.\ de
+l'espérance conditionnelle. Pour l'existence, c'est-à-dire la construction,
+nous abordons d'abord le cas où $\mathcal{B}$ est discrète, déjà subtil bien
+qu'élémentaire, puis le cas où $X$ est de carré intégrable, agréablement lié à
+une notion de projection orthogonale, puis le cas général.
+
+\begin{skipable}
+\begin{remark}{Restriction, conditionnement, et grossissement implicite au fil
+  de la rédaction}{}
+  Soit $X$ une variable aléatoire sur $(\Omega,\mathcal{A},\mathbb{P})$ et à
+  valeurs dans $E$ muni de la tribu $\mathcal{E}$, et
+  $\mu=\mathbb{P}\circ X^{-1}$ sa loi. Soit $F\in\mathcal{E}$ tel que
+  $\mathbb{P}(X\in F)>0$. Par définition,
+  $\mu(F)=\mathbb{P}(X\in F)=\mathbb{P}(A)$ où $A=X^{-1}(F)\in\mathcal{A}$.
+  Soit $X_A$ la \ul{restriction} de $X$ à $A$. Il s'agit d'une variable
+  aléatoire sur $(A,\mathcal{A}_A,\mathbb{P}_A)$, où
+  $\mathcal{A}_A=\mathcal{A}\cap A$ et
+  $\mathbb{P}_A(B)=\mathbb{P}(B)/\mathbb{P}(A)$ pour tout $B\in\mathcal{A}_A$,
+  prenant ses valeurs dans $E$ muni de $\mathcal{E}$. La variable aléatoire
+  $X_A:A\to E$ suit la loi conditonnelle $\mu(\cdot\mid F)$, c'est-à-dire
+  %
+  $G\in\mathcal{E}\mapsto \mu(G\cap F)/\mu(F)$. En effet, 
+  \[
+    \mathbb{P}_A(X_A\in G)%
+    =\mathbb{P}_A(X_A^{-1}(G))%
+    =\frac{\mathbb{P}(A\cap X^{-1}(G))}{\mathbb{P}(A)}%
+    =\frac{\mathbb{P}(X^{-1}(F\cap G))}{\mathbb{P}(A)}%
+    =\frac{\mu(F\cap G)}{\mu(F)}=\mu(G\mid F)
+  \]
+  pour tout $G\in\mathcal{E}$. Alternativement, si $X_A$ est vue comme prenant
+  ses valeurs dans $F$, alors sa loi est
+  $H\in\mathcal{E}_F=\mathcal{E}\cap F\mapsto \mu(H)/\mu(F)$. Cependant, il
+  est préférable de ne pas réduire l'espace probabilisé de départ $\Omega$, en
+  raison de la présence d'autres variables aléatoires. L'espace probabilisé
+  est même typiquement destiné à grossir (être élargi) au fil de la rédaction,
+  canoniquement en considérant un produit, pour inclure de nouvelles
+  variables. Retenons que l'\ul{univers} $\Omega$ est au bout du compte un
+  choix global plutôt que local, et qu'il est \ul{en expansion} au fil de la
+  rédaction!
+\end{remark}
+\end{skipable}
+
+\section{Construction de l'espérance conditionnelle lorsque la tribu est discrète}
+
+On se place dans le cas où $\mathcal{B}$ est \ul{discrète} au sens où elle est
+engendrée par un \ul{système complet d'événements}\footnote{Le cas discret
+  fini est couvert en prenant $B_n=\varnothing$ à partir d'un certain rang sur
+  $n$.} ${(B_n)}_{n\in\mathbb{N}}$ : $B_n\in\mathcal{A}$ pour tout $n$,
+$B_n\cap B_m=\varnothing$ si $n\neq m$, et $\sum_n\mathbb{P}(B_n)=1$.
+L'ensemble $B_\infty=\Omega\setminus\bigcup_nB_n$ vérifie
+$\mathbb{P}(B_\infty)=0$, et ${(B_n)}_{n\in\mathbb{N}\cup\{\infty\}}$ est une
+partition dénombrable de $\Omega$. En particulier on a
+\[
+  \mathcal{B}=\sigma({(B_n)}_{n\in\mathbb{N}})=\{\cup_{i\in I}B_i:I\subset\mathbb{N}\cup\{\infty\}\}.
+\]
+Si $Y$ est une variable aléatoire discrète prenant les valeurs
+${(y_n)}_{n\in\mathbb{N}}$ alors les $B_n=\{Y=y_n\}$ forment un système
+complet d'événements de la tribu $\sigma(Y)$ engendrée par $Y$, qui est donc
+discrète. Le lemme suivant affirme la réciproque : les variables aléatoires
+mesurables par rapport à une tribu discrète sont discrètes.
+
+\begin{lemma}{Variables aléatoires mesurables pour une tribu discrète}{condisc}
+  Soit $\mathcal{B}$ une sous-tribu de $\mathcal{A}$, discrète engendrée par
+  un système complet d'événements ${(B_n)}_{n\in\mathbb{N}}$. Alors une
+  variable aléatoire $Y$ est $\mathcal{B}$-mesurable ssi elle est constante
+  sur chaque $B_n$ pour tout $n\in\mathbb{N}\cup\{\infty\}$.
+\end{lemma}
+
+Pour une variable de Bernoulli, le système complet est de la forme $\{B,B^c\}$
+et $\mathcal{B}=\{\varnothing,B,B^c,\Omega\}$.
+
+\begin{proof}
+  La suffisance est immédiate. Pour la nécessité, supposons par l'absurde
+  qu'il existe $n\in\mathbb{N}$ et $\omega,\omega'\in B_n$ tels que
+  $Y(\omega)\neq Y(\omega')$. Soient $C$ et $C'$ deux boréliens disjoints de
+  $\mathbb{R}$, contenant respectivement $Y(\omega)$ et $Y(\omega')$. Comme
+  $Y$ est $\mathcal{B}$-mesurable, on a $Y^{-1}(C)\in\mathcal{B}$ et
+  $Y^{-1}(C')\in\mathcal{B}$, donc $Y^{-1}(C)=\cup_{m\in I}B_m$ et
+  $Y^{-1}(C')=\cup_{m\in I'}B_m$, avec $I,I'\subset\mathbb{N}\cup\{\infty\}$.
+  Or $n\in I\cap I'$ car $\omega,\omega'\in B_n$, d'où
+  \( \varnothing\neq B_n \subset Y^{-1}(C)\cap Y^{-1}(C') =Y^{-1}(C\cap C')
+  =Y^{-1}(\varnothing) =\varnothing. \)
+\end{proof}
+
+Continuons avec notre sous-tribu discrète $\mathcal{B}$ générée par ${(B_n)}_{n\in\mathbb{N}}$. 
+Pour tout $A\in\mathcal{A}$, on a
+\[
+  \mathbb{P}(A)=\sum_{n:\mathbb{P}(B_n)>0}\mathbb{P}(A\mid B_n)\mathbb{P}(B_n).
+\]
+Il est alors naturel de considérer la variable aléatoire
+$\mathcal{B}$-mesurable,
+de moyenne $\mathbb{P}(A)$, suivante :
+\[
+  \mathbb{P}(A\mid\mathcal{B})
+  =\sum_{n:\mathbb{P}(B_n)>0}\mathbb{P}(A\mid B_n)\mathbb{1}_{B_n}
+  =\sum_{n:\mathbb{P}(B_n)>0}\mathbb{E}\Bigl(\mathbb{1}_A\frac{\mathbb{1}_{B_n}}{\mathbb{P}(B_n)}\Bigr)\mathbb{1}_{B_n}.
+\]
+Plus généralement, pour une v.a.\ $X$ positive ou intégrable, on définit la
+v.a.\ $\mathcal{B}$-mesurable
+\[
+  \mathbb{E}(X\mid\mathcal{B})
+  =\sum_{n:\mathbb{P}(B_n)>0}
+  \Bigl(\frac{1}{\mathbb{P}(B_n)}
+  \int_{B_n}X\mathrm{d}\mathbb{P}
+  \Bigr)\mathbb{1}_{B_n}
+  =\sum_{n:\mathbb{P}(B_n)>0}
+  \mathbb{E}\Bigl(X\frac{\mathbb{1}_{B_n}}{\mathbb{P}(B_n)}\Bigr)\mathbb{1}_{B_n},
+\]
+de sorte que
+$\mathbb{E}(\mathbb{1}_A\mid\mathcal{B}) =\mathbb{P}(A\mid\mathcal{B})$. Cette
+variable aléatoire $\mathbb{E}(X\mid\mathcal{B})$ s'obtient, sur chaque $B_n$,
+en remplaçant $X$ par sa moyenne sur $B_n$, ce qui correspond bien à l'idée
+intuitive de meilleure approximation $\mathcal{B}$-mesurable. Autrement dit,
+l'espérance conditionnelle est une espérance sur chaque $B_n$, pour l'\ul{aléa
+  résiduel} non décrit par $\mathcal{B}$.
+
+Avec cette définition, la v.a.\ $\mathbb{E}(X\mid\mathcal{B})$ est constante
+sur chaque atome $B_n$ de $\mathcal{B}$, elle est donc
+$\mathcal{B}$-mesurable. %
+Pour vérifier la propriété d'approximation de l'espérance conditionnelle, il
+suffit par linéarité de le faire pour une v.a.\ $Z=\mathbb{1}_{B_n}$ avec
+$\mathbb{P}(B_n)>0$, ce qui donne, grâce au fait que les $B_n$ sont deux à
+deux disjoints :
+\[
+  \mathbb{E}(\mathbb{E}(X\mid\mathcal{B})Z)
+  =\int_{B_n}X\mathrm{d}\mathbb{P}
+  =\mathbb{E}(XZ).
+\]
+Notons que si $X$ est $\mathcal{B}$-mesurable, 
+alors $\mathbb{E}(X\mid\mathcal{B})=X$, 
+car $X$ est constante sur chaque $B_n$.
+
+\section{Construction de l'espérance conditionnelle pour les variables de carré intégrable}
+
+Soit $X\in H=L^2(\Omega,\mathcal{A},\mathbb{P})$, et $\mathcal{B}$ une
+sous-tribu quelconque de $\mathcal{A}$. L'\ul{espace de Hilbert}
+$F=L^2(\Omega,\mathcal{B},\mathbb{P})$ est un sous-espace vectoriel fermé
+(car complet) de l'espace de Hilbert $H$. En particulier, la \ul{projection
+  orthogonale} $Y=p_F(X)$ de $X$ sur $F$ existe et est unique, caractérisée
+par les deux propriétés suivantes :
+\begin{itemize}
+\item $Y\in F$
+\item $\langle Y,Z\rangle=\langle X,Z\rangle$, c'est-à-dire
+  $\mathbb{E}(YZ)=\mathbb{E}(XZ)$, pour tout $Z\in F$.
+\end{itemize}
+Alternativement, on peut appliquer le théorème de représentation de Riesz à la
+forme linéaire $Z\in F\mapsto\langle X,Z\rangle$.
+
+Comme $F$ contient les v.a.\ $\mathcal{B}$-mesurables bornées, nous venons de
+construire $\mathbb{E}(X\mid\mathcal{B})$, géométriquement ! La meilleure
+approximation au sens faible est réalisée dans ce cadre hilbertien par une
+projection orthogonale. Plus précisément, la meilleure approximation est ici
+\ul{au sens des moindres carrés}. En résumé, si $X\in L^2$ alors
+\[
+  \mathbb{E}(X\mid\mathcal{B})
+  =\arg\min_{Y\in L^2(\Omega,\mathcal{B},\mathbb{P})}\mathbb{E}((X-Y)^2).
+\]
+On a bien que $\mathbb{E}(X\mid\mathcal{B})=X$ si $X$ est
+$\mathcal{B}$-mesurable, car $p_F(X)=X$ si $X\in F$.
+
+D'autre part, le conditionnement \ul{conserve la positivité} : si $X\geq0$ alors
+$\mathbb{E}(X\mid\mathcal{B})=Y\geq0$ p.s. En effet, avec $Z=\mathbb{1}_B$ où
+$B=\{Y\leq 0\}$, il vient
+$0\leq\mathbb{E}(X\mathbb{1}_B)=\mathbb{E}(Y\mathbb{1}_B)\leq0$, d'où
+$\mathbb{E}(Y\mathbb{1}_B)=0$, d'où $-Y\mathbb{1}_B=0$ p.s.
+
+\section{Construction de l'espérance conditionnelle pour les variables positives}
+
+Soit $X$ une v.a.\ \ul{positive} sur $(\Omega,\mathcal{A},\mathbb{P})$,
+prenant ses valeurs dans $[0,\infty]$, et $\mathcal{B}$ une sous-tribu de
+$\mathcal{A}$.
+
+Pour tout $n\geq0$, on introduit la v.a.\ bornée $X_n=\min(X,n)=X\wedge n$,
+qui est en particulier de carré intégrable. On sait alors définir
+$Y_n=\mathbb{E}(X_n\mid\mathcal{B})$ par projection comme précédemment. À
+présent, grâce à la linéarité de la projection, au fait que
+$X_{n+1}-X_n\geq0$, et à la conservation de la positivité par conditionnement,
+\[
+  Y_{n+1}-Y_n=p_{L^2(\Omega,\mathcal{B},\mathbb{P})}(X_{n+1}-X_n)=\mathbb{E}(X_{n+1}-X_n\mid\mathcal{B})\geq0.
+\]
+Donc ${(Y_n)}_{n\in\mathbb{N}}$ est positive et croissante p.s. Par
+convergence monotone sur $(\Omega,\mathcal{B},\mathbb{P})$, la v.a.\
+$Y=\lim_{n\to\infty}Y_n$ existe. Elle est \ul{$\mathcal{B}$ mesurable et
+  positive}. Pour s'assurer que $Y$ est bien l'espérance conditionnelle
+recherchée, $\mathbb{E}(X\mid\mathcal{B})$, il reste à vérifier la propriété
+d'approximation. Or en combinant le théorème de convergence monotone et la
+propriété d'approximation pour $Y_n=\mathbb{E}(X_n\mid\mathcal{B})$, on
+obtient, pour tout $B\in\mathcal{B}$,
+\[
+  \mathbb{E}(Y\mathbb{1}_B)
+  %
+  =\mathbb{E}(\lim_{n\to\infty}(Y_n\mathbb{1}_B))
+  =\lim_{n\to\infty}\mathbb{E}(Y_n\mathbb{1}_B)
+  =\lim_{n\to\infty}\mathbb{E}(X_n\mathbb{1}_B)
+  =\mathbb{E}(\lim_{n\to\infty}(X_n\mathbb{1}_B))
+  =\mathbb{E}(X\mathbb{1}_B).
+\]
+De plus, si $X\geq0$ est \ul{intégrable}, alors, en prenant $B=\Omega$, il
+vient que $\mathbb{E}(Y)=\mathbb{E}(X)<\infty$ donc $Y$ est \ul{intégrable}.
+%
+%
+%
+%
+
+En résumé, si $X$ prend ses valeurs dans $[0,\infty]$ alors
+\[
+  \mathbb{E}(X\mid\mathcal{B})
+  =\lim_{n\to\infty}\mathbb{E}(X\wedge n\mid\mathcal{B})
+  =\lim_{n\to\infty}\arg\min_{Y_n\in L^2(\Omega,\mathcal{B},\mathbb{P})}\mathbb{E}((X\wedge
+  n-Y_n)^2).
+\]
+
+\section{Construction de l'espérance conditionnelle pour les variables intégrables}
+
+Soit $X\in L^1(\Omega,\mathcal{A},\mathbb{P})$ et $\mathcal{B}$ sous-tribu de
+$\mathcal{A}$. On se ramène au cas positif intégrable via la décomposition
+habituelle $X=X^+-X^-$ où
+$X^\pm=\max(\pm X,0)\in L^1(\Omega,\mathcal{A},\mathbb{P})$, en posant
+\[
+  \mathbb{E}(X\mid\mathcal{B})
+  =\mathbb{E}(X^+\mid\mathcal{B})-\mathbb{E}(X^-\mid\mathcal{B}),
+\]
+qui hérite bien des propriétés de l'espérance conditionnelle (mesurabilité,
+intégrabilité, approximation).
+
+\begin{remark}{Presque sûrement sans complications}{}
+  L'espérance conditionnelle est définie presque sûrement. En général, cela ne
+  pose pas de problème, et peut même être passé sous silence. Mais il faut
+  faire preuve de prudence, car il arrive que cela soit source de
+  complications, comme par exemple pour l'inégalité de Jensen pour l'espérance
+  conditionnelle ci-dessous.
+\end{remark}
+
+\section{Propriétés de l'espérance conditionnelle}
+
+La construction de l'espérance conditionnelle est semblable à la construction
+de l'espérance. Elle en vérifie les mêmes propriétés (linéarité, normalisation,
+positivité, théorèmes limites, inégalité de Jensen, etc.), ainsi que des
+propriétés spécifiques liées à l'approximation (ou projection dans le cadre
+$L^2$). En réalité, l'espérance n'est qu'une espérance conditionnelle
+spéciale, par rapport à la tribu triviale engendrée par les v.a.\ constantes
+!
+
+Ci-dessous, et sauf mention du contraire, les v.a.\ sont sur
+$(\Omega,\mathcal{A},\mathbb{P})$ et $\mathcal{B},\mathcal{G}$ sont des
+sous-tribus de $\mathcal{A}$.
+
+En pratique, comme l'espérance conditionnelle est unique p.s., pour s'assurer
+qu'on a bien affaire à elle, il suffit de vérifier les propriétés qui la
+caractérisent : mesurabilité et approximation, ainsi que positivité ou
+intégrabilité selon le cas. Aussi, ci-dessous, rien n'est dit sur la preuve
+d'un item lorsqu'elle découle d'une vérification directe et sans surprise
+des propriétés caractéristiques de l'espérance conditionnelle.
+
+La tribu engendrée par les constantes est $\{\varnothing,\Omega\}$, les
+constantes sont mesurables par rapport à toute tribu. En revanche la tribu
+engendrée par une v.a.\ égale p.s.\ à une constante peut être plus grosse que
+$\{\varnothing,\Omega\}$. Cette subtilité est gommée par la conception des
+v.a.\ comme classes d'équivalence d'égalité p.s.\ de fonctions mesurables.
+
+\begin{enumerate}
+\item\emph{Égalité.} Si $X_1$ et $X_2$ sont positives (ou intégrables) et
+  $X_1=X_2$ p.s.\ alors
+  $\mathbb{E}(X_1\mid\mathcal{B})=\mathbb{E}(X_2\mid\mathcal{B})$ p.s.\\
+  Un point clé est que pour tout $B\in\mathcal{B}$, comme
+  $X_1\mathbb{1}_B=X_2\mathbb{1}_B$ p.s., il vient que
+  $\mathbb{E}(X_1\mathbb{1}_B)=\mathbb{E}(X_2\mathbb{1}_B)$.
+\item\emph{Normalisation.} $\mathbb{E}(1\mid\mathcal{B})=1$ p.s., et plus
+  généralement $\mathbb{E}(c\mid\mathcal{B})=c$ p.s.\ pour toute constante $c$.
+\item\emph{Positivité et monotonie.} Si $X\geq0$ p.s.\ alors
+  $\mathbb{E}(X\mid\mathcal{B})\geq0$ p.s. Il en découle par linéarité que si
+  $X_1$ et $X_2$ sont intégrables et vérifient $X_1\leq X_2$ p.s.\ alors
+  $\mathbb{E}(X_1\mid\mathcal{B})\leq\mathbb{E}(X_2\mid\mathcal{B})$ p.s.
+\item\emph{Linéarité.} L'application
+  $X\in
+  L^1(\Omega,\mathcal{A},\mathbb{P})\mapsto\mathbb{E}(X\mid\mathcal{B})\in
+  L^1(\Omega,\mathcal{B},\mathbb{P})$ est linéaire : si $X_1$ et $X_2$ sont
+  intégrables et $\lambda_1,\lambda_2$ sont des constantes, alors
+  \[
+    \mathbb{E}(\lambda_1X_1+\lambda_2X_2\mid\mathcal{B})
+    =\lambda_1\mathbb{E}(X_1\mid\mathcal{B})+\lambda_2\mathbb{E}(X_2\mid\mathcal{B})\quad\text{p.s.}
+  \]
+  De plus cette propriété subsiste au-delà de l'intégrabilité, lorsque
+  $X_1,X_2,\lambda_1,\lambda_2$ sont toutes positives.
+\item\emph{Convergence monotone.} Si $0\leq X_n\nearrow X$ p.s.\ alors
+  $\mathbb{E}(X_n\mid\mathcal{B})\nearrow\mathbb{E}(X\mid\mathcal{B})$ p.s.\\
+  En effet, pour tout $B\in\mathcal{B}$,
+  $0\leq X_n\mathbb{1}_B\nearrow X\mathbb{1}_B$ p.s., et la propriété
+  d'approximation pour $\mathbb{E}(X\mid\mathcal{B})$ est alors héritée de
+  celle de $\mathbb{E}(X_n\mid\mathcal{B})$ par convergence monotone pour
+  l'espérance.
+\item\emph{Lemme de Fatou.} Exercice !
+\item\emph{Convergence dominée.} Si $X_n\in L^1\to X$ p.s.,
+  $\sup_n|X_n|\leq Y\in L^1$, alors
+  $\mathbb{E}(X_n\mid\mathcal{B})\to\mathbb{E}(X\mid\mathcal{B})$
+  p.s.\ et dans $L^1$.\\
+  En effet, tout d'abord $X\in L^1$ car $|X|\leq Y\in L^1$.
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  D'autre part, $D_n=\sup_{k\geq n}|X_k-X|\searrow0$ p.s.\ et $D_n\leq 2Y$,
+  d'où $\mathbb{E}(D_n\mid\mathcal{B})\searrow0$ p.s.\ par convergence
+  monotone conditionnelle pour $2Y-D_n$. Enfin
+  $|\mathbb{E}(X_n-X\mid\mathcal{B})|\leq\mathbb{E}(D_n\mid\mathcal{B})$ donne
+  $\mathbb{E}(X_n\mid\mathcal{B})-\mathbb{E}(X\mid\mathcal{B})\to0$
+  p.s. Enfin
+  $\mathbb{E}(|\mathbb{E}(X_n\mid\mathcal{B})-\mathbb{E}(X\mid\mathcal{B})|)\leq\mathbb{E}(|X_n-X|)\to0$
+  car $D_n\to0$ dans $L^1$.\\
+  %
+  Exercice : si $X_n\to X$ en probabilité, et ${(X_n)}$ u.i.\ alors
+  $\mathbb{E}(X_n\mid\mathcal{B})\to\mathbb{E}(X\mid\mathcal{B})$ dans $L^1$ pour tout $\mathcal{B}$.
+\item\emph{Inégalité de Jensen.} Si $\varphi$ est une fonction réelle convexe
+  et si $X$ et $\varphi(X)$ sont intégrables alors
+  \[
+    \varphi(\mathbb{E}(X\mid\mathcal{B}))\leq\mathbb{E}(\varphi(X)\mid\mathcal{B})\quad\text{p.s.}
+  \]
+  En particulier :
+  $|\mathbb{E}(X\mid\mathcal{B})|\leq\mathbb{E}(|X|\mid\mathcal{B})$ p.s.\ et
+  $\mathbb{E}(X\mid\mathcal{B})^2\leq\mathbb{E}(X^2\mid\mathcal{B})$ p.s.\\
+  La preuve est semblable à celle de l'inégalité de Jensen pour l'espérance, à
+  une subtilité p.s.\ près. Plus précisément, l'égalité est atteinte si
+  $\varphi$ est affine, tandis que dans le cas général, la convexité de
+  $\varphi$ fait qu'elle est enveloppe d'une famille au plus dénombrable de
+  fonctions affines : il existe $D\subset\mathbb{R}^2$ au plus dénombrable tel
+  que $\varphi(x)=\sup_{(a,b)\in D}(ax+b)$ pour tout $x\in\mathbb{R}$.
+  Pour tout $(a,b)\in D$, il vient que $\varphi(X)\geq aX+b$ p.s.\ d'où, par
+  les propriétés de monotonie, de linéarité, et de conservation des constantes
+  pour $\mathbb{E}(\cdot\mid\mathcal{B})$,
+  \[
+    \mathbb{E}(\varphi(X)\mid\mathcal{B})
+    \geq\mathbb{E}(aX+b\mid\mathcal{B})
+    =a\mathbb{E}(X\mid\mathcal{B})+b\quad\mathrm{p.s.}
+  \]
+  D'où
+  $\mathbb{E}(\varphi(X)\mid\mathcal{B})\geq\sup_{(a,b)\in
+    D}(a\mathbb{E}(X\mid\mathcal{B})+b)=\varphi(\mathbb{E}(X\mid\mathcal{B}))$
+  p.s.
+\item \emph{Inégalité de Markov pour la probabilité conditionnelle.}
+  Si $X\in L^1$ est positive alors pour tout $x>0$,
+  \[
+    \mathbb{P}(X\geq x\mid\mathcal{B})
+    =\mathbb{E}(\mathbb{1}_{\{X\geq x\}}\mid\mathcal{B})
+    \leq\frac{\mathbb{E}(X\mid\mathcal{B})}{x}.
+  \]
+\item \emph{Inégalité de Cauchy\,--\,Schwarz et de Hölder pour l'espérance
+    conditionnelle.} Exercice !
+\end{enumerate}
+
+\bigskip
+
+\MARG{$3\to4$}
+
+Voici enfin une liste de propriétés plus \ul{spécifiques au caractère
+  conditionnel} de l'espérance conditionnelle.
+\begin{enumerate}
+\item\emph{Projection.} Si $X$ est $\mathcal{B}$-mesurable positive ou
+  intégrable, alors $\mathbb{E}(X\mid\mathcal{B})=X$ p.s.\\C'est le cas
+  notamment lorsque $X$ est constante et lorsque $X=\mathbb{1}_B$,
+  $B\in\mathcal{B}$.
+\item\emph{Approximation.} Si $X$ est positive (respectivement intégrable),
+  alors $\mathbb{E}(XZ)=\mathbb{E}(\mathbb{E}(X\mid\mathcal{B})Z)$ pour toute
+  v.a.\ $Z$ $\mathcal{B}$-mesurable positive (respectivement bornée).
+  S'obtient par approximation par des fonctions étagées, linéarité de
+  l'espérance, et convergence monotone (respectivement dominée).
+\item\emph{Espérance}. Si $X$ est intégrable alors
+  $\mathbb{E}(\mathbb{E}(X\mid\mathcal{B}))=\mathbb{E}(X)$.\\
+  Découle de la propriété d'approximation avec $B=\Omega\in\mathcal{B}$ car alors $\mathbb{1}_B=1$.
+\item\emph{Espérance classique.} Si $\mathcal{B}=\{\varnothing,\Omega\}$ et si
+  $X$ est intégrable alors $\mathbb{E}(X\mid\mathcal{B})=\mathbb{E}(X)$ p.s.\\
+  On retrouve l'idée que la meilleure approximation de $X$ par une constante
+  est son espérance.
+\item\emph{Composition ou emboîtement.} Si $X$ est positive ou intégrable et si $\mathcal{B}\subset\mathcal{G}\subset\mathcal{A}$, alors
+  \[
+    \mathbb{E}(\mathbb{E}(X\mid\mathcal{G})\mid\mathcal{B})
+    =\mathbb{E}(\mathbb{E}(X\mid\mathcal{B})\mid\mathcal{G})
+    =\mathbb{E}(X\mid\mathcal{B})\quad\text{p.s.}
+  \]
+  Propriété naturelle du point de vue de la meilleure
+  approximation, ou de la projection (cas $L^2$).\\
+  On retrouve l'item précédent en considérant le cas particulier
+  $\mathcal{B}=\{\varnothing,\Omega\}$.
+\item\emph{Indépendance.} Si $X$ est intégrable et indépendante
+  de $\mathcal{B}$ alors $\mathbb{E}(X\mid\mathcal{B})=\mathbb{E}(X)$ p.s.\\
+  En effet, pour tout $B\in\mathcal{B}$, l'indépendance donne
+  $\mathbb{E}(X\mathbb{1}_B)=\mathbb{E}(X)\mathbb{E}(\mathbb{1}_B)=\mathbb{E}(\mathbb{E}(X)\mathbb{1}_B)$.\\
+  L'item \emph{Espérance classique} précédent est un cas particulier car toute
+  v.a.\ est indépendante de $\{\varnothing,\Omega\}$.
+\item\emph{Extraction du mesurable.} Si $Z$ est $\mathcal{B}$-mesurable et
+  $X,XZ$ intégrables ou bien $X,Z$ positives, alors
+  \[
+    \mathbb{E}(XZ\mid\mathcal{B})=Z\mathbb{E}(X\mid\mathcal{B})\quad\text{p.s.}
+  \]
+  (lorsque $X=1$ on retrouve comme cas particulier l'item \emph{Projection}).\\
+  En effet, la propriété d'approximation se vérifie tout d'abord directement
+  pour $Z=\mathbb{1}_B$, $B\in\mathcal{B}$, puis par linéarité pour les $Z$
+  étagées, puis par convergence monotone pour les $Z$ positives, après s'être
+  ramené à $X$ positive via $X=X^+-X^-$, puis par $Z^+-Z^-$ pour le cas
+  général.
+\item\emph{Aléa résiduel après moyennisation de l'aléa indépendant.} Si $X$ et
+  $Y$ sont deux v.a.\ à valeurs dans des espaces mesurables $E$ et $F$
+  respectivement, avec $X$ \ul{indépendante} de $\mathcal{B}$ et $Y$
+  \ul{mesurable} par rapport à $\mathcal{B}$, et si $f:E\times F\to\mathbb{R}$
+  est une fonction \ul{mesurable positive} (resp.~telle que $f(X,Y)$ est
+  \ul{intégrable}), alors
+  \[
+    \mathbb{E}(f(X,Y)\mid\mathcal{B})=g(Y)\quad\text{p.s.}\quad\text{où}\quad
+    g(y)=\mathbb{E}(f(X,y)).
+  \]
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  En effet, pour toute v.a.\ $Z$ $\mathcal{B}$-mesurable positive
+  (resp.~bornée), grâce au théorème de Fubini\,--\,Tonelli,
+  \begin{align*}
+    \mathbb{E}(f(X,Y)Z)
+    &=\int f(x,y)z\mathrm{d}\mathbb{P}_{X,Y,Z}(x,y,z)\\
+    &=\int f(x,y)z\mathrm{d}(\mathbb{P}_X\otimes\mathbb{P}_{Y,Z})(x,y,z)\\
+    &=\int \Bigl(\int f(x,y)\mathrm{d}\mathbb{P}_X(x)\Bigr)z\mathrm{d}\mathbb{P}_{Y,Z}(y,z)\\
+    &=\mathbb{E}(g(Y)Z).
+  \end{align*}
+  Cette propriété donne une nouvelle interprétation intuitive de l'espérance
+  conditionnelle, à base d'\ul{information} plutôt que d'\ul{analyse}
+  (approximation) ou de \ul{géométrie} (projection) : la variable $f(X,Y)$ est
+  constituée de deux sources d'aléa, un aléa mesurable $Y$ et un aléa
+  indépendant $X$, et son espérance conditionnelle est donnée par l'aléa
+  résiduel après moyennisation de l'aléa indépendant !
+\item\emph{Grossissement.} Si $X$ est une v.a.~positive ou intégrable et
+  $\mathcal{B}$ une sous-tribu de $\mathcal{A}$ alors
+  \[
+    \mathbb{E}(X\mid\sigma(\mathcal{B}\cup\mathcal{C}))=\mathbb{E}(X\mid\mathcal{B})
+  \]
+  pour toute sous-tribu $\mathcal{C}$ de $\mathcal{A}$ \ul{indépendante} de
+  $\sigma(\sigma(X)\cup\mathcal{B})$ \footnote{Cela implique notamment que $X$
+    est indépendante de $\mathcal{C}$ conditionnellement à $\mathcal{B}$.}. En
+  effet, pour tous $B\in\mathcal{B}$ et $C\in\mathcal{C}$, nous avons
+  \[
+    \mathbb{E}(X\mathbb{1}_{B\cap C})%
+    =\mathbb{E}(X\mathbb{1}_B)\mathbb{E}(\mathbb{1}_C)
+    =\mathbb{E}(\mathbb{E}(X\mid\mathcal{B})\mathbb{1}_B)\mathbb{E}(\mathbb{1}_C)
+    =\mathbb{E}(\mathbb{E}(X\mid\mathcal{B})\mathbb{1}_{B\cap C}),
+  \]
+  et l'extension à tout événement de $\sigma(\mathcal{B}\cup\mathcal{C})$ peut
+  se faire ensuite par un argument de classe monotone.\\
+  Cas particulier :
+  $\mathcal{C}=\sigma(\{A\in\mathcal{A}:\mathbb{P}(A)=0\})=\{A\in\mathcal{A}:\mathbb{P}(A)\in\{0,1\}\}$, toujours
+  indépendante de $\sigma(\sigma(X)\cup\mathcal{B})$.
+\item\emph{Variance.} Soit $X$ de carré intégrable. Notons
+  $H=L^2(\Omega,\mathcal{A},\mathbb{P})$,
+  $F=L^2(\Omega,\mathcal{B},\mathbb{P})$, et
+  $F_0=L^2(\Omega,\{\varnothing,\Omega\},\mathbb{P})$ l'ensemble des v.a.\
+  constantes.
+  %
+  %
+  %
+  Par construction,
+  $\mathbb{E}(X\mid\mathcal{B})=p_F(X)$ est le \ul{projeté orthogonal} de $X$
+  sur $F$, et
+  \begin{align*}
+    \mathrm{dist}(X,F)^2
+    &=\min_{Y\in F}\mathbb{E}((X-Y)^2)\\
+    &=\mathbb{E}((X-\mathbb{E}(X\mid\mathcal{B}))^2)\\
+    &=\mathbb{E}(X^2)-2\mathbb{E}(X\mathbb{E}(X\mid\mathcal{B}))
+      +\mathbb{E}(\mathbb{E}(X\mid\mathcal{B})^2)\\
+    &=\mathbb{E}(\mathrm{Var}(X\mid\mathcal{B}))
+      \quad\text{où}\quad
+      \mathrm{Var}(X\mid\mathcal{B})=\mathbb{E}(X^2\mid\mathcal{B})
+      -\mathbb{E}(X\mid\mathcal{B})^2.
+  \end{align*}
+  Dans le cas particulier extrême de $F_0$, on a $p_{F_0}(X)=\mathbb{E}(X)$ et
+  la \ul{formule variationnelle} devient
+  \[
+    \mathrm{dist}(X,F_0)^2
+    =\min_{c\in\mathbb{R}}\mathbb{E}((X-c)^2)
+    =\mathbb{E}((X-\mathbb{E}(X))^2)
+    =\mathrm{Var}(X).
+  \]
+  Comme $F_0\subset F$, le \ul{théorème de Pythagore} donne\MARG{Dessin !}
+  la \ul{décomposition de la variance} suivante:
+  \[
+    \mathrm{Var}(X)
+    =\mathrm{dist}(X,F_0)^2
+    =\mathrm{dist}(X,F)^2+\mathrm{dist}(p_F(X),F_0)^2
+    =\mathbb{E}(\mathrm{Var}(X\mid\mathcal{B}))+\mathrm{Var}(\mathbb{E}(X\mid\mathcal{B})),
+  \]
+  qui se lit \ul{espérance de la variance conditionnelle} plus \ul{variance de
+    l'espérance conditionnelle}.
+  %
+  %
+\end{enumerate}
+
+\section{Espérance conditionnelle par rapport à une variable aléatoire}
+
+Si $X$ est une v.a.\ positive ou intégrable, et si $Y$ est une v.a.\ alors on
+définit la variable aléatoire
+\[
+  \mathbb{E}(X\mid Y)=\mathbb{E}(X\mid\sigma(Y))
+\]
+où $\sigma(Y)$ est la tribu engendrée\footnote{Toute tribu est-elle engendrée
+  par une variable aléatoire à valeurs dans un espace mesurable convenable ? La
+  réponse est oui, car il suffit de considérer l'application identité, avec la
+  même tribu au départ et à l'arrivée. En revanche, une tribu est engendrée
+  par une variable aléatoire réelle ssi elle est engendée par une famille
+  dénombrable d'événements. Plus précisément, si $X$ est une v.a.r., alors
+  $\sigma(X)$ est engendrée par la famille dénombrable
+  $\{X^{-1}((-\infty,q]):q\in\mathbb{Q}\}$. Réciproquement, si $\mathcal{B}$
+  est engendrée par la famille dénombrable ${(B_n)}_{n\geq1}$, alors
+  $\mathcal{B}=\sigma(X)$ où $X=\sum_{n=1}^\infty3^{-n}\mathbb{1}_{B_n}$
+  (fonction de Marczewski). L'usage de $\{0,1\}$ en base $3$ permet de rendre
+  injectif le codage ternaire (écriture du développement en base $3$) et de
+  retrouver chaque $B_n$ à partir de $X$. Enfin, la tribu de Lebesgue de
+  $[0,1]$, obtenue en complétant la tribu borélienne par toutes les parties
+  négligeables (sous-parties des parties de mesure de Lebesgue nulle), ou même
+  la tribu de toutes les parties de $[0,1]$, constituent des exemples de
+  tribus qui ne sont pas engendrées par une famille dénombrable. En effet,
+  elles contiennent par exemple l'ensemble des parties d'un ensemble de Cantor
+  $C$ (de mesure nulle), de cardinal
+  $2^{\mathrm{card}(C)}=2^{\mathrm{card}(\mathbb{R})}>2^{\mathrm{card}(\mathbb{N})}$
+  (argument diagonal de Cantor), tandis qu'une tribu dénombrablement engendrée
+  a pour cardinal au plus
+  $\mathrm{card}(\mathcal{P}(\mathbb{N}))=2^{\mathrm{card}(\mathbb{N})}=\mathrm{card}(\mathbb{R})$.
+  %
+  %
+  %
+  %
+  %
+  %
+  Cet exemple montre au passage que la complétion par les parties négligeables
+  d'une tribu dénombrablement engendrée ne l'est pas nécessairement.} par
+$Y$. Or le \ul{lemme de Doob} affirme que comme $\mathbb{E}(X\mid Y)$ est
+mesurable par rapport à la sous-tribu $\sigma(Y)$, il existe $h$ borélienne
+telle que $\mathbb{E}(X\mid Y)=h(Y)$. Cela conduit à la \ul{notation}
+\[
+  \mathbb{E}(X\mid Y=y)=h(y).
+\]
+Ce n'est qu'une notation. On note également $\mathbb{P}(A\mid Y=y)=h(y)$
+lorsque $X=\mathbb{1}_A$, $A\in\mathcal{A}$.
+
+Si $Y$ est \ul{discrète} et prend ses valeurs dans ${(y_n)}_{n\in\mathbb{N}}$,
+alors, en notant $B_n=\{Y=y_n\}$, on sait que
+\[
+  \mathbb{E}(X\mid Y)
+  =\sum_{\substack{n\\\mathbb{P}(B_n)>0}}\Bigl(\frac{1}{\mathbb{P}(B_n)}\int_{B_n}X\mathrm{d}\mathbb{P}\Bigr)\mathbb{1}_{B_n}=:h(Y).
+\]
+Dans ce cas, comme $Y$ prend par définition la valeur $y_n$ sur $B_n$, pour
+$\mathbb{P}_Y$-presque tout $y$,
+\[
+  h(y)=\sum_{\substack{n\\\mathbb{P}(B_n)>0}}\Bigl(\frac{1}{\mathbb{P}(Y=y_n)}\int_{\{Y=y_n\}}X\mathrm{d}\mathbb{P}\Bigr)\mathbb{1}_{y=y_n}.
+\]
+En particulier, lorsque $X=\mathbb{1}_A$, $A\in\mathcal{A}$, cela donne, $\mathbb{P}_Y$-presque tout $y$,
+\[
+  h(y)=\sum_{\substack{n\\\mathbb{P}(B_n)>0}}\mathbb{P}(A\mid Y=y_n)\mathbb{1}_{y=y_n},
+  \quad\text{de sorte que}\quad
+  h(y_n)=\mathbb{P}(A\mid Y=y_n).  
+\]
+Mais cette formule ne fait plus sens lorsque $Y$ n'est pas discrète, car
+$\mathbb{P}(Y=y)$ peut alors s'annuler partout.
+
+Quittons l'univers des variables aléatoires discrètes, et considérons à
+présent le cas où le couple $(X,Y)$ admet une \ul{densité} $f$ par rapport à la
+mesure de Lebesgue sur $\mathbb{R}^2$, et $X$ est intégrable. Vérifions alors
+que
+\[
+  h(y)=\frac{\displaystyle\int xf(x,y)\mathrm{d}x}
+  {\displaystyle\int f(x,y)\mathrm{d}x},
+\]
+pour $\mathbb{P}_Y$-presque tout $y$, analogue continu de la formule discrète
+(via $\mathbb{P}(Y=y)=\sum_x\mathbb{P}(X=x,Y=y)$)
+\[
+  \mathbb{E}(X\mid Y=y)
+  =\sum_x x\mathbb{P}(X=x\mid Y=y)
+  %
+  =\frac{\sum_x x\mathbb{P}(X=x,Y=y)}{\sum_x\mathbb{P}(X=x,Y=y)}.
+\]
+Le dénominateur est la densité marginale de $Y$. Il suffit pour cela de
+vérifier que
+\[
+  \mathbb{E}(X\mid Y)
+  =h(Y)
+  =\frac{\displaystyle\int xf(x,Y)\mathrm{d}x}
+  {\displaystyle\int f(x,Y)\mathrm{d}x}.
+\]
+En effet, la v.a.\ $h(Y)$ est bien $\sigma(Y)$-mesurable, et pour tout
+$B\in\sigma(Y)$, il existe un borélien $C$ tel que $B=Y^{-1}(C)$, et donc,
+grâce au lemme de transfert, au théorème de Fubini\,--\,Tonelli, et à la
+définition de $h$,
+\begin{align*}
+  \mathbb{E}(h(Y)\mathbb{1}_B)
+  =\mathbb{E}(h(Y)\mathbb{1}_C(Y))
+  &=\iint h(y)\mathbb{1}_C(y)f(x,y)\mathrm{d}x\mathrm{d}y\\
+  &=\int h(y)\mathbb{1}_C(y)\Bigl(\int f(x,y)\mathrm{d}x\Bigr)\mathrm{d}y\\  
+  &=\int
+    \Bigl(\int xf(x,y)\mathrm{d}x\Bigr)
+    \mathbb{1}_C(y)\mathrm{d}y\\
+  &=\iint x\mathbb{1}_C(y)f(x,y)\mathrm{d}x\mathrm{d}y\\  
+  &=\mathbb{E}(X\mathbb{1}_C(Y))
+    =\mathbb{E}(X\mathbb{1}_B).
+\end{align*}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=.8, transform shape,%
+    point/.style={circle, fill, inner sep=2.5pt}]
+    %
+    \def\yline{4}
+    %
+    \draw[->, thick] (-1,0) -- (9,0) node[below left] {$X$};
+    \draw[->, thick] (0,-1) -- (0,7) node[below left] {$Y$};
+    %
+    \draw[step=1cm, gray, very thin, dashed] (0,0) grid (8,6);
+    %
+    \begin{scope}[nodes={point, blue!70}]
+      \node at (2,5) {};
+      \node at (2,1) {};
+      \node at (2,2) {};
+      \node at (2,3) {};
+      \node at (3,2) {};
+      \node at (3,3) {};
+      \node at (4,2) {};
+      \node at (4,3) {};
+      \node at (4,4) {}; %
+      \node at (5,3) {};
+      \node at (5,4) {}; %
+      \node at (5,5) {};
+      \node at (6,4) {}; %
+      \node at (6,5) {};
+      \node at (7,4) {}; %
+    \end{scope}
+    %
+    \draw[dashed] (-1, \yline) -- (9, \yline) node[anchor=west, color=black] {$Y=y$};
+    %
+    %
+    %
+    \draw[line width=1.5pt] (4, \yline) -- (7, \yline);
+  \end{tikzpicture}
+  \caption{\label{fi:cond}Illustration du conditionnement de $X$ par $Y$ pour
+    un couple $(X,Y)$ à valeurs discrètes équiprobables.\\
+    Le nuage de points bleus représente la loi du couple $(X,Y)$. Soit $y$ tel que $\mathbb{P}(Y=y)>0$.\\
+    La loi de probabilité $L_y={(\mathbb{P}(X=x,Y=y)/\mathbb{P}(Y=y))}_{x}$ est la loi
+    conditionnelle
+    de $X$ sachant $Y=y$.\\
+    La quantité déterministe $h(y)=\mathbb{E}(X\mid Y=y)$ est la moyenne de la
+    loi conditionnelle $L_y$.\\
+    La variable aléatoire $\mathbb{E}(X\mid Y)=h(Y)$ est la meilleure
+    approximation de $X$ avec une fonction mesurable de $Y$.\\
+    Pour simuler $\mathbb{E}(X\mid Y)=h(Y)$, il suffit de simuler $Y$ en
+    générant une valeur $y$, puis de considérer la moyenne $h(y)$ de
+    l'abscisse le long de la tranche d'ordonnée $y$ du nuage, c'est-à-dire
+    la moyenne de $L_y$. }
+\end{figure}
+
+Les formules discrètes et continues sont semblables et ce n'est pas un hasard.
+Il est tout à fait possible d'adopter une formulation générale dans un
+\ul{cadre dominé par une mesure de référence}, incluant à la fois le cas
+discret (à densité par rapport à la mesure de comptage) et le cas à densité
+par rapport à la mesure de Lebesgue.
+
+\section{Noyau conditionnel et loi conditionnelle}
+
+Poursuivons dans le même esprit. Si $\varphi:\mathbb{R}\to\mathbb{R}$ est
+borélienne bornée, un raisonnement similaire donne
+\[
+  \mathbb{E}(\varphi(X)\mid Y)
+  =h_\varphi(Y)
+  \quad\text{où}\quad
+  h_\varphi(y)=\frac{\displaystyle\int\varphi(x)f(x,y)\mathrm{d}x}
+  {\displaystyle\int f(x,y)\mathrm{d}x}
+  =:\mathbb{E}(\varphi(X)\mid Y=y).
+\]
+C'est une explicitation du lemme de Doob. On a également 
+\[
+  \mathbb{E}(\varphi(X)\mid Y=y)
+  =h_\varphi(y)
+  =\int\varphi(x)K_y(\mathrm{d}x)
+  \quad\text{où}\quad
+  K_y(\mathrm{d}x)
+  =\frac{f(x,y)}{\displaystyle\int f(x,y)\mathrm{d}x}\mathrm{d}x.
+\]
+On dit que $K$ est un \ul{noyau conditionnel}, d'où la notation $K$, on aurait
+pu utiliser la lettre $\nu$ également\footnote{$K$ comme \emph{kernel} et
+  $\nu$ comme \emph{noyau}.}. Pour presque tout $y$, $K_y$ est une mesure de
+probabilité sur $\mathbb{R}$. En particulier, si $\varphi=\mathbb{1}_C$ avec
+$C$ borélien, alors
+\[
+  \mathbb{P}(X\in C\mid Y=y)
+  =\mathbb{E}(\mathbb{1}_C(X)\mid Y=y)
+  =\int_C K_y(\mathrm{d}x)
+  =K_y(C).
+\]
+C'est une sorte de lemme du transfert pour la probabilité conditionnelle.\\
+On dit que $K_y(\cdot)$ est la \ul{loi conditionnelle de $X$ sachant $Y=y$},
+une sorte de \ul{mesure image} de $\mathbb{P}(X\in\cdot\mid Y=y)$.
+
+En notant, abusivement, $f_{(X,Y)}(x,y)=f(x,y)$ la densité du couple $(X,Y)$,
+$f_{(X)}(x)=\int f(x,y)\mathrm{d}y$ et $f_{(Y)}(y)=\int f(x,y)\mathrm{d}x$ les
+densités de ses lois marginales, et $f_{X\mid Y=y}(x)$ la densité de
+$K_y(\mathrm{d}x)$, il vient que
+\[
+  f_{(X,Y)}(x,y)=f_{X\mid Y=y}(x)f_{(Y)}(y),
+\]
+analogue continu de la formule discrète
+$\mathbb{P}(X=x,Y=y)=\mathbb{P}(X=x\mid Y=y)\mathbb{P}(Y=y)$.\\
+De plus $X$ et $Y$ sont indépendantes ssi $f_{X\mid Y=y}=f_{(X)}$
+$\mathbb{P}_{Y}$-presque partout.
+
+Cela se généralise immédiatement au cas où $(X,Y)$ est un \ul{vecteur
+  aléatoire} de $\mathbb{R}^d=\mathbb{R}^p\times\mathbb{R}^q$. Dans ce cas
+l'espérance conditionnelle $\mathbb{E}(X\mid Y)$ désigne le vecteur aléatoire
+de $\mathbb{R}^p$ donné par ${(\mathbb{E}(X_i\mid Y))}_{1\leq i\leq p}$.
+
+\bigskip
+
+Soit $(X,Y):\Omega\to E\times F$ un couple de variables aléatoires défini sur
+un espace de probabilité $(\Omega,\mathcal{A},\mathbb{P})$, où
+$(E,\mathcal{E})$ et $(F,\mathcal{F})$ sont des espaces mesurables. On appelle
+\emph{noyau conditionnel} toute application
+\[
+  K:F\times \mathcal{E}\to[0,1]
+  \quad\text{telle que}\quad
+  \begin{cases}
+    \text{$y\mapsto K(y,C)$ est \ul{mesurable}, pour tout $C\in\mathcal{E}$}\\
+    \text{$C\mapsto K(y,C)$ est une \ul{loi ou mesure de probabilité} sur $(E,\mathcal{E})$, pour tout $y\in F$}
+  \end{cases}.
+\]
+Dans le cas où $E=F$, on parle de \ul{noyau de transition}, utile pour les
+chaînes de Markov du
+chapitre \ref{ch:markov}.\\
+On utilise également les notations naturelles $K_y(C)=K(y,C)$
+et $K_y(\varphi)=\int\varphi(x)K_y(\mathrm{d}x)$.\\
+Si $\varphi$ est mesurable, positive ou bornée, alors $y\mapsto K_y(\varphi)$
+est mesurable.
+
+\begin{theoremd}{Loi conditionnelle au-delà du cas à densité}{loicond}
+  Soit $(X,Y):\Omega\to E\times F$ un couple de v.a.\ sur un espace de
+  probabilité $(\Omega,\mathcal{A},\mathbb{P})$, où $(E,\mathcal{E})$ est un
+  espace mesurable borélien\footnote{Un espace mesurable est borélien
+    lorsqu'il est en bijection bi-mesurable avec un borélien de $[0,1]$ muni
+    de la tribu borélienne. Il s'avère que tout espace polonais est de ce
+    type. Rappelons qu'un espace topologique est polonais lorsqu'il est
+    séparable et qu'il est métrisé par une distance pour laquelle il est
+    complet. Cette structure borélienne permet la preuve de l'existence.
+    L'unicité fait appel au fait que la tribu $\mathcal{E}$ est engendrée par
+    une famille dénombrable d'événements. Cf.~la formalisation abordée dans
+    \cite{degenne}. Ceci est également relié à une propriété utile pour les
+    applications et connue sous le nom de \emph{noise outsourcing} : quitte à
+    étendre l'espace de probabilité, il existe $\varphi:F\times[0,1]\to E$
+    mesurable et une v.a.~$U$ uniforme sur $[0,1]$ et indépendante de $Y$
+    telle que $(X,Y)$ et $(\varphi(Y,U),Y)$ ont même loi.} et où
+  $(F,\mathcal{F})$ est un espace mesurable. Alors il \ul{existe un noyau
+    conditionnel} $K:F\times\mathcal{E}\to[0,1]$, \ul{unique
+    $\mathbb{P}_{(Y)}$-presque sûrement}, tel que pour toute fonction
+  $\varphi:E\to\mathbb{R}$ mesurable, positive ou bornée,
+  \[
+    \mathbb{E}(\varphi(X)\mid Y)
+    =K_Y(\varphi)\quad\text{p.s.},
+    \quad\text{autrement dit}\quad
+    \mathbb{E}(\varphi(X)\mid Y=y)
+    %
+    =\int_E\varphi(x)K_y(\mathrm{d}x).
+  \]
+  Le noyau $K$ est appelé \ul{loi conditionnelle de $X$ sachant $Y$}; on note
+  $K_y(\cdot)=\mathrm{Loi}(X\mid Y=y)$. Si $E=\mathbb{R}^n$ et si $X$ est
+  intégrable, alors, pour $\mathbb{P}_{(Y)}$-p.s.\ en $y$, la mesure $K_y$
+  admet une moyenne égale à $\mathbb{E}(X\mid Y=y)$.
+\end{theoremd}
+
+Dans ces notes, interviennent surtout des instances plus élémentaires et
+explicites, discrètes ou à densité.
+
+Il peut sembler déroutant que $y\mapsto\mathrm{Loi}(X\mid Y=y)$ ne soit
+définie qu'à un ensemble de mesure nulle près. Il est utile de souligner que
+la situation est similaire à celle de l'interprétation d'une densité de
+probabilité $y\mapsto f(y)$.
+
+%
+%
+%
+%
+
+La donnée du noyau conditionnel $K$ et de la loi de $Y$ suffit à déterminer la
+loi du couple $(X,Y)$, et en particulier celle de $X$ qui est sa première loi
+marginale. En effet, il suffit de tester le couple $(X,Y)$ sur des fonctions
+test produit mesurables, bornées ou positives, de la forme
+$(x,y)\mapsto\varphi(x)\psi(y)$, ce qui donne
+\[
+  \mathbb{E}(\varphi(X)\psi(Y))
+  =\mathbb{E}(\mathbb{E}(\varphi(X)\psi(Y)\mid Y))
+  =\mathbb{E}(\mathbb{E}(\varphi(X)\mid Y)\psi(Y))
+  =\mathbb{E}(K_Y(\varphi)\psi(Y)).
+\]
+Aussi $X$ et $Y$ sont \ul{indépendantes} ssi
+$K_Y(\varphi)=\mathbb{E}(\varphi(X)\mid Y)$ est constante et égale p.s.\ à
+$\mathbb{E}(\varphi(X))$ (qui est son espérance !) pour tout $\varphi$,
+c'est-à-dire que $\mathrm{Loi}(X\mid Y=y)$ est p.s.\ \ul{constante} en $y$ et
+égale à la loi de $X$.
+
+La formulation suivante du théorème \ref{th:loicond} porte le nom de
+\ul{désintégration de la mesure} :
+\[
+  \int\varphi(x)\psi(y)\mathbb{P}_{(X,Y)}(\mathrm{d}x,\mathrm{d}y)
+  =
+  \int\Bigl(\int\varphi(x)K_y(\mathrm{d}x)\Bigr)\psi(y)\mathbb{P}_{(Y)}(\mathrm{d}y).
+\]
+
+\begin{skipable}
+
+\begin{remark}{Algorithme de simulation}{}
+  Du \ul{point de vue algorithmique} ou \ul{Monte Carlo}, pour
+  \ul{simuler une réalisation} de $(X,Y)$, il est possible de simuler
+  d'abord une réalisation de $Y$, notée $y$, puis de simuler la loi
+  conditionnelle $\mathrm{Loi}(X\mid Y=y)$.
+  %
+  %
+\end{remark}
+
+\begin{remark}{Conditionnement par rapport à un événement de probabilité nulle}{}
+  Lorsque $\mathbb{P}(Y=y)=0$, on peut chercher à approcher
+  $\mathbb{E}(\varphi(X)\mid Y=y)$ par
+  $\lim_{n\to\infty}\mathbb{E}(\varphi(X)\mid Y\in C_n)$ où
+  $\mathbb{P}(Y\in C_n)>0$ et $\bigcap_nC_n=\{y\}$. Mais cette limite n'est pas
+  universelle, elle dépend de la suite ${(C_n)}_{n\in\mathbb{N}}$ choisie.
+  C'est le cas notamment dans le \ul{paradoxe de Borel\,--\,Kolmogorov} sur
+  $\mathrm{Loi}(X\mid X\in C)$ avec $X$ uniforme sur la sphère, et $C$ grand
+  cercle, limite de deux grossissements différents : latitude ou longitude.
+  «~\emph{The concept of a conditional probability with regard to an isolated
+    hypothesis whose probability equals 0 is inadmissible.}~» -- Andrey
+  Kolmogorov. Plus généralement, il est naturel de considérer la notion de
+  mesure trace sur un ensemble de mesure nulle, en utilisant un grossissement
+  motivé par un problème, et d'en déduire une loi uniforme. La notion de
+  \ul{mesure de Hausdorff} donne aussi une réponse dans un contexte métrique.
+  Cela permet de définir la loi uniforme sur des sous-variétés compactes
+  (surfaces) de $\mathbb{R}^n$. Pour les variétés intrinsèques plutôt
+  qu'extrinsèques, munies d'une métrique riemannienne, on dispose d'une mesure
+  de volume, jouant le rôle de mesure de Lebesgue ou de loi uniforme si la
+  variété est compacte et la mesure normalisée.
+  %
+\end{remark}
+
+  \begin{proof}[Démonstration du théorème \ref{th:loicond}]
+    Elle relève de la théorie de la mesure, et suit l'argument de
+    \cite[Th.~3.4 et 8.5]{MR4226142}\footnote{Une preuve figure également dans
+      \cite[III.70--74]{dellacherie-meyer}, où nous pouvons lire ceci :
+      «~\emph{The theorem of disintegration of measure has a bad reputation,
+        and probabilists often try to avoid the use of conditional
+        distributions\ldots\ But it is really simple and easy to prove.}~».}.
+    Posons $\nu:=\mathbb{P}_{(Y)}$. Nous allons construire un noyau
+    $K:F\times\mathcal{E}\to[0,1]$ tel que, pour tous $A\in\mathcal{E}$ et
+    $B\in\mathcal{F}$,
+  \[
+    \mathbb{P}(X\in A,Y\in B)
+    =\int_BK_y(A)\,\nu(\mathrm{d}y).
+  \]
+  Cette identité est la \ul{forme ensembliste de la désintégration} (de la mesure).
+
+  \medskip
+  \noindent
+  \emph{Réduction à une variable réelle.} Soit $D\subset\mathbb{R}$ un
+  borélien et $h:E\to D$ une bijection bimesurable. Fixons $z_0\in D$ et
+  posons $Z:=h(X)$. Il suffit de construire
+  $Q:F\times\mathcal{B}(\mathbb{R}) \to[0,1]$ donnant la loi conditionnelle de
+  $Z$ sachant $Y$, puis de vérifier que $Q_y(D)=1$ et de transporter $Q_y$ sur
+  $E$ par $h^{-1}$. Notons $\rho:=\mathbb{P}_{(Y,Z)}$, mesure de probabilité
+  sur $(F\times\mathbb{R},\mathcal{F}\otimes\mathcal{B}(\mathbb{R}))$. 
+  %
+  %
+  %
+  %
+  Pour
+  tout $r\in\mathbb{Q}$, définissons sur $(F,\mathcal{F})$ la mesure finie
+  \[
+    \nu_r(B):=\rho\bigl(B\times(-\infty,r]\bigr)
+    =\mathbb{P}(Y\in B,Z\leq r),
+    \qquad B\in\mathcal{F}.
+  \]
+  Comme $\nu_r\leq\nu$, le théorème de Radon\,--\,Nikodým fournit une
+  fonction mesurable $f_r:F\to[0,1]$ telle que
+  \[
+    \nu_r(B)=\int_Bf_r(y)\,\nu(\mathrm{d}y),
+    \qquad B\in\mathcal{F}.
+  \]
+
+  Puisque $\mathbb{Q}$ est dénombrable, nous pouvons choisir simultanément ces
+  versions de sorte que, hors d'un même ensemble $\nu$-négligeable,
+  \[
+    f_r\leq f_s\quad(r<s),
+    \qquad
+    \lim_{r\to-\infty,\ r\in\mathbb{Q}}f_r=0,
+    \qquad
+    \lim_{r\to+\infty,\ r\in\mathbb{Q}}f_r=1,
+  \quad\text{et}\quad
+    f_r=\inf_{q\in\mathbb{Q},\ q>r}f_q,
+    \qquad r\in\mathbb{Q}.
+  \]
+  En effet, la première propriété vient de $\nu_r\leq\nu_s$, les deux
+  suivantes de la continuité monotone des mesures $\nu_r$, et la dernière de
+  $\nu_q\downarrow\nu_r$ lorsque $q\downarrow r$. Sur l'ensemble exceptionnel,
+  nous remplaçons $f_r(y)$ par $\mathbb{1}_{\{z_0\leq r\}}$; toutes les
+  propriétés précédentes valent alors pour tout $y\in F$. Pour $y\in F$ et
+  $t\in\mathbb{R}$, posons
+  \[
+    F_y(t):=\inf_{r\in\mathbb{Q},\ r>t}f_r(y).
+  \]
+  Pour tout $y$, la fonction $t\mapsto F_y(t)$ est croissante, continue à
+  droite, et tend vers $0$ et $1$ aux deux extrémités. C'est donc la fonction
+  de répartition d'une unique mesure de probabilité $Q_y$ sur
+  $\mathbb{R}$ :
+  \[
+    Q_y((-\infty,t])=F_y(t),
+    \qquad t\in\mathbb{R}.
+  \]
+  Pour tout $t$, l'application $y\mapsto F_y(t)$ est mesurable, puisqu'elle
+  est l'infimum d'une famille dénombrable de fonctions mesurables. La classe
+  des boréliens $C\subset\mathbb{R}$ tels que
+  $y\mapsto Q_y(C)$ soit mesurable est un système de Dynkin contenant les
+  demi-droites $(-\infty,t]$. Le lemme $\pi$-$\lambda$ montre donc que
+  $y\mapsto Q_y(C)$ est mesurable pour tout
+  $C\in\mathcal{B}(\mathbb{R})$. Ainsi, $Q$ est un noyau de probabilité de
+  $F$ vers $\mathbb{R}$.
+
+  Pour tout $B\in\mathcal{F}$ et tout $r\in\mathbb{Q}$, nous avons
+  \[
+    \rho\bigl(B\times(-\infty,r]\bigr)
+    =\int_Bf_r(y)\,\nu(\mathrm{d}y)
+    =\int_BQ_y((-\infty,r])\,\nu(\mathrm{d}y).
+  \]
+  Pour $B$ fixé, les deux membres définissent des mesures finies en la
+  variable borélienne et coïncident sur les demi-droites rationnelles. Ils
+  coïncident donc sur $\mathcal{B}(\mathbb{R})$ par le lemme
+  $\pi$-$\lambda$. Les mesures $\rho$ et $\nu\otimes Q$ coïncident ainsi sur
+  tous les rectangles mesurables, puis sur
+  $\mathcal{F}\otimes\mathcal{B}(\mathbb{R})$ par un second argument
+  $\pi$-$\lambda$. Autrement dit,
+  \[
+    \rho(\mathrm{d}y,\mathrm{d}z)
+    =\nu(\mathrm{d}y)Q_y(\mathrm{d}z).
+    \label{eq:desintegration-reelle}
+  \]
+  Comme $Z\in D$ p.s., cela donne
+  $0=\rho(F\times D^c)=\int_FQ_y(D^c)\,\nu(\mathrm{d}y)$. Ainsi $Q_y(D)=1$
+  pour $\nu$-presque tout $y$. L'ensemble mesurable $N_D:=\{y\in F:Q_y(D)<1\}$
+  est donc $\nu$-négligeable. En remplaçant $Q_y$ par $\delta_{z_0}$ sur
+  $N_D$, on obtient un noyau porté par $D$ pour tout $y$, sans modifier
+  $\rho(\mathrm{d}y,\mathrm{d}z)$. Nous pouvons donc poser
+  \[
+    K_y(A):=Q_y(h(A)),
+    \qquad y\in F,\quad A\in\mathcal{E}.
+  \]
+  Puisque $h$ est bimesurable, $K$ est un noyau de probabilité de $F$ vers
+  $E$, et la formule donnant $\rho(\mathrm{d}y,\mathrm{d}z)$ donne précisément
+  la forme ensembliste de la désintégration de $\mathbb{P}(X\in A,Y\in B)$.
+
+  \medskip
+  \noindent
+  \emph{Unicité.} Soient $K$ et $K'$ deux noyaux vérifiant la forme
+  ensembliste de la désintégration:
+  \[
+    \int_BK_y(A)\,\nu(\mathrm{d}y)
+    =\int_BK'_y(A)\,\nu(\mathrm{d}y)    
+  \]
+  pour tous $A\in\mathcal{E}$ et $B\in\mathcal{F}$. Cela donne
+  $K_y(A)=K'_y(A)$ pour $\nu$-presque tout $y$. L'espace $(E,\mathcal{E})$
+  possède une famille génératrice dénombrable stable par intersections finies.
+  En réunissant les ensembles exceptionnels associés à cette famille, puis en
+  appliquant le lemme $\pi$-$\lambda$, nous obtenons $K_y=K'_y$ comme mesures
+  sur $(E,\mathcal{E})$, pour $\nu$-presque tout $y$. C'est exactement
+  l'unicité $\mathbb{P}_{(Y)}$-presque partout annoncée.
+
+  \medskip
+  \noindent
+  \emph{Identification à l'espérance conditionnelle.} Soit d'abord
+  $\varphi:E\to[0,+\infty]$ mesurable. Par la forme ensembliste de la
+  désintégration, puis par approximation croissante par des fonctions simples,
+  pour tout $B\in\mathcal{F}$,
+  \[
+    \mathbb{E}\bigl(\varphi(X)\mathbb{1}_{\{Y\in B\}}\bigr)
+    =\int_B\left(\int_E\varphi(x)K_y(\mathrm{d}x)\right)
+      \nu(\mathrm{d}y)
+    =\mathbb{E}\bigl(K_Y(\varphi)\mathbb{1}_{\{Y\in B\}}\bigr).
+  \]
+  La variable $K_Y(\varphi)$ est $\sigma(Y)$-mesurable; la caractérisation de
+  l'espérance conditionnelle donne donc
+  \[
+    \mathbb{E}(\varphi(X)\mid Y)=K_Y(\varphi)
+    \quad\text{p.s.}
+  \]
+  Le cas des fonctions mesurables bornées s'en déduit en séparant les parties
+  positive et négative.
+  %
+  %
+  %
+\end{proof}
+\end{skipable}
+
+\begin{papl}{}{}
+  \begin{itemize}
+  \item Notion d'indépendance conditionnelle.
+  \item Construction du noyau conditionnel (désintégration de la mesure).
+  \item Théorème de de Finetti pour les suites échangeables et inégalité de
+    Diaconis\,--\,Freedman.
+  \item Paradoxe de Borel\,--\,Kolmogorov,
+    %
+    mesure de Hausdorff, mesure de surface, mesure de cône.
+ \end{itemize}
+\end{papl}
+
+%
+
+\begin{skipable}
+
+\section{Construction alternative de l'espérance conditionnelle par le théorème de \texorpdfstring{Radon\,--\,Nikodým}{Radon-Nikodým}}
+
+La construction de l'espérance conditionnelle présentée précédemment est basée
+sur une réduction au cadre hilbertien de projection dans $L^2$, incontournable
+pour l'intuition et pour les vecteurs gaussiens du chapitre \ref{ch:vg}. Mais
+il existe d'autres constructions. La construction alternative la plus connue
+est peut-être celle utilisant le théorème de Radon\,--\,Nikodým. Plus
+précisément, soit $(\Omega,\mathcal{A},\mathbb{P})$ un espace probabilisé et
+$\mathcal{B}$ une sous-tribu de $\mathcal{A}$. L'idée est de construire tout
+d'abord $\mathbb{E}(X\mid\mathcal{B})$ pour une v.a.\ $X:\Omega\to[0,+\infty]$
+positive et intégrable, en observant que la formule
+$\mathbb{Q}_X(A)=\mathbb{E}(X\mathbb{1}_A)$ définit une mesure finie
+$\mathbb{Q}_X$ sur $(\Omega,\mathcal{B})$ absolument continue par rapport à
+$\mathbb{P}$ au sens où $\mathbb{P}(A)=0$ implique $\mathbb{Q}_X(A)=0$. Le
+théorème de Radon\,--\,Nikodým affirme alors l'existence et l'unicité (p.s.)
+d'une v.a.~$Y$ $\mathcal{B}$-mesurable et intégrable telle que pour tout
+$A\in\mathcal{B}$,
+\[
+	\mathbb{Q}_X(A)=\int_AY\mathrm{d}\mathbb{P}=\mathbb{E}(Y\mathbb{1}_A).
+\]
+Ceci rend naturel de définir $\mathbb{E}(X\mid\mathcal{B})=Y$. L'extension au
+cas $X$ intégrable sans être nécessairement positive se fait via $X=X^+-X^-$,
+tandis que l'extension au cas où $X$ est positive mais sans être
+nécessairement intégrable se fait par troncature et convergence monotone.
+Cette construction de l'espérance conditionnelle n'est pas visuelle ou
+géométrique, mais a le mérite de sembler rapide et naturelle à sa façon.
+Encore faut-il démontrer le théorème de Radon\,--\,Nikodým, ce qui peut se
+faire de diverses manières, et en particulier, comme l'a observé John von
+Neumann, en réduisant à la projection dans un cadre hilbertien $L^2$ !
+\end{skipable}
+
+\begin{skipable}
+\section{Espérance et loi conditionnelle par rapport à un événement}
+
+Soit $X$ une v.a.\ intégrable et $A$ un événement tel que $0<\mathbb{P}(A)<1$. Il s'avère que
+\[
+  \mathbb{E}(X\mid \mathbb{1}_A)
+  =\mathbb{E}(X\mid\{A,A^c,\varnothing,\Omega\})
+  =\frac{\mathbb{E}(X\mathbb{1}_A)}{\mathbb{P}(A)}\mathbb{1}_A
+  +\frac{\mathbb{E}(X\mathbb{1}_{A^c})}{\mathbb{P}(A^c)}\mathbb{1}_{A^c}.
+\]
+%
+%
+Par conséquent, pour tout $y\in\{0,1\}$,
+\[
+  \mathbb{E}(X\mid \mathbb{1}_A=y)
+  =\mathbb{E}(X\mid A)y + \mathbb{E}(X\mid A^c)(1-y)
+\]
+où le réel $\mathbb{E}(X\mid A)$ est défini par
+\[
+  \mathbb{E}(X\mid A)=\mathbb{E}(X\mid\mathbb{1}_A=1)%
+  =\frac{\mathbb{E}(X\mathbb{1}_A)}{\mathbb{P}(A)}.
+\]
+En particulier $\mathbb{E}(X\mid A)=\mathbb{P}(B\mid A)$ lorsque
+$X=\mathbb{1}_B$, ce qui est bien plaisant pour l'intuition.
+
+Notons au passage que
+$\mathbb{E}(X)=\mathbb{E}(X\mid A)\mathbb{P}(A)+\mathbb{E}(X\mid
+A^c)\mathbb{P}(A^c)$, ce qui aurait pu servir de définition !
+
+Plus généralement, si $X:(\Omega,\mathcal{A},\mathbb{P})\to(E,\mathcal{E})$
+est une v.a.\ et $A\in\mathcal{A}$ un événement, alors il s'avère que
+\[
+  \mathbb{E}(\varphi(X)\mid\mathbb{1}_A)
+  =K_{\mathbb{1}_A}(\varphi)
+  \quad\text{où}\quad
+  K_y(\varphi)
+  =\mathbb{E}(\varphi(X)\mid A)y + \mathbb{E}(\varphi(X)\mid A^c)(1-y),
+\]
+pour tout $\varphi:E\to\mathbb{R}$ tel que $\varphi(X)$ est intégrable. Il est
+alors naturel de définir
+\[
+  \mathrm{Loi}(X\mid A)=\mathrm{Loi}(X\mid\mathbb{1}_A=1).
+\]
+En considérant $\varphi=\mathbb{1}_C$, $C\in\mathcal{E}$, il vient que cette
+loi donne la probabilité $\mathbb{P}(X\in C\mid A)$ à l'événement $C$.
+
+\end{skipable}
+
+\section{Motivation pour la suite : processus de Galton\texorpdfstring{\,--\,}{--}Watson, processus
+  auto-régressif}
+
+\MARG{$4\to5$}
+
+Le \ul{processus de Bienaymé\,--\,Galton\,--\,Watson}\footnote{Le modèle était
+  motivé par l'évolution des noms de familles. Il a également été utilisé pour
+  les populations de neutrons dans les réactions en chaîne de fission
+  nucléaire, cf.~par exemple\cite{MR485098}.
+  %
+  On pourra consulter par exemple \cite{MR3599925} pour les mathématiques et
+  \cite{fdi:010051485} pour l'histoire.} décrit l'évolution d'une population
+asexuée, à générations séparées, dans laquelle chaque individu fait des
+enfants de manière i.i.d.\ par rapport aux autres :
+\[
+  Z_{n+1}=\sum_{k=1}^{Z_n}X_{n+1,k}
+\]
+où $Z_n$ est le nombre d'individus à la génération $n\in\mathbb{N}$, et où
+${(X_{n,k})}_{n\geq1,k\geq1}$ sont des v.a.\ i.i.d.\ de même loi $\mu$ sur
+$\mathbb{N}$ appelée \ul{loi de reproduction}. La v.a.\ $X_{n+1,k}$ modélise
+le nombre aléatoire d'enfants de l'individu $k$ de la génération $n$, sa
+contribution à la génération $n+1$. La suite ${(Z_n)}_{n\in\mathbb{N}}$ donne
+l'évolution de la taille d'un \ul{arbre aléatoire}, et on dit que
+${(Z_n)}_{n\in\mathbb{N}}$ est un \ul{processus de branchement}. Il en existe
+moult variantes et généralisations. Supposons que $\mu$ a une moyenne $m$ et
+$Z_0=1$. L'équation de récurrence aléatoire donne\footnote{Car
+  $Z_{n+1}=f(Z_n,\varepsilon_{n+1})$ avec $Z_n$ mesurable pour $\mathcal{F}_n$
+  et $\varepsilon_{n+1}={(X_{n+1,k})}_{k\geq1}$ indépendante de
+  $\mathcal{F}_n$. Le résultat d'écoule de la propriété de moyennisation de
+  l'aléa indépendant de l'espérance conditionnelle, où d'un découpage selon
+  les valeurs prises par $Z_n$, ce qui revient au même.}
+\[
+  \mathbb{E}(Z_{n+1}\mid Z_n=z)=\mathbb{E}(X_{n+1,1}+\cdots+X_{n+1,z})=zm,
+\]
+d'où
+\[
+  \mathbb{E}(Z_{n+1})
+  =\mathbb{E}(\mathbb{E}(Z_{n+1}\mid Z_n))
+  =m\mathbb{E}(Z_n)
+  =m^{n+1}\mathbb{E}(Z_0)=m^{n+1}
+  \begin{cases}
+    \limN{n}\infty & \text{si $m>1$ (cas sur-critique)}\\
+    =1 & \text{si $m=1$ (cas critique)}\\
+    \limN{n}0 & \text{si $m<1$ (cas sous-critique)}
+  \end{cases}.
+\]
+Au-delà du comportement en moyenne, l'étude de la trajectoire $n\mapsto Z_n$,
+de son explosion ou extinction, de son maximum, du temps d'extinction, etc.,
+peut être menée en exploitant le concept de \ul{martingale} et celui de
+\ul{chaîne de Markov}. En particulier, lorsque $0<m<\infty$, la suite
+${\bigr(\frac{Z_n}{m^n}\bigr)}_{n\in\mathbb{N}}$ vérifie,
+%
+\[
+  \mathbb{E}\Bigl(\frac{Z_{n+1}}{m^{n+1}}\mid\mathcal{F}_n\Bigr)
+  =\frac{Z_n}{m^n}
+  \quad\text{où}\quad
+  \mathcal{F}_n=\sigma(Z_0,\ldots,Z_n),
+\]
+\ul{propriété de projection} typique de la \ul{structure martingale}, tandis
+que la \ul{récurrence aléatoire}
+\[
+  Z_{n+1}=f(Z_n,\varepsilon_{n+1})
+  \quad\text{où}\quad
+  \varepsilon_{n+1}={(X_{n+1,k})}_{k\geq1}
+  \text{ sont i.i.d.\  et indépendantes de $Z_0$},
+\]
+vérifiée par la suite ${(Z_n)}_{n\in\mathbb{N}}$, est typique de la
+\ul{structure chaîne de Markov}.
+
+Les structures martingale et chaîne de Markov sont également présentes dans le
+\ul{processus auto-régressif gaussien} ${(Y_n)}_{n\in\mathbb{N}}$ vérifiant la
+récurrence aléatoire linéaire
+\[
+  Y_{n+1}=\theta Y_n+\varepsilon_{n+1}
+\]
+où $\theta\in\mathbb{R}$ et où cette fois-ci
+${(\varepsilon_n)}_{n\in\mathbb{N}}$ est une suite de v.a.\ i.i.d.\ de loi
+$\mathcal{N}(0,I_d)$, et $Y_0$ est constante. Cette fois-ci
+$\mathbb{E}(Y_{n+1}\mid\mathcal{F}_n)=\theta Y_n$ où
+$\mathcal{F}_n=\sigma(Y_0,\ldots,Y_n)$. Concernant le comportement en temps
+long du processus ${(Y_n)}_{n\in\mathbb{N}}$, l'intuition suggère une
+explosion $L^2$ dans le cas surcritique $|\theta|>1$, et une convergence en
+loi vers une série aléatoire géométrique dans le cas sous-critique
+$|\theta|<1$. Le cas critique $\theta=1$ correspond à la marche aléatoire à
+incréments gaussiens, dont la limite d'échelle est le mouvement brownien.
+L'intuition suggère aussi que le vecteur aléatoire $(Y_0,\ldots,Y_n)$ est
+gaussien en un sens à préciser. L'étude des vecteurs aléatoires gaussiens fait
+l'object du chapitre \ref{ch:vg}.
+
+%
+%
+%
+%
+%

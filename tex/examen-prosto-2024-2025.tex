@@ -1,0 +1,860 @@
+\pdfminorversion=7
+\newcommand{\YEAR}{2024/2025}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amsfonts,amssymb,fourier,xcolor,enumerate}
+%
+\usepackage{lastpage,refcount}
+\usepackage[pagebackref=false,hidelinks]{hyperref}
+\usepackage[a4paper,left=1.25cm,right=1.25cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage[french]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+%
+\newcommand{\ABS}[1]{{\left|#1\right|}} %
+%
+\makeatletter
+%
+\newcounter{pagesenonces}%
+\renewcommand{\@evenfoot}{\hfill\ifnum\value{pagesenonces}=0
+  \thepage/\getpagerefnumber{FinEnonces}\else
+  \number\numexpr\value{page}-\value{pagesenonces}\relax/%
+  \number\numexpr\getpagerefnumber{LastPage}-\value{pagesenonces}\relax\fi\hfill}
+\newcommand{\finenonces}{\label{FinEnonces}\newpage
+  \setcounter{pagesenonces}{\numexpr\value{page}-1\relax}}
+\renewcommand{\@oddfoot}{\@evenfoot}
+\renewcommand{\@evenhead}{\sffamily\hfill %
+  PSL --- École normale supérieure --- DMA --- Master 1 --- %
+  Processus stochastiques\hfill}
+\renewcommand{\@oddhead}{\@evenhead} 
+\makeatother
+%
+\usepackage{comment}
+\newif\ifenonces
+\newif\ifsolutions
+\enoncestrue
+\solutionstrue
+%
+\theoremstyle{remark}
+\newtheorem{solutionexercice}{%
+  \bfseries\rmfamily\upshape\color{blue}Éléments de solution de l'exercice}
+\newtheorem{exercice}{%
+  \bfseries\rmfamily\upshape\color{black}Exercice}%
+\newtheorem{solutionprobleme}{%
+  \bfseries\rmfamily\upshape\color{blue}Éléments de solution du problème}
+\newtheorem{probleme}{%
+  \bfseries\rmfamily\upshape\color{black}Problème}%
+%
+\ifsolutions%
+\newenvironment{solution}%
+{\color{blue}}%
+{\color{black}}%
+\else%
+\excludecomment{solution}%
+\fi%
+%
+\ifenonces%
+\newenvironment{enonce}%
+{}%
+{}%
+\else%
+\excludecomment{enonce}%
+\fi%
+%
+%
+%
+%
+\DeclareMathOperator{\im}{Im}\DeclareMathOperator{\rg}{rang}
+\DeclareMathOperator{\Vect}{Vect}
+\DeclareMathOperator{\Id}{Id}
+%
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\card}{Card}
+%
+\DeclareMathOperator{\cinf}{\mathcal{C}^\infty}
+\DeclareMathOperator{\cinfc}{\mathcal{C}_c^\infty}
+\DeclareMathOperator{\supp}{supp}
+%
+\newcommand{\et}{\text{ et }}
+%
+\begin{document}
+
+\pagenumbering{arabic}
+
+%
+
+%
+
+\begin{center}
+  {\large\bfseries Examen \YEAR}\\\medskip
+  Mercredi 22 janvier 2025, 9h00\,--\,12h00 (3 heures)\\
+  Documents et internet non autorisés\\
+  %
+  %
+  Il n'est pas nécessaire de tout traiter pour avoir 20/20
+\end{center}
+
+%
+
+%
+
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+
+%
+
+\begin{enonce}
+  \begin{exercice}[Diffusion et sauts -- Les questions sont indépendantes]\
+    \\%
+    Soit ${(N_t)}_{t\in\mathbb{R}_+}$ un processus de Poisson simple issu de
+    $0$ et d'intensité $\lambda>0$, ${(Z_n)}_{n\in\mathbb{N}^*}$ une suite de
+    v.a.r.\ i.i.d.\ de loi $\mu$, et ${(B_t)}_{t\in\mathbb{R}_+}$ un mouvement
+    brownien réel issu de $0$, trois ingrédients indépendants. Soit
+    ${(X_t)}_{t\in\mathbb{R}_+}$ le processus défini par
+    \[
+      X_t=B_t+\sum_{1\leq n\leq N_t}Z_n.
+    \]
+    \begin{enumerate}
+    \item Calculer la fonction caractéristique de la loi de $X_t$ en fonction
+      de $t$, $\lambda$, et $\mu$.
+    \item Déterminer le comportement asymptotique p.s.\ de $X_t$ quand $t\to\infty$
+      lorsque $\mu$ a pour moyenne $m\neq0$.
+    %
+    %
+    \item Montrer que $X_t\to0$ quand $t\to0$, p.s., et dans $L^2$ quand $\mu$
+      a un moment d'ordre $2$.
+    \item Exotisme:  déterminer les limsup et liminf p.s.\ de $N_{|B_t|}$ quand
+      $t\to\infty$.
+    \end{enumerate}
+  \end{exercice}
+
+%
+  
+  \begin{exercice}[Problème de Dirichlet inhomogène, fonction de Green sur un
+    domaine, champ libre gaussien]\ \\%
+    Cet exercice est à la confluence des chaînes de Markov, des martingales,
+    et des vecteurs gaussiens.\\Soit ${(X_n)}_{n\in\mathbb{N}}$ une chaîne de
+    Markov d'espace sur $E$ au plus dénombrable, de noyau $\mathbf{P}$, et de
+    générateur
+    $\mathbf{L}=\mathbf{P}-\mathbf{I}$.\\
+    Soit $D\subset E$ et $\overline{D}=D\cup\partial D$ où
+    $\partial D=\{y\not\in D:\exists x\in D,\mathbf{P}(x,y)>0\}$ est son
+    bord extérieur pour $\mathbf{P}$.\\
+    Supposons que $D$ et $\partial D$ sont finis non-vides, et
+    $\mathbb{E}^x(\tau)<\infty$ pour tout $x\in\overline{D}$, où
+    $\tau:=\inf\{n\in\mathbb{N}:X_n\in\partial D\}<\infty$.
+    \begin{enumerate}
+    \item Montrer que pour tous $g:D\to\mathbb{R}$ et
+      $h:\partial D\to\mathbb{R}$, la fonction $f:\overline{D}\to\mathbb{R}$
+      donnée par%
+      \[
+        f(x)=\mathbb{E}^x\Bigr(h(X_{\tau})-\sum_{0\leq k<\tau}g(X_k)\Bigr) \quad\text{est bien définie, et solution de}\quad
+        \begin{cases}
+          \mathbf{L}f=g & \text{sur $D$}\\
+          f=h &\text{sur $\partial D$} 
+        \end{cases}.
+      \]
+      %
+      %
+      %
+    \item Montrer que la fonction $f$ de la question 1 est l'unique solution.
+      %
+    \item Soit $\mathbf{G}_D(x,y)$ le nombre moyen de passages en $y$, partant
+      de $x$,
+      avant de sortir de $D$.\\
+      Soit $\mathcal{F}$ l'ensemble des fonctions $\overline{D}\to\mathbb{R}$
+      nulles sur $\partial D$, identifiable
+      à %
+      %
+      %
+      %
+      $\mathbb{R}^{D}\equiv\mathbb{R}^{|D|}$.\\
+      Déduire de la question 1 que vus comme des opérateurs sur $\mathcal{F}$,
+      \[
+        \mathbf{G}_D=-\mathbf{L}^{-1}.
+      \]
+    \item Nous supposons dans la suite de l'exercice que
+      ${(X_n)}_{n\in\mathbb{N}}$ est irréductible et admet
+      une mesure réversible $\mu$.\\
+      Montrer que pour tout $\varphi\in\mathcal{F}$,
+      \[
+        -\sum_{x,y}\mu(x)\mathbf{L}(x,y)\varphi(x)\varphi(y)
+        =\frac{1}{2}\sum_{x,y}\mu(x)\mathbf{P}(x,y)(\varphi(x)-\varphi(y))^2.
+      \]
+    \item En déduire que l'application bilinéaire suivante définit un produit
+      scalaire sur $\mathcal{F}$:
+      \[
+        (\varphi_1,\varphi_2)\in\mathcal{F}\times\mathcal{F}
+        \mapsto
+        \langle-\mathbf{L}\varphi_1,\varphi_2\rangle_\mu
+        =-\sum_{x,y}\mu(x)\mathbf{L}(x,y)\varphi_1(x)\varphi_2(y).
+      \]
+    \item Soit $\mathcal{G}$ la loi gaussienne sur $\mathcal{F}$ de densité donnée à
+      la constante de normalisation près par
+      \[
+        \varphi\in\mathcal{F}
+        \mapsto
+        \exp\Bigr(-\frac{1}{2}\langle-\mathbf{L}\varphi,\varphi\rangle_\mu\Bigr).
+      \]
+      En déduire que la matrice de covariance de $\mathcal{G}$ est donnée par
+      $\mathrm{Cov}(x,y)=\mathbf{G}_D(x,y)/\mu(y)$.
+    \item Montrer que dans le cas de la marche aléatoire simple sur
+      $E=\mathbb{Z}^d$, $d\geq1$, la densité précédente
+      s'écrit 
+      \[ %
+         %
+        \varphi
+        \mapsto
+        \exp\Big(-\beta\sum_{x\sim y}(\varphi(x)-\varphi(y))^2\Bigr)
+        \quad\text{pour une constante $\beta>0$ à déterminer.}
+      \]
+    \end{enumerate}
+  \end{exercice}
+
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+
+  \begin{probleme}[Renforcement]
+    Considérons deux chemins distincts $\alpha$ et $\beta$ reliant les mêmes
+    points de départ et d'arrivée, empruntés par des passants successifs. Pour
+    chaque instant $n\in\mathbb{N}$, le chemin emprunté lors du $n\ieme$
+    passage est codé par une variable aléatoire $X_n$ à valeurs dans
+    $\{\alpha,\beta\}$. L'attractivité des chemins $\alpha$ et $\beta$ pour
+    déterminer le $(n+1)\ieme$ passage est codée par des variables aléatoires
+    $A_n$ et $B_n$. Fixons $X_0$ dans $\{\alpha,\beta\}$, $A_0=B_0=1$, et
+    donnons nous une fonction $r:\,(0,\infty)\to(0,\infty)$ telle que
+    $r(x)\geq x$ pour tout $x>0$. Nous modélisons ${(X_n)}_{n\in\mathbb{N}}$
+    en posant, pour tout $n\in\mathbb{N}$,
+    \[
+      (X_{n+1},A_{n+1},B_{n+1})
+      =
+      \begin{cases}
+        (\alpha,r(A_n),B_n) & \text{si $U_{n+1}\leq \frac{A_n}{A_n+B_n}$},\\
+        (\beta,A_n,r(B_n)) & \text{si $U_{n+1}> \frac{A_n}{A_n+B_n}$},
+      \end{cases}
+    \]
+    où ${(U_{n+1})}_{n\in\mathbb{N}}$ est une suite de variables aléatoires\
+    i.i.d.\ de loi uniforme sur $[0,1]$. Notre but est d'étudier le
+    comportement asymptotique quand $n\to\infty$ du nombre de passages par les
+    chemins $\alpha$ et $\beta$ à l'instant $n$ :
+    \[
+      S_n(\alpha)=\sum_{k=1}^n\mathbb{1}_{\{X_k=\alpha\}}
+      \quad\text{et}\quad
+      S_n(\beta)=\sum_{k=1}^n\mathbb{1}_{\{X_k=\beta\}}.
+    \]
+    Nous adoptons la convention $S_0(\alpha)=0$ et $S_0(\beta)=0$. Nous avons
+    $S_n(\alpha)+S_n(\beta)=n$ pour tout $n\in\mathbb{N}$.
+    
+    \begin{enumerate}
+    \item
+      Absence de renforcement : nous supposons que $r(x)=x$ pour tout $x>0$.
+      \begin{enumerate}
+      \item Montrer que $S(\alpha)$ et $S(\beta)$ sont des marches aléatoires
+        sur $\mathbb{N}$ d'incréments de loi symétrique sur $\{0,1\}$.
+      \item Montrer que presque sûrement, $S_n(\alpha)/n\to 1/2$ et
+        $S_n(\beta)/n%
+        \to1/2$ quand $n\to\infty$.
+      \item Montrer que $S(\alpha)-S(\beta)$ est une marche aléatoire sur
+        $\mathbb{Z}$ d'incréments de loi symétrique sur $\{-1,1\}$.
+      \item %
+        %
+        En déduire que
+        $\varliminf_{n \to \infty} \ABS{S_n(\alpha)-S_n(\beta)}=0$ presque
+        sûrement.
+      \end{enumerate}
+    \item Renforcement linéaire : nous supposons que $r(x)=1+x$ pour tout $x>0$.
+      \begin{enumerate}
+      \item Montrer que $A_n=1+S_n(\alpha)$ et $B_n=1+S_n(\beta)$ pour tout
+        $n\in\mathbb{N}$.
+      \item Montrer que $M_n=\frac{1+S_n(\alpha)}{n+2}$ définit une martingale
+        pour la filtration canonique de la suite $U$.
+        %
+        %
+        %
+        %
+        %
+      \item Montrer que cette martingale converge p.s.\ vers une v.a.\
+        $M_\infty$ à
+        valeurs dans $[0,1]$.
+        %
+        %
+        %
+      \item Montrer que $M_n$ suit la loi uniforme sur
+        $\bigr\{\frac{1+k}{n+2}:0\leq k\leq n\bigr\}$ et en déduire la loi de $M_\infty$.
+      \end{enumerate}
+    \item Renforcement géométrique : nous supposons que $r(x)=\rho x$ pour tout $x>0$, où $\rho>1$.
+      \begin{enumerate}
+      \item Montrer que $A_n=\rho^{S_n(\alpha)}$ et $B_n=\rho^{S_n(\beta)}$
+        pour tout $n\in\mathbb{N}$.
+      \item Soit $\Delta_n=S_n(\alpha)-S_n(\beta)$, et
+        $\mathcal{F}_n=\sigma(U_0,\ldots,U_n)$, $U_0=0$. Montrer que pour tout $n\in\mathbb{N}$,
+        \[
+          \mathbb{P}(\ABS{\Delta_{n+1}}=\ABS{\Delta_n}+1\,|\,\mathcal{F}_n)
+          =\frac{\rho^{\ABS{\Delta_n}}}{1+\rho^\ABS{\Delta_n}}
+          \mathbb{1}_{\{\Delta_n\neq0\}}+\mathbb{1}_{\{\Delta_n=0\}}
+          \quad\text{et}\quad
+          \mathbb{P}(\ABS{\Delta_{n+1}}=\ABS{\Delta_n}-1\,|\,\mathcal{F}_n)
+          =\frac{1}{1+\rho^\ABS{\Delta_n}}
+            \mathbb{1}_{\{\Delta_n\neq0\}}.
+        \]
+      \item Soit $f:\mathbb{N}\to\mathbb{R}$ telle que $f(1)\geq f(0)$
+        et $\rho^\ell \big( f(\ell+1)-f(\ell) \big)=f(\ell)-f(\ell-1)$ 
+        pour tout $\ell \geq1$.\\Montrer que ${(f(\ABS{\Delta_n}))}_{n\in\mathbb{N}}$ est une
+        sous-martingale.
+      \item Considérons à partir de maintenant le cas où $f(0)=0$ et
+        $f(n)=\sum_{k=0}^{n-1}\rho^{-\frac{k(k+1)}{2}}$ pour tout $n\geq1$.\\
+        Montrer que ${(f(\ABS{\Delta_n}))}_{n\in\mathbb{N}}$ est une sous-martingale
+        qui converge presque sûrement.
+      \item Montrer que $\lim_{n\to\infty}\ABS{\Delta_n}=\infty$ presque
+        sûrement.
+      \item Montrer que pour tous $N,d\geq1$, la probabilité que $|\Delta|$ soit
+        croissante à partir du rang $N$, sachant que $|\Delta_N|=d$, ne dépend
+        pas de $N$, et tend vers $1$ quand $d\to\infty$.
+      \item En déduire que presque sûrement $|\Delta|$ est croissante à partir
+        d'un certain rang (aléatoire).
+      \item En déduire le comportement asymptotique de
+        la suite ${(X_n)}_{n\in\mathbb{N}}$, presque sûrement et en loi.
+      %
+      %
+      %
+      %
+      %
+      \end{enumerate}
+    \end{enumerate}
+  \end{probleme}
+
+  \bigskip
+  
+  \begin{center}
+  \bigskip
+  ---\\[1em]
+  \bigskip
+  \begin{tabular}{rl}
+  Richard Feynman : & «~\emph{Sans les mathématiques, la physique n'aurait été en
+    retard que d'une semaine !}~»\\
+    Mark Kac :& «~\emph{Dieu a créé le monde en sept jours !}~»
+  \end{tabular}\\[2em]
+	-- oOo --
+\end{center}
+
+\vfil
+
+\end{enonce}
+
+\finenonces
+
+%
+
+\begin{solution}
+  \begin{solutionexercice}\
+    \begin{enumerate}
+    \item En utilisant les indépendances et le fait que
+      $B_t\sim\mathcal{N}(0,t)$ et $N_t\sim\mathrm{Poi}(\lambda t)$, nous
+      avons
+      \[
+        \varphi_{X_t}(\theta)
+        =\mathbb{E}(\mathrm{e}^{\mathrm{i}\theta X_t})
+        =\mathbb{E}(\mathrm{e}^{\mathrm{i}\theta B_t})
+        \mathbb{E}(\mathbb{E}(\mathrm{e}^{\mathrm{i}\theta\sum_{k=1}^{N_t}Z_k}\mid
+        N_t))
+        =\varphi_{\mathcal{N}(0,1)}(\sqrt{t}\theta)
+        \mathbb{E}(\varphi_\mu(\theta)^{N_t})
+        =\varphi_{\mathcal{N}(0,1)}(\sqrt{t}\theta)
+        \mathrm{e}^{-\lambda t +\lambda t\varphi_\mu(\theta)}.
+      \]
+      Comme
+      $\varphi_{\mathcal{N}(0,1)}(\theta)=\mathrm{e}^{-\frac{\theta^2}{2}}$,
+      cela donne
+      $\varphi_{X_t}(\theta)=\mathrm{e}^{-t\bigr(\frac{\theta^2}{2}+\lambda
+        (1-\varphi_\mu(\theta))\bigr)}$.
+      %
+      %
+      %
+      %
+      %
+    \item La LGN pour $B$, $N$, et la suite i.i.d.\ $Z$ donnent
+      (notons que $N_t>0$ pour $t$ assez grand p.s.\ en fait $N_t\to+\infty$ p.s.)
+      \[
+        \frac{X_t}{t}
+        =\frac{B_t}{t}+\frac{N_t}{t}\frac{Z_1+\cdots+Z_{N_t}}{N_t}
+        \xrightarrow[t\to\infty]{\mathrm{p.s.}}
+        0+\lambda\mu.
+      \]
+      Par conséquent, comme $\mu\neq0$, il vient que $X_t\sim t\lambda\mu$ converge vers $+\infty$ ou
+      $-\infty$ en fonction du signe de $\mu$. 
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+    \item On a $\lim_{t\to0}N_t=0$ p.s.\ (continuité à
+      droite\footnote{Alternativement, si $T_1\sim\mathrm{Exp}(\lambda)$ est
+        le premier temps de saut de $N$, alors $N_t=N_0=0$ si $t<T_1$, et
+        $T_1>0$ p.s.\ car $T_1\sim\mathrm{Exp}(\lambda)$.})
+      %
+      et $\lim_{t\to0}B_t=B_0=0$ p.s.\ (continuité) d'où $\lim_{t\to0}X_t=0$ p.s.
+
+      On a $\mathbb{E}(B_t^2)=t\to0$ quand $t\to0$ donc $B_t\to0$ dans $L^2$.
+      D'autre part, si $\mu$ a une moyenne $m$ et une variance $\sigma^2$
+      alors $X_t-B_t\to0$ dans $L^2$ car par conditionnement et indépendance,
+      \[
+        \mathbb{E}((X_t-B_t)^2)
+        =\mathbb{E}\Bigr(\mathbb{E}\Bigr(\Bigr(\sum_{1\leq k\leq
+          N_t}Z_k\Bigr)^2\mid N_t\Bigr)\Bigr)
+        =\mathbb{E}(N_t(\sigma^2+m^2)+N_t(N_t-1)m^2)
+        =\lambda t(\sigma^2+m^2)+(\lambda t)^2m^2
+        \xrightarrow[t\to0]{}0.
+      \]
+    \item Une conséquence de la loi du zéro-un de Blumenthal est que
+      $\varlimsup_{t\to\infty}|B_t|=+\infty$ p.s. Comme
+      $\lim_{t\to\infty}N_t=+\infty$ p.s., il vient que
+      $\varlimsup_{t\to\infty}N_{|B_t|}=+\infty$ p.s.
+      %
+      %
+      %
+      %
+      %
+      Nous avons également $\varliminf_{t\to\infty}B_t=-\infty$ p.s. Comme
+      par ailleurs $t\mapsto B$ est continue p.s., le théorème des valeurs
+      intermédiaire indique que $\{t:B_t=0\}$ est non borné, p.s.\, donc
+      $\varliminf_{t\to\infty}|B_t|=0$ p.s. Comme $\inf_{t\geq0}N_t=N_0=0$, il
+      vient que $\varliminf_{t\to\infty}N_{|B_t|}=0$ p.s.
+    \end{enumerate}
+  \end{solutionexercice}
+
+  \begin{solutionexercice}\ %
+    \begin{enumerate}
+    \item Comme $\overline{D}$ est borné, les fonctions $h$ et $g$ sont
+      bornée, et comme $\mathbb{E}^x(\tau)<\infty$ pour tout
+      $x\in\overline{D}$, tandis que nous avons $|h(X_\tau)-\sum_{0\leq
+        k<\tau}g(X_k)|\leq\|h\|_\infty+\|g\|_\infty\tau$, il vient que $f$ est bien définie.\\
+      Si $x\in \partial D$, alors $\tau=0$ et donc $f(x)=h(x)$.\\
+      Soit à présent $x\in D$. La définition de $\partial D$ donne $\tau\geq1$
+      sur $\{X_0=x\}$. La propriété de Markov faible donne
+      \[
+        \mathbb{E}^x\bigr(h(X_{\tau})\bigr)
+        =\sum_{y\in\overline{D}}\mathbb{E}^x\bigr(h(X_{\tau})\mathbb{1}_{\{X_1=y\}}\bigr)
+        =\sum_{y\in\overline{D}}\mathbb{E}^y\bigr(h(X_{\tau})\bigr)\mathbf{P}(x,y)
+      \]
+      et
+      \[
+        \mathbb{E}^x\Bigr(\sum_{0\leq k<\tau}g(X_k)\Bigr) 
+        =g(x)+\sum_{y\in\overline{D}}\mathbb{E}^x\Bigr(\sum_{1\leq k<\tau}g(X_k)\mathbb{1}_{\{X_1=y\}}\Bigr)
+        =g(x)+\sum_{y\in\overline{D}}\mathbb{E}^y\Bigr(\sum_{0\leq k<\tau}g(X_k)\Bigr)\mathbf{P}(x,y),
+      \]
+      d'où, en faisant la somme, $f(x)=-g(x)+(\mathbf{P}f)(x)$, c'est-à-dire $(\mathbf{P}-\mathbf{I})(f)(x)=g(x)$.
+    \item %
+      %
+      %
+      %
+      %
+      Si $\widetilde f$ est une autre solution, alors par linéarité,
+      $\mathbf{L}(f-\widetilde f)=0$ sur $D$ et $f-\widetilde f=0$ sur
+      $\partial D$. Par unicité de la solution du problème de Dirichlet
+      homogène (sans second membre) vu en cours : $f-\widetilde f=0$ sur $D$.
+      Il est également possible de répéter la preuve de cette unicité, voici
+      deux méthodes pour y parvenir :
+
+      \begin{itemize}
+      \item Unicité en utilisant le principe du maximum. Soit donc
+        $\widetilde f$ solution avec $h=0$ et $g=0$. Comme $\overline{D}$ est
+        fini, $\widetilde f$ atteint son maximum sur $\overline{D}$. Il suffit
+        d'établir que $\widetilde f$ atteint son maximum sur $\partial D$. Car
+        dans ce cas, par symétrie, il en sera de même pour le minimum, or
+        $\widetilde f=0$ sur $\partial D$, d'où $\widetilde f=0$ sur
+        $\overline{D}$. Supposons donc par l'absurde que le maximum n'est pas atteint sur $\partial D$, et soit $x\in D$ tel que
+        $\widetilde f(x)=M:=\max_{y\in\overline{D}}\widetilde f(y)$. Alors $M>0$ car $\widetilde f=0$ sur $\partial D$. Comme
+        $\widetilde f$ est solution, il vient, pour tout $n\geq1$, en notant $\mathbf{Q}$ la restriction de $\mathbf{P}$ à $D\times D$, c'est-à-dire $\mathbf{Q}(y,z)=\mathbf{P}(y,z)$ pour $y,z\in D$,
+        \[
+          M=\widetilde f(x)=\sum_{y\in\overline{D}}\mathbf{P}(x,y)\widetilde
+          f(y)=\sum_{y\in D}\mathbf{P}(x,y)\widetilde f(y)=\sum_{y\in
+            D}\mathbf{Q}^n(x,y)\widetilde f(y)\leq
+          M\mathbf{Q}^n(x,D).
+        \]
+        Or $\mathbf{Q}^n(x,D)=\mathbb{P}^x(\tau>n)$, et comme $\tau<\infty$ p.s.\ il vient que $\mathbf{Q}^n(x,D)<1$
+        pour $n$ assez grand, d'où la contradiction.
+      \item Unicité en utilisant une martingale. Soit $\widetilde f$ une
+        solution avec $h=0$ et $g=0$, prolongée par $0$ en dehors de
+        $\overline{D}$. Comme $\overline{D}$ est borné, $\widetilde{f}$ est
+        bornée, et d'après le cours, le processus ${(M_n)}_{n\in\mathbb{N}}$,
+        \( M_n=\widetilde{f}(X_n) -\sum_{0\leq
+          k<n}\mathbf{L}(\widetilde{f})(X_k), \) est une martingale.
+        Considérons le cas où $X_0=x\in D$. La définition de $\tau$ donne
+        alors $X_k\in D$ pour tout $0\leq k<n\wedge\tau$, et comme
+        $\mathbf{L}(\widetilde{f})=0$ sur $D$, il vient que
+        $M_{n\wedge\tau}=\widetilde{f}(X_{n\wedge\tau})$. Or $\widetilde f$ est bornée et
+        $\tau<\infty$ p.s.\ donc par le théorème d'arrêt de Doob,
+        \( \widetilde{f}(x) =\mathbb{E}^x(M_0) =\mathbb{E}^x(M_\tau)\), et
+        $M_\tau=\widetilde f(X_{\tau})=0$ car $\widetilde f=0$ sur
+        $\partial D$, d'où $\widetilde f(x)=0$.
+      \end{itemize}
+    \item Si $h\equiv0$ et $g=-\mathbb{1}_{\{y\}}$, alors
+      $f(x)=\mathbb{E}^x(\sum_{0\leq
+        k<\tau}\mathbb{1}_{\{X_k=y\}})=\mathbf{G}_D(x,y)$, d'où
+      $-\mathbf{L}\mathbf{G}_D(\cdot,y)=\mathbb{1}_{\{y\}}$ et
+      $\mathbf{G}_D(\cdot,y)=0$ sur $\partial D$.\\ On parle de fonction de
+      Green (d'où la notation) et de conditions au bord de Dirichlet.
+      L'ensemble des fonctions $\overline{D}\to\mathbb{R}$ qui s'annulent sur
+      $\partial D$ s'identifie avec $\mathbb{R}^D\equiv\mathbb{R}^{|D|}$, dont
+      la base canonique est formée par $\mathbb{1}_y$, $y\in D$.
+
+      Alternativement, comme
+      $\mathbf{G}_D(x,y)=\mathbb{E}^x(\sum_{0\leq k<\tau}\mathbb{1}_{X_k=y})$,
+      il vient que pour tous $g:D\to\mathbb{R}$ et $x\in\overline{D}$,
+      \[
+        (\mathbf{G}_Dg)(x)=\sum_{y\in D}
+        \mathbb{E}^x\Bigr(\sum_{0\leq k<\tau}\mathbb{1}_{\{X_k=y\}}\Bigr)g(y)
+        =\mathbb{E}^x\Bigr(\sum_{0\leq k<\tau}g(X_k)\Bigr)
+        =-f(x)
+      \]
+      où $f$ est solution du PD avec $h=0$, tandis que $(\mathbf{G}_Dg)(x)=0$
+      si $x\in\partial D$. Donc $\mathbf{L}\mathbf{G}_Dg=-\mathbf{L}f=-g$.
+      Donc $\mathbf{G}_D=-\mathbf{L}^{-1}$.
+    \item Comme $\mathbf{P}(x,y)=\mathbf{L}(x,y)$ si $x\neq y$, il vient que
+      \begin{align*}
+        \sum_{x,y}\mu(x)\mathbf{P}(x,y)(\varphi(x)-\varphi(y))^2
+        &=\sum_{x,y}\mu(x)\mathbf{L}(x,y)(\varphi(x)-\varphi(y))^2\\
+        &=\sum_{x,y}\mu(x)\mathbf{L}(x,y)\varphi(x)^2
+        -2\sum_{x,y}\mu(x)\mathbf{L}(x,y)\varphi(x)\varphi(y)
+          +\sum_{x,y}\mu(x)\mathbf{L}(x,y)\varphi(y)^2\\
+        &=\sum_x\mu(x)\Bigr(\sum_y\mathbf{L}(x,y)\Bigr)\varphi(x)^2
+        -2\sum_{x,y}\mu(x)\mathbf{L}(x,y)\varphi(x)\varphi(y)
+          +\sum_y\mu(y)\Bigr(\sum_x\mathbf{L}(y,x)\Bigr)\varphi(y)^2\\
+        &=0-2\sum_{x,y}\mu(x)\mathbf{L}(x,y)\varphi(x)\varphi(y)-0\\
+        &=2\langle-\mathbf{L}\varphi,\varphi\rangle_\mu
+      \end{align*}
+      où la réversibilité a été utilisée pour traiter le troisième terme comme
+      le premier.
+    \item La positivité vient de la question précédente. La symétrie vient de
+      la réversibilité. Rester à démontrer la définie-positivité. Comme la
+      chaîne est irréductible et $\mu$ est invariante, il vient que $\mu(x)>0$
+      pour tout $x$. Donc si $\varphi\in\mathcal{F}$ vérifie
+      $\langle-\mathbf{L}\varphi,\varphi\rangle_\mu=0$, alors
+      $\varphi(x)=\varphi(y)$ pour tous $x,y$ tels que $\mathbf{P}(x,y)>0$. Or
+      comme $\mathbf{P}(x,y)$ est irréductible, il vient que $\varphi$ est
+      constante, et comme $\varphi$ s'annule sur $\partial D$, cela donne
+      $\varphi=0$.
+    \item Nous avons $\mu(x)\mathbf{L}(x,y)=\mathbf{D}\mathbf{L}(x,y)$, où
+      $\mathbf{D}(x,y)=\mu(x)\mathbb{1}_{x=y}$ (matrice diagonale
+      $\mathrm{diag}(\mu(x):x\in\overline{D})$. La matrice de covariance de
+      $\mathcal{G}$ est donc donnée par $(-\mathbf{D}\mathbf{L})^{-1}$. Or
+      d'après la q.~3, $-\mathbf{L}^{-1}=\mathbf{G}_D$, d'où
+      $(-\mathbf{D}\mathbf{L})^{-1}=\mathbf{G}_D\mathbf{D}^{-1}$. 
+      \[
+        (\mathbf{G}_D\mathbf{D}^{-1})(x,y)
+        =\mathbf{G}_D(x,y)/\mu(y)
+        \quad\text{où}\quad
+        \mathbf{G}_D(x,y)%
+        =\mathbb{E}^x\Bigr(\sum_{0\leq k<\tau}\mathbb{1}_{\{X_k=y\}}\Bigr).
+      \]
+      La loi $\mathcal{G}$ décrit un champ aléatoire sur $D$, le
+      \emph{champ libre gaussien discret} (Discrete Gaussian Free Field).\\
+      Cela peut être vu comme un modèle d'\emph{interface aléatoire}, et $\varphi$
+      comme \emph{fonction de hauteur}.
+    \item Pour la marche aléatoire simple ${(X_n)}_{n\in\mathbb{N}}$ sur
+      $E=\mathbb{Z}^d$,
+      $\mathbf{L}(x,y)=\frac{1}{2d}\mathbb{1}_{x\sim y}-\mathbb{1}_{x=y}$, il
+      y a bien irréductibilité, la mesure de comptage est réversible, d'où la
+      formule, avec $\beta_d=\frac{\alpha}{4d}$ où $\alpha>0$ est la valeur
+      prise pas $\mu$ sur chaque état.
+%
+      %
+      %
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+    \end{enumerate}
+  \end{solutionexercice}
+
+\medskip
+  
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+
+\begin{solutionprobleme}[Renforcement, tiré d'un texte de Thierry Lévy]\ \\%
+  Nous reconnaissons des urnes de Pólya à peine déguisées.
+    \begin{enumerate}
+    \item
+      Absence de renforcement : nous supposons que $r(x)=x$ pour tout $x>0$.
+      \begin{enumerate}
+      \item ${(A_n)}_{n\geq0}$ et ${(B_n)}_{n\geq0}$ sont constantes et
+        égales à $1$, et $A_0/(A_0+B_0)=1/2$.
+      \item Loi forte des grands nombres pour des v.a.\ i.i.d.\ de loi de
+        Bernoulli;
+      \item Découle de la réécriture avec ${(U_n)}_{n\geq1}$.
+      \item C'est une chaîne de Markov irréductible récurrente: presque
+        sûrement chaque état est visité une infinité de fois, et en
+        particulier l'état $0$ (la marche revient en $0$ presque
+        sûrement).
+      \end{enumerate}
+    \item Renforcement linéaire : nous supposons que $r(x)=1+x$ pour tout
+      $x>0$.
+      \begin{enumerate}
+      \item Se démontre par récurrence sur $n$.
+      \item Il suffit d'écrire
+        \begin{align*}
+          \mathbb{E}(1+S_{n+1}(\alpha)\mid\mathcal{F}_n)
+          &=1+S_n(\alpha)+\mathbb{E}(\mathbb{1}_{\{X_{n+1}=a\}}\mid\mathcal{F}_n) \\
+          &=1+S_n(\alpha)+\mathbb{E}(\mathbb{1}_{\{U_{n+1}\leq\frac{1+S_n(\alpha)}{n+2}\}}) \\
+          &=1+S_n(\alpha)+\frac{1+S_n(\alpha)}{n+2}
+            =(2+(n+1))\frac{1+S_n(\alpha)}{2+n},
+        \end{align*}
+      \item La martingale prend ses valeurs dans $[0,1]$. Elle est donc bornée
+        dans $L^2$, donc converge p.s.\ et dans $L^2$. En fait la bornitude a
+        lieu dans $L^p$ pour tout $p$ donc la convergence a lieu dans $L^p$
+        pour tout $p$. Alternativement, il est possible d'évoquer le théorème
+        de convergence p.s.\ des sous-martingale bornées dans $L^1$ ou des
+        surmartingales positives. Dan tous les cas, la convergence p.s.\ assure
+        que la limite est dans $[0,1]$ p.s.
+      \item La récurrence n'est pas difficile. La convergence en loi fait le
+        reste.
+      \end{enumerate}
+    \item Renforcement géométrique : nous supposons que $r(x)=\rho x$ pour
+      tout $x>0$, où $\rho>1$.
+      \begin{enumerate}
+      \item Par récurrence. À la suite de chaque tirage de boule dans l'urne,
+        on modifie l'urne de sorte qu'elle contienne exactement $\rho$ fois le
+        nombre de boules de cette couleur.
+      \item Provient de
+        \( \Delta_{n+1} = \Delta_n + \mathbb{1}_{\{U_{n+1}\leq
+          1/(1+\rho^{-\Delta_n})\}} - \mathbb{1}_{\{U_{n+1}>
+          1/(1+\rho^{-\Delta_n})\}}; \) 
+      \item Provient du fait suivant:
+        \( \mathbb{E}(f(\ABS{\Delta_{n+1}})\,|\,\mathcal{F}_n)
+        =f(\ABS{\Delta_n})+(f(1)-f(0))\mathbb{1}_{\{\Delta_n=0\}} \geq f(\ABS{\Delta_n}),
+        \) 
+      \item Comme $f$ est bornée, il en découle que la sous-martingale
+        $f(\ABS{\Delta})$ est uniformément bornée: elle converge donc presque
+        sûrement (et en moyenne).
+      \item Comme $f$ est injective et comme $\ABS{\Delta}$ prend ses valeurs
+        dans $\mathbb{N}$, les valeurs prises par $f(\ABS{\Delta})$ sont
+        discrètes, et comme $\ABS{\Delta}$ n'est pas constante à partir d'un
+        certain rang, $f(\ABS{\Delta})$ converge p.s.\ vers le seul point
+        d'accumulation de $f(\mathbb{N})$ qui est
+        $\lim_{n\to\infty}f(n)=\sum_{k=0}^\infty\rho^{-\frac{k(k+1)}{2}}$.
+        D'où $\lim_{n\to\infty}\ABS{\Delta_n}=\infty$ presque sûrement.
+      \item Pour tous $N,d\geq1$, la probabilité que $\ABS{\Delta}$ soit
+        croissante à partir du rang $N$ sachant que $\ABS{\Delta_N}=d$ vaut
+        \[
+          \mathbb{P}(\forall n\geq N:\ABS{\Delta_{n+1}}=\ABS{\Delta_n}+1\,|\,\ABS{\Delta_N}=d)
+          =\prod_{k=d}^\infty\frac{1}{1+\rho^{-k}}
+          =:p_d,
+        \] et pour $d=0$, le premier pas est forcé ($\ABS{\Delta_{N+1}}=1$), donc cette probabilité vaut $p_1$ : nous posons $p_0:=p_1$.
+        La probabilité $p_d$ ne dépend pas de $N$ et vérifie $p_d\nearrow1$ quand
+        $d\to\infty$.
+      \item La probabilité que $\ABS{\Delta}$ soit croissante à partir d'un
+        certain rang (aléatoire) s'écrit
+        \begin{align*}
+          \mathbb{P}(\exists N\geq0,\forall n\geq N:\ABS{\Delta_{n+1}}=\ABS{\Delta_n}+1)
+          &\geq\sup_{N\geq0}\mathbb{P}(\forall n\geq N,\ABS{\Delta_{n+1}}=\ABS{\Delta_n}+1)
+          \\
+          &=\sup_{N\geq0}\sum_{d=0}^\infty p_d\mathbb{P}(\ABS{\Delta_N}=d).
+        \end{align*}
+        Or pour tout $d\geq0$, on a $\lim_{N\to\infty}\mathbb{P}(\ABS{\Delta_N}=d)=0$ car
+        nous savons que presque sûrement $\lim_{N\to\infty}\ABS{\Delta_N}=\infty$.
+        Par conséquent, pour tout $D\geq0$,
+        \[
+          \sup_{N\geq0}\sum_{d=0}^\infty p_d\mathbb{P}(\ABS{\Delta_N}=d)
+          \geq \sup_{N\geq0}\sum_{d=D}^\infty p_d\mathbb{P}(\ABS{\Delta_N}=d)
+          \geq p_D.
+        \]
+        Comme $p_D\to1$ quand $D\to\infty$, il en découle que p.s.\
+        ${(\ABS{\Delta})}_{n\geq1}$ est croissante à partir d'un certain rang.
+      \item La question précédente implique que presque sûrement $X$ est
+        absorbée par $\alpha$ ou $\beta$. La loi limite de $X$ est une loi de
+        Bernoulli symétrique par symétrie du modèle et des conditions
+        initiales.
+      \end{enumerate}
+    \end{enumerate}
+  \end{solutionprobleme}
+  
+\end{solution}
+
+%
+%
+%
+%
+
+\end{document}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%

@@ -1,0 +1,4717 @@
+\chapter{Chaînes de Markov à temps et espace discrets}
+\label{ch:markov}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.6\textwidth]{IvyMike}
+  \caption{\label{fi:IvyMike} Explosion d'Ivy Mike, première bombe à
+    hydrogène, le 1\ier\ novembre 1952. Les algorithmes Markov Chain Monte
+    Carlo (MCMC) sont nés des travaux autour de cette bombe H, à Los Alamos,
+    notamment un article paru en 1953 et intitulé \emph{Equation of State
+      Calculations by Fast Computing Machines}, de Nicholas Metropolis,
+    Arianna W. Rosenbluth, Marshall Rosenbluth, Augusta H. Teller et Edward
+    Teller, étendu en 1970 par Wilfred Keith Hastings. Il semble que
+    Metropolis, en charge du MANIAC I, n'a fait que fournir la ressource
+    informatique. Metropolis semble être co-inventeur du terme Monte Carlo,
+    dans un article antérieur écrit avec Stanisław Ulam. D'autre part,
+    Stanisław Ulam, co-concepteur de la bombe H avec Edward Teller, a
+    également développé l'étude des processus de branchement de type
+    Galton\,--\,Watson, pour la modélisation des neutrons dans les réactions
+    en chaîne. De nos jours, les algorithmes MCMC font partie des plus
+    utilisés au monde, dans tous les champs applicatifs.}
+\end{figure}
+
+
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+
+%
+%
+%
+%
+%
+%
+%
+
+%
+
+Ce chapitre est consacré aux \ul{chaînes de Markov homogènes en temps}, à
+\ul{temps et espaces discrets}. Ce sont les \ul{suites récurrentes aléatoires}
+${(X_n)}_{n\in\mathbb{N}}$ de la forme $X_{n+1}=g(X_n,\varepsilon_{n+1})$ où
+${(\varepsilon_n)}_{n\in\mathbb{N}}$ est une suite de v.a.\ i.i.d. Tout comme
+les martingales, les chaînes de Markov sont basées sur une structure de
+dépendance, qui leur confère des propriétés remarquables, et un rôle important
+en modélisation. Le concept de chaînes de Markov a été introduit par Andrei
+Andreyevich Markov vers 1906, à l'âge de cinquante ans, pour explorer le
+phénomène de la loi des grands nombres au-delà du cadre i.i.d. Cela
+s'inscrivait dans un contexte philosophique de contestation de la loi des
+grands nombres, concept probabiliste scandaleux qui mettait en contradiction
+libre arbitre individuel (indépendance) et déterminisme du comportement
+collectif (convergence de la moyenne empirique) \cite{au-nom-de-linfini}.
+Contrairement aux martingales, qui sont devenues des outils figés, les chaînes
+de Markov portent encore aujourd'hui des problèmes ouverts.
+
+\begin{remark}{Convention pour ce chapitre}{}
+  Un ensemble au plus dénombrable $E$ est toujours muni de la tribu de toutes
+  ses parties, qui est aussi la topologie discrète. Toute fonction
+  $f:E\to\mathbb{R}$ est continue. Une mesure de Borel $\mu$ sur $E$ vérifie
+  $\mu(A)=\sum_{x\in A}\mu(x)$ pour tout $A\subset E$, où $\mu(x)=\mu(\{x\})$.
+  Une fonction $f:E\to\mathbb{R}$ est $\mu$-intégrable lorsque la série
+  $\sum_{x\in E}|f(x)|\mu(x)$ converge, et dans ce cas,
+  $\int_Ef(x)\mathrm{d}\mu(x)=\sum_{x\in E}f(x)\mu(x)$. On dit qu'une mesure
+  $\mu$ sur $E$ charge l'état $x\in E$ lorsque $\mu(x)>0$. Les mesures sur $E$
+  sont des mesures de Borel positives, non identiquement nulles (elles
+  chargent donc au moins un état), finies sur chaque singleton (et donc sur
+  tout ensemble fini).
+\end{remark}
+
+Il est possible d'aborder ce thème sous un angle algorithmique, sans théorie
+de la mesure, comme dans \cite{ferrari-galves}.
+
+\section{Suites récurrentes aléatoires et noyaux de transition}
+
+Soit ${(X_n)}_{n\in\mathbb{N}}$ une suite de v.a.\ à valeurs dans un ensemble
+au plus dénombrable $E$. La \ul{loi de la suite ou de la trajectoire} est une
+loi sur $E^\mathbb{N}$ muni de la tribu engendrée par les \ul{cylindres}. Le
+théorème de Carathéodory\,--\,Kolmogorov indique qu'elle est caractérisée par
+ses marges de dimension finie, c'est-à-dire par les lois des vecteurs
+aléatoires $(X_0,\ldots,X_m)$ pour tout $m\in\mathbb{N}$. Or $E$ est au plus
+dénombrable, et donc la loi de $(X_0,\ldots,X_m)$ est caractérisée par la
+donnée de $\mathbb{P}(X_m=x_m,\ldots,X_0=x_0)$ pour tous $x_0,\ldots,x_m$ dans
+$E$. Par conditionnements successifs, on peut écrire
+\begin{equation*}
+  \mathbb{P}(X_m=x_m,\ldots,X_0=x_0) 
+  =\prod_{n=0}^{m-1}\mathbb{P}(X_{n+1}=x_{n+1}\mid X_n=x_n\ldots,X_0=x_0)%
+  \mathbb{P}(X_0=x_0).
+\end{equation*}
+Si un événement de la forme $\{X_n=x_n\ldots,X_0=x_0\}$ est négligeable, il en
+va de même de $\{X_m=x_m,\ldots,X_0=x_0\}$. Aussi, dans toute la suite, ces
+cas particuliers sont systématiquement omis par souci de concision.
+%
+
+L'indice $n$ de la suite ${(X_n)}_{n\in\mathbb{N}}$ est interprété comme un
+\ul{temps}. La variable $X_n$ représente la position spatiale à l'instant $n$,
+la tribu $\sigma(X_0,\ldots,X_{n-1})$ représente son \ul{passé} tandis que
+la tribu $\sigma(X_{n+1},X_{n+2},\ldots)$ représente son \ul{futur}.
+
+\begin{definition}{Chaîne de Markov}{markov}
+  Une suite ${(X_n)}_{n\in\mathbb{N}}$ de variables aléatoires, ou processus à
+  temps discret, à valeurs dans un ensemble au plus dénombrable $E$, est une
+  \ul{chaîne de Markov} d'\ul{espace d'état} $E$ lorsque pour tous
+  $n\in\mathbb{N}$ et $x_0,\ldots,x_{n+1}\in E$,
+  \[
+    \mathbb{P}(X_{n+1}=x_{n+1}\mid X_n=x_n,\ldots,X_0=x_0)
+    =\mathbb{P}(X_{n+1}=x_{n+1}\mid X_n=x_n).
+  \]
+  Cela s'écrit également :   pour tous $n\in\mathbb{N}$ et $x_0,\ldots,x_n\in E$,
+  \[
+    \mathrm{Loi}(X_{n+1}\mid X_n=x_n,\ldots,X_0=x_0) %
+    = \mathrm{Loi}(X_{n+1}\mid X_n=x_n).
+  \]
+  La loi de la suite $X$ est alors donnée, sur les cylindres, par la
+  \ul{formule de chaînage}
+  \[
+    \mathbb{P}(X_{n+1}=x_{n+1},\ldots,X_0=x_0) %
+    =\mathbb{P}(X_0=x_0)\prod_{k=0}^n\mathbf{P}_{k,k+1}(x_k,x_{k+1}) %
+    \quad\text{où}\quad%
+    \mathbf{P}_{k,k+1}(x,y)=\mathbb{P}(X_{k+1}=y\mid X_k=x)
+  \]
+  pour tous $n\in\mathbb{N}$ et $x_0,\ldots,x_{n+1}\in E$. Enfin, la chaîne de
+  Markov $X$ est \ul{homogène} (en temps) lorsque
+  \[
+    (x,y)\mapsto\mathbf{P}_{n,n+1}(x,y)=\mathbb{P}(X_{n+1}=y\mid X_n=x)\quad\text{ne dépend pas de $n$},
+  \]
+  c'est-à-dire que pour tous $n\in\mathbb{N}$ et $x\in E$,
+  \[
+    \mathrm{Loi}(X_{n+1}\mid X_n=x)=\mathrm{Loi}(X_1\mid X_0=x).
+  \]
+\end{definition}
+
+Ainsi, être une chaîne de Markov est une affaire de \ul{loi de trajectoire}.
+Les chaînes de Markov modélisent des \ul{processus stochastiques sans
+  mémoire}. Elles sont incontournables, présentes pratiquement partout :
+informatique, physique, statistique, finance, ingénierie, biologie, sciences
+humaines et sociales, etc. Sur le plan mathématique, leur apparente simplicité
+conceptuelle est trompeuse. Ce domaine porte, encore aujourd'hui, des
+questions ouvertes ardues et une recherche internationale bien vivante et de
+haut niveau.
+
+\begin{example}{Suites récurrentes aléatoires}{suite-recur}
+  Soit $X_0$ une variable aléatoire à valeurs dans un ensemble au plus
+  dénombrable $E$.\\Soit ${(\varepsilon_{n+1})}_{n\in\mathbb{N}}$ une suite de
+  v.a.\ indépendantes à valeurs dans un espace mesurable $F$, indépendante de
+  $X_0$.\\
+  Pour tout $n\in\mathbb{N}$, soit $g_n:E\times F\to E$ mesurable.\\
+  La \ul{suite récurrente aléatoire} ${(X_n)}_{n\in\mathbb{N}}$ définie par
+  $X_{n+1}=g_n(X_n,\varepsilon_{n+1})$ est une \ul{chaîne de Markov} sur
+  $E$.\\
+  Elle est \ul{homogène en temps} si $\mathrm{Loi}(\varepsilon_{n+1})$ et $g_n$
+  \ul{ne dépendent pas du temps} $n$ :
+  ${(\varepsilon_{n+1})}_{n\in\mathbb{N}}$ est i.i.d.\ et $g_n=g$.\\
+  En effet, comme $(X_0,\ldots,X_n)$ est
+  $\sigma(X_0,\varepsilon_1,\ldots,\varepsilon_n)$-mesurable donc indépendant
+  de $\varepsilon_{n+1}$,
+  \[
+    \mathbb{P}(X_{n+1}=x_{n+1}\mid X_n=x_n,\ldots,X_0=x_0)
+    =\mathbb{P}(g_n(x_n,\varepsilon_{n+1})=x_{n+1}).
+  \]
+  Exemple de la marche aléatoire sur $\mathbb{Z}$ :
+  $g(x,\varepsilon)=x+\varepsilon$ d'où
+  $X_{n+1}=X_0+\varepsilon_1+\cdots+\varepsilon_{n+1}$.\\
+  Exemple de la marche aléatoire à droite sur le groupe symétrique
+  $\mathbb{S}_n$ : $g(x,\varepsilon)=x\varepsilon$ d'où
+  $X_{n+1}=X_0\varepsilon_1\cdots\varepsilon_{n+1}$.\\
+  Réciproquement, toute chaîne de Markov est une suite récurrente aléatoire de
+  ce type (théorème \ref{th:construct-cm}).
+
+  Pour un entier $r\geq1$, considérons à présent une suite récurrente
+  aléatoire ${(X_n)}_{n\in\mathbb{N}}$ d'ordre $r$ dans $E$, donnée par
+  $X_{n+1}=f(X_n,\ldots,X_{n-r+1},\varepsilon_{n+1})$, où
+  ${(\varepsilon_{n+1})}_{n\geq r-1}$ est une suite de v.a.\ i.i.d.\
+  indépendantes de $X_0,\ldots,X_{r-1}$. On parle de \ul{chaîne de Markov
+    d'ordre $r$}, c'est-à-dire que
+  ${((X_{n+r-1},\ldots,X_n))}_{n\in\mathbb{N}}$ est une CM sur $E^r$.
+\end{example}
+
+\begin{center}
+  \ul{À partir de maintenant, les chaînes de Markov sont par défaut homogènes
+    (en temps)!}
+\end{center}
+
+\subsubsection{Loi initiale et noyaux de transition}
+
+\begin{theoremd}{Caractérisation par loi initiale et noyau de transition}{}
+  La loi d'une CM $X={(X_n)}_{n\in\mathbb{N}}$ d'espace d'état $E$ (donc
+  homogène en temps par défaut) est entièrement caractérisée par la \ul{loi
+    initiale} $\nu=\mathrm{Loi}(X_0)$ et le \ul{noyau de transition}
+  $\mathbf{P}:E\times E\to[0,1]$ défini par
+  \[
+    \mathbf{P}(x,y)=\mathbb{P}(X_1=y\mid X_0=x),\quad x,y\in E.
+  \]
+  Cette loi de $X$ est notée CM($E$,$\nu$,$\mathbf{P}$). Il arrive qu'on
+  omette parfois $\nu$ et/ou $\mathbf{P}$ dans cette notation pour alléger.
+\end{theoremd}
+
+Autrement dit, chaque couple $(\nu,\mathbf{P})$ définit une unique loi sur $E^\mathbb{N}$.
+%
+%
+
+Si ${(X_n)}_{n\in\mathbb{N}}$ et ${(Y_n)}_{n\in\mathbb{N}}$ ont même loi sur
+$E^{\mathbb{N}}$ et $X$ est une CM($E$,$\nu$,$\mathbf{P}$) alors $Y$ l'est
+aussi.
+
+\begin{proof}
+  Par homogénéité il vient que
+  $\mathbf{P}_{n,n+1}(x,y)=\mathbb{P}(X_{n+1}=y\mid X_n=x)=\mathbf{P}(x,y)$
+  pour tout $n\in\mathbb{N}$ et tous $x,y\in E$. Si $\nu=\mathrm{Loi}(X_0)$,
+  la définition \ref{df:markov} donne pour tout $n\in\mathbb{N}$ et tous
+  $x_0,\ldots,x_n$ dans $E$,
+  \[
+    \mathbb{P}(X_n=x_n,\ldots,X_0=x_0)
+    =\nu(x_0)\prod_{k=0}^{n-1}\mathbf{P}(x_k,x_{k+1}).
+  \]
+\end{proof}
+  
+\begin{example}{Suites récurrentes aléatoires}{suite-recur-noyau}
+  Le noyau de transition de la chaîne de Markov ${(X_n)}_{n\in\mathbb{N}}$ de
+  l'exemple \ref{xp:suite-recur} est
+  $\mathbf{P}(x,y)=\mathbb{P}(g(x,\varepsilon_1)=y)$. 
+\end{example}
+
+\MARG{$13\to14$}
+
+La notion de noyau peut être isolée du concept de chaîne de Markov. Une
+application $\mathbf{P}:E\times E\to\mathbb{R}$ est un \ul{noyau de
+  transition} sur $E$ ssi pour tous $x$, $\mathbf{P}(x,\cdot)$, vue comme
+$\sum_{y\in E}\mathbf{P}(x,y)\delta_y$, est une loi sur $E$ :
+\[
+  0\leq \mathbf{P}(x,y)\leq 1 \text{\quad et \quad} \sum_{z\in E}\mathbf{P}(x,z)=1.
+\]
+Quitte à numéroter les éléments de $E$, un noyau de transition $\mathbf{P}$
+peut être vu comme une matrice carrée, infinie si $E$ est infini, appelée
+\ul{matrice de transition}, dont chaque ligne est une loi sur $E$.
+\[
+E=\{x_0,x_1,x_2,\ldots\}
+\text{\quad et \quad}
+\mathbf{P}=
+\left(
+  \begin{array}{cccc}
+    \mathbf{P}(x_0,x_0) & \mathbf{P}(x_0,x_1) & \mathbf{P}(x_0,x_2) & \cdots \\
+    \mathbf{P}(x_1,x_0) & \mathbf{P}(x_1,x_1) & \mathbf{P}(x_1,x_2) & \cdots \\
+    \vdots       & \vdots       & \vdots      & \ddots \\
+  \end{array}
+\right).
+\]
+Soient $p_0$ et $p_1$ dans $[0,1]$. Le noyau de transition $\mathbf{P}$ à deux
+états est le noyau sur $E=\{0,1\}$ qui s'écrit
+\[
+  \mathbf{P}(0,1)=1-\mathbf{P}(0,0)=p_0
+  \quad\text{et}\quad %
+  \mathbf{P}(1,0)=1-\mathbf{P}(1,1)=p_1.
+\]
+Vu comme une matrice $2\times 2$, le noyau $\mathbf{P}$ s'écrit
+\[
+  \mathbf{P}= \left(
+    \begin{array}{cc}
+      \mathbf{P}(0,0) & \mathbf{P}(0,1) \\
+      \mathbf{P}(1,0) & \mathbf{P}(1,1)
+    \end{array}
+  \right)
+  =
+  \left(
+    \begin{array}{cc}
+      1-p_0 & p_0 \\
+      p_1 & 1-p_1
+    \end{array}
+  \right).
+\]
+Une chaîne de Markov avec ce noyau est une \ul{chaîne à deux états}. C'est une
+marche aléatoire sur $\mathbb{Z}/2\mathbb{Z}$ si $p_0=p_1$. La matrice de
+transition de la marche aléatoire simple sur $\mathbb{Z}$ est tridiagonale à
+diagonales constantes
+(Toeplitz). %
+
+Il est utile de représenter un noyau de transition avec un \ul{graphe des
+  transitions}, comme dans la figure \ref{fi:markov-2etats}.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[node distance=3cm, auto]
+
+    %
+    \node (A) at (0,0) [circle, draw] {$0$};
+    \node (B) at (4,0) [circle, draw] {$1$};
+
+    %
+    \draw[->] (A) to[bend left=30] node[midway, above] {$p_0$} (B);
+    \draw[->] (B) to[bend left=30] node[midway, above] {$p_1$} (A);
+    \draw[->] (A) to[loop left] node[left] {$1-p_0$} (A);
+    \draw[->] (B) to[loop right] node[right] {$1-p_1$} (B);
+
+\end{tikzpicture}
+\caption{Graphe des transitions de la chaîne de Markov à deux états.}
+\label{fi:markov-2etats}
+\end{figure}
+
+\subsubsection{Noyau itéré et écriture matricielle} 
+
+Soit ${(X_n)}_{n\in\mathbb{N}}$ une CM($E$,$\nu,\mathbf{P}$). L'application
+$\mathbf{P}_{0,n}:E\times E\to[0,1]$ définie par
+\[
+\mathbf{P}_{0,n}(x,y)=\mathbb{P}(X_n=y\mid X_0=x)
+\]
+est un noyau de transition sur $E$.
+%
+%
+En particulier $\mathbf{P}_{0,1}=\mathbf{P}$, et $\mathbf{P}_{0,0}=\mathbf{I}$. Pour tous
+$n\geq1$ et $x_0$, $x_n$ dans $E$,
+\[
+\mathbf{P}_{0,n}(x_0,x_n) %
+= \mathbb{P}(X_n=x_n\mid X_0=x_0) %
+= \!\!\!\!\!\!\sum_{x_1,\ldots,x_{n-1}\in E}\!\!\!\!
+\mathbb{P}(X_n=x_n,\ldots,X_1=x_1\mid X_0=x_0).
+\]
+La suite $x_0,\ldots,x_n$ constitue un \ul{chemin} dans $E$. Par récurrence
+sur $n$, il vient
+\[
+\mathbf{P}_{0,n}(x_0,x_n) = \sum_{x_1,\ldots,x_{n-1}\in E}%
+\mathbf{P}(x_0,x_1)\cdots\mathbf{P}(x_{n-1},x_n) = \sum_{x\in E}\mathbf{P}^{n-1}(x_0,x)\mathbf{P}(x,x_n).
+\]
+Ces formules sont celles du \ul{produit matriciel}~:
+$\mathbf{P}_{0,n}=\mathbf{P}\mathbf{P}^{n-1}=\mathbf{P}^{n-1}\mathbf{P}=\mathbf{P}^n$.
+
+Plus généralement, pour une chaîne inhomogène,
+$\mathbf{P}_{m,n}=\mathbf{P}_{m,k}\mathbf{P}_{k,n}$,
+$\mathbf{P}_{m,n}(x,y)=\mathbb{P}(X_n=y\mid X_m=x)$, $m\leq k\leq n$.
+
+Pour le processus de Bernoulli de l'exemple \ref{xp:bernoulli},
+le noyau itéré est $\mathbf{P}^n(x,\cdot)=\mathrm{Loi}(B_n\mid B_0=x)=\delta_x*\mathrm{Bin}(n,p)$.
+
+\bigskip
+
+En assimilant toute loi $\nu$ sur $E$ à un \ul{vecteur ligne}, et toute
+fonction $f:E\to\mathbb{R}$ à un \ul{vecteur colonne}, la moyenne de $f$
+pour $\nu$ s'écrit, lorsque cela a un sens, $\nu f=\sum_{x\in E}f(x)\nu(x)$
+(série si $E$ est infini). En assimilant tout noyau de transition à une
+matrice carrée infinie, si ${(X_n)}_{n\in\mathbb{N}}$ est une
+CM($E$,$\nu,\mathbf{P}$), alors $\mathrm{Loi}(X_n) = \nu \mathbf{P}^n$
+et $\mathbb{E}(f(X_{n}))=\nu\mathbf{P}^nf$, car
+\[
+\mathbb{E}(f(X_n)) 
+=\sum_{y\in E}\mathbb{P}(X_n=y)f(y) 
+=\sum_{x,y\in E}\nu(x)\mathbf{P}^n(x,y)f(y) %
+=\nu\mathbf{P}^n f.
+\]
+La famille $\{\mathbf{P}^n:n\in\mathbb{N}\}$ est un \ul{semi-groupe (de
+  Markov)} d'opérateurs linéaires agissant sur les mesures de probabilités sur
+$E$. En notant $\nu_n=\mathrm{Loi}(X_n)=\nu\mathbf{P}^n$, la suite
+${(\nu_n)}_{n\in\mathbb{N}}$ se calcule par \ul{récurrence linéaire}
+\[
+  \nu_0=\nu
+  \quad\text{et}\quad
+  \nu_{n+1}=\nu_n\mathbf{P}.
+\]
+Les trajectoires ${(X_n)}_{n\in\mathbb{N}}$ ne sont ni déterministes ni
+linéaires, mais l'\ul{évolution des lois instantanées est déterministe et
+  linéaire}. Ainsi, la structure markovienne des phénomènes d'évolution
+aléatoire sans mémoire sur $E$ fait apparaître une structure linéaire, non pas
+sur $E$ qui n'est pas forcément structuré, mais sur l'ensemble des lois sur
+$E$. Faire émerger une équation d'évolution déterministe de loi de probabilité
+se retrouve dans l'équation de Boltzmann (non-linéaire) en théorie cinétique
+des gaz, avant Markov, et chez Euler, avant Boltzmann, en mécanique des
+fluides, en concevant la probabilité comme un fluide incompressible (lois de
+conservation : positivité, et intégrale). La même idée de changement d'échelle
+est à l'oeuvre, dans le cadre continu, pour extraire d'une EDS (EDO avec bruit
+pas forcément linéaire) une EDO linéaire sur la loi (équation d'évolution de
+Fokker\,--\,Planck), le cas le plus élémentaire étant la relation entre le
+mouvement brownien et l'équation de la chaleur. Dans notre cas discret,
+%
+%
+%
+%
+%
+%
+%
+\[
+  \nu_n=\nu_0\mathbf{P}^n
+  \quad\text{donc}\quad
+  \nu_{n+1}-\nu_n=\nu_0\mathbf{P}^n(\mathbf{P}-\mathbf{I})
+  \quad\text{c'est-à-dire}\quad
+  \partial_n^+\nu_n=\nu_n\mathbf{L}
+  \quad\text{où}\quad
+  \mathbf{L}=\mathbf{P}-\mathbf{I}.
+\]
+L'opérateur $\mathbf{L}$ est le \ul{générateur} du \ul{semi-groupe de Markov}
+${(\mathbf{P}^n)}_{n\in\mathbb{N}}$. C'est un laplacien discret pour la marche
+aléatoire simple, associé au semi-groupe de la chaleur discret (loi
+multinomiale au lieu de gaussienne).
+
+\subsubsection{Structure de l'ensemble des noyaux} 
+
+Si $\mathbf{P}$ et $\mathbf{Q}$ sont deux noyaux de transition sur $E$, et si
+$\alpha$ et $\beta$ sont deux réels positifs tels que $\alpha+\beta=1$, alors
+$\alpha\mathbf{P}(x,y)+\beta\mathbf{Q}(x,y)$ définit un noyau de transition
+sur $E$ noté $\alpha\mathbf{P}+\beta\mathbf{Q}$. D'autre part,
+$\sum_{z\in E}\mathbf{P}(x,z)\mathbf{Q}(z,y)$ définit également un noyau de
+transition sur $E$ noté $\mathbf{P}\mathbf{Q}$. Ainsi, l'ensemble des noyaux
+de transition sur $E$ est convexe, et constitue un semi-groupe non-abélien
+pour le produit, d'élément neutre $\mathbf{I}$ défini par
+$\mathbf{I}(x,y)=\mathbb{1}_{x=y}$. D'autre part, les matrices de permutation
+de $E$ forment un groupe, inclus dans ce semi-groupe, dont l'action à droite,
+à gauche, ou par conjugaison sur le semi-groupe correspond à l'invariance par
+permutation des lignes et/ou colonnes.
+%
+%
+
+\subsubsection{Notation conditionnelle}
+
+Si ${(X_n)}_{n\in\mathbb{N}}$ est une chaîne de Markov sur $E$, alors pour
+tout $x\in E$, tout événement $A\in\mathcal{F}$, et toute v.a.\ $Z$, on note
+\[
+\mathbb{P}^x(A)=\mathbb{P}(A\mid X_0=x) \text{\quad et \quad}
+\mathbb{E}^x(Z)=\mathbb{E}(Z\mid X_0=x).
+\]
+Il est équivalent de conditionner par rapport à $\{X_0=x\}$ ou de considérer la loi
+initiale $X_0\sim\delta_x$.
+
+\section{Exemples de chaînes de Markov}
+
+\begin{example}{Marches aléatoires sur les groupes et sur les graphes}{mas}
+  La \ul{marche aléatoire}\footnote{%
+    %
+    %
+    %
+    Le terme est attribué à George Pólya, à qui on doit la classification des
+    états de la marche sur $\mathbb{Z}^d$ en toute dimension $d$ vers 1920.}
+  \ul{simple} (MAS) sur $\mathbb{Z}^d$, $d\geq1$, est la \ul{suite récurrente
+    aléatoire} ${(X_n)}_{n\in\mathbb{N}}$ de $\mathbb{Z}^d$ définie par
+  \[
+    X_{n+1}=X_n+\varepsilon_{n+1}=X_0+\varepsilon_1+\cdots+\varepsilon_{n+1}
+  \]
+  où ${(\varepsilon_{n+1})}_{n\in\mathbb{N}}$ est une suite de v.a.\ i.i.d.\
+  de \ul{loi uniforme} sur $\{\pm e_1,\ldots,\pm e_d\}$ où
+  $\{e_1,\ldots,e_d\}$ est la \ul{base canonique} de $\mathbb{R}^d$, et où
+  $X_0$ est une v.a.\ sur $\mathbb{Z}^d$ indépendante de
+  ${(\varepsilon_n)}_{n\geq1}$. C'est une
+  CM($\mathbb{Z}^d$,$\mathrm{Loi}(X_0)$,$\mathbf{P}$) de noyau
+  \[
+    \mathbf{P}(x,y) %
+    = \begin{cases}
+      \frac{1}{2d} & \text{si $x$ et $y$ sont voisins dans $\mathbb{Z}^d$, c'est-à-dire $|x-y|_1=1$}\\
+      0 & \text{sinon}
+    \end{cases}.
+  \]
+  Cela modélise une diffusion, comme le mouvement brownien, qui en constitue
+  la limite d'échelle. Il est possible de définir une MA sur le cercle discret
+  $\mathbb{Z}/r\mathbb{Z}$ en considérant l'addition modulo $r$ dans
+  $\mathbb{Z}$. Plus généralement, il est possible de définir une \ul{marche
+    aléatoire sur un groupe} et même sur un semi-groupe, commutatif ou non, à
+  partir d'accroissements i.i.d.\ de loi uniforme sur une partie du groupe,
+  typiquement génératrice du groupe, comme par exemple les transpositions sur
+  le groupe symétrique. Une MA sur le groupe symétrique peut modéliser par
+  exemple le battage d'un paquet de cartes à jouer. Dans une autre direction,
+  il est possible de définir une \ul{marche aléatoire sur les sommets d'un
+    graphe}, en faisant en sorte que $\mathbf{P}(x,\cdot)$ soit la loi
+  uniforme sur les voisins de $x$ dans le graphe. Les deux concepts peuvent se
+  rejoindre via le graphe de Cayley d'un groupe finiment engendré. Une MA sur
+  un graphe peut modéliser par exemple le robot d'archivage du moteur de
+  recherche de Google. Il est également possible de considérer la MA sur le
+  graphe dual, ou sur les arêtes plutôt que les sommets. Il est enfin possible
+  d'utiliser des accroissements non uniformes. Les MA sont des objets
+  fondamentaux et ubiquitaires des probabilités.
+\end{example}
+
+\begin{example}{Processus de Bernoulli du jeu de pile ou
+    face}{bernoulli}
+  Les résultats successifs dans un jeu de pile ou face sont modélisés par une
+  suite ${(\varepsilon_{n+1})}_{n\in\mathbb{N}}$ de v.a.\ i.i.d.\ de loi de
+  Bernoulli $p\delta_1+(1-p)\delta_0$, $p\in[0,1]$. Le nombre de gains en $n$
+  parties est $B_n=\varepsilon_1+\cdots+\varepsilon_n$. En posant $B_0=0$, la
+  suite ${(B_n)}_{n\in\mathbb{N}}$ est une
+  CM($\mathbb{N},\delta_0,\mathbf{P})$ appelée \ul{processus de Bernoulli}, de
+  noyau de transition
+  \[
+    \mathbf{P}(x,y)=
+    \begin{cases}
+      p & \text{si $y=x+1$}\\
+      1-p & \text{si $y=x$}\\
+      0 & \text{sinon}
+    \end{cases}.
+  \]
+  C'est une marche aléatoire sur le semi-groupe commutatif $(\mathbb{N},+)$.
+\end{example}
+
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{example}{Autres exemples}{markov}
+  Dans les modèles aléatoires, les chaînes de Markov apparaissent souvent
+  explicitement sous forme de suites récurrentes aléatoires. Elles ne se
+  confondent pas forcément avec les éventuelles martingales présentes dans le
+  modèle. Voici quelques exemples, en plus des marches aléatoires mentionnées
+  précédemment~:
+  \begin{itemize}
+  \item \emph{Marche aléatoire sur l'hypercube discret.} Considérons la suite
+    ${(X_n)}_{n\in\mathbb{N}}$ sur $E=\{0,1\}^d=(\mathbb{Z}/2\mathbb{Z})^d$
+    construite comme suit : sachant que $X_n=x$, pour fabriquer $X_{n+1}$, on
+    choisit uniformément une coordonnée parmi $\{1,\ldots,d\}$, puis on la
+    transforme en $1$ si elle était égale à $0$ et réciproquement. C'est une
+    chaîne de Markov, et une marche aléatoire sur un groupe produit.
+    %
+    %
+    %
+  \item \emph{Urne d'Ehrenfest.} On dispose de $d>1$ molécules ou particules
+    réparties dans deux récipients ou urnes adjacentes $A$ et $B$ connectés
+    par un petit trou. On note $X_n$ le nombre de particules dans $A$ au temps
+    $n$. Sachant que $X_n=x$, pour fabriquer $X_{n+1}$, on choisit
+    uniformément l'une des $d$ particules, et on la change de récipient. La
+    suite ${(X_n)}_{n\in\mathbb{N}}$ est une chaîne de Markov sur
+    $E=\{0,1,\ldots,d\}$. Ehrenfest, ancien élève de Boltzmann, a introduit ce
+    modèle pour proposer un dépassement du paradoxe entre théorème de
+    récurrence de Poincaré et irréversibilité en théorie cinétique des gaz de
+    Boltzmann.
+  \item \emph{Modèle de Wright\,--\,Fisher.} La martingale
+    ${(X_n)}_{n\in\mathbb{N}}$ considérée dans la section \ref{se:mart:xp} est
+    une suite récurrente aléatoire donc une chaîne de Markov sur
+    $\{0,1,\ldots,N\}$.
+  \item \emph{Urnes de Pólya.} La suite ${(A_n,B_n)}_{n\in\mathbb{N}}$
+    considérée dans la section \ref{se:mart:xp} est une suite récurrente
+    aléatoire et donc une chaîne de Markov sur $\mathbb{N}^2$, qui diffère de
+    la martingale considérée dans cet exemple.
+  \item \emph{Processus de Galton\,--\,Watson.} La suite
+    ${(Z_n)}_{n\in\mathbb{N}}$ considérée dans la section \ref{se:mart:xp} est
+    une suite récurrente aléatoire, donc une chaîne de Markov sur
+    $\mathbb{N}$, distincte des martingales considérées quand $m\neq1$.
+  \item \emph{Recherche de motif.} La suite ${(U_n)}_{n\in\mathbb{N}}$ de
+    l'exemple \ref{xp:motif} est une suite récurrente aléatoire, donc une
+    chaîne de Markov, qui n'est pas la martingale utilisée dans cet exemple.
+  \end{itemize}
+\end{example}
+
+\section{Propriété de Markov forte}
+
+\ul{Propriété de Markov faible}: si ${(X_n)}_{n\in\mathbb{N}}$ est une
+CM($E$,$\nu$,$\mathbf{P}$) alors pour tous $m,n\geq0$, et tous
+$A\subset E^{m+1}$ et $C\subset E^{n+1}$,
+%
+%
+%
+%
+%
+\begin{align*}
+  \mathbb{P}((X_{m+n},\ldots,X_m)\in C,(X_m,\ldots,X_0)\in A\mid X_m=x)
+  &=\mathbb{P}((X_{m+n},\ldots,X_m)\in C,(X_m,\ldots,X_0)\in A,X_m=x)/\mathbb{P}(X_m=x)\\
+  &\overset{*}{=}\mathbb{P}((X_{m+n},\ldots,X_m)\in C\mid X_m=x)\mathbb{P}((X_m,\ldots,X_0)\in A,X_m=x)/\mathbb{P}(X_m=x)\\
+  &=\mathbb{P}((X_{m+n},\ldots,X_m)\in C\mid X_m=x)
+    \mathbb{P}((X_m,\ldots,X_0)\in A\mid X_m=x)\\
+  &\overset{**}{=}\mathbb{P}((X_n,\ldots,X_0)\in C\mid X_0=x)
+  \mathbb{P}((X_m,\ldots,X_0)\in A\mid X_m=x) 
+\end{align*}
+où on a utilisé la définition \ref{df:markov} des chaînes de Markov pour
+$\overset{*}{=}$ et l'homogénéité pour $\overset{**}{=}$. Autrement dit, pour
+tout $m\in\mathbb{N}$, et \ul{conditionnellement} à $\{X_m=x\}$, la \ul{suite
+  décalée en temps} ${(X_{m+n})}_{n\in\mathbb{N}}$ est une
+CM($E$,$\delta_x$,$\mathbf{P}$) \ul{indépendante} de $\sigma(X_0,\ldots,X_m)$.
+Il est peut-être éclairant et amusant d'imaginer une trajectoire aléatoire,
+punaisée ou épinglée en $x$ au temps $m$, et qui s'agite des deux côtés, de
+manière indépendante. Le conditionnement au temps $m$ élimine toute relation
+causale entre le passé de $m$ et son futur\footnote{Pour une chaîne de Markov
+  d'ordre $r$, il faut punaiser $r$ temps successifs, car c'est une chaîne de
+  Markov par blocs de $r$ temps.}. Cela s'étend à des \ul{temps d'arrêt} :
+
+\begin{theorem}{Propriété de Markov forte}{prop-mark} %
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une CM($E$,$\mathbf{P}$), et
+  $T:\Omega\to\mathbb{N}\cup\{\infty\}$ un temps d'arrêt pour la filtration
+  naturelle ${(\mathcal{F}_n)}_{n\in\mathbb{N}}$.\\
+  Alors pour tout $x\in E$, sachant $\{T<\infty\text{ et }X_T=x\}$,
+  ${(X_{T+n})}_{n\in\mathbb{N}}$ est une CM($E$,$\delta_x,\mathbf{P}$),
+  indépendante de $\mathcal{F}_T$.\\
+  Autrement dit, pour tout $A\in\mathcal{F}_T$, tout événement dans la tribu
+  cylindrique $C\subset E^{\mathbb{N}}$, et tout $x\in E$,
+  \[
+    \mathbb{P}(\{{(X_{T+n})}_{n\in\mathbb{N}}\in C\}\cap A\mid T<\infty,X_T=x)
+    =\mathbb{P}^x({(X_{n})}_{n\in\mathbb{N}}\in C)
+    \mathbb{P}(A\mid T<\infty,X_T=x).
+  \]
+  Autrement dit, pour tout $A\in\mathcal{F}_T$, toute fonction mesurable
+  positive $f:E^{\mathbb{N}}\to\mathbb{R}$, et tout $x\in E$,
+  \[
+    \mathbb{E}(f({(X_{T+n})}_{n\in\mathbb{N}})\mathbb{1}_A\mid T<\infty,X_T=x)
+    =\mathbb{E}^x(f({(X_{n})}_{n\in\mathbb{N}}))
+    \mathbb{P}(A\mid T<\infty,X_T=x),
+  \]  
+  et pour toute v.a.\ $Z$ $\mathcal{F}_T$-mesurable bornée, toute fonction mesurable
+  bornée $f:E^{\mathbb{N}}\to\mathbb{R}$, et tout $x\in E$,
+  \[
+    \mathbb{E}(f({(X_{T+n})}_{n\in\mathbb{N}})Z\mid T<\infty,X_T=x)
+    =\mathbb{E}^x(f({(X_{n})}_{n\in\mathbb{N}}))
+    \mathbb{E}(Z\mid T<\infty,X_T=x).
+  \]    
+\end{theorem}
+
+La propriété de Markov faible correspond au cas où $T$ est constant et égal à
+$m$, et les formules s'écrivent alors
+\begin{align*}
+  \mathbb{P}(\{(X_{m},X_{m+1},\ldots)\in C\}\cap A\mid X_m=x)
+  &=\mathbb{P}^x((X_0,X_1,\ldots)\in C)\mathbb{P}(A\mid X_m=x)\\  
+  \mathbb{E}(f(X_m,X_{m+1},\ldots)\mathbb{1}_A\mid X_m=x)
+  &=\mathbb{E}^x(f(X_0,X_1,\ldots))\mathbb{P}(A\mid X_m=x)\\
+  \mathbb{E}(f(X_m,X_{m+1},\ldots)Z\mid X_m=x)
+  &=\mathbb{E}^x(f(X_0,X_1,\ldots))\mathbb{E}(Z\mid X_m=x).
+\end{align*}   
+
+\begin{proof}
+%
+%
+  Pour tous $m\in\mathbb{N}$, $A\in\mathcal{F}_T$, et $x\in E$,
+  $A\cap\{T=m\}\in\mathcal{F}_m$, et par propriété de Markov faible en $\overset{\diamond}{=}$,
+  \begin{align*}
+    \mathbb{P}(\{X_{T+n}=x_n,\ldots,X_T=x_0\}\cap A\cap\{T=m\}\cap\{X_T=x\})
+    &=\mathbb{P}(\{X_{m+n}=x_n,\ldots,X_m=x_0\}\cap A\cap\{T=m\}\cap\{X_m=x\})\\
+    &=\mathbb{P}(\{X_{m+n}=x_n,\ldots,X_m=x_0\}\cap A\cap\{T=m\}\mid X_m=x)\mathbb{P}(X_m=x)\\    
+    &\overset{\diamond}{=}\mathbb{P}(X_n=x_n,\ldots,X_0=x_0\mid X_0=x_0)\mathbb{P}(A\cap\{T=m\}\cap\{X_T=x\})
+  \end{align*}
+  pour tous $x_1,\ldots,x_n\in E$ et avec $x_0=x$. En sommant sur
+  $m\in\mathbb{N}$, il vient
+  \[
+    \mathbb{P}(\{X_{T+n}=x_n,\ldots,X_T=x_0\}\cap A\cap\{T<\infty\}\cap\{X_T=x\})
+    =\mathbb{P}(X_n=x_n,\ldots,X_0=x_0\mid X_0=x_0)\mathbb{P}(A\cap\{T<\infty\}\cap\{X_T=x\}).
+  \]
+  La propriété désirée s'obtient alors en divisant par
+  $\mathbb{P}(T<\infty\text{ et }X_T=x)$. Pour la loi, prendre $A=\Omega$.
+\end{proof}
+
+\begin{remark}{Opérateur de décalage}{}
+  Il est parfois commode d'exprimer la propriété de Markov au moyen d'un
+  \ul{opérateur de décalage temporel} :
+  \[
+    \theta_m:E^{\mathbb{N}}\longrightarrow E^{\mathbb{N}},\qquad
+    \theta_m((x_0,x_1,\ldots))=(x_m,x_{m+1},\ldots),\ \quad m\in\mathbb{N}.
+  \]
+  Ainsi $\theta_m(X)={(X_{m+n})}_{n\in\mathbb{N}}$ et
+  $\theta_{m+n}=\theta_n\circ\theta_m$ (propriété de semigroupe).
+  Conditionnellement à $X_m=x$, la propriété de Markov faible affirme que
+  $\theta_m(X)$ est une $\mathrm{CM}(E,\delta_x,\mathbf{P})$ indépendante du
+  passé. La propriété de Markov forte est la même assertion, avec $m$ remplacé
+  par un temps d'arrêt $T$, sur $\{T<\infty\}$.
+\end{remark}  
+
+La trajectoire d'une chaîne de Markov partant de $x$ peut être découpée en
+excursions enracinées en $x$, en nombre infini, ou fini avec une dernière
+incomplète. La propriété de Markov forte indique que ces excursions sont
+indépendantes et identiquement distribuées. Cela correspond à un phénomène de
+renouvellement par conditionnement, et fait apparaître un jeu de pile ou face.
+Cela mène à la classification des états (récurrence et transience).
+
+\subsubsection{Temps de premier passage, temps d'atteinte, nombre de visites, potentiel} 
+
+Si ${(X_n)}_{n\in\mathbb{N}}$ est une CM($E$) et $F\subset E$, alors le
+\ul{temps de premier passage} en $F$ et le \ul{temps d'atteinte} de $F$ sont
+\[
+T^*_F=\inf\BRA{n\geq1:X_n\in F} %
+\quad\text{et}\quad %
+T_F=\inf\BRA{n\geq0:X_n\in F}.
+\]
+Ces v.a.\ prennent leurs valeurs dans $\{1,2,\ldots\}\cup\{\infty\}$ et
+$\{0,1,2,\ldots\}\cup\{\infty\}$, et $T^*_F\geq T_F$. Ce sont des temps
+d'arrêt pour la filtration naturelle de $X$, égaux sur $\{X_0\not\in F\}$. Sur
+$\{X_0\in F\}$, $T^*_F$ est aussi le \ul{temps de retour} en $F$.
+
+Le \ul{nombre de visites} en $F$ est comptabilisé par les v.a.\ suivantes, qui
+prennent leurs valeurs dans $\mathbb{N}\cup\{\infty\}$~:
+\[
+N^*_F=\sum_{n=1}^{\infty} \mathbb{1}_{\{X_n\in F\}} %
+\quad\text{et}\quad %
+N_F=\sum_{n=0}^{\infty} \mathbb{1}_{\{X_n\in F\}}=\mathbb{1}_{\{X_0\in F\}}+N^*_F.
+\]
+En particulier $\{T^*_F=\infty\}=\{N^*_F=0\}$ et $\{T_F=\infty\}=\{N_F=0\}$.
+Notons également que $N_F=\infty$ ssi
+$N^*_F=\infty$.\\
+Lorsque $F=\{x\}$, on note $T^*_x$, $T_x$, $N^*_x$, et $N_x$.
+
+Les nombres moyens de visites en $y$ partant de $x$ sont donnés par les
+quantités suivantes dans $[0,+\infty]$ :
+\[
+\mathbf{G}^*(x,y)=\mathbb{E}^x(N^*_y)=\sum_{n=1}^\infty\mathbf{P}^n(x,y) %
+\quad\text{ et }\quad %
+\mathbf{G}(x,y)=\mathbb{E}^x(N_y)=\sum_{n=0}^\infty\mathbf{P}^n(x,y)
+=(\mathbf{I}+\mathbf{G}^*)(x,y).
+\]
+Les fonctions $\mathbf{G}^*$ et $\mathbf{G}$ jouent un rôle important et
+similaire, en particulier $\mathbf{G}(x,y)=\infty$ ssi
+$\mathbf{G}^*(x,y)=\infty$. Ce sont les \ul{potentiels}
+associés à $\mathbf{P}$, par analogie avec la théorie classique du potentiel
+(inverse du laplacien), cf.~remarque \ref{rm:potentiel}.
+
+Pour tous $x,y\in E$, la quantité suivante joue un rôle clé dans l'étude des
+trajectoires :
+\[
+  \rho(x,y)=\mathbb{P}^x(T^*_y<\infty).
+\]
+
+\begin{theorem}{Temps de retour et potentiel}{MarkovGH}
+  \begin{enumerate}[(i)]
+  \item Pour tous $x,y\in E$,
+    \[
+      \mathbb{P}^x(N_y=\infty)=\rho(x,y)\mathbb{P}^y(N_y=\infty).
+    \]
+    En particulier, si $\rho(x,x)<1$, alors $\mathbb{P}^x(N_x=\infty)=0$.
+  \item Pour tout $y\in E$, si $\mathbf{G}^*(y,y)<\infty$, alors
+    $\mathbf{G}^*(x,y)<\infty$ pour tout $x\in E$, et
+    \[
+      \rho(x,y)%
+      =\frac{\mathbf{G}^*(x,y)}{1+\mathbf{G}^*(y,y)}.
+    \]
+    En particulier, $\rho(x,x)=1$ ssi
+    $\mathbf{G}^*(x,x)=\infty$,
+    et si $\rho(x,x)<1$ alors $\mathbf{G}^*(x,x)=\rho(x,x)/(1-\rho(x,x))$.
+  \item Pour tous $x,y\in E$, la transformée de Laplace de $T^*_y$ est donnée,
+    pour tout $\lambda>0$, par
+    \[
+      \mathbb{E}^x(\mathrm{e}^{-\lambda T^*_y}) =
+      \frac{\mathbf{G}^*_\lambda(x,y)}{1+\mathbf{G}^*_\lambda(y,y)}
+      \quad\text{où}\quad
+      \mathbf{G}^*_\lambda(x,y)=\sum_{n=1}^\infty\mathrm{e}^{-\lambda n}\mathbf{P}^n(x,y).
+    \]
+  \end{enumerate}
+\end{theorem}
+
+Ce théorème permet de déduire des \ul{propriétés trajectorielles} d'une
+$\mathrm{CM}(E,\nu,\mathbf{P})$ à partir des paramètres $\nu$ et $\mathbf{P}$.
+
+La propriété de Markov forte met en lumière le \ul{jeu de pile ou face} des
+retours successifs au point de départ.
+
+Les exemples \ref{xp:bernetats} et \ref{xp:mas-Z} constitués par
+le processus de Bernoulli et la marche aléatoire simple sont illustratifs.
+
+%
+%
+
+\MARG{$14\to 15$}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item La propriété de Markov forte pour $T^*_y$ et le fait que $X_{T^*_y}=y$
+    donnent
+    \begin{align*}
+      \mathbb{P}^x(N_y=\infty)
+      &=\mathbb{P}^x(N^*_y=\infty)
+        =\mathbb{E}^x\bigr(\mathbb{1}_{\{T^*_y<\infty\}}\mathbb{1}_{\bigl\{\sum_{n=0}^\infty\mathbb{1}_{\{X_{T^*_y+n}=y\}}=\infty\bigr\}}\bigr)
+        =\mathbb{E}^y\bigr(\mathbb{1}_{\bigl\{\sum_{n=0}^\infty\mathbb{1}_{\{X_n=y\}}=\infty\bigr\}}\bigr)
+        \mathbb{P}^x(T^*_y<\infty,X_{T^*_y}=y)\\
+      &=\mathbb{P}^y(N_y=\infty)\mathbb{P}^x(T^*_y<\infty).
+    \end{align*}
+    De même, nous avons
+    $\mathbb{P}^x(N_y=\infty)=\mathbb{P}^y(N_y=\infty)\mathbb{P}^x(T_y<\infty)$,
+    formule vide quand $x=y$ cette fois-ci.
+  \item De même que pour (i), nous avons, dans $[0,\infty]$,
+    \[
+      \mathbf{G}^*(x,y)
+      =\mathbb{E}^x\Bigr(\mathbb{1}_{\{T^*_y<\infty\}}\sum_{n=0}^\infty\mathbb{1}_{\{X_{T^*_y+n}=y\}}\Bigr)
+      =\mathbb{E}^y\Bigr(\sum_{n=0}^\infty\mathbb{1}_{\{X_n=y\}}\Bigr)
+      \mathbb{P}^x(T^*_y<\infty,X_{T^*_y}=y)
+      =\mathbf{G}(y,y)\mathbb{P}^x(T^*_y<\infty).
+    \]
+  \item La série $\mathbf{G}^*_\lambda(x,y)$ converge car
+    $0\leq\mathbf{P}^n(x,y)\leq1$. La propriété de Markov forte donne
+    (iii) via
+    \[
+      \mathbf{G}^*_\lambda(x,y)
+      =\mathbb{E}^x\Bigr(\mathbb{1}_{\{T^*_y<\infty\}}\sum_{n=0}^\infty\mathrm{e}^{-\lambda(T^*_y+n)}\mathbb{1}_{\{X_{T^*_y+n}=y\}}\Bigr)
+      =\mathbb{E}^y\Bigr(\sum_{n=0}^\infty\mathrm{e}^{-\lambda n}\mathbb{1}_{\{X_{n}=y\}}\Bigr)\mathbb{E}^x(\mathbb{1}_{\{T^*_y<\infty\}}\mathrm{e}^{-\lambda
+        T^*_y})
+      =
+      (1+\mathbf{G}^*_\lambda(y,y))\mathbb{E}^x(\mathrm{e}^{-\lambda T^*_y}).
+    \]
+    Note : (iii) donne (ii) car par convergence monotone,
+    $\displaystyle\lim_{\lambda\to0}\mathbf{G}^*_\lambda(x,y)=\mathbf{G}^*(x,y)$
+    et
+    $\displaystyle\lim_{\lambda\to0}\mathbb{E}^x(\mathrm{e}^{-\lambda
+      T^*_y})=\mathbb{P}^x(T^*_y<\infty)$.
+  \end{enumerate}
+\end{proof}
+
+\section{Classification des états, récurrence et transience}
+
+\begin{definition}{Récurrence et transience}{}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une CM($E$,$\nu$,$\mathbf{P}$). Un état
+  $x\in E$ est dit\ldots
+  \begin{itemize}
+  \item \ul{récurrent} lorsque $\rho(x,x)=1$, ou de manière équivalente,
+    lorsque $\mathbf{G}(x,x)=\infty$.
+  \item \ul{transitoire} ou \ul{transient} lorsque $\rho(x,x)<1$, ou de
+    manière équivalente, lorsque $\mathbf{G}(x,x)<\infty$.
+  \end{itemize}
+\end{definition}
+
+Si $x$ est récurrent, alors la propriété de Markov donne p.s.\ une infinité de
+temps de retour successifs en $x$, qui délimitent des \ul{excursions}
+indépendantes et de même loi enracinées en $x$.
+%
+Ce découpage de la trajectoire indique que si la probabilité de passer par $y$
+est non-nulle lors d'une excursion, alors le nombre total de passages en $y$
+le long de la trajectoire est infini p.s.\ (jeu de pile ou face). Autrement
+dit, si $\rho(x,x)=1$ et $\rho(x,y)>0$, alors $\mathbb{P}^x(N_y=\infty)=1$.
+
+Si $x$ est transitoire, alors le nombre de retours ou d'excursions est fini
+p.s.\ et de loi géométrique. Autrement dit, si $\rho(x,x)<1$, alors
+$\mathrm{Loi}(N_x\mid X_0=x)=\mathrm{Geo}_{\mathbb{N}^*}(1-\rho(x,x))$, de
+moyenne $1/(1-\rho(x,x))=\mathbf{G}(x,x)$ (pile ou face).
+
+La table \ref{tab:rec-trans} regroupe quelques propriétés remarquables de ce
+type, pour certaines issues du théorème \ref{th:MarkovGH}.
+
+\begin{table}[htbp]
+  \begin{center}
+    \begin{tabular}{r|l}
+      État $x$ récurrent & État $x$ transitoire \\
+      \hline
+      %
+      $\rho(x,x)=1$, $\mathbf{G}(x,x)=\infty$
+      & 
+      $\rho(x,x)<1$, $\mathbf{G}(x,x)=1/(1-\rho(x,x))<\infty$ \\
+      $\rho(x,y)>0 \Rightarrow \mathbb{P}^x(N_y=\infty)=1$ 
+      & $\mathbb{P}^x(N_x=\infty)=0$ \\
+      $\rho(y,x)=\mathbb{P}^y(N_x=\infty)$ 
+      & $\mathrm{Loi}(N_x\mid X_0=x)=\mathrm{Geo}_{\mathbb{N}^*}(1-\rho(x,x))$ \\
+      $\rho(y,x)>0 \Rightarrow \mathbf{G}(y,x)=\infty$ 
+      & $\mathbf{G}^*(y,x)=\rho(y,x)/(1-\rho(x,x))<\infty$ \\
+    \end{tabular}
+    \caption{Propriétés des états récurrents et transitoires, valables pour
+      tout $y\in E$.}
+    \label{tab:rec-trans}
+\end{center}  
+\end{table}
+
+\noindent
+On note $E_R$ l'ensemble des états récurrents et $E_T=E\setminus E_R$ celui
+des états transitoires.\\
+On dit que $F\subset E$ est \ul{clos} lorsque
+$\mathbb{P}^x(T^*_{F^c}<\infty)=0$ pour tout $x\in F$. La chaîne ne peut pas en sortir.\\
+Un état $x$ est \ul{absorbant} lorsque $\{x\}$ est clos, ou de manière
+équivalente lorsque $\mathbf{P}(x,x)=1$.
+
+On dit que $x$ \ul{mène ou conduit} à $y$, et on note $x \to y$, lorsque $x$
+et $y$ sont reliés par un chemin qui suit les flèches dans le graphe des
+transitions de $\mathbf{P}$, c'est-à-dire qu'il existe $n\geq1$ tel que
+$\mathbf{P}^n(x,y)>0$. On dit que $x$ et $y$ \ul{communiquent}, et on note
+$x\leftrightarrow y$, lorsque $x=y$ ou bien lorsqu'à la fois $x\to y$ et
+$y\to x$. Avec cette définition, on a toujours $x\leftrightarrow x$, même
+lorsque $\mathbf{P}(x,x)=0$. Si $x\neq y$, alors $x\to y$ ssi
+$\mathbf{G}(x,y)>0$. Si $x\to y$ et $y\not\to x$ alors $x$ est transitoire.
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{theoremd}{Décomposition de l'espace d'état en classes irréductibles}{}
+  Pour tout noyau de transition $\mathbf{P}$ sur $E$:
+  \begin{enumerate}[(i)]
+  \item La relation binaire $\leftrightarrow$ est une relation d'équivalence
+    sur $E$.\\
+    Ces classes d'équivalence, qui partitionnent $E$, sont appelées
+    \ul{classes irréductibles}.
+  \item Dans chaque classe, les états sont de même nature : tous récurrents ou
+    tous transitoires.
+%
+  \item Les classes constituées d'états récurrents sont closes et appelées
+    \ul{classes de récurrence}.\\
+    Les classes constituées d'états transitoires sont appelées \ul{classes
+      transitoires}.
+\end{enumerate}
+\end{theoremd}
+
+\begin{itemize}
+\item Les ensembles clos, comme par exemple les classes de récurrence, sont
+  absorbants.\\
+  Le cas des états absorbants est singulier puisque leur classe de récurrence
+  est réduite à eux-mêmes.
+\item Presque sûrement, une chaîne partant d'un état récurrent repasse une
+  infinité de fois par son état initial, ne s'échappe jamais de sa classe de
+  récurrence, et visite une infinité de fois tous les états de cette classe.
+\item Presque sûrement, une chaîne partant d'un état transitoire ne peut
+  repasser qu'un nombre fini de fois par son état initial, et peut être
+  capturée par une classe de récurrence ou visiter d'autres états transitoires
+  (un nombre fini de fois pour chacun). En particulier, si $E$ est fini, alors
+  il existe forcément un état récurrent.
+\item L'ensemble $E_T$ peut être infini, et la chaîne peut ne jamais être
+  capturée par une classe de récurrence. C'est toujours le cas en l'absence
+  d'état récurrent, comme pour le processus de Bernoulli avec $p>0$, pour
+  lequel il existe une infinité dénombrable de classes transitoires avec des
+  \ul{passages à sens unique}.
+\item Contrairement aux classes de récurrence, les classes transitoires
+  peuvent ne pas être closes. Des \ul{passages à sens unique} peuvent exister
+  entre elles, ainsi que vers les classes de récurrence. Sur le graphe des
+  transitions, les flèches qui pénètrent dans une classe close proviennent
+  toujours d'états transitoires.
+\end{itemize}
+
+On dit que $\mathbf{P}$ est \ul{irréductible} lorsque $E$ est constitué d'une
+unique classe, c'est-à-dire lorsque tous les états communiquent : pour tous
+$x$ et $y$ dans $E$, il existe $n\geq1$ tel que $\mathbf{P}^n(x,y)>0$. On dit que
+$\mathbf{P}$ est \ul{récurrent} lorsque $E_T=\varnothing$, et \ul{transitoire}
+lorsque $E_R=\varnothing$. Ces termes sont également utilisés, au féminin,
+pour toute CM de noyau $\mathbf{P}$.
+
+\[
+ \text{noyau irréductible} 
+ \begin{cases}
+   \text{(1) une seule classe de récurrence (noyau récurrent)} \\
+   \text{(2) une seule classe transitoire (noyau transitoire) (nécessite que
+   $E$ soit infini)}
+ \end{cases}
+\]
+
+\[
+ \text{noyau non irréductible}
+ \begin{cases}
+   \text{(3) plusieurs classes de récurrence et aucun état transitoire} \\
+   \text{(4) au moins une classe de récurrence et des états transitoires} \\
+   \text{(5) plusieurs classes transitoires}
+ \end{cases}
+\]
+
+L'étude des classes de récurrence des cas (3-4) se ramène au cas (1).
+
+L'étude des classes transitoires closes des cas (4-5) se ramène au cas (2).
+
+\begin{example}{Processus de Bernoulli}{bernetats}
+  Considérons le processus de Bernoulli de l'exemple \ref{xp:bernoulli}. Si
+  $p>0$, alors tous les états sont transitoires car le processus ne fait que
+  croître, $\mathbb{P}^x(T^*_x=\infty)=p$, et chaque état constitue sa propre
+	classe, transitoire. Comme $\mathbf{P}^n(x,x)=(1-p)^n$, on a bien dans ce cas
+	$\mathbf{G}(x,x)=\sum_{n=0}^\infty\mathbf{P}^n(x,x)<\infty$. Si
+  $p=0$, tous les états sont absorbants, la chaîne est constante, et chaque
+	état constitue sa propre classe, récurrente, et $\mathbf{G}(x,x)=\infty$.
+\end{example}
+
+\begin{example}{Marche aléatoire sur $\mathbb{Z}$}{mas-Z}
+  Considérons la MA sur $\mathbb{Z}$ de l'exemple \ref{xp:mas}. Comme
+  $\mathbf{P}^n(x,x)=\mathbb{P}(\varepsilon_1+\cdots+\varepsilon_n=0)=\mathbf{P}^n(0,0)$, il vient
+  que
+  \[
+    \mathbf{G}(x,x)=\mathbf{G}(0,0)=\sum_{n=0}^\infty\mathbf{P}^n(0,0).
+  \]
+  Les états sont donc soit tous récurrents soit tous transitoires. Or
+  $(\varepsilon_1+\cdots+\varepsilon_n+n)/2\sim\mathrm{Bin}(n,1/2)$, d'où
+  $\mathbf{P}^{2k+1}(0,0)=0$ et $\mathbf{P}^{2k}(0,0)=2^{-2k}(2k)!/(k!)^2$,
+  d'où $\mathbf{G}(0,0)=\infty$ (Stirling), et tous les états sont récurrents.
+  De plus la chaîne est irréductible. Plus généralement, la marche aléatoire
+  simple sur $\mathbb{Z}^d$ est irréductible, et l'usage de $\mathbf{G}$
+  permet d'établir qu'elle est récurrente si $d\in\{1,2\}$, et transitoire si
+  $d\geq3$. Phénomène de seuil : à partir de la dimension $3$, l'espace à
+  explorer est suffisamment vaste pour ne plus revenir à coup sûr !
+\end{example}
+
+\begin{example}{}{} Considérons le noyau de transition $\mathbf{P}$ sur $E=\{a,b,c,d\}\equiv\{1,2,3,4\}$
+  donné par
+  \[
+  \mathbf{P}=
+  \frac{1}{4}
+  \PAR{
+    \begin{array}{cccc}
+      4 & 0 & 0 & 0 \\
+      0 & 2 & 1 & 1 \\
+      0 & 0 & 1 & 3 \\
+      0 & 0 & 2 & 2
+      \end{array}
+  }.
+  \]
+  L'état $a$ est absorbant, donc récurrent. L'état $b$ est transitoire car
+  $b\to c$ mais aucun état $\neq b$ ne mène à $b$. Les états $c,d$ sont
+  récurrents car les temps d'atteinte de $c$ partant de $d$ et de $d$ partant
+  de $c$ sont finis p.s.\ (lois géom.). Les classes irréductibles de
+  $\mathbf{P}$ sont $\{a\}$, $\{c,d\}$, $\{b\}$. Les deux premières sont
+  closes (et récurrentes).
+\end{example}
+
+\begin{remark}{Cas des suites de v.a.\ i.i.d}{iid}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une suite de v.a.\ i.i.d.\ de loi $\mu$ sur
+  $E$, telle que $\mu(x)>0$ pour tout $x\in E$. La suite $X$ est une
+  CM($E$,$\mu$,$\mathbf{P}$) où $\mathbf{P}(x,y)=\mu(y)$ pour tous $x$ et
+  $y$. Ce noyau est irréductible car $\mathbf{P}(x,y)>0$ pour tous $x$ et $y$.
+  De plus %
+  %
+  $T^*_x\sim\mathrm{Geo}_{\mathbb{N}^*}(\mu(x))$,
+  $\mathbb{P}^x(T^*_x<\infty)=1$, et $\mathbb{E}^x(T^*_x)=1/\mu(x)$ (jeu de
+  pile ou face). Ainsi, $\mathbf{P}$ est irréductible récurrent. De plus
+  $\mathbf{P}^n(x,y)=\mu(y)$ pour tous $x,y$ et $n\geq1$, et
+  $\mathbf{G}(x,x)=\sum_{n=0}^\infty\mathbf{P}^n(x,x)=\sum_{n=0}^\infty\mu(x)=\infty$.
+  %
+  %
+  %
+  %
+  %
+\end{remark}
+
+\begin{remark}{Jeu de construction et illustration de la diversité des CM}{}
+  Soient $\mathbf{P}$ et $\mathbf{Q}$ des noyaux de transition sur $E$ et $F$,
+  $x,y\in E$ tels que $\mathbf{P}(x,y)>0$, $z\in F$, et $0<\varepsilon<1$.
+  L'idée à présent est de construire un noyau de transition $\mathbf{R}$ sur
+  l'union disjointe $E\sqcup F$, que l'on pourrait noter
+  $\mathbf{P}\sqcup_{(x,y),z,\varepsilon}\mathbf{Q}$, en remplaçant une
+  fraction $\varepsilon\mathbf{P}(x,y)$ de la transition $x$ vers $y$ par une
+  transition de $x$ à $z$, de poids $\varepsilon\mathbf{P}(x,y)$, ce qui a
+  pour effet de connecter $E$ et $F$. Cela revient à poser, pour tous
+  $a,b\in E\sqcup F$,
+  \[
+    \mathbf{R}(a,b)
+    =\begin{cases}
+       \mathbf{P}(a,b) & \text{si $a,b\in E$ et $(a,b)\neq(x,y)$}\\
+       (1-\varepsilon)\mathbf{P}(x,y) & \text{si $(a,b)=(x,y)$}\\
+       \varepsilon\mathbf{P}(x,y) & \text{si $(a,b)=(x,z)$}\\
+       \mathbf{Q}(a,b) & \text{si $a,b\in F$}\\
+       0 & \text{sinon}
+     \end{cases}.
+   \]
+   Ce procédé chirurgical (ou ses variantes) permet de fabriquer des noyaux
+   arbitrairement complexes, en assemblant par exemple des processus de
+   Bernoulli, des marches aléatoires, etc, en cercles, en arbres, etc.
+\end{remark}
+
+\section{Simulation des trajectoires : suites récurrentes aléatoires, générateur, puissances}
+\label{se:simu-markov}
+
+%
+%
+%
+
+\subsubsection{Approche récursive par construction de suite récurrente aléatoire} 
+
+La propriété de Markov faible indique que pour simuler une trajectoire
+${(x_n)}_{n\in\mathbb{N}}$ d'une CM ${(X_n)}_{n\in\mathbb{N}}$, il suffit de
+procéder récursivement : simuler la loi initiale $\nu=\mathrm{Loi}(X_0)$,
+ce qui donne $x_0$, puis la loi $\mathbf{P}(x_0,\cdot)$, ce qui donne $x_1$,
+etc.
+
+\begin{theorem}{Suites récurrentes aléatoires}{construct-cm}
+  Pour tout noyau de transition $\mathbf{P}$ sur $E$, et toute loi $\nu$ sur $E$, il
+  existe des fonctions
+  \[
+    f:[0,1]\to E\quad\text{et}\quad g:E\times [0,1]\to E
+  \]
+  telles que la \ul{suite récurrente aléatoire} ${(X_n)}_{n\in\mathbb{N}}$ définie par
+  \[
+    X_0=f(U_0)\quad\text{et}\quad X_{n+1}=g(X_n,U_{n+1})
+  \]
+  est une CM($E$,$\nu$,$\mathbf{P}$), pour toute suite ${(U_n)}_{n\in\mathbb{N}}$ de
+  v.a.\ i.i.d.\ de loi uniforme sur $[0,1]$.
+\end{theorem}
+
+\begin{proof}
+  On se ramène à $E=\mathbb{N}$ quitte à ajouter des masses nulles.
+  Pour tous $n\in\mathbb{N}$ et $u\in(0,1)$, on pose
+  \[
+    f(u)=\min\{m\in\mathbb{N}:\nu(0)+\cdots+\nu(m)\geq u\} \\
+    \quad\text{et}\quad
+    g(n,u)=\min\{m\in\mathbb{N}:\mathbf{P}(n,0)+\cdots+\mathbf{P}(n,m)\geq u\}.
+  \]
+  On définit $f(0)$, $f(1)$, $g(n,0)$, et $g(n,1)$ arbitrairement. Ces
+  fonctions $f$ et $g(n,\cdot)$ sont les inverses généralisés des fonctions de
+  répartition des lois $\nu$ et $\mathbf{P}(n,\cdot)$. Le résultat est alors
+  une instance de la méthode ou algorithme de \ul{simulation de loi par
+    inversion}\footnote{Revient à partitionner l'intervalle $[0,1]$ en
+    morceaux et à déterminer le numéro (aléatoire) du morceau où tombe une
+    v.a.\ de loi uniforme.} des lois $\nu$ et $\mathbf{P}(n,\cdot)$.
+  %
+\end{proof}
+
+Pour simuler récursivement une trajectoire ${(x_n)}_{n\in\mathbb{N}}$ d'une
+CM($E$,$\nu$,$\mathbf{P}$), on simule une réalisation $x_0=f(u_0)$ de la loi
+initiale $\nu$, puis le reste de la trajectoire par la formule de récurrence
+$x_{n+1}=g(x_n,u_{n+1})$. Cela fait envisager les CM comme des \ul{suites
+  récurrentes aléatoires}. Le théorème \ref{th:construct-cm} réduit également
+la construction effective des CM($E$,$\nu$,$\mathbf{P}$) à celle des suites
+i.i.d.\ de loi uniforme sur $[0,1]$, elle-même réductible à un jeu de pile ou
+face (bits).
+
+\subsubsection{Approche par sauts et générateur (découpage événementiel de la trajectoire)} 
+
+Soit ${(X_n)}_{n\in\mathbb{N}}$ une CM($E$,$\nu,\mathbf{P}$) et
+${(S_n)}_{n\in\mathbb{N}}$ ses \ul{temps de saut} définis par récurrence par
+\[
+  S_0=0\quad\text{et}\quad
+  S_{n+1}=\inf\{k>S_n:X_k\neq X_{S_n}\}. 
+\]
+La suite ${(S_n)}_{n\in\mathbb{N}}$ est à valeurs dans $\mathbb{N}\cup\{\infty\}$, strictement croissante tant qu'elle est finie, et éventuellement absorbée par $\infty$ si la trajectoire se termine par un état absorbant. 
+La suite ${(X_n)}_{n\in\mathbb{N}}$ est
+constante et égale à $X_{S_n}$ sur l'intervalle de temps aléatoire
+$\{m\in\mathbb{N}:S_n\leq m<S_{n+1}\}$. Par la propriété de Markov forte, pour
+tous $m\geq1$, $x\neq y$,
+\begin{align*}
+  \mathbb{P}(S_{n+1}-S_n=m, X_{S_{n+1}}=y\mid S_n<\infty,X_{S_n}=x)
+  &=\mathbb{P}(X_{S_n+m}=y,X_{S_n+m-1}=x,\ldots,X_{S_n}=x\mid S_n<\infty,X_{S_n}=x)\\
+  &=\mathbf{P}(x,x)^{m-1}\mathbf{P}(x,y).
+\end{align*}
+\MARG{$15\to16$}%
+Il en découle que pour tout état $x$ et tout temps $n$,
+\begin{itemize}
+\item si $\mathbf{P}(x,x)=1$, alors
+  $\mathbb{P}(S_{n+1}=\infty\mid S_n<\infty,X_{S_n}=x)=1$ et on dit que $x$ est
+  \ul{absorbant}.
+\item si $\mathbf{P}(x,x)<1$, alors
+  $\mathbb{P}(S_{n+1}<\infty\mid S_n<\infty,X_{S_n}=x)=1$, $S_{n+1}-S_n$ et
+  $X_{S_{n+1}}$ sont indépendantes conditionnellement à
+  $\{S_n<\infty,X_{S_n}=x\}$, et de plus, pour tout $m>0$ et tous $y\neq x$,
+  le jeu de pile ou face donne
+  \begin{align*}
+    %
+    %
+    \mathbb{P}(S_{n+1}-S_n=m\mid S_n<\infty,X_{S_n}=x)
+    &=\mathbf{P}(x,x)^{m-1}(1-\mathbf{P}(x,x))\\
+    \mathbb{P}(X_{S_{n+1}}=y\mid S_n<\infty,X_{S_n}=x)
+    &=\frac{\mathbf{P}(x,y)}{1-\mathbf{P}(x,x)}.
+  \end{align*}
+\end{itemize}
+Cela donne un nouvel \ul{algorithme de simulation des trajectoires}, basé sur la
+simulation des deux lois
+\[
+  \mathrm{Geo}_{\mathbb{N}^*}(-\mathbf{L}(x,x))
+  \quad\text{et}\quad
+  \sum_{y\neq x}\frac{\mathbf{L}(x,y)}{-\mathbf{L}(x,x)}\delta_y
+  \quad\text{où}\quad
+  \mathbf{L}=\mathbf{P}-\mathbf{I}.
+\]
+Elles correspondent aux temps et positions des sauts. L'application
+$\mathbf{L}:E\times E\to\mathbb{R}$, appelée \ul{générateur}, vérifie
+\[
+  \mathbf{L}(x,x)=\mathbf{P}(x,x)-1,
+  \quad
+  \mathbf{L}(x,y)=\mathbf{P}(x,y)\text{ si $x\neq y$},
+  \quad\text{et}\quad
+  \sum_y\mathbf{L}(x,y)=0.
+\]
+%
+%
+%
+Ce nouvel algorithme par sauts est d'autant plus préférable que les
+coefficients diagonaux de $\mathbf{P}$ sont proches de $1$. La terminologie
+vient du fait que $\mathbf{L}=\mathbf{P}-\mathbf{I}$ est le \ul{générateur du semi-groupe}
+${(\mathbf{P}^n)}_{n\in\mathbb{N}}$ au sens où
+\[
+	\partial_n^+\mathbf{P}^n=\mathbf{P}^{n+1}-\mathbf{P}^n=\mathbf{L}\mathbf{P}^n=\mathbf{P}^n\mathbf{L}.
+\]
+
+\begin{remark}{Potentiel et inverse du générateur}{potentiel}
+  Soit $\mathbf{P}$ un noyau de transition de potentiel
+  $\mathbf{G}=\sum_{n=0}^\infty\mathbf{P}^n$ et de générateur
+  $\mathbf{L}=\mathbf{P}-\mathbf{I}$. On a
+  $\mathbf{G}=\lim_{n\to\infty}\mathbf{G}_n$ où
+  $\mathbf{G}_n=\sum_{k=0}^n\mathbf{P}^k$, et
+  $\mathbf{L}\mathbf{G}_n=\mathbf{G}_n\mathbf{L}=\mathbf{P}^{n+1}-\mathbf{I}$.
+  Ainsi, si $\mathbf{P}$ est transitoire, alors $\mathbf{G}$ est un inverse de
+  $-\mathbf{L}$. Pour la marche aléatoire simple, $\mathbf{L}$ est un
+  laplacien (discret), dont l'étude constitue la \ul{théorie du potentiel}
+  (discrète). Par analogie, la fonction $\mathbf{G}:E\times E\to[0,+\infty]$
+  est appelée \ul{fonction de Green} ou \ul{potentiel} de l'opérateur
+  $\mathbf{L}$.
+\end{remark}
+
+\subsubsection{Approche matricielle} 
+
+Dans certains cas, comme par exemple pour le jeu de pile ou face, le noyau
+itéré $\mathbf{P}^n$ est explicite et simple. Pour simuler $X_n$ sur
+l'événement $\{X_0=x_0\}$ sans passer par la trajectoire $x_0,\ldots,x_n$, il
+suffit d'utiliser la loi $\mathbf{P}^n(x_0,\cdot)$ sur $E$. Lorsque $E$ est
+fini, le coût peut être réduit en calculant par récurrence la loi
+$\mathrm{Loi}(X_n)=\nu\mathbf{P}^n$ par multiplication du vecteur ligne
+$\nu\mathbf{P}^k$ par la matrice $\mathbf{P}$, pour $1\leq k\leq n$. Cela
+nécessite de l'ordre de $n|E|^2$ opérations élémentaires.
+
+\section{Atteinte, absorption, harmonicité, martingales}
+
+Lorsque $F\subset E$ est \ul{clos}, le \ul{temps d'atteinte}
+$T_F=\inf\BRA{n\geq0:X_n\in F}$ de $F$ devient un \ul{temps d'absorption}
+puisque la chaîne ne peut pas s'échapper de $F$. C'est le cas lorsque $F$ est
+une classe de récurrence. Le \ul{vecteur des probabilités d'atteinte}
+$(a_F(x))_{x\in E}$ et le \ul{vecteur des temps moyens d'atteinte}
+$(m_F(x))_{x\in E}$ sont définis par
+\[
+a_F(x)=\mathbb{P}^x(T_F<\infty) \text{\quad et \quad} m_F(x)=\mathbb{E}^x(T_F).
+\]
+Les valeurs prises sont respectivement dans $[0,1]$ et $[0,\infty]$. On a
+$m_F(x)=\mathbb{E}^x(T^*_F)$ si $x\not\in F$. On a toujours $a_F=0$ et
+$m_F=\infty$ sur tout ensemble clos $G$ disjoint de $F$. C'est le cas avec
+$G=E_R\setminus F$ lorsque $F$ est une classe de récurrence.
+
+\begin{theorem}{Atteinte et absorption}{abs}
+  Si ${(X_n)}_{n\in\mathbb{N}}$ est une CM($E$,$\nu$,$\mathbf{P}$), et
+  $F\subset E$, alors les propriétés suivantes ont lieu.
+  \begin{enumerate}[(i)]
+  \item Le vecteur $(a_F(x))_{x\in E}$ est solution positive ou nulle minimale
+    du système linéaire
+    \[
+    a_F(x)=
+    \begin{cases} 
+      1 & \text{ si $x\in F$}, \\
+      \sum_{y\in E}\mathbf{P}(x,y)a_F(y) & \text{ si $x\not\in F$}.
+    \end{cases}
+    \] 
+    Si $F$ est clos, cela s'écrit $\mathbf{P} a_F=a_F$ où $a_F$ est un vecteur
+    colonne, c'est-à-dire $\mathbf{L}a_F=0$ (harmonicité).
+  \item Le vecteur $(m_F(x))_{x\in E}$ est solution positive ou nulle minimale
+    du système linéaire (dans $[0,\infty]$)
+    \[
+      m_F(x)=
+      \begin{cases} 
+        0 & \text{ si $x\in F$}, \\
+        1+ \sum_{y\in E}\mathbf{P}(x,y)m_F(y) & \text{ si $x\not\in F$}.
+      \end{cases}
+    \]
+    Si $F$ est clos, cela s'écrit $\mathbb{1}_{F^c}+\mathbf{P}m_F=m_F$,
+    c'est-à-dire $\mathbf{L}m_F=-\mathbb{1}_{F^c}$ lorsque $m_F<\infty$.
+  \end{enumerate}
+\end{theorem}
+
+La minimalité signifie que si $a$ est également une solution positive ou
+nulle, alors $a_F(x)\leq a(x)$ pour tout $x\in E$.
+
+Seule la somme sur $F^c$ intervient dans l'équation de $m_F$ car $m_F=0$ sur
+$F$.
+
+\begin{proof}   
+	L'écriture pour $F$ clos est immédiate, et vient de l'usage dans les sommes du fait qu'alors $\mathbf{P}(x,y)=0$ si $x\in F$ et $y\not\in F$. Les propriétés (i) et (ii)
+	s'établissent de la même manière. Si $x\in F$ alors $a_F(x)=1$. Soit
+  $x\not\in F$. Nous avons
+  $a_F(x)=\sum_{y\in E}\mathbb{P}^x(T_F<\infty\mid X_1=y)\mathbf{P}(x,y)$.
+  Or $T_F\geq1$ sur $\{X_0=x\}$ car $x\not\in F$, et donc par la propriété
+  de Markov faible
+  $\mathbb{P}^x(T_F<\infty\mid X_1=y)= \mathbb{P}^y(T_F<\infty)=a_F(y)$
+  pour tout $y$. Ainsi, $a_F$ est bien solution. Soit $a$ une autre solution
+  positive. Alors $a=a_F=1$ sur $F$. D'autre part, si $x\not\in F$, alors en
+  opérant des substitutions successives dans la formule
+  $a(x)=\sum_{y\in F} \mathbf{P}(x,y)+\sum_{y\not\in F}\mathbf{P}(x,y)a(y)$,
+  on obtient, pour tout $n$,
+  \[
+  a(x)=\mathbb{P}^x(X_1\in
+  F)+\cdots+\mathbb{P}^x(X_1\not\in F,\ldots,X_{n-1}\not\in F,X_n\in
+  F)+\varepsilon_n
+  =\mathbb{P}^x(T_F\leq n)+\varepsilon_n,
+  \]
+  où
+  $\varepsilon_n=\sum_{y_1,\ldots,y_n\not\in
+    F}\mathbf{P}(x,y_1)\mathbf{P}(y_1,y_2)\cdots\mathbf{P}(y_{n-1},y_n)a(y_n)\geq0$,
+  d'où $a(x)\geq \mathbb{P}^x(T_F\leq n)\nearrow a_F(x)$ quand $n\to\infty$.
+  %
+  %
+\end{proof}
+
+\begin{example}{Marche aléatoire sur $\mathbb{N}$ et ruine du joueur}{}
+  Soit $0<p<1$. Considérons un joueur qui, à chaque étape, peut gagner $1$
+  Euro avec probabilité $p$ ou perdre $1$ Euro avec probabilité $1-p$. Le
+  joueur commence le jeu avec une fortune initiale $X_0$, et cesse de jouer
+  dès que sa fortune est nulle. La suite $(X_n)$ est une chaîne de Markov sur
+  $\mathbb{N}$ de noyau de transition $\mathbf{P}$ vérifiant
+  $\mathbf{P}(0,0)=1$, $\mathbf{P}(x,x+1)=p$ et $\mathbf{P}(x,x-1)=1-p$ pour
+  tout $x>0$. Une telle chaîne constitue une marche aléatoire sur
+  $\mathbb{N}$, tuée ou absorbée en $0$. L'état $0$ est absorbant donc $\{0\}$
+  est une classe de récurrence, et tous les états non nuls communiquent, et
+  mènent à $0$, donc $\mathbb{N}^*$ est une classe transitoire. Mais cela ne
+  permet pas d'affirmer que la chaîne est absorbée par l'origine p.s. Par le
+  théorème \ref{th:abs} pour l'ensemble clos $F=\{0\}$, le vecteur des
+  probabilités d'absorption $a=a_F$ est solution positive minimale de
+  l'équation donnée par
+  \[
+    a(x)=pa(x+1)+(1-p)a(x-1),\text{ si $x>0$,\quad et $a(0)=1$.}
+  \]
+  Supposons maintenant que le jeu est équitable : $p=1/2$. Les solutions de la
+  récurrence linéaire sont alors de la forme $a(x)=\alpha+\beta x$. Les
+  conditions $a(0)=1$ et $0\leq a\leq 1$ entraînent $\alpha=1$ et $\beta=0$.
+  Ainsi, $a(x)=1$ pour tout $x$, ce qui signifie que quelle que soit sa
+  fortune initiale $x$, le joueur finira ruiné presque sûrement ! Ce modèle
+  tolère des fortunes arbitrairement grandes au cours du jeu, ce qui n'est pas
+  réaliste. Cette étude markovienne de la ruine est à comparer à celle basée sur
+  les martingales de l'exemple \ref{xp:ruine}.
+\end{example}
+
+\begin{theorem}{Martingale de chaîne de Markov}{mark-mart} %
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une CM($E$,$\nu$,$\mathbf{P}$),
+  $\mathbf{L}=\mathbf{P}-\mathbf{I}$ son générateur, et $f:E\to\mathbb{R}$
+  intégrable pour toutes les lois $\nu\mathbf{P}^n$.\\
+  Alors la suite ${(M_n)}_{n\in\mathbb{N}}$ ci-dessous est une \ul{martingale}
+  pour la filtration naturelle de $X$ :
+  \[
+    M_0=0 %
+    \quad\text{et}\quad%
+    M_n=f(X_{n})-f(X_0)-\sum_{k=0}^{n-1}(\mathbf{L} f)(X_k),\quad n\geq1.
+  \]
+  Autrement dit, la \ul{décomposition de Doob} de
+  ${(f(X_n))}_{n\in\mathbb{N}}$ s'écrit
+  $f(X_n)=f(X_0)+M_n+\sum_{k=0}^{n-1}(\mathbf{L}f)(X_k)$.\\
+  Si $f$ est \ul{harmonique} : $\mathbf{L} f=0$, c'est-à-dire que
+  $\mathbf{P} f=f$, alors ${(f(X_n))}_{n\in\mathbb{N}}$ est une
+  \ul{martingale}.\\
+  Si $f$ est \ul{sous-harmonique} : $\mathbf{L}f\geq0$, c'est-à-dire
+  $\mathbf{P}f\geq f$, alors ${(f(X_n))}_{n\in\mathbb{N}}$ est une \ul{sous-martingale}.\\
+  Si $f$ est \ul{surharmonique} : $\mathbf{L}f\leq0$, c'est-à-dire
+  $\mathbf{P}f\leq f$, alors ${(f(X_n))}_{n\in\mathbb{N}}$ est une
+  \ul{surmartingale}.
+\end{theorem}
+
+La terminologie vient du fait que le générateur d'une marche aléatoire simple
+sur $\mathbb{Z}^d$ est un \ul{laplacien
+  discret}.
+
+Les termes (sous-|sur)martingale viennent de ce lien avec les
+fonctions (sous-|sur)harmoniques.
+
+%
+
+\begin{proof}
+  Le processus est adapté. Par hypothèse $\mathbb{E}(f(X_n))=\nu\mathbf{P}^nf$
+  et $\mathbb{E}((\mathbf{L}f)(X_k))=\nu(\mathbf{P}^{k+1}-\mathbf{P}^k)f$ sont
+  des quantités bien définies et finies. Pour tout $n\geq1$, en notant
+  $Z_k=f(X_k)-\mathbb{E}(f(X_k)\mid X_{k-1})=f(X_k)-\mathbb{E}(f(X_k)\mid
+  \mathcal{F}_{k-1})$,
+  \[
+    M_n
+    =\sum_{k=0}^{n-1}\SBRA{f(X_{k+1})-f(X_k)-(\mathbf{P} f)(X_k)+f(X_k)} 
+    =\sum_{k=1}^{n}\SBRA{f(X_k)-(\mathbf{P} f)(X_{k-1})} =\sum_{k=1}^n Z_k,
+    \quad\text{et}\quad
+    \mathbb{E}(Z_k\mid\mathcal{F}_{k-1})=0.
+  \]
+  Avec les notations intégrales, cela donne
+  $M_n=f(X_n)-f(X_0)-\displaystyle\int_0^n(\mathbf{L}f)(X_{\lfloor t\rfloor})\mathrm{d}t$.
+\end{proof}
+
+Par exemple, le vecteur $a_F$ des probabilités d'atteinte de $F\subset E$ clos
+est harmonique et borné (théorème \ref{th:abs}).
+
+Si ${(X_n)}_{n\in\mathbb{N}}$ est une CM($E$,$\mathbf{P}$),
+$E\subset\mathbb{R}$, $X_n\in L^1$ pour tout $n$, et $\mathbf{P}(x,\cdot)$ a
+pour moyenne $x$ pour tout $x\in E$, alors l'application identité $x\mapsto x$
+est harmonique, et donc ${(X_n)}_{n\in\mathbb{N}}$ est une martingale. Exemple
+: Wright\,--\,Fisher.
+%
+%
+%
+%
+
+\begin{example}{Application à une propriété de Liouville}{}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une $\mathrm{CM}(E)$ \ul{irréductible} et
+  \ul{récurrente}, et $f:E\to\mathbb{R}$ \ul{harmonique bornée}. Alors $f$ est
+  constante. En effet, par le théorème \ref{th:mark-mart},
+  ${(M_n=f(X_n))}_{n\in\mathbb{N}}$ est une martingale. Comme elle est bornée,
+  plusieurs théorèmes de convergence de martingale indiquent qu'elle converge
+  p.s.\ vers une v.a.\ $M_\infty$, qui peut dépendre de $X_0$. Soit $x\in E$.
+  Comme par hypothèse $x$ est dans la même classe de récurrence que $X_0$, par
+  la propriété de Markov forte, p.s.\ la suite ${(X_n)}_{n\in\mathbb{N}}$
+  visite une infinité de fois $x$. En notant $T_n$ le temps de $n$\ieme\
+  passage en $x$, il vient que $M_\infty=\lim_{n\to\infty}M_{T_n}=f(x)$ p.s.
+  Donc $M_\infty\equiv f(x)$ p.s. Donc $f$ est \ul{constante}.
+  Alternativement, il est également possible de procéder par un argument de
+  couplage. %
+\end{example}
+
+\MARG{TD!}
+
+\begin{theorem}{Représentation probabiliste de Kakutani de la solution du
+    problème de Dirichlet}{dirich}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une $\mathrm{CM}(E,\mathbf{P})$ et
+  $\mathbf{L}=\mathbf{P}-\mathbf{I}$ son \ul{générateur}.\\
+  Soit $D\subset E$ et $\overline{D}=D\cup\partial D$, où
+  $\partial D=\{x\not\in D:\exists y\in D,\mathbf{P}(y,x)>0\}$ est son
+  \ul{bord extérieur pour $\mathbf{P}$}.\\
+  Supposons que $D$ et $\partial D$ sont \ul{finis} et \ul{non-vides}, et que
+  $T_{\partial D}=\inf\{n\in\mathbb{N}:X_n\in\partial D\}$ vérifie
+  $\mathbb{P}^x(T_{\partial D}<\infty)=1$ pour tout $x\in\overline{D}$.
+  Alors pour tout $g:\partial D\to\mathbb{R}$, la fonction
+  $f:\overline{D}\to\mathbb{R}$ définie par
+  \[
+    f(x)=\mathbb{E}^x(g(X_{T_{\partial D}}))
+    \quad\text{est solution de}\quad
+    \begin{cases}
+      \mathbf{L} f=0 & \text{sur $D$}\\
+      f=g & \text{sur $\partial D$}
+    \end{cases}.
+  \]
+  De plus cette \ul{fonction de Kakutani} est l'\ul{unique solution} de
+  ce \ul{problème de Dirichlet discret}.
+\end{theorem}
+
+%
+
+%
+%
+
+\begin{itemize}
+\item La quantité $\mathbf{L}(f)(x)$ est bien définie pour
+  $f:\overline{D}\to\mathbb{R}$ et $x\in D$ car par définition de
+  $\partial D$, elle ne nécessite pas de connaître les valeurs de $f$ en
+  dehors de $\overline{D}$. Autrement dit, elle ne dépend pas du prolongement
+  à tout $E$.
+\item La formule de Kakutani indique que la solution hérite de $g$ le fait
+  d'être nulle/positive/négative.
+\item Ce théorème exprime sous forme probabiliste la solution d'un système
+  d'équations linéaires.
+\item Ce théorème permet d'utiliser la méthode de Monte Carlo pour
+  l'approximation de la solution.
+\item Ce théorème fournit une fonction \ul{harmonique} sur $D$ à \ul{condition
+    au bord prescrite}.
+\item Comme $\overline{D}$ est fini, toute solution est bornée, car définie
+  sur $\overline{D}$.
+\item Dans le cas de la marche aléatoire simple sur $\mathbb{Z}^d$, l'ensemble
+  $\partial D$ coïncide avec le bord extérieur du graphe aux plus proches
+  voisins dans $\mathbb{Z}^d$ (norme $\ell^1$). De plus, si $D$ est fini,
+  alors $\partial D$ et donc $\overline{D}$ aussi, tandis que
+  $T_{\partial D}<\infty$ p.s.\ par l'argument habituel de découpage de la
+  trajectoire en morceaux de longueur fixe supérieure au diamètre de $D$ et
+  réduction au premier succès dans un jeu de pile ou face ou au lemme de
+  Borel\,--\,Cantelli.
+\item La fonction $a_F$ du théorème \ref{th:abs} pour $F\subset E$ clos résout
+  un problème de Dirichlet sur $D=F^c$ avec $g\equiv1$.
+%
+\item Historiquement, le problème de Dirichlet et la solution de Kakutani ont
+  été introduits pour le \ul{laplacien continu}
+  $\Delta=\sum_{i=1}^d\partial_i^2$ sur $\mathbb{R}^d$, et la solution de
+  Kakutani fait alors intervenir le \ul{mouvement brownien}, dont le
+  générateur est $\frac{1}{2}\Delta$. Le théorème \ref{th:dirich} couvre le
+  cas de la marche aléatoire simple sur $\mathbb{Z}^d$, dont le générateur est
+  le \ul{laplacien discret}
+  $(\Delta f)(x)=\frac{1}{2d}\sum_{y\sim x}f(y)-f(x)$. Le phénomène TLC fait
+  le lien.
+\item Le bord $\partial D$ fait intervenir la géométrie du graphe des
+  transitions, qui peut être très variée, incluant graphe complet, arbres,
+  courbure positive, etc. La géométrie des graphes est beaucoup plus diverse
+  que celle des variétés différentielles de la géométrie différentielle, qui
+  sont localement des espaces euclidiens. La marche aléatoire simple sur
+  $\mathbb{Z}^d$ constitue une version graphique ou discrète du mouvement
+  brownien sur $\mathbb{R}^d$.
+\end{itemize}
+
+\MARG{Examen 2024-25}
+
+\begin{proof}
+  Montrons que la fonction $f$ donnée par la formule de Kakutani est solution.
+  Pour tout $x\in\partial D$, $f(x)=g(x)$, tandis que pour tout $x\in D$, 
+  $(\mathbf{L}f)(x)=0$ car sur
+  $\{X_0=x\}$, $T_{\partial D}\geq1$, et la propriété de Markov faible donne
+  \[
+    f(x)
+    =\sum_{y\in E}\mathbb{E}^x(g(X_{T_{\partial D}})\mathbb{1}_{\{X_1=y\}})
+    =\sum_{y\in E}\mathbf{P}(x,y)\mathbb{E}^y(g(X_{T_{\partial D}}))	
+    =\mathbf{P}(f)(x).
+  \]
+  Démontrons l'unicité avec une \ul{martingale}. Soit
+  $\widetilde{f}:\overline{D}\to\mathbb{R}$ une solution du problème de
+  Dirichlet. Prolongeons $\widetilde f$ par $0$ en dehors de $\overline{D}$.
+  Ce prolongement est borné, et le théorème \ref{th:mark-mart} indique que
+  ${(\widetilde{f}(X_n)-\sum_{k=0}^{n-1}(\mathbf{L}\widetilde
+    f)(X_k))}_{n\in\mathbb{N}}$ est une martingale. Supposons à présent que
+  $X_0=x\in\overline{D}$. Pour tout $0\leq k<T_{\partial D}$, $X_k\in D$, donc
+  $(\mathbf{L}\widetilde f)(X_k)=0$ car $\widetilde f$ est harmonique sur $D$,
+  ainsi $\sum_{k=0}^{n\wedge T_{\partial D}-1}(\mathbf{L}\widetilde f)(X_k)=0$
+  pour tout $n\in\mathbb{N}$. Donc par le théorème \ref{th:doobstopping}
+  d'arrêt de Doob,
+  ${(\widetilde{f}(X_{n\wedge T_{\partial D}}))}_{n\in\mathbb{N}}$ est une
+  martingale, bornée, et
+  $\widetilde{f}(x)=\mathbb{E}(\widetilde{f}(X_0))=\mathbb{E}(\widetilde{f}(X_{T_{\partial
+      D}}))=\mathbb{E}(g(X_{T_{\partial D}}))$ car $\widetilde{f}=g$ sur
+  $\partial D$.
+
+  \begin{skipable}
+    L'unicité peut s'établir avec le \ul{principe du maximum}. Par linéarité,
+    il suffit d'établir que la fonction nulle est l'unique solution avec
+    $g=0$. Soit donc $\widetilde f$ une telle solution avec $g=0$. Comme
+    $\overline{D}$ est fini, $\widetilde f$ atteint son maximum
+    $M=\max_{y\in\overline{D}}\widetilde f(y)$. Si ce maximum est atteint sur
+    $\partial D$, alors il est nul : $M=0$. Considérons à présent le cas où
+    $\widetilde f$ atteint son maximum sur $D$ : il existe $x\in D$ tel que
+    $\widetilde f(x)=M$. Alors, en utilisant le fait que $\widetilde f$ est
+    solution nulle sur $\partial D$, et en introduisant
+    $\mathbf{Q}=\mathbf{P}\vert_{D\times D}$,
+    %
+    il vient que
+    $\widetilde f(x)=(\mathbf{Q}^n\widetilde f)(x)\leq
+    M\mathbb{P}^x(T_{\partial D}>n)\to0$ quand $n\to\infty$. Donc
+    $M=\widetilde f(x)\leq0$. Or $-\widetilde f$ est aussi solution nulle sur
+    $\partial D$, donc
+    $m=\min_{y\in\overline{D}}\widetilde
+    f(y)=-\max_{y\in\overline{D}}-\widetilde f(y)$ vérifie $-m\leq0$. Ainsi,
+    $\widetilde f$ est constante, et comme elle est nulle sur $\partial D$,
+    elle est identiquement nulle.
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \end{skipable}
+  
+\end{proof}
+
+\begin{skipable}
+
+\begin{remark}{H-transformée de Doob}{hdoob}
+  %
+  Soit $\mathbf{P}$ un noyau de transition sur $E$, $h:E\to\mathbb{R}$
+  \ul{harmonique positive}, et $E_h=\{h>0\}=\{h\neq0\}$. Alors
+  $\mathbf{P}^h(x,y)=\mathbf{P}(x,y)h(y)/h(x)$ définit un noyau de transition
+  sur $E_h$. Cette déformation du processus (\ul{$h$-transformée de Doob}) a
+  pour effet d'empêcher la sortie de $E_h$.
+\end{remark}
+
+\begin{remark}{Martingales et chaînes de Markov}{}
+  Les martingales à temps discret du chapitre \ref{ch:mart} prennent leurs
+  valeurs dans $\mathbb{R}$. Les chaînes de Markov à temps et espace discrets
+  de ce chapitre prennent leurs valeurs dans un ensemble $E$ qui n'a pas de
+  structure en général. Si ${(\varepsilon_{n+1})}_{n\in\mathbb{N}}$ est une
+  suite de v.a.\ réelles i.i.d.\ centrées indépendantes de $X_0\in L^1$, alors
+  la suite récurrente aléatoire ${(X_n)}_{n\in\mathbb{N}}$ définie par
+  $X_{n+1}=\varepsilon_{n+1}X_0+X_n$ est une martingale mais peut ne pas être
+  une chaîne de Markov. Une chaîne de Markov est une suite récurrente
+  aléatoire d'ordre $1$, c'est-à-dire un processus autorégressif d'ordre $1$
+  possiblement non-linéaire, pas forcément à valeurs réelles ou vectorielles.
+  Au contraire, la propriété de martingale tolère des récursions d'ordre
+  arbitraire, mais impose
+  une %
+  structure réelle ou vectorielle.
+  %
+  %
+  %
+  %
+  %
+  %
+\end{remark}
+
+\begin{remark}{Fonction de chaîne de Markov et critère de Dynkin}{foncmark}
+  Si $X={(X_n)}_{n\in\mathbb{N}}$ est une CM($E$,$\mathbf{P}$) et $f:E\to F$
+  est injective alors $f(X)={(f(X_n))}_{n\in\mathbb{N}}$ est une CM($F$), car
+  si $X_{n+1}=g(X_n,\varepsilon_{n+1})$ alors
+  $f(X_{n+1})=f(g(f^{-1}(f(X_n)),\varepsilon_{n+1}))$. En revanche, ce n'est
+  plus toujours vrai si $f$ n'est pas injective.
+  %
+  %
+  Plus généralement, on dispose d'une condition suffisante appelée \ul{critère
+    de Dynkin}%
+  %
+  %
+  : si $\mathbf{P}(x,\cdot)$ ne dépend de $x$ que via $f(x)$, alors $f(X)$ est
+  une CM. Nous pouvons alors choisir $g(x,\varepsilon)$ qui ne dépend de $x$
+  que via $a=f(x)$, et donc, en notant $\widetilde g(a,\varepsilon)$ cette
+  valeur commune,
+  \begin{align*}
+    f(X_{n+1})
+    =f(g(X_n,\varepsilon_{n+1}))
+    %
+    %
+    =f(\widetilde g(f(X_n),\varepsilon_{n+1})).
+  \end{align*}
+  Le noyau $\mathbf{Q}$ de $f(X)$ est alors donné pour tous $a,b\in F$, par la
+  formule suivante, pour tout $x\in f^{-1}(a)$,
+  \[
+    \mathbf{Q}(a,b)
+    =\mathbb{P}(f(X_{1})=b\mid f(X_0)=a)
+    =\mathbb{P}(f(\widetilde g(a,\varepsilon_1))=b)
+    =\sum_{y\in f^{-1}(b)}\mathbb{P}(g(x,\varepsilon_1)=y)
+    =\mathbf{P}(x,f^{-1}(b)).
+  \]
+  Plus généralement, si $\mathbf{P}(x,f^{-1}(b))$ ne dépend de $x$ que via
+  $f(x)$ pour tout $b$, alors $f(X)$ est une CM.
+  %
+  %
+  %
+\end{remark}
+
+\end{skipable}
+
+\MARG{$16\to17$}
+
+\section{Mesures invariantes et récurrence positive} %
+\label{se:rev-inv}
+
+L'étude des classes closes, transitoires ou récurrentes, revient à étudier les
+\ul{chaînes irréductibles}.
+
+En revanche, l'étude des classes transitoires non closes ne s'y ramène pas, et
+doit être menée spécifiquement.
+
+\begin{definition}{Mesures invariantes}{}
+  Une \ul{mesure} $\mu\not\equiv0$ sur $E$ est \ul{invariante} pour le noyau de
+  transition $\mathbf{P}$ lorsque pour tout $y$,
+  \[
+    \mu(y)=\sum_{x\in E}\mu(x)\mathbf{P}(x,y).
+  \]
+  Cela s'écrit $\mu=\mu\mathbf{P}$, ou encore $\mu\mathbf{L}=0$, c'est une
+  notion duale de celle de fonction harmonique positive.\\
+  Lorsque $E$ est fini, cela signifie que $\mu^\top$ est vecteur propre
+  positif de $\mathbf{P}^\top$, pour la valeur propre $1$.\\
+  Une \ul{loi invariante} $\mu$ se caractérise par
+  $X_0\sim\mu\Rightarrow X_n\sim\mu$ pour tout temps $n$, pour toute
+  $\mathrm{CM}(E,\mathbf{P})$ ${(X_n)}_{n\in\mathbb{N}}$.
+\end{definition}
+
+Si $\mu$ est invariante pour $\mathbf{P}$, alors $\mu$ est aussi invariante pour $\mathbf{P}^n$ pour tout $n$.
+
+Une \ul{loi invariante} est un \ul{équilibre en loi invariant par la
+  dynamique}, et $\mu=\mu\mathbf{P}$ est une équation de \ul{point fixe}.
+
+%
+%
+%
+%
+
+Soit $\mu$ une mesure invariante pour $\mathbf{P}$. Soit $y$ un état repéré
+sur le graphe des transitions de $\mathbf{P}$. Multiplions le poids de chaque
+flèche arrivant en $y$ par le poids $\mu(x)$ où $x$ est l'état de départ de la
+flèche. La somme totale de ces produits doit être égale à $\mu(y)$
+(\ul{équation bilan}). Il en découle que si, sur le graphe des transitions, un
+état $y$ ne reçoit aucune flèche, alors il n'est pas chargé par les mesures
+invariantes. Un tel état constitue une classe transitoire singleton, un état
+fuyant en quelque sorte, notion duale de celle d'état absorbant.
+
+\begin{example}{Mesures et lois invariantes}{mesloisinv}
+  \begin{itemize}
+  \item\emph{Cas i.i.d.} %
+    Si ${(X_n)}_{n\in\mathbb{N}}$ est une suite i.i.d.\ de loi $\mu$ sur $E$,
+    alors $X$ est une CM sur $E$ et $\mu$ est invariante.
+  \item\emph{Chaîne à deux états.} Une mesure $\mu$ sur $\{0,1\}$ est
+    invariante pour la chaîne à deux états de matrice
+    \[
+      \mathbf{P}=\begin{pmatrix}1-p_0&p_0\\p_1&1-p_1\end{pmatrix}
+      \quad\text{ssi}\quad
+      p_0\mu(0)=p_1\mu(1).
+    \]
+    Si $p_0=p_1=0$, alors toute mesure est invariante, tandis que si $p_0+p_1>0$, alors
+    $\mu=c(p_0\delta_1+p_1\delta_0)$, pour $c>0$ quelconque, en particulier il
+    existe une unique loi invariante obtenue avec $c=1/(p_0+p_1)$.
+  \item\emph{Processus de Bernoulli.} Une mesure $\mu$ sur $\mathbb{N}$ est
+    invariante pour le processus de Bernoulli de l'exemple \ref{xp:bernoulli},
+    ssi $\mu(0)=(1-p)\mu(0)$ et $\mu(x)=(1-p)\mu(x)+p\mu(x-1)$ pour tout
+    $x>0$. Ainsi, si $0<p\leq1$, alors il n'y a pas de mesure invariante (que
+    des classes transitoires singletons), tandis que si $p=0$, alors toutes
+    les mesures sont
+    invariantes. %
+  \item\emph{Multiplicité des mesures invariantes pour un noyau irréductible.}
+    Une mesure $\mu$ sur $\mathbb{Z}$ est invariante pour la marche aléatoire
+    sur $\mathbb{Z}$ de l'exemple \ref{xp:mas} de loi d'incrément
+    $p\delta_{1}+(1-p)\delta_{-1}$, $0<p<1$, ssi
+    $\mu(x)=(1-p)\mu(x+1)+p\mu(x-1)$ pour tout $x$, c'est-à-dire
+    $p(\mu(x)-\mu(x-1))=(1-p)(\mu(x+1)-\mu(x))$ pour tout $x$, c'est-à-dire
+    $\mu(x)=\alpha+\beta(p/(1-p))^x$ pour tout $x\in\mathbb{Z}$, où
+    $\alpha,\beta\geq0$. Lorsque $p\neq1/2$, la dimensionalité est donc de
+    $2$, et il n'y a donc pas unicité à normalisation près.
+  \item\emph{Absence de mesure invariante pour un noyau irréductible.} Le
+    processus de Derman est la chaîne irréductible sur $E=\mathbb{N}$ de noyau
+    $\mathbf{P}(x,x+1)=p_x$ et $\mathbf{P}(x,0)=1-p_x$, $x\geq1$, et
+    $\mathbf{P}(0,1)=1$, où $0<p_x<1$ et $\prod_{x=1}^\infty p_x>0$. Si $\mu$
+    est une mesure invariante, alors $\mu(x+1)=\mu(x)p_x$, d'où
+    $\mu(x+1)=\mu(1)\prod_{y=1}^{x}p_y$, tandis que
+    $\mu(1)=\sum_{x=1}^\infty\mu(x)(1-p_x)=\sum_{x=1}^\infty(\mu(x)-\mu(x+1))=\mu(1)-\lim_{x\to\infty}\mu(x)=\mu(1)-\mu(1)\prod_{x=1}^\infty
+    p_x$. %
+    %
+    Or $\prod_{x=1}^\infty p_x\neq0$, donc $\mu(1)=0$, ce qui est impossible
+    car le processus est irréductible (théorème \ref{th:inv-irr}).
+  \end{itemize}
+\end{example}
+
+\MARG{Dessins !}
+
+\subsubsection{Structure de l'ensemble des mesures invariantes} 
+
+La linéarité de l'équation $\mu\mathbf{P}=\mu$ entraîne que l'ensemble des
+mesures invariantes est un cône convexe : si $\mu_1$ et $\mu_2$ sont
+invariantes et si $\alpha_1$ et $\alpha_2$ sont deux réels positifs avec
+$\alpha_1+\alpha_2>0$, alors la mesure $\alpha_1\mu_1+\alpha_2\mu_2$ est
+également invariante. L'ensemble des lois invariantes est également convexe
+(prendre $\alpha_1+\alpha_2=1$). Si $\mu$ est une mesure invariante, alors
+tout multiple strictement positif de $\mu$ est également une mesure
+invariante. En particulier, si $\mu$ est invariante et \ul{finie} :
+$\mu(E)<\infty$, ce qui est toujours vrai si $E$ est fini, alors
+$\mu(E)^{-1}\mu$ est une \ul{loi} invariante.
+
+\subsubsection{Mesures invariantes}
+
+%
+%
+%
+Si ${(X_n)}_{n\in\mathbb{N}}$ est une $\mathrm{CM}(E)$, pour tous $x,y\in E$,
+le \ul{nombre moyen de passages} en $y$ \ul{avant retour} en $x$ est
+\[
+  \mu_x(y)=\mathbb{E}^x\Bigr(\sum_{n=0}^{T^*_x-1}\mathbb{1}_{\{X_n=y\}}\Bigr)
+  \in[0,\infty].
+\]
+Notons que $\mu_x(x)=1$, et $\mu_x(y)=\delta_x(y)$ si $x$ est absorbant. De
+plus, $\mu_x(y)>0$ si et seulement si $x=y$ ou $x\rightarrow y$.
+  
+\begin{lemma}{Nombre moyen de passages avant retour}{rec-mux-inv}
+  Si $\mathbf{P}$ est un noyau de transition sur $E$, alors pour tout
+  $x\in E$:
+  \begin{enumerate}[(i)]
+    \item $\mu_x$ a pour masse totale $\mathbb{E}^x(T^*_x)$ au sens où $\sum_{y\in E}\mu_x(y)=\mathbb{E}^x(T^*_x)\in[0,\infty]$.
+    \item $\mu_x\geq\mu_x\mathbf{P}$ c.-à-d.\
+      $\mu_x(y)\geq\sum_{z\in E}\mu_x(z)\mathbf{P}(z,y)$ dans $[0,\infty]$
+		  pour tout $y\in E$, avec \ul{égalité} si $x$ est \ul{récurrent}.
+    \item Si $\mathbf{P}$ est \ul{irréductible}, alors $\mu_x$ est une
+      \ul{mesure} qui \ul{charge tous les états} : $0<\mu_x(y)<\infty$ pour tout
+      $y\in E$.
+    \item Si $\mathbf{P}$ est \ul{irréductible récurrent}, alors $\mu_x$ est une \ul{mesure} \ul{invariante} qui \ul{charge tous les états}.
+  \end{enumerate}
+\end{lemma}
+
+Lorsque $\mu_x(y)<\infty$ pour tout $y$, en particulier lorsque $\mathbf{P}$
+est irréductible, l'inégalité du (ii) s'écrit aussi $\mu_x\mathbf{L}\leq 0$,
+ce qui est une notion duale de la \ul{surharmonicité}.
+
+\begin{definition}{Récurrence positive et récurrence nulle}{}
+  Un état récurrent $x$ est dit\ldots
+  \begin{itemize}
+  \item \ul{récurrent positif} si $\mathbb{E}^x(T^*_x)<\infty$. Tout état
+    absorbant l'est de manière caricaturale.
+  \item \ul{récurrent nul} si $\mathbb{E}^x(T^*_x)=\infty$. Tous les états de
+    la marche aléatoire simple sur $\mathbb{Z}$ le sont.
+  \end{itemize}
+\end{definition}
+
+\begin{proof}
+  Le (i) est immédiat grâce au théorème de Fubini\,--\,Tonelli positif pour
+  commuter sommes et espérances. Nous passons désormais sous silence l'usage, répété,
+  de cette commutation. Démontrons (ii). Nous avons\footnote{Dans le cas
+    transitoire, il y a égalité pour $y\neq x$. Dans la même veine, si
+    $\mathbf{P}$ est transitoire, alors le potentiel vérifie
+    $\mathbf{G}(x,y)=\sum_{n=0}^\infty\mathbf{P}^n(x,y)<\infty$ pour tous
+    $x,y$, et l'identité $\mathbf{G}\mathbf{P}=\mathbf{G}-\mathbf{I}$ donne
+    $(\nu_x\mathbf{P})(y)=\nu_x(y)-\mathbb{1}_{x=y}$ où
+    $\nu_x(y)=\sum_{n=0}^\infty\mathbf{P}^n(x,y)=\mathbb{E}^x(\sum_{n=0}^\infty\mathbb{1}_{\{X_n=y\}})$,
+    et $\nu_x=\mu_x$ si $\mathbb{P}^x(T^*_x=\infty)=1$.}
+  \[
+    \mu_x(y)\geq\mathbb{E}^x\Bigr(\sum_{n=1}^{T^*_x}\mathbb{1}_{\{X_n=y\}}\Bigr)
+  \]
+  avec égalité si $x$ est récurrent car alors $T^*_x<\infty$ et $X_{T^*_x}=x$.
+  Ce décalage du temps permet d'exploiter une transition en fin de trajectoire
+  pour faire apparaître une multiplication par $\mathbf{P}$ par la droite.
+  Plus précisément, la formule
+  \[
+    \mathbb{E}^x\Bigr(\sum_{n=1}^{T^*_x}\mathbb{1}_{\{X_n=y\}}\Bigr)
+    =\mathbb{E}^x\Bigr(\sum_{n=1}^\infty \mathbb{1}_{\{X_n=y,T^*_x\geq n\}}\Bigr) %
+    =\sum_{n=1}^\infty\mathbb{P}^x(X_n=y,T^*_x\geq n),
+  \]
+  permet un découpage selon $X_{n-1}$ et l'usage de la propriété de Markov
+  faible, ce qui donne (ii):
+  \begin{align*}
+    \sum_{n=1}^\infty\mathbb{P}^x(X_n=y,T^*_x\geq n)
+    &=\sum_{n=1}^\infty\sum_{z\in E}\mathbb{P}^x(X_n=y;X_{n-1}=z;T^*_x\geq n)\\
+    &=\sum_{z\in E}\sum_{n=1}^\infty
+    \mathbb{P}(X_n=y\mid X_{n-1}=z,T^*_x\geq n)
+      \mathbb{P}^x(X_{n-1}=z,T^*_x\geq n)\\
+    &\overset{\mathrm{*}}{=}\sum_{z\in E}\sum_{n=1}^\infty
+    \mathbb{P}(X_n=y\mid X_{n-1}=z)
+      \mathbb{P}^x(X_{n-1}=z,T^*_x>n-1)\\
+    &=\sum_{z\in E}\mathbf{P}(z,y)\sum_{n=0}^\infty\mathbb{P}^x(X_n=z,T^*_x>n)%
+    %
+    =\sum_{z\in E}\mathbf{P}(z,y)\mu_x(z).
+  \end{align*}
+  Pour ($\mathrm{*}$),
+  $\{T^*_x\geq n\}=\{X_1\neq x,\ldots,X_{n-1}\neq x\}\in\mathcal{F}_{n-1}$,
+  %
+  %
+  %
+  et le résultat découle de la propriété de Markov faible.
+
+  Démontrons (iii). La répétition de (ii) donne
+  $\mu_x(x)\mathbf{P}^{n_1}(x,y)\leq \mu_x(y)$ et
+  $\mu_x(y)\mathbf{P}^{n_2}(y,x)\leq\mu_x(x)$, pour tous
+  $n_1,n_2\in\mathbb{N}$, et l'irréductibilité permet de choisir $n_1,n_2$
+  tels que $\mathbf{P}^{n_1}(x,y)>0$ et $\mathbf{P}^{n_2}(y,x)>0$, d'autre
+  part $\mu_x(x)=1$.
+
+  Démontrons enfin (iv). Nous savons déjà que l'égalité dans (ii) est réalisée
+  dans le cas récurrent. Par ailleurs, l'irréductibilité donne par (iii) que
+  $\mu_x$ est une mesure qui charge tous les états.
+\end{proof}
+  
+\begin{theorem}{Mesures invariantes des noyaux irréductibles}{inv-irr}
+  Soit $\mathbf{P}$ un noyau de transition sur $E$, \ul{irréductible}. Alors :
+  \begin{itemize}
+  \item toute mesure invariante charge tous les états
+  \item toute mesure invariante $\mu$ vérifie $\mu(y)/\mu(x)\geq\mu_x(y)$ pour tous
+    $x$ et $y$
+  \item il y a \ul{deux cas distincts} :
+  \end{itemize}
+  \begin{enumerate}[(i)]
+  \item $\mathbf{P}$ est \ul{transitoire}. Alors :
+    \begin{itemize}
+    \item $\mu(E)=\infty$ pour
+      toute mesure invariante $\mu$\\
+      en particulier $E$ est \ul{infini} et il n'y a \ul{pas de loi invariante}
+    \item l'ensemble des mesures invariantes peut être vide, de dimension $1$
+      ou $>1$.
+    \end{itemize}
+  \item $\mathbf{P}$ est \ul{récurrent}. Alors:
+    \begin{itemize}
+    \item $\mu_x$ est invariante pour tout $x$
+    \item l'ensemble  des mesures invariantes est de dimension $1$ : elles sont toutes \ul{proportionnelles}\\
+    en particulier si $\mu$ est invariante alors $\mu(y)=\mu(x)\mu_x(y)$ pour tous $x$
+      et $y$, d'où $\mu_x(y)\mu_y(x)=1$.
+    \end{itemize}
+  \end{enumerate}
+  %
+  %
+\end{theorem}
+
+Il y a deux manières de normaliser une mesure $\mu$ : en considérant
+$\mu/\mu(x)$ pour un état $x$ tel que $\mu(x)>0$, ce qui garantit la valeur
+$1$ en $x$, ou bien, lorsque $\mu(E)<\infty$, en considérant $\mu/\mu(E)$, ce
+qui donne une loi de probabilité.
+
+\begin{proof}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une $\mathrm{CM}(E,\mathbf{P})$. Soit $\mu$
+  une mesure invariante pour $\mathbf{P}$. Il existe au moins un état $z$ tel
+  que $\mu(z)>0$. Pour tout $y$, il existe un entier $n$ tel que
+  $\mathbf{P}^n(z,y)>0$ car $\mathbf{P}$ est irréductible. Il en découle que
+  \[
+  \mu(y)=\sum_{x}\mu(x)\mathbf{P}^n(x,y)\geq\mu(z)\mathbf{P}^n(z,y)>0.
+  \]
+  Ainsi, $\mu$ charge tous les états. On peut donc se ramener, pour tout
+  $x\in E$, par division par $\mu(x)$, à une mesure invariante $\mu$ vérifiant
+  $\mu(x)=1$. La formule
+  $\mu(y)=\mu(x)\mathbf{P}(x,y)+\sum_{z\neq x}\mu(z)\mathbf{P}(z,y)$ utilisée
+  récursivement donne, si $y\neq x$,
+  $\mu(y)\geq\mathbb{P}^x(X_1=y,T^*_x>1)+\cdots+\mathbb{P}^x(X_n=y,T^*_x>n)$.
+  D'où $\mu(y)\geq\mu_x(y)$ quand $n\to\infty$. L'argument rappelle celui
+  utilisé dans la preuve du théorème~\ref{th:abs} pour la minimalité du
+  vecteur des probabilités d'atteintes.
+ 
+  Cas où $\mathbf{P}$ est récurrent. Si $\mu$ est invariante et $\mu(x)=1$,
+  alors nous savons que $\mu\geq\mu_x$, donc le vecteur $\mu-\mu_x$ est à
+  coordonnées $\geq0$. Comme $\mu_x$ est invariante (lemme
+  \ref{le:rec-mux-inv}) et $\mu(x)=\mu_x(x)=1$, il vient que pour tout $n$ et
+  tout $y$,
+  \[
+    0=(\mu-\mu_x)(x)=((\mu-\mu_x)\mathbf{P}^n)(x)\geq(\mu-\mu_x)(y)\mathbf{P}^n(y,x),
+  \]
+  d'où $(\mu-\mu_x)(y)=0$ en choisissant, grâce à l'irréductibilité de
+  $\mathbf{P}$, un entier $n$ tel que $\mathbf{P}^n(y,x)>0$.
+
+  Cas où $\mathbf{P}$ est transitoire. Dans ce cas $\mathbf{G}(x,y)<\infty$
+  pour tous $x$ et $y$, d'où $\lim_{n\to\infty}\mathbf{P}^n(x,y)=0$. Si
+  $\mu(E)<\infty$ alors $1\in\ell^1(\mu)$, et par convergence dominée,
+  $\mu(y)=\lim_n \sum_{x}\mu(x)\mathbf{P}^n(x,y)=0$ pour tout $y$, ce qui est
+  impossible. Les mesures invariantes sont donc forcément de masse infinie,
+  donc $E$ est forcément infini et il n'y a pas de loi invariante. Enfin
+  l'exemple \ref{xp:mesloisinv} montre que l'ensemble des mesures invariantes
+  peut être vide, de dimension $1$, ou $>1$.
+  %
+  %
+  %
+  %
+\end{proof}
+
+\begin{skipable}
+\begin{remark}{Mesures invariantes finies et états transitoires}{inv-fin}
+  Si $\mu$ est une \ul{mesure invariante finie} pour $\mathbf{P}$
+  \ul{quelconque irréductible ou pas}, alors $\mu(E_T)=0$.\\
+  Autrement dit, \ul{les lois invariantes ne chargent jamais les états
+    transitoires}.\\
+  La preuve est identique à celle de la propriété (i) du théorème
+  \ref{th:inv-irr}.
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+\end{remark}
+\end{skipable}
+
+\begin{theorem}{Mesures invariantes et récurrence positive ou nulle}{inv-irr-pos}
+  Pour tout noyau de transition $\mathbf{P}$ sur $E$, \ul{irréductible}
+  \ul{récurrent}, l'un des deux cas suivants est réalisé :
+  \begin{enumerate}[(i)]
+  \item $\mathbf{P}$ est \ul{récurrent positif} : tous les états sont
+    récurrents positifs. Alors :
+    \begin{itemize}
+    \item $\mu(E)<\infty$ pour toute mesure invariante $\mu$ (elles sont
+      toutes proportionnelles)
+    \item il existe une \ul{unique loi invariante} donnée par      
+      $\mu(x)=\frac{1}{\mathbb{E}^x(T^*_x)}$ pour tout $x\in E$
+    \item toujours le cas si $E$ est \ul{fini} et peut être le cas si $E$ est \ul{infini}
+    \end{itemize}
+  \item $\mathbf{P}$ est \ul{récurrent nul} : tous les états sont récurrents
+    nuls. Alors :
+    \begin{itemize}
+    \item $\mu(E)=\infty$ pour toute mesure invariante $\mu$ (elles sont
+      toutes proportionnelles)
+    \item il n'existe \ul{pas de loi invariante} et $E$ est \ul{infini}.
+    \end{itemize}
+  \end{enumerate}
+  En particulier, la \ul{récurrence positive} et la \ul{récurrence nulle} sont des \ul{propriétés de classe}.\\
+  De plus, si un \ul{noyau irréductible} admet une \ul{loi invariante} alors
+  il est \ul{récurrent positif}.
+\end{theorem}
+
+\begin{proof}
+  Par le théorème \ref{th:inv-irr}, pour tous $x,y\in E$, les mesures
+  invariantes $\mu_x$ et $\mu_y$ sont proportionnelles, donc
+  $\mathbb{E}^x(T^*_x)=\mu_x(E)$ et $\mathbb{E}^y(T^*_y)=\mu_y(E)$ aussi. Donc $x$
+  et $y$ sont simultanément récurrents nuls ou récurrents positifs. Si $\mu$
+  est une loi invariante alors en sommant sur $y$ dans
+  $\mu(y)/\mu(x)=\mu_x(y)$ il vient $\mu(x)=1/\mu_x(E)=1/\mathbb{E}^x(T^*_x)$.
+
+  Enfin, par le théorème \ref{th:inv-irr}, si un noyau irréductible admet une
+  loi invariante, alors il est récurrent positif.
+\end{proof}
+
+%
+  
+\[
+\text{classe de récurrence}
+\begin{cases}
+  \text{(1) la classe est récurrente positive}\\
+  \text{(2) la classe est récurrente nulle}
+\end{cases}
+\]
+\begin{itemize}
+\item Les classes de récurrence positives sont les seules classes
+  irréductibles closes qui peuvent être finies (elles ne le sont pas
+  toujours). Ce sont les seules classes irréductibles closes qui portent une
+  loi invariante.
+\item Les mesures invariantes liées aux classes de récurrence s'expriment au
+  moyen des quantités trajectorielles moyennes $\mu_x(y)$ et
+  $1/\mathbb{E}^x(T^*_x)$. Réciproquement, la résolution du système linéaire
+  $\mu\mathbf{P}=\mu$ fournit les quantités $\mu_x(y)$ et
+  $1/\mathbb{E}^x(T^*_x)$. La section suivante renforce ce lien entre
+  trajectoires et mesures invariantes. Pour certains noyaux, le calcul de
+  $\mathbb{E}^x(T^*_x)$ est plus simple que la résolution directe de
+  l'équation $\mu\mathbf{P}=\mu$.
+\end{itemize}
+
+\begin{example}{Mesures invariantes}{mesinv}
+  \begin{itemize}
+  \item Toute chaîne irréductible sur un espace d'état fini est récurrente
+    positive : elle est récurrente car toute trajectoire passe une infinité de
+    fois par au moins un état, et récurrente positive car toute mesure est
+    finie. Ainsi les propriétés des mesures donnent des informations sur les
+    temps de retour.
+  \item La marche aléatoire simple sur $\mathbb{Z}$ est irréductible, et la
+    mesure de comptage est invariante\footnote{Plus généralement, sur un
+      groupe, si le noyau de transition est invariant par translation, alors
+      la mesure de Haar est invariante.}, comme cette mesure est de masse
+    infinie, la chaîne est récurrente nulle ou bien transitoire. Nous savons
+    par ailleurs qu'elle est récurrente car
+    $\mathbf{G}(x,x)=\mathbf{G}(0,0)=\infty$ pour tout $x$. Elle est donc
+    récurrente nulle.
+  \item Pour tout $0<p<1$, la marche aléatoire sur $E=\mathbb{N}$ réfléchie en
+    zéro de noyau donné par $\mathbf{P}(x,x+1)=p$, $\mathbf{P}(x+1,x)=1-p$,
+    $x\in\mathbb{N}$, $\mathbf{P}(0,0)=1-p$, et $\mathbf{P}(0,1)=p$, est
+    irréductible. La mesure $\mu(x)=\rho^x$, $x\in E$, où $\rho=p/(1-p)$ est
+    invariante. Elle est de masse finie ssi $p<1-p$ c'est-à-dire $p<1/2$.
+    Ainsi, si $p<1/2$ alors la chaîne est récurrente positive de loi
+    invariante $\mathrm{Geo}_{\mathbb{N}}(1-p/(1-p))$. Cela illustre également
+    le critère de récurrence positive de Foster (théorème \ref{th:foster}). De
+    plus, il est possible d'établir que pour $p=1/2$, la chaîne est récurrente
+    nulle, tandis que pour $p>1/2$, elle est transitoire. Plus généralement,
+    des critères sont disponibles pour les processus de vie et de mort sur
+    $\mathbb{N}$.
+  \end{itemize}
+\end{example}
+
+\MARG{$17\to18$}
+
+\begin{skipable}
+\section{Critère de Foster et fonction de Liapounov}
+
+\begin{lemma}{Critère de récurrence positive}{critrecpos}
+  Si ${(X_n)}_{n\in\mathbb{N}}$ est une $\mathrm{CM}(E)$ \ul{irréductible}, et
+  s'il existe $F\subset E$ \ul{fini non-vide} tel que
+  $\mathbb{E}^x(T^*_F)<\infty$ pour tout $x\in F$, où
+  $T^*_F=\inf\{n\geq1:X_n\in F\}$, alors $X$ est \ul{récurrente positive}.
+\end{lemma}
+
+\begin{proof}
+  Notons ${(T^n)}_{n\in\mathbb{N}}$ les temps de retours successifs de $X$ en
+  $F$, avec $T^0=0$, et $T^1=T^*_F$. Soit $x\in F$. Par la propriété de Markov
+  forte, ${(Y_n)}_{n\in\mathbb{N}}={(X_{T^n})}_{n\in\mathbb{N}}$ est une
+  $\mathrm{CM}(F)$ irréductible car $X$ est irréductible. De plus, comme $F$
+  est fini, $Y$ est récurrente positive, et en particulier
+  $\mathbb{E}^x(S_x)<\infty$ où $S_x$ est le temps de retour de $Y$ en
+  $x\in F$. Si $T^*_x$ est le temps de retour en $x$ de $X$, le but à présent
+  est de contrôler $\mathbb{E}^x(T^*_x)$ avec $\mathbb{E}^x(S_x)<\infty$. Pour
+  cela, on observe que $T^*_x=\sum_{k=0}^\infty U_k\mathbb{1}_{\{k<S_x\}}$ où
+  $U_k=T^{k+1}-T^k$, d'où
+  \[
+    \mathbb{E}^x(T^*_x)
+    =\sum_{k=0}^\infty\mathbb{E}^x(U_k\mathbb{1}_{\{k<S_x\}}),
+    \quad\text{et}\quad
+    \mathbb{E}^x(U_k\mathbb{1}_{\{k<S_x\}})
+    =\sum_{y\in F}\mathbb{E}^x(U_k\mathbb{1}_{\{k<S_x\}}\mathbb{1}_{\{X_{T^k}=y\}}).
+  \]
+  Par la propriété de Markov forte pour $T^k$, en observant que $\{k<S_x\}$
+  appartient au passé de $X$ au temps $T^k$,
+  \[
+    \mathbb{E}^x(U_k\mathbb{1}_{\{k<S_x\}}\mathbb{1}_{\{X_{T^k}=y\}})
+    =\mathbb{E}^x(U_k\mid k<S_x,X_{T^k}=y)\mathbb{P}^x(k<S_x,X_{T^k}=y)
+    =\mathbb{E}^x(U_k\mid X_{T^k}=y)\mathbb{P}^x(k<S_x,X_{T^k}=y).  
+  \]
+  Or $\mathbb{E}^x(U_k\mid X_{T^k}=y)=\mathbb{E}^y(T^*_F)$, d'où
+  \(\displaystyle
+    \mathbb{E}^x(T^*_x)
+    \leq\Bigr(\max_{y\in F}\mathbb{E}^y(T^*_F)\Bigr)
+    \sum_{k=0}^\infty\mathbb{P}^x(S_x>k)
+    =\Bigr(\max_{y\in F}\mathbb{E}^y(T^*_F)\Bigr)
+    \mathbb{E}^x(S_x)<\infty.
+  \)
+\end{proof}
+
+\begin{theorem}{Critère de récurrence positive de Foster et fonction de Liapounov}{foster}
+  Soit $\mathbf{P}$ un noyau de transition \ul{irréductible} sur $E$. Alors
+  $\mathbf{P}$ est \ul{récurrent positif} s'il admet une \ul{fonction de
+    Liapounov}, c'est-à-dire $V:E\to\mathbb{R}$, $F\subset E$ \ul{fini
+    non-vide}, et $\varepsilon>0$, tels que :
+  \begin{enumerate}[(i)]
+  \item $\inf_EV>-\infty$.
+  \item $\mathbf{P}V<\infty$ sur $F$.
+  \item $\mathbf{P}V\leq V-\varepsilon$ sur $F^c$.
+  \end{enumerate}
+\end{theorem}
+
+Ce théorème %
+est inspiré de la notion de \ul{stabilité des EDO au sens de Liapounov}.
+
+La propriété (iii) s'écrit également $\mathbf{L}V\leq-\varepsilon$ où
+$\mathbf{L}=\mathbf{P}-\mathbf{I}$ est le générateur.
+
+En quelque sorte, $V$ est uniformément strictement surharmonique en dehors
+d'un ensemble fini.
+
+La preuve consiste à m.q.\ $\mathbb{E}^x(T^*_F)<\infty$ pour tout $x\in F$, où
+$T^*_F=\inf\{n\geq1:X_n\in F\}$ et à utiliser le lemme \ref{le:critrecpos}.
+
+%
+%
+%
+
+\begin{example}{Application du critère de Foster}{foster}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une $\mathrm{CM}(\mathbb{N})$ irréductible
+  telle que pour tout $x\in E$,
+  \[
+    \mathbb{E}(X_{n+1}\mid X_n=x)<\infty
+    \quad\text{et}\quad
+    d=\varlimsup_{x\to\infty}\mathbb{E}(X_{n+1}-X_n\mid X_n=x)<0,
+  \]
+  comme pour la marche biaisée de l'exemple \ref{xp:mesinv}, qui est une file
+  d'attente discrète à un serveur et un processus de vie et de mort. Cela
+  indique une dérive ou force de rappel vers l'origine. Alors $X$
+  est \ul{récurrente positive}. En effet, le théorème \ref{th:foster}
+  s'applique avec $0<\varepsilon<-d$ si $d>-\infty$ et $\varepsilon=1$ si
+  $d=-\infty$, $V(x)=x$, $F=\{x:x\leq x_0\}$, avec $x_0$ assez grand pour que
+  $\mathbb{E}(X_{n+1}-X_n\mid X_n=x)\leq-\varepsilon$.
+\end{example}
+
+\begin{proof}
+  Grâce à (i) on peut supposer sans perte de généralité que $V\geq0$, car (ii)
+  et (iii) sont invariantes par ajout d'une constante à $V$. Considérons
+  $T^*_F=\inf\BRA{n\geq1:X_n\in F}$. Comme $F$ est fini non-vide, d'après le lemme
+  \ref{le:critrecpos}, il suffit d'établir que $\mathbb{E}^x(T^*_F)<\infty$ pour
+  tout $x\in F$. Soit ${(X_n)}_{n\in\mathbb{N}}$ une CM($E$,$\mathbf{P}$) et
+  $Y_n=V(X_n)\mathbb{1}_{\{T^*_F\geq n\}}$. La propriété (iii) s'écrit
+  $\mathbb{E}(V(X_{n+1})\mid X_n=x)\leq V(x)-\varepsilon$ pour tout
+  $x\not\in F$. Si $x\not\in F$, alors
+  \begin{align*}
+    \mathbb{E}^x(Y_{n+1}\mid X_0,\ldots,X_n)
+    &=\mathbb{E}^x(V(X_{n+1})\mathbb{1}_{\{T^*_F>n\}}\mid X_0,\ldots,X_n)
+      =\mathbb{1}_{\{T^*_F>n\}}\mathbb{E}^x(V(X_{n+1})\mid X_n)\\
+    &\leq\mathbb{1}_{\{T^*_F>n\}}(V(X_n)-\varepsilon)
+    \leq Y_n-\varepsilon\mathbb{1}_{\{T^*_F>n\}}
+  \end{align*}
+  où la première inégalité utilise le fait que $X_n\not\in F$ sur $\{T^*_F>n\}$,
+  et la seconde le fait que $V\geq0$ sur $F$.\\
+  En prenant l'espérance et en utilisant $V\geq0$, cela donne
+  \[
+    0\leq\mathbb{E}^x(Y_{n+1})
+    \leq\mathbb{E}^x(Y_n)-\varepsilon\mathbb{P}^x(T^*_F>n), 
+  \]
+  d'où, en itérant,
+  \[
+    0\leq\mathbb{E}^x(Y_0)-\varepsilon\sum_{k=0}^n\mathbb{P}^x(T^*_F>k).
+  \]
+  Or comme $Y_0=V(X_0)\mathbb{1}_{\{T^*_F>0\}}=V(X_0)$, et comme
+  $\sum_{k=0}^\infty\mathbb{P}^x(T^*_F>k)=\mathbb{E}^x(T^*_F)$, il vient, pour
+  tout $x\not\in F$,
+  \[
+    \mathbb{E}^x(T^*_F)\leq\varepsilon^{-1}V(x)<\infty.
+  \]
+  D'autre part, pour tout $x\in F$, le découpage selon $X_1$, la propriété
+  de Markov faible, et (ii) donnent
+  \[
+    \mathbb{E}^x(T^*_F)
+    \leq 1+\sum_{y\not\in F}\mathbf{P}(x,y)\mathbb{E}^y(T^*_F)
+    \leq 1+\varepsilon^{-1}
+    \sum_{y\not\in F}\mathbf{P}(x,y)V(y)
+    \leq 1+\varepsilon^{-1}
+    \sum_{y\in E}\mathbf{P}(x,y)V(y)<\infty.
+  \]
+\end{proof}
+
+\end{skipable}
+
+\section{Loi des grands nombres ou théorème ergodique}
+
+Chaque trajectoire partant d'un état \ul{récurrent} se décompose en une suite
+infinie d'\ul{excursions} enracinées en cet état. La propriété de Markov forte
+indique que ces excursions sont \ul{indépendantes et identiquement
+  distribuées}. Leur longueur, aléatoire, est intégrable ssi l'état est
+récurrent positif. Cette observation mène au théorème suivant.
+
+\begin{lemma}{Nombre de passages, fréquence de passage, temps de retour}{ergoret}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une $\mathrm{CM}(E)$ \ul{irréductible}, et
+  $x\in E$. Alors la \ul{fréquence de passages} en $x$ avant le temps $n$
+  vérifie
+  \[
+    \frac{\sum_{k=0}^{n-1}\mathbb{1}_{\{X_k=x\}}}{n}
+    \limPS{n}\frac{1}{\mathbb{E}^x(T^*_x)}\in[0,1].
+  \]
+\end{lemma}
+
+La limite est nulle si $x$ est récurrent nul, et (strictement) positive si $x$ est récurrent positif, d'où la terminologie.
+
+La preuve ci-dessous révèle que l'hypothèse d'irréductibilité est inutile si
+$x$ est transitoire, tandis que si $x$ est récurrent, elle peut être affaiblie
+en $\mathbb{P}(T^*_x<\infty)=1$, ce qui est le cas si $X_0$ prend ses valeurs
+dans la classe de $x$.
+
+\begin{proof}
+  Notons $N_n=\sum_{k=0}^{n-1}\mathbb{1}_{\{X_k=x\}}$ le nombre de passages en
+  $x$ avant le temps $n$. Si $x$ est transitoire, alors p.s.\ le nombre de
+  passages en $x$ est fini, et donc $N_n/n\to0$, tandis que
+  $\mathbb{E}^x(T^*_x)=\infty$ car $T^*_x$ n'est pas fini p.s.
+
+  Si $x$ est récurrent, comme le temps d'atteinte de $x$ est fini p.s., on
+  peut donc supposer que la chaîne part de $x$. De plus, p.s., la suite
+  strictement croissante ${(T_n)}_{n\geq1}$ des temps de retour successifs en
+  $x$ est bien définie et tend vers $\infty$. On convient que $T_0=0$ et que
+  $T_1=T^*_x$. Les définitions de $N_n$ et $T_n$ donnent
+  $T_{N_n-1}< n\leq T_{N_n}$, d'où
+  \[
+    \frac{N_n-1}{N_n}\frac{T_{N_n-1}}{N_n-1} %
+  \leq \frac{n}{N_n} %
+  \leq \frac{T_{N_n}}{N_n}.
+  \]
+  Par la propriété de Markov forte, ${(T_{n+1}-T_n)}_{n\geq1}$ est formée de
+  v.a.\ i.i.d.\ de loi $\mathrm{Loi}(T^*_x\mid X_0=x)$, d'où
+  \[
+    \frac{T_n}{n}
+    =\frac{T_1+T_2-T_1+\cdots+T_n-T_{n-1}}{n}
+    \xrightarrow[n\to\infty]{\mathrm{p.s.}}
+    \mathbb{E}^x(T_x^*)
+  \]
+  par la loi forte des grands nombres (somme télescopique). D'autre part, la
+  récurrence et l'irréductibilité donnent $N_n\to\infty$ p.s. Ces deux
+  convergences et l'encadrement précédent entraînent que
+  $n/N_n\to\mathbb{E}^x(T_1)=\mathbb{E}^x(T_x^*)$ p.s.
+\end{proof}
+
+Le lemme \ref{le:ergoret} indique que si $X_0$, $x$, et $y$ sont dans la même
+classe de récurrence positive, alors
+\[
+  \frac{\sum_{k=0}^{n-1}\mathbb{1}_{\{X_k=x\}}}{\sum_{k=0}^{n-1}\mathbb{1}_{\{X_k=y\}}}
+  \limPS{n}\frac{\mathbb{E}^y(T^*_y)}{\mathbb{E}^x(T^*_x)}
+  =\frac{\mu(x)}{\mu(y)}\in(0,\infty)
+\]
+où $\mu$ est la loi invariante portée par cette classe. Dans cet esprit, on
+dispose plus généralement du théorème suivant.
+
+\begin{theorem}{Loi des grands nombres ou théorème ergodique de
+    Chacon\,--\,Ornstein\,--\,Hopf}{lgn-markov}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une chaîne de Markov sur $E$ \ul{récurrente
+    irréductible}, de \ul{loi initiale quelconque}. Alors :
+  \begin{enumerate}[(i)]
+  \item pour toute mesure invariante $\mu$ et pour toutes fonctions
+    $f,g:E\to\mathbb{R}$ $\mu$-intégrables avec $\mu g\neq0$, on a
+    \[
+      \frac{f(X_{0})+\cdots+f(X_{n-1})}{g(X_{0})+\cdots+g(X_{n-1})} 
+      \limPS{n} \frac{\sum_{z\in E}f(z)\mu(z)}{\sum_{z\in
+          E}g(z)\mu(z)}=\frac{\mu f}{\mu g}\in\mathbb{R}.
+    \]
+  \item si la chaîne est \ul{récurrente nulle}, alors pour toute fonction
+    $f:E\to\mathbb{R}$ $\mu$-intégrable,
+    \[
+      \frac{f(X_{0})+\cdots+f(X_{n-1})}{n} \limPS{n} 0.
+    \]
+  \item si la chaîne est \ul{récurrente positive}, de \ul{loi invariante} $\mu$,
+    alors pour toute $f:E\to\mathbb{R}$ $\mu$-intégrable,
+    \[
+      \frac{f(X_{0})+\cdots+f(X_{n-1})}{n} \limPS{n} 
+      \sum_{z\in E}f(z)\mu(z)=\mu f\in\mathbb{R}.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+Toute suite ${(X_n)}_{n\in\mathbb{N}}$ de v.a.\ i.i.d.\ de loi $\mu$ sur $E$
+chargeant tous les états est une chaîne de Markov irréductible récurrente
+positive de loi invariante $\mu$ et le théorème \ref{th:lgn-markov} coïncide
+avec la loi des grands nombres pour la suite de v.a.\ i.i.d.\
+${(f(X_n))}_{n\in\mathbb{N}}$. Il s'agit donc bien d'une généralisation de la
+loi des grands nombres classique.
+%
+
+\begin{proof}
+  Raisonnons conditionnellement à $\{X_0=x\}$, où $x\in E$ est arbitraire. Les
+  événements p.s.\ construits ${(A_x)}_{x\in E}$ vérifient que
+  $\bigcup_x(\{X_0=x\}\cap A_x)$ est p.s.\ car $E$ est au plus dénombrable.
+  
+  Pour établir (i), considérons tout d'abord le cas $g=\mathbb{1}_{\{x\}}$ et
+  $f\geq0$. Comme le noyau est irréductible récurrent, le théorème
+  \ref{th:inv-irr} indique que toutes les mesures invariantes sont
+  proportionnelles, il suffit de n'en considérer qu'une, par exemple
+  $\mu=\mu_x$, la mesure invariante valant $1$ en $x$ étudiée dans le lemme
+  \ref{le:rec-mux-inv}. La méthode du découpage en excursions i.i.d.\ de la
+  preuve du lemme \ref{le:ergoret} donne alors, avec les mêmes notations, 
+  \[
+    \frac{\sum_{k=0}^{T_{N_n-1}-1}f(X_k)}{N_n}
+    \leq
+    \frac{f(X_0)+\cdots+f(X_{n-1})}{N_n}
+    \leq
+    \frac{\sum_{k=0}^{T_{N_n}-1}f(X_k)}{N_n},
+  \]
+  La propriété de Markov forte donne
+  $f(X_0)+\cdots+f(X_{T_m-1})=Z_1+\cdots+Z_m$ où ${(Z_k)}_{k\geq1}$ est une
+  suite de v.a.\ i.i.d. De plus
+  $\mathbb{E}(Z_1)=\mathbb{E}(f(X_0)+\cdots+f(X_{T_1-1}))=\mu_x f$ par
+  définition de $\mu_x$ et le théorème de Fubini\,--\,Tonelli. Comme par
+  ailleurs la récurrence donne $N_n\to\infty$ p.s., la loi forte des grands
+  nombres pour ${(Z_k)}_{k\geq1}$ et l'encadrement précédent donnent
+  \[
+    R_n(f)=\frac{f(X_0)+\cdots+f(X_{n-1})}{N_n}
+    \limPS{n}
+    \mu_x f.
+  \]
+  À présent, le résultat pour tout $f\in L^1(\mu_x)$ s'en déduit en posant
+  $f=f^+-f^-$ avec $f^\pm=\max(0,\pm f)$. Enfin, pour tout $g\in L^1(\mu_x)$
+  telle que $\mu_x g\neq0$, il vient que $R_n(f)/R_n(g)\to\mu_x f/\mu_xg$
+  p.s.\ ce qui est le résultat voulu.
+    
+  La propriété (iii) s'obtient à partir de (i) avec $g\equiv1$ et $\mu$ loi invariante.
+
+  La propriété (ii) s'obtient à partir de (i) en se ramenant à $f\geq0$, puis
+  en observant que si $g_k=\mathbb{1}_{E_k}$ avec $E_k$ fini, $(E_k)$
+  croissante avec $E=\cup_k E_k$, alors
+  \[
+    0\leq\frac{f(X_0)+\cdots+f(X_{n})}{n+1}
+    \leq\frac{f(X_0)+\cdots+f(X_{n})}{g_k(X_0)+\cdots+g_k(X_{n})}
+    \limPS{n}
+    \frac{\mu f}{\mu g_k}
+    \limN{k}\frac{\mu f}{\mu 1}=0
+  \]
+  où la dernière limite s'obtient par convergence monotone et
+  $\mu 1=\mu(E)=\infty$ (théorème \ref{th:inv-irr-pos}). Alternativement, nous
+  pouvons utiliser $g=\mathbb{1}_{\{x\}}$, multiplier par $N_n/n$, et utiliser
+  le lemme \ref{le:ergoret} qui donne $N_n/n\to0$ p.s.
+\end{proof}
+
+Le théorème \ref{th:lgn-markov} affirme, dans le cas irréductible récurrent
+positif de loi invariante $\mu$, qu'une \ul{moyenne en temps}
+$\frac{1}{n}(f(X_{0})+\cdots+f(X_{n-1}))=\frac{1}{n}\int_0^nf(X_{\lfloor
+  t\rfloor})\mathrm{d}t$ converge vers une \ul{moyenne en espace}
+$\sum_{z\in E}f(z)\mu(z)=\int f\mathrm{d}\mu$. Le long des trajectoires, la
+fraction de temps passée sur un état (fréquence de passage), converge vers la
+masse affectée par la loi invariante à cet état, égale à l'inverse du temps de
+retour moyen à cet état. Le \ul{lien temps-espace} est déjà visible dans la
+formule de la loi invariante : $\mu(x)\mathbb{E}^x(T^*_x)=1$.
+
+
+La variable aléatoire $\frac{1}{n}(f(X_{0})+\cdots+f(X_{n-1}))$ est la moyenne
+de $f$ pour la \ul{mesure empirique} $\mathbb{P}_n$, définie par
+$\mathbb{P}_n=\frac{1}{n}(\delta_{X_{0}}+\cdots+\delta_{X_{n-1}})$. Une autre
+façon d'exprimer le résultat de convergence consiste à dire que
+$\mathbb{P}_n\to\mu$ p.s.
+
+%
+%
+%
+%
+%
+
+Avec plus de labeur, la méthode des excursions permet également d'établir un
+théorème limite central (TLC).
+
+\section{Convergence en loi, période, couplage}
+
+Soit ${(X_n)}_{n\in\mathbb{N}}$ une CM($E$,$\nu$,$\mathbf{P}$)
+\ul{irréductible récurrente positive} et $\mu$ sa loi invariante. Le théorème
+\ref{th:lgn-markov} donne, par convergence dominée, pour toute
+$f:E\to\mathbb{R}$ (continue) bornée,
+\[
+  \frac{\nu\mathbf{P}^0+\cdots+\nu\mathbf{P}^{n-1}}{n} f
+  =\frac{\mathbb{E}(f(X_{0}))+\cdots+\mathbb{E}(f(X_{n-1}))}{n} 
+  \limN{n} 
+  \mu f.
+\]
+Ainsi $\nu\mathbf{P}^n\to\mu$ étroitement au sens de Cesàro. Peut-elle
+converger au sens usuel ? Considérons le cas du processus de Bernoulli modulo
+$d$ avec $p=1$, c'est-à-dire la chaîne sur $\mathbb{Z}/d\mathbb{Z}$ de noyau
+de transition $\mathbf{P}$ défini par $\mathbf{P}(x,y)=1$ si $y=x+1$ dans
+$\mathbb{Z}/dZ$ et $\mathbf{P}(x,y)=0$ sinon. Ce noyau est irréductible
+récurrent positif, et la loi uniforme sur $\mathbb{Z}/d\mathbb{Z}$ est
+invariante. Cependant, $\mathrm{Loi}(X_{dn+i}\mid X_0)=\delta_{X_0+i}$ pour
+tout $n\in\mathbb{N}$ et tout $0\leq i<d$. Cela s'écrit également
+$\mathbf{P}^{dn+i}=\mathbf{P}^i$. Ainsi, bien que $\nu\mathbf{P}^n\to\mu$ au
+sens de Cesàro, des phénomènes périodiques peuvent empêcher sa convergence au
+sens usuel.
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+
+\begin{figure}[htbp]
+  \begin{tikzpicture}[scale=.5,>=stealth]
+    %
+    \def\r{2}
+    
+    %
+    %
+    
+    %
+    \foreach \k in {0,...,10} {
+      \node[fill=black,circle,inner sep=1pt] (x\k)
+      at ({\r*cos(360/10*\k)},{\r*sin(360/10*\k)}) {};
+    }
+    
+    %
+    \node[below right=2pt] at (x0) {$i+1$};
+    \node[above right=2pt] at (x1) {$i$};
+    
+    %
+    \draw[->] (x1) to[bend left=50] (x0);
+  \end{tikzpicture}
+  \centering
+  \caption{Marche aléatoire forcée à droite sur le cercle discret
+    $\mathbb{Z}/d\mathbb{Z}$, archétype de chaîne de période
+    $d$.\label{fi:per}}
+\end{figure}
+
+\begin{theoremd}{Période}{periode}
+  Soit $\mathbf{P}$ un noyau \ul{irréductible} sur $E$ au plus dénombrable.
+  \begin{enumerate}[(i)]
+  \item L'entier $\mathrm{PGCD}\{n\geq1:\mathbf{P}^n(z,z)>0\}$ ne dépend pas
+    de $z\in E$. Il est appelé \ul{période} de $\mathbf{P}$ et noté $d$.
+  \item Le noyau $\mathbf{P}^d$ possède exactement $d$ classes de
+    communication, notées $C_0,\ldots,C_{d-1}$.\\
+    La chaîne de noyau $\mathbf{P}$ les traverse \ul{successivement} et de
+    manière \ul{cyclique}, avec convention $C_d=C_0$.\\Autrement dit,
+    pour tout $i$ et $x\in C_i$, $\mathbf{P}(x,C_{i+1})=1$.\\
+    %
+    %
+    En particulier
+    $E=C_0\cup\cdots\cup C_{d-1}$
+    est une \ul{partition} et donc $1\leq d\leq|E|$ lorsque $E$ est fini.\\
+    De plus, si $\mathbf{P}^n(x,y)>0$, alors $(x,y)\in C_i\times C_{i+n}$ pour
+    un certain $i$, avec convention d'indices modulo $d$.
+  \item Pour tout $i$ et tous $x,y\in C_i$, il existe $r$ tel que
+    $\mathbf{P}^{nd}(x,y)>0$ pour tout $n\geq r$.
+  \end{enumerate}
+  Le noyau $\mathbf{P}$ est dit \ul{apériodique} lorsque $d=1$. En particulier:
+  \begin{enumerate}[(a)]
+  \item S'il existe $x\in E$ tel que $\mathbf{P}(x,x)>0$, alors $\mathbf{P}$ est
+    apériodique.
+  \item Si $\mathbf{P}$ est apériodique, alors pour tous $x,y\in E$, il existe
+    $r$ tel que $\mathbf{P}^n(x,y)>0$ pour tout $n\geq r$.
+  \item La période de $\mathbf{P}$ ne dépend que du \ul{squelette} du graphe
+    des transitions : $\{(x,y)\in E\times E:\mathbf{P}(x,y)>0\}$.
+  \end{enumerate}
+\end{theoremd}
+
+\MARG{$18\to19$}
+
+Ce phénomène de période empêche, lorsque $d>1$ et $X_0$ est porté par un $C_i$, la convergence en loi de la chaîne.
+
+\begin{example}{Chaînes périodiques}{}
+  La période de la marche forcée à droite sur $\mathbb{Z}/d\mathbb{Z}$ définie
+  par $\mathbf{P}(x,x+1)=1$ pour tout $x$, considérée précédemment, vaut $d$.
+  Le théorème \ref{th:periode} indique que pour fabriquer une période
+  $d\geq1$, il faut considérer une partition $E=C_0\cup\cdots\cup C_{d-1}$ et
+  un noyau $\mathbf{P}$ tel que $\mathbf{P}(x,y)>0$ seulement si
+  $(x,y)\in C_i\times C_{i+1}$. Un tel noyau n'a que des transitions à sens
+  unique dès que $d>2$. En revanche, quand $d=2$, le noyau peut avoir des
+  transitions à double sens. La marche aléatoire simple sur
+  $\mathbb{Z}/d\mathbb{Z}$ est apériodique si $d$ est impair et de période $2$
+  si $d$ est pair. La marche aléatoire simple sur $\mathbb{Z}^d$, $d\geq1$,
+  est de période $2$.
+\end{example}
+
+\begin{proof} 
+  Notons $a\vert b$ pour $a$ divise $b$. Notons également
+  $D_x=\{n\geq1:\mathbf{P}^n(x,x)>0\}$ et $d_x=\mathrm{PGCD}(D_x)$.
+
+  \emph{Preuve de (i).} Démontrons que $d_x$ ne dépend pas de $x$. Soient
+  $x,x'\in E$. Par irréductibilité, il existe $n$, $n'$ tels que
+  $\mathbf{P}^n(x,x')>0$ et $\mathbf{P}^{n'}(x',x)>0$. Comme
+  $\mathbf{P}^{n+n'}(x,x)>0$ il vient que $d_x\vert n+n'$. Soit $m\in D_{x'}$,
+  c.-à-d.\ que $\mathbf{P}^m(x',x')>0$. Comme $\mathbf{P}^{n+m+n'}(x,x)>0$, il
+  vient que $d_x\vert n+m+n'$. Or comme $d_x\vert n+n'$, il vient que
+  $d_x\vert m$, donc $d_x|D_{x'}$, donc\footnote{Comme $d_x$ divise tout
+    élément de $D_{x'}$, la multiplicité de chaque facteur premier dans $d_x$
+    est plus petite ou égale à celle du PGCD $d_{x'}$.} $d_x\vert d_{x'}$. Par
+  symétrie, $d_{x'}\vert d_x$, d'où enfin $d_x=d_{x'}$. Au-delà des noyaux de
+  transition irréductibles, ce raisonnement montre que la période est
+  constante sur chaque classe de communication : il s'agit d'une \ul{propriété
+    de classe}.
+  
+  \begin{skipable}  
+  \emph{Preuve de (ii).}
+  %
+  Soit $x\in E$ fixé, et $d\geq1$ comme en (i). Pour tout $y\in E$, soit
+  $D_{x,y}=\{n\geq1:\mathbf{P}^n(x,y)>0\}$ et $r_{x,y}$ le reste de la
+  division euclidienne de $n_{x,y}=\min D_{x,y}$ par $d$. Par irréductibilité,
+  il existe un entier $m\geq1$ tel que $\mathbf{P}^m(y,x)>0$. Donc
+  $\mathbf{P}^{m+n_{x,y}}(x,x)>0$ car $n_{x,y}\in D_{x,y}$, donc
+  $m+n_{x,y}\in D_x$, donc $d|m+n_{x,y}$. De même, pour tout $n\in D_{x,y}$,
+  nous avons $\mathbf{P}^{m+n}(x,x)>0$, donc $m+n\in D_x$, d'où $d|m+n$. Il en
+  découle que
+  \[
+    n=n_{x,y}\mod d
+    \quad\text{pour tout $n\in D_{x,y}$}.
+  \]
+  Pour tout $0\leq i\leq d-1$, soient $C_0,\ldots,C_{d-1}$ les sous-ensembles
+  de $E$ disjoints définis par
+  \[
+    C_i=\{y\in E:r_{x,y}=i\}.
+  \]
+  Montrons que $C_0,\ldots,C_{d-1}$ sont les classes irréductibles de
+  $\mathbf{P}^d$. Fixons $0\leq i\leq d-1$, et démontrons que tous
+  $y,z\in C_i$ communiquent pour $\mathbf{P}^d$. Nous savons que
+  $y\in C_i$ ssi il existe $n\geq1$, $n=i\mod d$, tel que
+  $\mathbf{P}^n(x,y)>0$. De même, $z\in C_i$ ssi il existe $m\geq1$,
+  $m=i\mod d$, tel que $\mathbf{P}^m(x,z)>0$. D'autre part, par
+  irréductibilité, il existe $\ell\geq1$ tel que $\mathbf{P}^\ell(z,x)>0$.
+  Il en découle que $m+\ell\in D_x$, donc $d|m+\ell$. De plus
+  $\mathbf{P}^{\ell+n}(z,y)\geq\mathbf{P}^\ell(z,x)\mathbf{P}^n(x,y)>0$
+  avec $d|\ell+n=\ell+m-m+n$, donc $z\to y$ pour $\mathbf{P}^d$.
+
+  \bigskip
+  
+  Soient $0\leq i\neq j\leq d-1$. Soient $y\in C_i$ et $z\in C_j$ et
+  supposons que $y\to z$ pour $\mathbf{P}^d$. Il existe donc $n\geq1$ tel
+  que $\mathbf{P}^{dn}(y,z)>0$. Donc pour tout $m\in D_{x,y}$,
+  $\mathbf{P}^{m+dn}(x,z)\geq\mathbf{P}^m(x,y)\mathbf{P}^{dn}(y,z)>0$,
+  donc $m+dn\in D_{x,z}$, donc $m+dn=j\mod d$, donc $m=j\mod d$, ce qui est
+  absurde car $y\in C_i$ et $j\neq i$.
+
+  \bigskip
+  
+  Enfin, soient $0\leq i\leq d-1$, $y\in C_i$, et $z\in E$, tels que
+  $\mathbf{P}(y,z)>0$. Soit $n\in D_{x,y}$. Nous avons alors
+  $\mathbf{P}^{n+1}(x,z)\geq\mathbf{P}^n(x,y)\mathbf{P}(y,z)>0$, d'où
+  $n+1\in D_{x,z}$, et $n+1=i+1\mod d$, d'où $z\in C_{i+1}$.
+
+  \bigskip
+  
+  \emph{Preuve de (iii).}
+  %
+  Montrons que pour tout $x\in E$, il existe un entier $n_x\geq1$ tel que
+  $D_x$ contient tous les entiers multiples de $d_x$ supérieurs à $n_x$,
+  c'est-à-dire que $\mathbf{P}^{nd_x}(x,x)>0$ pour tout $n\geq n_x$.
+  
+  \bigskip L'ensemble $D_x$ est un \ul{semi-groupe} : si $m,n\in D_x$ alors
+  $m+n\in D_x$ car
+  $\mathbf{P}^{n+m}(x,x)\geq\mathbf{P}^n(x,x)\mathbf{P}^m(x,x)>0$. Notons
+  $n_1\leq n_2\leq\cdots$ les éléments de $D_x$. Si $D_x$ est infini, alors la
+  suite ${(\mathrm{PGCD}(n_1,\ldots,n_k))}_{k\geq1}$ est une suite
+  décroissante d'entiers, qui atteint donc à partir d'un certain rang son plus
+  petit élément (elle est stationnaire) qui ne peut être que $d_x$. Il existe
+  donc une partie finie $n_1,\ldots,n_k$ de $D_x$ telle que
+  $\mathrm{PGCD}(n_1,\ldots,n_k)=d_x$, et donc
+  $\alpha_1,\ldots,\alpha_k\in\mathbb{Z}$ tels que
+  $\sum_{i=1}^k\alpha_in_i=d_x$. Ceci est immédiatement vrai aussi si $D_x$
+  est fini. Ensuite, nous écrivons $d_x=d_x^+-d_x^-$ où
+  $d_x^+=\sum_{i:\alpha_i>0}\alpha_in_i$ et
+  $d_x^-=-\sum_{i:\alpha_i<0}\alpha_in_i$. De plus $d_x^\pm\in D_x$ car $D_x$
+  est un semi-groupe. Soit $n\geq1$ un multiple de $d_x$. Quitte à ajouter un
+  élément positif de $D_x$ à $d_x^\pm$, nous pouvons supposer sans perte de
+  généralité que $d_x^-$ est non nul. La division euclidienne de $n$ par
+  $d_x^-$ s'écrit $n=ad_x^-+r$ avec $a\geq0$ et $0\leq r<d_x^-$. Or
+  $d_x|d_x^-$ car $d_x^-\in D_x$ et $d_x=\mathrm{PGCD}(D_x)$, et comme
+  $d_x|n$, il vient que $d_x|r$, donc $r=bd_x=bd_x^+-bd_x^-$, $b\geq0$. Donc
+  $n=(a-b)d_x^-+bd_x^+$, et donc $n\in D_x$ dès que $a\geq b$, car
+  $d_x^\pm\in D_x$ et $D_x$ est un semi-groupe. Ainsi $D_x$ contient tous les
+  entiers multiples de $d_x$ supérieurs à $n=d_x^-(d_x^-+d_x)$.
+  
+  \bigskip
+  
+  Soient à présent $0\leq i\leq d-1$ et $x,y\in C_i$. Nous savons qu'il existe
+  $n_x$ tel que $\mathbf{P}^{nd}(x,x)>0$ pour tout $n\geq n_x$, de même il
+  existe $n_y$ tel que $\mathbf{P}^{nd}(y,y)>0$ pour tous $n\geq n_y$. Enfin,
+  comme $x,y\in C_i$ et que $C_i$ est une classe de communication de
+  $\mathbf{P}^d$ d'après (ii), il existe $m$ tel que $\mathbf{P}^{md}(x,y)>0$.
+  Par conséquent,
+  $\mathbf{P}^{n_1d+md+n_2d}(x,y)\geq\mathbf{P}^{n_1d}(x,x)\mathbf{P}^{md}(x,y)\mathbf{P}^{n_2d}(y,y)>0$
+  pour tous $n_1\geq n_x$ et $n_2\geq n_y$. Donc $\mathbf{P}^{nd}(x,y)>0$ pour
+  tout $n\geq n_x+n_y+m$.
+\end{skipable}
+
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+\end{proof}
+
+\begin{remark}{Apériodicité par perturbation et chaînes paresseuses}{per-per}
+  Si $\mathbf{P}$ est un noyau de transition, alors pour tout
+  $0\leq\varepsilon<1$, la combinaison convexe
+  $\mathbf{P}_\varepsilon=(1-\varepsilon)\mathbf{P}+\varepsilon\mathbf{I}$
+  définit un noyau de transition, irréductible si $\mathbf{P}$ est
+  irréductible, qui possède les mêmes mesures invariantes que $\mathbf{P}$. De
+  plus, si $0<\varepsilon<1$ alors ce noyau est apériodique car
+  $\mathbf{P}_\varepsilon(x,x)\geq\varepsilon>0$ pour tout $x$ (un seul
+  suffit). La chaîne de noyau $\mathbf{P}_\varepsilon$ est \ul{paresseuse} : à
+  chaque pas de temps, elle fait du surplace avec probabilité $\varepsilon$.
+  Enfin $\mathbf{P}_\varepsilon\to\mathbf{P}$ quand $\varepsilon\to0$, par
+  exemple pour la topologie de la convergence simple, d'où la densité des
+  noyaux apériodiques dans l'ensemble des noyaux pour cette topologie. Cette
+  généricité topologique est utile pour évaluer la robustesse des modèles
+  markoviens et la stabilité de leurs propriétés par perturbation. Cependant,
+  en pratique, certains modèles sont périodiques pour de bonnes raisons liées
+  à la physique modélisée. Enfin, pour rendre apériodique un noyau
+  irréductible, il suffit d'effectuer la perturbation précédente sur au moins
+  une ligne, c'est-à-dire de rendre la chaîne paresseuse sur un seul site.
+\end{remark}
+
+%
+
+Notre but à présent est d'établir que les chaînes de Markov irréductibles
+récurrentes positives apériodiques, sur un espace d'état au plus dénombrable
+$E$, convergent en loi vers leur unique loi invariante, quelle que soit la loi
+initiale. Il y a donc oubli de la loi initiale au profit de la loi invariante,
+qui représente un équilibre, et qui ne dépend que du noyau de transition. Pour
+cela, il est commode d'utiliser la \ul{distance en variation totale} :
+\[
+  \DVT{\mu}{\nu}
+  =\tfrac{1}{2}\sup_{\|f\|_\infty\leq1}(\mu-\nu)f.
+\]
+Le préfacteur $1/2$ est peu important, il assure que les valeurs prises sont
+dans $[0,1]$, la valeur $1$ étant atteinte quand $\mu$ et $\nu$ sont à
+supports disjoints. Il est clair que dans l'ensemble des mesures de
+probabilités sur $E$, la convergence pour cette distance entraîne la
+\ul{convergence étroite}, c'est-à-dire la \ul{convergence en loi}\footnote{Il
+  se trouve qu'il y a équivalence (lemme \ref{le:vtcvl}). Le chapitre
+  \ref{ch:vt} en appendice est consacré aux propriétés de cette distance dans
+  ce cadre.}.
+
+Une chaîne de Markov ne s'éloigne jamais d'une loi invariante en variation totale :
+
+\begin{lemma}{Contraction markovienne}{contraction-markov} %
+  Soit $\mathbf{P}$ un noyau de transition sur $E$. Alors pour toutes mesures
+  de probabilité $\nu_1$ et $\nu_2$ sur $E$,
+  \[
+    \DVT{\nu_1\mathbf{P}}{\nu_2\mathbf{P}} \leq \DVT{\nu_1}{\nu_2}.
+  \]
+  En particulier, si $\mu$ est une \ul{loi invariante} pour $\mathbf{P}$ alors pour
+  toute loi $\nu$ sur $E$ et tout $n\in\mathbb{N}$,
+  \[
+    \DVT{\nu\mathbf{P}^{n+1}}{\mu}\leq\DVT{\nu\mathbf{P}^n}{\mu}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Si $f:E\to[-1,+1]$, alors $\mathbf{P} f:E\to[-1,+1]$, d'où
+  $|(\nu_1-\nu_2)\mathbf{P}f| \leq
+  \displaystyle\sup_{\|f\|_\infty\leq1}|(\nu_1-\nu_2)f|=2\DVT{\nu_1}{\nu_2}$.
+\end{proof}
+
+L'expression
+$\DVT{\mathrm{Loi}(X)}{\mathrm{Loi}(Y)}=\frac{1}{2}\sup_{\|f\|_\infty\leq1}(\mathbb{E}(f(X))-\mathbb{E}(f(Y)))$
+ne fait intervenir que les lois marginales du couple $(X,Y)$, ce qui permet de
+choisir la loi du couple de sorte à obtenir une majoration.
+
+\begin{definition}{Couplage de chaîne de Markov}{couplage}
+  Soit $\mathbf{P}$ un noyau de transition sur $E$. Un \ul{couplage} de
+  $\mathbf{P}$ est une suite
+  ${(Z_n)}_{n\in\mathbb{N}}={((X_n,Y_n))}_{n\in\mathbb{N}}$ aléatoire à
+  valeurs dans $E\times E$ telle que ses deux composantes
+  ${(X_n)}_{n\in\mathbb{N}}$ et ${(Y_n)}_{n\in\mathbb{N}}$ sont toutes deux
+  des CM($\mathbf{P}$).\\Le \ul{temps de couplage} est la v.a.\ à valeurs dans
+  $\mathbb{N}\cup\{\infty\}$ définie par $T_C=\inf\{n\geq0: X_n=Y_n\}$.
+  %
+\end{definition}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+Le \ul{couplage} des chaînes de Markov a été introduit par Wolfgang Döblin ou
+Vincent Doblin vers 1938\footnote{%
+  Le livre \cite{zbMATH00837692} contient une reproduction de la preuve
+  originale. Doblin est décédé pendant la guerre. Le pli cacheté qu'il a
+  déposé à l'Académie des sciences, ouvert comme prévu cinquante ans plus tard,
+  par Marc Yor, contenait une préfiguration de l'intégrale stochastique d'Itô
+  !}.
+
+\begin{theorem}{Convergence en loi vers l'équilibre ou théorème de Doblin}{cv-aper}
+  Soit $\mathbf{P}$ un noyau de transition sur $E$, \ul{irréductible},
+  \ul{récurrent positif}, \ul{apériodique}, de loi invariante $\mu$.\\Alors
+  $\lim_{n\to\infty}\DVT{\nu\mathbf{P}^n}{\mu} = 0$ pour toute mesure de
+  probabilité $\nu$ sur $E$.\\
+  %
+  Ainsi, pour toute chaîne de Markov ${(X_n)}_{n\in\mathbb{N}}$ de noyau
+  $\mathbf{P}$, et quelle que soit sa loi initiale $\mathrm{Loi}(X_0)$,
+  \[
+    X_n\limL{n}\mu.
+  \]
+  Autrement dit, toutes les lignes de $\mathbf{P}^n$ convergent vers $\mu$ :
+  $\lim_{n\to\infty}\mathbf{P}^n(x,y)=\mu(y)$ pour tous $x$ et $y$.
+\end{theorem}
+
+Nous avons vu que la loi des grands nombres ou théorème ergodique (théorème
+\ref{th:lgn-markov}) entraîne, par convergence dominée, que
+$\nu\mathbf{P}^n\to\mu$ au sens de Cesàro, dès que $\mathbf{P}$ est
+irréductible récurrent positif. Le théorème \ref{th:cv-aper} précise que
+$\nu\mathbf{P}^n\to\mu$ au sens usuel lorsque $\mathbf{P}$ est de plus
+\ul{apériodique}. Ainsi, bien que les théorèmes \ref{th:lgn-markov} (LGN) et
+\ref{th:cv-aper} soient de natures différentes, une conséquence du premier est
+renforcée par le second. Le théorème \ref{th:cv-aper} énonce une convergence
+en loi, et cela ne dit rien pour une trajectoire donnée, contrairement au
+théorème \ref{th:lgn-markov}.
+
+\MARG{Dessin}
+
+\begin{proof}
+  Soient $X$ et $Y$ deux $\mathrm{CM}(E,\mathbf{P})$ \ul{indépendantes} de
+  même noyau $\mathbf{P}$, et de lois initiales respectives $\nu_1$ et
+  $\nu_2$. Alors le \ul{couplage} $Z=(X,Y)$ est une
+  CM($E\times E$,$\nu_1\otimes\nu_2$,$\mathbf{P}\otimes\mathbf{P}$) avec
+  \[
+    (\nu_1\otimes\nu_2)(x,y)=\nu_1(x)\nu_2(y)
+    \quad\text{et}\quad
+    (\mathbf{P}\otimes\mathbf{P})((x,y),(x',y'))=\mathbf{P}(x,x')\mathbf{P}(y,y').
+  \]
+  Notre but maintenant est de majorer
+  $\DVT{\nu_1\mathbf{P}^n}{\nu_2\mathbf{P}^n}$. Soit $f:E\to[-1,+1]$
+  quelconque. Nous avons
+  \[
+    \nu_1\mathbf{P}^n f
+    =\mathbb{E}(f(X_n))
+    =\mathbb{E}(f(X_n)\mathbb{1}_{\{T_C>n\}}) +
+    \sum_{k=0}^n\mathbb{E}(f(X_n)\mathbb{1}_{\{T_C=k\}})
+    \quad\text{où}\quad T_C=\inf\{n\geq0:X_n=Y_n\}.
+  \]  
+  Idem pour $Y$ avec $\nu_2$. Or
+  $\mathbb{E}(f(X_n)\mathbb{1}_{\{T_C=k\}})=\mathbb{E}(\mathbb{1}_{\{T_C=k\}}\mathbb{E}(f(X_n)\mid
+  Z_0,\ldots,Z_k))$, et par indépendance, sur $\{T_C=k\}$,
+  \[
+  \mathbb{E}(f(X_n)\mid Z_0,\ldots,Z_k)= (\mathbf{P}^{n-k}f)(X_k).
+  \]
+  Ainsi, $\mathbb{E}(f(X_n)\mathbb{1}_{\{T_C=k\}})=\mathbb{E}(f(Y_n)\mathbb{1}_{\{T_C=k\}})$ car $X_k=Y_k$
+  sur $\{T_C=k\}$. Il en découle que
+  \[
+    |\nu_1\mathbf{P}^n f-\nu_2\mathbf{P}^n f| %
+    \leq\mathbb{E}(|f(X_n)-f(Y_n)|\mathbb{1}_{\{T_C>n\}}) \\
+    \leq2\bigr(\sup_{x\in E}|f(x)|\bigr)\mathbb{P}(T_C>n)=2\mathbb{P}(T_C>n).
+  \]
+  D'où, en prenant le supremum sur $\|f\|_{\infty}\leq1$,
+  \[
+    \DVT{\nu_1\mathbf{P}^n}{\nu_2\mathbf{P}^n}\leq\mathbb{P}(T_C>n).
+  \]
+  %
+  Or $T_C=\inf\{n\geq0:Z_n\in D\}$ est aussi \ul{temps d'atteinte de la
+    diagonale} $D$ de $E\times E$. Comme $\mathbf{P}$ est \ul{irréductible
+    apériodique}, par le th.~\ref{th:periode}, pour tous $(x,y)$ et $(x',y')$
+  dans $E\times E$, il existe des entiers $r_1$ et $r_2$ tels que
+  $\mathbf{P}^n(x,x')>0$ pour tout $n\geq r_1$ et $\mathbf{P}^n(y,y')>0$ pour
+  tout $n\geq r_2$. Ainsi, $(\mathbf{P}\otimes\mathbf{P})^n((x,y),(x',y'))>0$
+  pour tout $n\geq\max(r_1,r_2)$, donc $\mathbf{P}\otimes\mathbf{P}$ est
+  \ul{irréductible}. Or $\mu\otimes\mu$ est une loi invariante pour
+  $\mathbf{P}\otimes\mathbf{P}$, donc $\mathbf{P}\otimes\mathbf{P}$ est
+  \ul{récurrent positif} (th.~\ref{th:inv-irr}). En particulier
+  $\mathbb{P}(T_C<\infty)=1$ (atteinte de la diagonale), d'où
+  $\lim_{n\to\infty}\mathbb{P}(T_C>n)=\mathbb{P}(T_C=\infty)=0$. D'où
+  finalement $\lim_{n\to\infty}\DVT{\nu_1\mathbf{P}^n}{\nu_2\mathbf{P}^n}=0$
+  pour toutes lois $\nu_1$ et $\nu_2$ sur $E$. Il ne reste plus qu'à prendre
+  $\nu_1=\nu$ et $\nu_2=\mu$.
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+\end{proof}
+
+La preuve suggère un raffinement quantitatif en utilisant l'inégalité de Markov
+et un moment éventuellement exponentiel du temps d'atteinte de la diagonale.
+La force de la récurrence contrôle la vitesse de convergence.
+
+Notons que si ${(\mathbf{P}^n(x,\cdot))}_{n\in\mathbb{N}}$ converge, sa limite
+est invariante, car
+$\mathbf{P}^{n+1}(x,\cdot)=\mathbf{P}^n(x,\cdot)\mathbf{P}$.
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{corollary}{Convergence en loi vers l'équilibre dans le cas
+    périodique}{cvloiper}
+  Soit $\mathbf{P}$ un noyau de transition sur $E$, \ul{irréductible},
+  \ul{récurrent positif}, de \ul{période} $d$, et de
+  loi invariante $\mu$.\\
+  Soit $E=C_0\cup\cdots\cup C_{d-1}$ la partition de $E$ en classes de
+  récurrence de $\mathbf{P}^d$, et $\mu_i=\mu(C_i)^{-1}\mu(\cdot\cap C_i)$.\\
+  Alors $\lim_{n\to\infty}\DVT{\nu\mathbf{P}^{nd}}{\mu_i}=0$ pour tout $i$ et
+  toute
+  loi $\nu$ à support dans $C_i$.\\
+  Ainsi, pour toute chaîne de Markov ${(X_n)}_{n\in\mathbb{N}}$ de noyau
+  $\mathbf{P}$, si $\mathrm{Loi}(X_0)$ est à support dans $C_i$, alors
+  \[
+    X_{nd}\limL{n}\mu_i \quad\text{autrement dit les lignes de
+      $\mathbf{P}^{nd}$ indicées par $C_i$ convergent vers $\mu_i$.}
+    \]
+\end{corollary}
+
+\begin{proof}
+	Découle du th.~\ref{th:cv-aper} pour $\mathbf{P}^d\vert_{C_i\times C_i}$, irréductible de loi invariante $\mu_i$ donc récurrent positif.
+\end{proof}
+
+\section{Estimation du noyau et de la mesure invariante}
+
+\begin{theorem}{Estimation du noyau de transition}{estimP}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une CM($E$,$\nu,\mathbf{P}$)
+  \ul{irréductible}, \ul{récurrente positive}, de loi invariante $\mu$. Alors
+  pour tous $x,y$,
+  \[
+    \widehat{\mathbf{P}}_n(x,y)=
+	\frac{\sum_{k=0}^{n-1}\mathbb{1}_{\{(X_k,X_{k+1})=(x,y)\}}}
+    {\sum_{k=0}^{n-1}\mathbb{1}_{\{X_k=x\}}}
+    \limPS{n}
+    \mathbf{P}(x,y).
+  \]
+\end{theorem}
+
+\begin{proof}  
+  La suite $X'={((X_n,X_{n+1}))}_{n\in\mathbb{N}}$ est une CM sur
+  $F=\{(x,x')\in E\times E:\mathbf{P}(x,x')>0\}$, de noyau de transition
+  $\mathbf{Q}((x,x'),(y,y'))=\mathbf{P}(y,y')\mathbb{1}_{x'=y}$. Ce noyau est
+  irréductible récurrent, la mesure $(x,x')\mapsto\mu(x)\mathbf{P}(x,x')$ est
+  invariante, et c'est une loi, donc $\mathbf{Q}$ est positif. Le théorème
+  \ref{th:lgn-markov} (LGN) pour $X$ et $X'$ donne
+  $\widehat{\mathbf{P}}_n(x,y)\to\mu(x)\mathbf{P}(x,y)/\mu(x)=\mathbf{P}(x,y)$
+  p.s.\ quand $n\to\infty$, pour tous $(x,y)\in F$, tandis que
+  $\widehat{\mathbf{P}}_n(x,y)=0=\mathbf{P}(x,y)$ si $(x,y)\not\in F$.
+\end{proof}
+
+Il se trouve qu'il s'agit de l'\ul{estimateur du maximum de vraisemblance} qui
+maximise la log-vraisemblance
+\[
+\mathbf{P}\mapsto
+\log\Bigr(\nu(X_0)\prod_{k=1}^n\mathbf{P}(X_{k-1},X_k)\Bigr)
+=\log(\nu(X_0))+\sum_{k=1}^n \log(\mathbf{P}(X_{k-1},X_k))
+\]
+sur l'ensemble convexe des noyaux de transition sur $E$ (compact si $E$ est
+fini). Lorsque le noyau à estimer est défini de manière paramétrique, le
+maximum de vraisemblance reste un estimateur tout à fait intéressant.
+
+\subsubsection{Estimation de la mesure invariante} 
+
+Pour estimer $\mu$, il est possible d'exploiter la formule
+$\mu(x)=1/\mathbb{E}^x(T^*_x)$, et d'utiliser les excursions le long d'une ou
+plusieurs trajectoires de la chaîne. Alternativement, le théorème
+\ref{th:lgn-markov} (LGN) fournit un estimateur direct
+\[
+	\frac{1}{n}\sum_{k=0}^{n-1}\mathbb{1}_{\{X_k=x\}}
+\]
+de $\mu(x)$ à partir d'une
+trajectoire de la chaîne. Plus généralement, ce théorème montre que
+l'histogramme des valeurs prises par la chaîne le long d'une trajectoire
+fournit un estimateur de la mesure $\mu$.
+
+Lorsque $\mathbf{P}$ est irréductible récurrent nul, la mesure invariante $\mu$
+n'est définie qu'à une constante multiplicative près, mais un estimateur de
+$\mu(y)/\mu(x)=\mu_x(y)$ s'obtient de la même manière grâce au théorème
+\ref{th:lgn-markov}.
+
+Lorsque $\mathbf{P}$ est irréductible, récurrent positif, apériodique, toutes
+les lignes de $\mathbf{P}^n$ convergent vers $\mu$ d'après le théorème
+\ref{th:cv-aper}. La suite récurrente définie par $\nu_0=\nu$ et
+$\nu_{n+1}=\nu_n\mathbf{P}$ converge vers $\mu$. Il est aussi possible
+d'estimer $\mu$ avec un échantillon de $\mathrm{Loi}(X_n)$ si cela est plus
+commode, et c'est précisément ce qui fonde les méthodes MCMC.
+
+Visuellement, il est commode d'imaginer, pour une condition initiale fixée, le
+tracé avec le temps en abscisse, de plusieurs trajectoires i.i.d., et un
+rectangle à droite utilisé pour l'approximation, reposant à la fois sur la
+moyenne le long du temps (horizontalité : théorème \ref{th:lgn-markov}) et sur
+l'échantillonnage en temps long (verticalité : théorème \ref{th:cv-aper}).
+
+\begin{example}{PageRank et GoogleBots}{}
+  Un exemple célèbre d'estimation de loi invariante est l'algorithme PageRank
+  qui a fait émerger Google à la fin des années 1990. L'idée de Sergey Brin et
+  Larry Page (cela ne s'invente pas !), deux étudiants de Stanford, inspirés
+  par leurs cours sur les chaînes de Markov, est que l'importance d'une page
+  web sur le graphe orienté du WWW est liée au nombre de pages qui pointent
+  sur elle, pondérée par le nombre de pages qui pointent sur elles, etc. Cette
+  définition récursive est exactement celle de la loi invariante de la marche
+  aléatoire simple sur ce graphe orienté, qui peut être estimée au moyen de
+  robots marcheurs, les GoogleBots.
+\end{example}
+
+\MARG{Dessin} 
+
+\MARG{$19\to 20$}
+
+\section{Réversibilité et algorithme de Metropolis\texorpdfstring{\,--\,}{--}Hastings}
+
+\subsubsection{Mesures réversibles} 
+
+\begin{definition}{Mesures réversibles}{}
+  Une mesure $\mu$ sur $E$ au plus dénombrable est \ul{réversible} ou
+  \ul{symétrique} pour un noyau de transition $\mathbf{P}$ sur $E$ lorsque
+  l'\ul{équation de bilan détaillé} est vérifiée:
+  \[
+    \mu(x)\mathbf{P}(x,y)=\mu(y)\mathbf{P}(y,x)
+    \quad\text{pour tous $x$ et $y$ dans $E$}.
+  \]
+  De manière équivalente, pour tout entier $n$ et toute suite $x_0,\ldots,x_n$
+  dans $E$,
+  \[
+    \mu(x_0)\mathbf{P}(x_0,x_1)\cdots\mathbf{P}(x_{n-1},x_n)%
+    =\mu(x_n)\mathbf{P}(x_n,x_{n-1})\cdots\mathbf{P}(x_1,x_0).
+  \]
+\end{definition}
+
+\begin{theoremd}{Mesures réversibles}{}
+  Soit $\mathbf{P}$ un noyau de transition sur $E$ au plus dénombrable.
+  \begin{enumerate}[(i)]
+  \item Une \ul{loi} $\mu$ est \ul{réversible} ssi pour toute CM
+    ${(X_n)}_{n\in\mathbb{N}}$ de noyau $\mathbf{P}$ et de \ul{loi initiale}
+    $\mu$, la loi des trajectoires de $X$ à horizon fini quelconque est
+    identique par \ul{renversement du temps} :
+    \[
+      \mathrm{Loi}((X_0,X_1,\ldots,X_n))=\mathrm{Loi}((X_n,X_{n-1},\ldots,X_0))
+      \quad\text{pour tout $n\in\mathbb{N}$.}
+    \]
+  \item Si une mesure $\mu$ est réversible et \ul{finie} : $\mu(E)<\infty$, alors
+    la \ul{loi} $\mu(E)^{-1}\mu$ est réversible.
+  \item La \ul{mesure de comptage} est \ul{invariante} pour $\mathbf{P}$ ssi
+    $\mathbf{P}^\top$ est un noyau de transition ($\mathbf{P}$ est
+    \ul{bistochastique}).
+  \item La \ul{mesure de comptage} est \ul{réversible} pour
+    $\mathbf{P}$ ssi $\mathbf{P}=\mathbf{P}^\top$ ($\mathbf{P}$ est
+    \ul{symétrique}).
+  \item Si une mesure $\mu$ est \ul{réversible}, alors elle est
+    \ul{invariante} mais la réciproque est fausse.
+  \end{enumerate}
+\end{theoremd}
+
+\begin{proof}
+  Se vérifie immédiatement à partir des définitions.
+\end{proof}
+%
+%
+%
+%
+%
+
+Il est plus facile de rechercher une mesure \ul{réversible} qu'une mesure
+\ul{invariante}.
+
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{example}{Réversibilité de la mesure de comptage}{}
+  La mesure de comptage est réversible ssi toutes les flèches dans le graphe
+  des transitions existent dans les deux sens et avec le même poids. C'est le
+  cas des marches aléatoires simples sur les graphes où tous les sommets ont
+  le même nombre de voisins, et cela inclut $(\mathbb{Z}/d\mathbb{Z})^r$ et
+  $\mathbb{Z}^d$. Pour construire un exemple de mesure invariante qui n'est
+  pas réversible, trouvons un noyau de transition non symétrique dont le
+  transposé est un noyau de transition. Les matrices de permutations sont des
+  noyaux de transition. La mesure de comptage est invariante car la matrice
+  transposée est associée à la permutation inverse. Cette mesure est
+  réversible ssi la permutation est son propre inverse, c'est-à-dire que ses
+  cycles sont tous de longueur $1$ ou $2$ (transpositions à supports
+  disjoints). Le noyau de la marche aléatoire forcée à droite sur
+  $\mathbb{Z}/d\mathbb{Z}$ est la matrice de permutation d'un cycle de
+  longueur $d$, elle n'est pas symétrique si $d>2$. Au-delà des matrices de
+  permutation, les matrices $d\times d$ \ul{bistochastiques} ou \ul{doublement
+    stochastiques} forment un polytope convexe et compact de
+  $\mathbb{R}^{d\times d}$ dont les points extrémaux sont les matrices de
+  permutation (th.~de Birkhoff\,--\,von-Neumann).
+\end{example}
+
+\begin{theorem}{Caractérisations matricielle et fonctionnelle de la
+    réversibilité}{revfonc}
+  Soient $\mu$ et $\mathbf{P}$ une mesure et un noyau de transition sur $E$.
+  Les propriétés suivantes sont équivalentes:
+  \begin{enumerate}[(i)]
+  \item $\mu$ est \ul{réversible} pour $\mathbf{P}$.
+  \item $\mathbf{D}\mathbf{P}=\mathbf{P}^\top\mathbf{D}$, où
+    $\mathbf{D}=\mathrm{diag}(\mu)$, c'est-à-dire
+    $\mathbf{D}(x,y)=\mu(x)\mathbb{1}_{x=y}$, tandis que $\mathbf{P}^\top(x,y)=\mathbf{P}(y,x)$.
+  \item $\mathbf{P}f\in\ell^2_{\mathbb{C}}(\mu)$ pour tout
+    $f\in\ell^2_{\mathbb{C}}(\mu)$, et l'opérateur linéaire
+    $\mathbf{P}:\ell^2_{\mathbb{C}}(\mu)\to\ell^2_{\mathbb{C}}(\mu)$ est
+    \ul{auto-adjoint} :
+    \[
+      \langle \mathbf{P}f,g\rangle=\langle f,\mathbf{P}g\rangle
+      \quad\text{pour tous $f,g\in\ell^2_{\mathbb{C}}(\mu)$}.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{skipable}
+
+\begin{itemize}
+\item L'ensemble $\ell^2_{\mathbb{C}}(\mu)$ des $f:E\to\mathbb{C}$
+  t.q.~$\sum_{x\in E}|f(x)|^2\mu(x)<\infty$ est un espace de Hilbert complexe
+  pour le produit scalaire
+  $\langle f,g\rangle=\sum_{x\in E}f(x)\overline{g(x)}\mu(x)$, qui s'avère
+  utile pour l'analyse spectrale de $\mathbf{P}$.
+\item L'application $f(x)\mapsto\sqrt{\mu(x)}f(x)$ définit une isométrie
+  linéaire $\ell^2_{\mathbb{C}}(\mu)\to\ell^2_{\mathbb{C}}(\lambda)$ où
+  $\lambda$ est la mesure de comptage, de matrice $\sqrt{\mathbf{D}}$. Elle
+  est bijective ($\mathbf{D}$ est inversible) ssi $\mu$ charge tous les
+  états.
+\item Si $\mu$ ne charge pas tous les états, l'espace $\ell_{\mathbb{C}}^2(\mu)$ est pris
+  modulo l'égalité $\mu$ p.s.
+\end{itemize}
+
+\begin{proof}
+  L'équivalence (i)$\Leftrightarrow$(ii) est immédiate. L'implication
+  (iii)$\Rightarrow$(i) s'obtient en utilisant $f=\mathbb{1}_{\{x\}}$ et
+  $g=\mathbb{1}_{\{y\}}$. Démontrons que (i)$\Rightarrow$(iii). Soit
+  $f\in\ell^2_{\mathbb{C}}(\mu)$, alors
+  $\mathbf{P}f\in\ell^2_{\mathbb{C}}(\mu)$ car par l'inégalité de Jensen pour
+  $\mathbf{P}(x,\cdot)$, la propriété (i), et le théorème de
+  Fubini\,--\,Tonelli,
+  \[
+    \sum_{x\in E}|\mathbf{P}f(x)|^2\mu(x)
+    \leq\sum_{x,y\in E}\mathbf{P}(x,y)|f(y)|^2\mu(x)
+    =\sum_{x,y\in E}\mathbf{P}(y,x)|f(y)|^2\mu(y)
+    =\sum_{y\in E}|f(y)|^2\mu(y)\sum_{x\in E}\mathbf{P}(y,x)=\|f\|_2^2<\infty.
+  \]
+  Enfin (i) donne, par linéarité,
+  $\langle\mathbf{P}f,g\rangle=\langle f,\mathbf{P}g\rangle$ pour tous
+  $f,g:E\to\mathbb{C}$ à support fini, et la formule se généralise ensuite à
+  tous $f,g\in\ell^2_{\mathbb{C}}(\mu)$ par approximation. Plus précisément,
+  pour tout $k\in\mathbb{N}$, soit $f_k=f\mathbb{1}_{E_k}$ et
+  $g_k=g\mathbb{1}_{E_k}$ avec $E_k$ fini, $E_k\nearrow E=\cup_kE_k$. Alors
+  $\langle\mathbf{P}f_k,g_k\rangle\to\langle\mathbf{P}f,g\rangle$ et
+  $\langle f_k,\mathbf{P}g_k\rangle\to\langle f,\mathbf{P}g\rangle$ quand
+  $k\to\infty$, par convergence dominée dans $\ell^1_{\mathbb{C}}(\pi)$ où
+  $\pi$ est la mesure $\pi(x,y)=\mu(x)\mathbf{P}(x,y)=\mu(y)\mathbf{P}(y,x)$
+  sur $E\times E$.
+\end{proof}
+
+\end{skipable}
+
+\begin{theorem}{Caractérisation de Kolmogorov de la réversibilité}{}
+  Soit $\mathbf{P}$ un noyau de transition \ul{irréductible} sur $E$ vérifiant
+  $\mathbf{P}(x,y)>0$ ssi $\mathbf{P}(y,x)>0$.\\
+  Alors $\mathbf{P}$ admet une mesure \ul{réversible} ssi pour tous $n\geq0$
+  et $x_0,\ldots,x_{n+1}$ dans $E$ avec $x_{n+1}=x_0$, %
+  \[
+    \prod_{i=0}^n\mathbf{P}(x_i,x_{i+1})=\prod_{i=0}^n\mathbf{P}(x_{i+1},x_i).
+  \]
+  Cela signifie que \ul{le poids d'un cycle ne dépend pas du sens
+  de parcours}.\\%
+  De plus, dans ce cas, \ul{les mesures réversibles sont toutes proportionnelles}.
+\end{theorem}
+
+Un noyau irréversible possède donc en quelque sorte un \ul{courant}
+(asymétrie) le long de certains cycles.
+
+Dans le polytope des noyaux finis, les irréductibles à support symétrique
+réversibles se situent dans une intersection d'hypersurfaces polynomiales.
+Au-delà de trois états, ils sont négligeables pour la mesure et la topologie.
+%
+
+\begin{skipable}
+
+\begin{proof}
+  Si $\mu$ est réversible, alors elle est invariante, donc $\mu(x)>0$ pour
+  tout $x$ car $\mathbf{P}$ est irréductible, et
+  $\mu(x)/\mu(y)=\mathbf{P}(y,x)/\mathbf{P}(x,y)$ pour tous $x$ et $y$ tels
+  que $\mathbf{P}(x,y)>0$. Ainsi, si $\mathbf{P}$ admet une mesure réversible,
+  elle est unique à une constante multiplicative près. Si $\mu$ est
+  réversible, alors la propriété de cocycle s'obtient en utilisant la
+  définition de la réversibilité. Réciproquement, supposons que la propriété
+  de cocycle est vérifiée par $\mathbf{P}$. Fixons un état $y$ arbitraire, et
+  choisissons $\mu(y)>0$. Pour tout $x$, comme $\mathbf{P}$ est irréductible,
+  il existe $x_0,\ldots,x_n$, $n\geq1$, tels que $x_0=x$, $x_n=y$, et
+  $\mathbf{P}(x_i,x_{i+1})>0$ pour tout $0\leq i\leq n-1$. Posons alors
+  \[
+    \mu(x)=\mu(y)\prod_{i=0}^{n-1}\frac{\mathbf{P}(x_{i+1},x_i)}{\mathbf{P}(x_i,x_{i+1})}.
+  \]
+  Si à présent $x_0',\ldots,x_m'$ est un autre chemin reliant $x$ à $y$, de
+  longueur $m\geq1$, alors les deux définitions de $\mu(x)$ coïncident grâce à
+  la propriété de cocycle pour le cycle $x_0,\ldots,x_n,x_{m-1}',\ldots,x_0'$.
+  Enfin, un raisonnement du même type donne la réversibilité de $\mu$ :
+  $\mu(x)\mathbf{P}(x,z)=\mu(z)\mathbf{P}(z,x)$ pour tous $x,z$.
+\end{proof}
+
+La condition se réduit aux cycles triangulaires s'il existe un état accessible
+en une étape par tous les autres.
+
+\end{skipable}
+
+Cette caractérisation de la réversibilité a l'avantage de ne faire intervenir
+que le noyau $\mathbf{P}$, et montre en particulier que la réversibilité de
+$\mathbf{P}$ constitue une contrainte polynomiale sur les coefficients de
+$\mathbf{P}$. Elle a été découverte par Andrei Kolmogorov vers 1936.
+%
+%
+%
+Réciproquement, partant d'une mesure $\mu$, la construction de
+Metropolis\,--\,Hastings ci-dessous fournit un noyau qui admet $\mu$ comme
+mesure réversible.
+
+
+
+\subsubsection{Mesures de Boltzmann\,--\,Gibbs et méthode MCMC} 
+
+Une classe importante de lois est donnée par les \ul{mesures de
+  Boltzmann\,--\,Gibbs}, de la forme
+\[
+  \mu(x)=\frac{\mathrm{e}^{-V(x)}}{Z},\quad x\in E,
+\]
+où $V:E\to\mathbb{R}$ et où $Z=\sum_{x\in E}\mathrm{e}^{-V(x)}<\infty$ est la
+normalisation. La probabilité $\mu(x)$ est d'autant plus élevée que $V(x)$ est
+basse. Si $x$ s'interprète comme une configuration d'un système complexe,
+alors $V(x)$ est son énergie.
+
+Un exemple emblématique issu de la physique statistique théorique est le
+\ul{modèle d'Ising} à spins $\pm1$, donné par $E=\{-1,1\}^\Lambda$,
+$\Lambda\subset\mathbb{Z}^d$ fini, et, en notant $\Lambda'$ les arêtes de
+$\mathbb{Z}^d$ dont les extrémités sont dans $\Lambda$ et $h$ un paramètre
+réel,
+\[
+  V(x)=\sum_{(i,j)\in\Lambda'}x_ix_j-h\sum_{i\in\Lambda}x_i.
+\]
+Une classe importante d'exemples correspond au cas où $V$ est constante et $E$
+est une partie finie d'un espace produit $E'$, définie par des contraintes
+complexes, de sorte que $\mu$ est uniforme. Lorsque $E$ est beaucoup plus
+petit que $E'$, la méthode du rejet est décevante. En revanche, les mouvements
+locaux dans $E$ sont souvent possibles.
+%
+%
+
+Dans ces exemples, les différences $V(y)-V(x)$ sont faciles à évaluer quand
+$x$ et $y$ diffèrent peu, tandis que $Z$ ne l'est pas facilement. Les rapports
+$\mu(x)/\mu(y)=\mathrm{e}^{V(y)-V(x)}$ sont donc évaluables quand $x$ et $y$
+diffèrent peu, tandis que $\mu(x)$ ne l'est pas facilement. Une question
+importante est alors d'approcher numériquement la quantité %
+\[
+  \mathbb{E}(f(X))=\int f\mathrm{d}\mu=\mu f=\sum_xf(x)\mu(x),\quad X\sim\mu,
+\]
+pour $f:E\to\mathbb{R}$ évaluable. La méthode \ul{Markov Chain Monte Carlo}
+(MCMC) consiste à construire, à partir des rapports $\mu(x)/\mu(y)$, une
+chaîne ${(X_n)}_{n\in\mathbb{N}}$ irréductible récurrente positive de loi
+invariante $\mu$, simulable, et d'approcher $\mathbb{E}(f(X))$ par
+$\frac{1}{n}(f(X_0)+\cdots+f(X_{n-1}))$ (horizontal), ou encore, lorsque $X$
+est apériodique, par $\frac{1}{r}(f(Z_1)+\cdots+f(Z_r))$ où $Z_1,\ldots,Z_r$
+est un échantillon de la loi de $X_n$ pour $n$ assez grand (vertical). Il est
+possible de combiner ces approches horizontales et verticales en un rectangle
+spatio-temporel. La construction de
+Metropolis\,--\,Hastings %
+  %
+  %
+  %
+  %
+fournit même une chaîne \ul{irréductible récurrente positive apériodique}
+\ul{explicite} qui admet $\mu$ comme mesure \ul{réversible} !
+
+\subsubsection{Algorithme de Metropolis\,--\,Hastings} 
+
+Soit $\mu$ loi sur $E$ qui charge tous les états, connue à normalisation près.
+Soit $\mathbf{R}$ un noyau de transition auxiliaire sur $E$ vérifiant
+$\mathbf{R}(x,y)=0$ ssi $\mathbf{R}(y,x)=0$, appelé \ul{noyau de proposition}
+ou \ul{noyau d'exploration}. Ce noyau est typiquement une marche aléatoire sur
+$E$ lorsque $E$ s'y prête, ou toute autre exploration facile à simuler. Pour
+tous $x\neq y$, soit
+\[
+\alpha(x,y)= \min\PAR{1,\frac{\mu(y)\mathbf{R}(y,x)}{\mu(x)\mathbf{R}(x,y)}} %
+\text{\quad si\quad $\mathbf{R}(x,y)>0$, \quad et\quad $\alpha(x,y)=0$\quad sinon.}
+\]
+Il s'agit de la \ul{fonction d'acceptation-rejet}. Elle quantifie en quelque sorte le
+défaut de réversibilité de $\mu$ pour $\mathbf{R}$.
+
+\begin{theoremd}{Noyau de Metropolis\,--\,Hastings}{mhP}
+  Soit $\mathbf{P}:E\times E\to\mathbb{R}$ définie pour tous $x,y\in
+  E$ par
+  \(\displaystyle
+    \mathbf{P}(x,y)=
+    \begin{cases}
+      \mathbf{R}(x,y)\alpha(x,y) & \text{si $x\neq y$}\\
+      1-\sum_{z\neq x}\mathbf{P}(x,z) & \text{si $x=y$}
+    \end{cases}.
+  \)
+  Alors :
+  \begin{enumerate}[(i)]
+  \item $\mathbf{P}$ est un noyau de transition sur $E$ appelé
+    \ul{noyau de Metropolis\,--\,Hastings}.
+    \item $\mu$ est \ul{réversible} pour $\mathbf{P}$ et en particulier
+      \ul{invariante}. 
+    \item $\mathbf{P}$ est \ul{irréductible} (respectivement \ul{apériodique})
+      si $\mathbf{R}$ est \ul{irréductible} (respectivement \ul{apériodique}).
+    \end{enumerate}
+\end{theoremd}
+
+En particulier, en combinant (ii) et (iii), il vient que $\mathbf{P}$ est
+\ul{irréductible récurrent positif} lorsque $\mathbf{R}$ est irréductible,
+apériodique si $\mathbf{R}$ l'est, ce qui permet d'utiliser aussi bien la LGN
+que la convergence en loi pour approcher $\mu$!
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Comme $0\leq\mathbf{P}(x,y)\leq \mathbf{R}(x,y)$ pour tous $x\neq y$,
+    $\mathbf{P}$ est bien un noyau sur $E$. C'est la raison du seuillage à $1$
+    du défaut de réversibilité de $\mathbf{R}$ dans la définition de $\alpha$.
+    Le noyau $\mathbf{P}$ est un \ul{amincissement} de $\mathbf{R}$.
+  \item La loi $\mu$ est \ul{réversible} et en particulier invariante pour
+    $\mathbf{P}$. En effet, si $x\neq y$ et $\mathbf{R}(x,y)>0$, alors
+    %
+    \[
+      \mu(x)\mathbf{P}(x,y)
+      %
+      =\min(\mu(x)\mathbf{R}(x,y),\mu(y)\mathbf{R}(y,x))      
+      %
+      =\mu(y)\mathbf{P}(y,x).
+    \]
+  \item
+    %
+    %
+    L'héritage de l'irréductibilité découle du fait que $\mathbf{P}$ et
+    $\mathbf{R}$ ont même squelette hors diagonale: $\mathbf{P}(x,y)>0$ ssi
+    $\mathbf{R}(y,x)>0$ pour tous $x\neq y$. Pour l'apériodicité, il suffit
+    d'observer que $\mathbf{P}(x,x)\geq\mathbf{R}(x,x)$ pour tout $x\in E$.
+  \end{enumerate}
+\end{proof}
+
+Les trajectoires de la chaîne de Metropolis\,--\,Hastings se simulent avec
+l'\ul{algorithme} suivant : partant de l'état $x$, on génère une
+\ul{proposition} $Y\sim\mathbf{R}(x,\cdot)$, et on compare $\alpha(x,Y)$ à
+$U\sim\mathrm{Unif}([0,1])$ indépendante de $Y$. Si\footnote{Avec la
+  convention $\alpha(x,x)=1$.} $\alpha(x,Y)>U$, on \ul{accepte} la transition
+et on pose $Z=Y$, sinon on \ul{rejette} la transition et on pose $Z=x$. Ainsi,
+pour tous $x\neq y$,
+\[
+  \mathbb{P}(Z=y)=\mathbb{P}(U<\alpha(x,Y),Y=y)=\alpha(x,y)\mathbf{R}(x,y)=\mathbf{P}(x,y),
+\]
+ce qui donne bien $Z\sim\mathbf{P}(x,\cdot)$. Il est remarquable que
+l'évaluation de $\mathbf{P}(x,x)$ soit inutile dans la simulation.
+
+Lorsque $E$ est muni d'une distance $d$ dont les boules unité fermées sont
+finies, il est commode de prendre $\mathbf{R}(x,y)=1/n_x$ si $d(x,y)=1$ et
+$\mathbf{R}(x,y)=0$ sinon, où $n_x=|\{y\in E:d(x,y)=1\}|$, en supposant
+$n_x>0$ pour tout $x$.
+
+Si $\mu$ est réversible pour $\mathbf{R}$, alors $\alpha(x,y)=1$ si
+$\mathbf{R}(x,y)>0$, et $\mathbf{P}=\mathbf{R}$. À l'opposé, si $\alpha$ prend
+de petites valeurs, alors le taux de rejet devient important, et la vitesse de
+convergence à l'équilibre de la chaîne de noyau $\mathbf{P}$ diminue.
+
+Vaudrait-il mieux construire une chaîne non-réversible de loi invariante $\mu$
+? Une telle chaîne pourrait aller plus vite à l'équilibre en ne perdant pas de
+temps à éviter les courants, mais il n'est pas évident d'en construire une.
+
+Dans le cas d'une \ul{loi de Boltzmann\,--\,Gibbs} $\mu\propto\mathrm{e}^{-V}$
+et d'un noyau d'exploration tel que $\mathbf{R}(x,y)=\mathbf{R}(y,x)$ pour
+tous $x,y\in E$, nous avons $\alpha(x,y)=\min(1,\mathrm{e}^{V(x)-V(y)})$.
+Ainsi, dans l'algorithme de Metropolis\,--\,Hastings, la proposition $y$ est
+\ul{toujours acceptée} si $V(y)\leq V(x)$, mais n'est \ul{acceptée qu'avec
+  probabilité} $\mathrm{e}^{V(x)-V(y)}$ si $V(y)>V(x)$.
+
+\begin{remark}{Fonctions d'acceptation-rejet alternatives}{mhar}
+  En posant $\beta(x,y)=\mu(x)\mathbf{R}(x,y)$, nous avons
+  $\alpha(x,y)=h(\beta(y,x)/\beta(x,y))$, $0\leq h\leq 1$, tandis que la
+  condition de réversibilité s'écrit
+  $\beta(x,y)h(\beta(y,x)/\beta(x,y))=\beta(y,x)h(\beta(x,y)/\beta(y,x))$,
+  vérifiée dès que $h(u)=uh(1/u)$. C'est le cas pour notre fonction
+  $h(u)=\min(1,u)$, mais aussi par exemple pour $h(u)=u/(u+1)$ (\ul{noyau de
+    Barker}). Plus généralement, l'ensemble des solutions $h$ peut s'obtenir
+  en définissant $h$ arbitrairement sur $[1,+\infty)$ et en $0$, puis en
+  l'étendant à $(0,1)$ en posant $h(u)=uh(1/u)$ pour tout $u\in(0,1)$.
+\end{remark}
+
+%
+\begin{remark}{Algorithme d'optimisation stochastique du recuit simulé}{recuit}
+  %
+  L'algorithme de Metropolis\,--\,Hastings permet de simuler approximativement
+  une mesure de Boltzmann\,--\,Gibbs $\mu\propto\mathrm{e}^{-V}$, en ne
+  faisant appel qu'à l'évaluation des rapports $\mu(x)/\mu(y)$ c'est-à-dire
+  des différences $V(y)-V(x)$ lorsque $\mathbf{R}(x,y)>0$. Si $V$ est
+  constant, alors $\mu$ est uniforme sur $E$, ce qui est appréciable quand $E$
+  est complexe. Plus généralement, en remplaçant $V$ par $\beta V$ où
+  $\beta>0$ est un paramètre appelé \ul{température inverse}, la \ul{méthode
+    de Laplace} indique que la loi $\mu\propto\mathrm{e}^{-\beta V}$ est
+  d'autant plus concentrée sur les minima globaux de $V$ que $\beta$ est
+  grand, et converge vers la loi uniforme sur les minima globaux de $V$ quand
+  $\beta\to+\infty$. En faisant croître $\beta$ suffisamment lentement le long
+  de l'algorithme de Metropolis\,--\,Hastings, on obtient une approximation
+  des minima globaux de $V$, qui évite d'être piégée dans un minimum local,
+  grâce aux propositions acceptables qui font augmenter $V$. C'est
+  l'\ul{algorithme d'optimisation stochastique par recuit simulé}, inspiré du
+  refroidissement par paliers utilisé en métallurgie. Une preuve de sa
+  convergence peut être obtenue avec des martingales.
+\end{remark}
+%
+
+%
+
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+
+%
+
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\section{Cas des espaces d'état finis}
+\label{se:espace-fini}
+
+Lorsque $E$ est \ul{fini}, de cardinal $d$, les noyaux sur $E$ sont des
+matrices $d\times d$, on identifie les mesures sur $E$ aux vecteurs lignes non
+nuls de $\mathbb{R}^d_+$, et les fonctions $E\to\mathbb{R}$ à des vecteurs
+colonnes de $\mathbb{R}^d$. Le terme \ul{noyau de transition} devient
+\ul{matrice de transition} ou \ul{matrice stochastique ou markovienne}. Le
+noyau spécial $\mathbf{I}$ est la matrice identité.
+%
+%
+Toutes les mesures sont finies, toutes les fonctions sont bornées et
+intégrables pour toutes les mesures.
+
+%
+
+Soit $\mathbf{P}$ une matrice de transition sur $E$ de cardinal $d$. Une
+mesure $\mu$ est \ul{invariante} ssi le vecteur colonne $\mu^\top$ est un
+\ul{vecteur propre de} $\mathbf{P}^\top$ associé à la valeur propre $1$. De
+même, une fonction $f$ est \ul{harmonique} ssi $\mathbf{P}f=f$, c'est-à-dire
+$f\in\ker(\mathbf{L})$ où $\mathbf{L}=\mathbf{P}-\mathbf{I}$, c'est-à-dire,
+lorsque $f\neq0$, que $f$ est \ul{vecteur propre} de $\mathbf{P}$ associé à la
+valeur propre $1$.
+
+Si $E$ est fini, toute mesure invariante est normalisable en une loi invariante.
+
+%
+
+\subsubsection{Récurrence et invariance} 
+
+%
+
+\begin{theorem}{Récurrence et invariance en espace d'état fini}{rec-fini}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une CM($E$,$\nu$,$\mathbf{P}$) sur $E$
+  \ul{fini}, $E_R$ les états récurrents, et $E_T$ les états transitoires. Alors~:
+  \begin{enumerate}[(i)]
+  \item L'ensemble $E_R$ est non vide, et
+    tous les états récurrents sont récurrents positifs.\\
+    %
+    %
+    En particulier, si $\mathbf{P}$ est irréductible, alors $\mathbf{P}$ est
+    irréductible récurrent positif.\\
+    La chaîne est p.s.\ capturée par une classe de récurrence :
+    $\mathbb{P}(T_{E_R}<\infty)=1$.
+  \item Si $R_1,\ldots,R_r$ sont les classes de récurrence de $\mathbf{P}$,
+    alors chaque $R_i$ porte une unique loi invariante $\mu_i$.\\
+    Les mesures invariantes pour $\mathbf{P}$ sont les combinaisons linéaires
+    $\alpha_1\mu_1+\cdots+\alpha_r\mu_r$ où $\alpha_1,\ldots,\alpha_r$ sont
+    des réels positifs non tous nuls. Les lois invariantes correspondent au
+    cas où $\alpha_1+\cdots+\alpha_r=1$.\\
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \end{enumerate}
+\end{theorem}
+
+Nous savons qu'une chaîne de Markov ne s'éloigne jamais de chaque loi
+invariante (lemme \ref{le:contraction-markov}). Dans le cas apériodique, toute
+la masse portée initialement par $E_T$ est distribuée au fil du temps vers les
+classes de récurrence $R_1,\ldots,R_r$. Plus précisément,
+$\nu\mathbf{P}^n\to\sum_{i=1}^r\mathbb{P}^\nu(T_{R_i}<\infty)\mu_i$ où $\mu_i$
+est la loi invariante portée par $R_i$.
+
+\begin{proof}[Éléments de démonstration]\ %
+  \begin{enumerate}[(i)]
+  \item Si $E=E_T$ alors p.s.\ chaque état serait visité un nombre fini de
+    fois, et comme $E$ est fini, la trajectoire s'arrêterait. Donc
+    $E_R\neq\varnothing$, et p.s.\ toute trajectoire atteint une classe de
+    récurrence. Alternativement, si $x\in E$ et $y\in E_T$, alors
+    $\sum_{n=0}^\infty\mathbf{P}^n(x,y)=\mathbf{G}(x,y)<\infty$ donc
+    $\lim_{n\to\infty}\mathbf{P}^n(x,y)=0$, et comme
+    $\sum_{y\in E}\mathbf{P}^n(x,y)=1$, il vient que
+    $\lim_{n\to\infty}\mathbb{P}^x(X_n\in E_R)=1$, d'où $E_R\neq\varnothing$.
+    De plus, pour tous $x$ et $n$,
+    $\mathbb{P}^x(T_{E_R}=\infty)=\mathbb{P}^x(N_{E_R}=0)\leq\mathbb{P}^x(X_n\not\in
+    E_R)$, donc $\mathbb{P}^x(T_{E_R}=\infty)=0$. Ceci indique que les classes
+    transitoires ne sont pas closes. Du reste, la restriction de la chaîne à
+    une classe close fournit une chaîne irréductible finie, donc récurrente.
+
+    Comme les classes de récurrence sont finies, elles sont récurrentes
+    positives (th.~\ref{th:inv-irr-pos}) 
+  \item Les mesures invariantes sont finies, elles ne chargent donc pas $E_T$
+    (rem.~ \ref{rm:inv-fin}). Chaque classe de récurrence $R_i$ porte une
+    unique loi invariante $\mu_i$ (th.~\ref{th:inv-irr-pos}). Nous avons
+    $\mathrm{ker}((\mathbf{P}_{R_i\times
+      R_i})^\top-\mathrm{Id})=\mathbb{R}\mu_i^\top$.
+\end{enumerate}
+\end{proof}
+
+\subsubsection{Existence de loi invariante par un argument spectral de
+  Perron\,--\,Frobenius}
+
+Les fonctions constantes sont harmoniques : $1$ est toujours valeur propre de
+$\mathbf{P}$, associée au vecteur propre $(1,\ldots,1)^\top$. Donc $1$ est
+aussi valeur propre de $\mathbf{P}^\top$, mais les espaces propres ne sont pas
+ceux de $\mathbf{P}$ en général. Cependant, si $u$ est un vecteur propre de
+$\mathbf{P}^\top$ associé à la valeur propre $1$, alors il en est de même du
+vecteur $(\ABS{u_1},\ldots,\ABS{u_d})^\top$ où $d=|E|$, et le vecteur ligne
+$(\sum_{i=1}^d|u_i|)^{-1}|u_i|$ est une loi invariante pour $\mathbf{P}$. En
+effet, pour tout $i$, en notant $v_i=|u_i|$, l'inégalité triangulaire et la
+positivité des coefficients de $\mathbf{P}$ donnent
+$|(\mathbf{P}^\top u)_i|\leq(\mathbf{P}^\top v)_i=w_i+v_i$ où
+$w=\mathbf{P}^\top v-v$. Or $|(\mathbf{P}^\top u)_i|=v_i$ car
+$\mathbf{P}^\top u=u$, d'où $w_i\geq0$. D'autre part $w_1+\cdots+w_d=0$ car
+$\mathbf{P}$ est une matrice de transition, d'où $w=0$.
+
+Cet argument, publié indépendamment par Oskar Perron (1907) et Ferdinand Georg
+Frobenius (1912), et indépendamment de A.~Markov (1906), possède une
+généralisation en dimension infinie (théorème de Krein\,--\,Rutman).
+
+%
+
+\subsubsection{Existence de loi invariante par un argument de
+  convexité-compacité}
+
+L'ensemble $\Lambda_E$ des lois sur $E$, appelé parfois simplexe, est le
+sous-ensemble de $\mathbb{R}^d$ formé par les vecteurs ligne
+$(p_1,\ldots,p_d)$ avec $p_1\geq0,\ldots,p_d\geq0$ et $p_1+\cdots+p_d=1$. Soit
+$\mu_0\in\Lambda_E$. Comme $\Lambda_E$ est \ul{convexe},
+\[
+\nu_n=\frac{\mu_0+\mu_0\mathbf{P}+\cdots+\mu_0\mathbf{P}^{n-1}}{n}\in\Lambda_E
+\]
+pour tout $n\geq1$. D'autre part, comme $E$ est \ul{fini}, l'ensemble
+$\Lambda_E$ est \ul{compact} dans $\mathbb{R}^d$, et le théorème de
+Bolzano\,--\,Weierstrass assure l'existence d'une sous-suite convergente
+$(\nu_{\varphi(n)})$ de limite $\mu\in\Lambda_E$. On a alors $\mu\mathbf{P}=\mu$ car
+\[
+  \nu_{\varphi(n)}\mathbf{P}%
+  =\frac{\mu_0\mathbf{P}+\cdots+\mu_0\mathbf{P}^{\varphi(n)}}{\varphi(n)}%
+  =\nu_{\varphi(n)}-\frac{\mu_0-\mu_0\mathbf{P}^{\varphi(n)}}{\varphi(n)}%
+  \quad\text{donne}\quad%
+  \lim_{n\to\infty}\nu_{\varphi(n)}\mathbf{P}-\nu_{\varphi(n)}=0.
+\]
+Toute valeur d'adhérence de ${(\nu_n)}_{n\geq1}$ est invariante pour
+$\mathbf{P}$. La réciproque est vraie car si $\mu_0$ est invariante pour
+$\mathbf{P}$ alors ${(\nu_n)}_{n\geq1}$ est constante et égale à $\mu_0$.
+Lorsque $E$ est infini, la convexité subsiste, mais pas la compacité.
+
+%
+
+\begin{skipable}
+
+\subsubsection{Unicité de la loi invariante via une propriété de Liouville ou
+  principe du maximum}
+
+Montrons qu'une matrice de transition irréductible $\mathbf{P}$ sur $E$ fini
+admet au plus une loi invariante. Cela revient à montrer que l'espace propre
+de $\mathbf{P}^\top$ associé à la valeur propre $1$ est de dimension $1$. Il
+est équivalent de l'établir pour $\mathbf{P}$, c'est-à-dire que
+$\ker(\mathbf{L})=\mathbb{R} (1,\ldots,1)^\top$. Pour cela, il suffit
+d'établir une \ul{propriété de Liouville}
+%
+%
+%
+: toute fonction $f$ \ul{harmonique} (bornée) pour $\mathbf{P}$ est constante.
+Procédons par \ul{principe du maximum}. Comme $E$ est fini, il existe $x\in E$
+tel que $f(x)=M=\max_{z\in E}f(z)$. Supposons qu'il existe $y$ tel que
+$f(y)<M$. Comme $\mathbf{P}$ est irréductible, $\mathbf{P}^n(x,y)>0$ pour un
+$n\geq1$. Comme $f$ est harmonique pour $\mathbf{P}^n$,
+$f(x)=\sum_{z\in E}\mathbf{P}^n(x,z)f(z)=\mathbf{P}^n(x,y)f(y)+\sum_{z\neq
+  y}\mathbf{P}^n(x,z)f(z)<M$, ce qui contredit la définition de $x$.
+
+\bigskip
+
+\subsubsection{Résolution du problème de Poisson par une propriété de Liouville}
+
+Le \ul{problème de Poisson} consiste à inverser le générateur
+$\mathbf{L}=\mathbf{P}-\mathbf{I}$. Si $\mathbf{P}$ est irréductible sur $E$
+fini, de loi invariante $\mu$, alors pour toute $f:E\to\mathbb{R}$, les deux
+propriétés suivantes sont équivalentes~:
+\begin{enumerate}[(i)]
+\item $f$ est de $\mu$-moyenne nulle : $\mu f=\sum_{x\in E}f(x)\mu(x)=0$ .
+\item il existe une fonction $g:E\to\mathbb{R}$ vérifiant $\mathbf{L} g=f$
+  (\ul{équation de Poisson}).
+\end{enumerate}
+De plus, $g$ est unique à une constante additive près.
+
+En effet, comme $\mu$ est invariante, on a $\mu\mathbf{L}=0$. Donc si
+$\mathbf{L} g=f$, alors $\mu f=0$. Réciproquement, supposons que $\mu f=0$.
+Comme $\mathbf{P}$ est irréductible, la propriété de Liouville donne
+$\mathrm{dim}(\ker(\mathbf{L}))=1$, donc
+$\mathrm{dim}(\mathrm{Im}(\mathbf{L}))=|E|-1$. Or comme $\mu\mathbf{L}=0$, on
+a
+$\mathrm{Im}(\mathbf{L})=(\ker\mathbf{L}^\top)^\perp\subset(\mathbb{R}\mu)^\perp$
+espace des fonctions de $\mu$-moyenne nulle, qui est de dimension $|E|-1$.
+Ainsi, $\mathrm{Im}(\mathbf{L})=(\mathbb{R}\mu)^\perp$, et il existe donc $g$,
+unique à constante additive près, telle que $\mathbf{L} g=f$.
+
+Le problème de Poisson est plus délicat lorsque l'espace d'état est infini.
+Lorsque $\mu$ est réversible, cela est lié à l'existence d'un trou dans le
+spectre de $\mathbf{L}$, vu comme un opérateur linéaire sur l'espace de
+Hilbert $\ell^2(\mu)$.
+
+Il s'agit d'une variante du problème de Dirichlet. Elle admet une
+représentation probabiliste de Kakutani. 
+
+%
+
+\subsubsection{Théorème limite central}
+
+\begin{theorem}{Théorème limite central pour les chaînes de Markov}{tlc-fini}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une $\mathrm{CM}(E,\nu,\mathbf{P})$ sur $E$
+  \ul{fini}, \ul{irréductible}, de loi invariante $\mu$.\\
+  Alors pour toute fonction $f:E\to\mathbb{R}$, en notant $g$ la solution de
+  l'\ul{équation de Poisson} $\mathbf{L} g=f-\mu f$,
+  \[
+  \sqrt{n}\Bigr(\frac{f(X_{0})+\cdots+f(X_{n-1})}{n} -\mu f\Bigr)
+  \limL{n} \mathcal{N}(0,\sigma^2(f))
+  \quad\text{où}\quad\sigma^2(f)=\mu(\mathbf{P}(g^2)-(\mathbf{P} g)^2).
+  \]
+\end{theorem}
+
+La quantité $(\mathbf{P}(g^2)-(\mathbf{P} g)^2)(x)$ est la variance de $g$
+pour $\mathbf{P}(x,\cdot)$.
+
+Le théorème \ref{th:tlc-fini} généralise le TLC i.i.d. En effet, lorsque
+${(X_n)}_{n\in\mathbb{N}}$ sont des v.a.\ i.i.d.\ de loi $\mu$, alors
+$\mathbf{P}(x,\cdot)=\mu$ pour tout $x\in E$, en particulier, on peut prendre
+$g=-f$ et $\mu(\mathbf{P}(g^2)-(\mathbf{P} g)^2)$ est la variance de $f$ pour
+la loi $\mu$.
+
+\begin{proof}
+  Par translation, on peut supposer sans perte de généralité que $\mu f=0$.
+  Comme $E$ est fini, toutes les fonctions sont bornées et intégrables pour
+  toutes les mesures, et le théorème \ref{th:mark-mart} indique alors que la
+  suite ${(M_n)}_{n\in\mathbb{N}}$ définie par $M_0=0$ et
+  $M_n=g(X_n)-g(X_0)-\sum_{k=1}^{n}(\mathbf{L} g)(X_{k-1})$ pour $n\geq1$ est
+  une \ul{martingale de carré intégrable}, de \ul{processus croissant}
+  (théorème \ref{th:doobdecomp}) donné par $\langle M\rangle_0=0$ et, pour
+  $n\geq1$,
+  \begin{align*}
+    \langle M\rangle_n%
+    &=\sum_{k=1}^n\mathbb{E}((M_k-M_{k-1})^2\mid\mathcal{F}_{k-1}) %
+    =\sum_{k=1}^n\mathbb{E}((g(X_k)-g(X_{k-1})-\mathbf{L}(g)(X_{k-1}))^2\mid
+      X_{k-1})\\ %
+    &=\sum_{k=1}^n\mathbb{E}((g(X_k)-\mathbf{P}(g)(X_{k-1}))^2\mid X_{k-1})
+      =\sum_{k=1}^nh(X_{k-1}),
+  \end{align*}
+  où
+  $h(x)=\mathbf{P}((g-(\mathbf{P}g)(x))^2)(x)=\mathbf{P}(g^2)(x)-((\mathbf{P}g)(x))^2=\mathrm{Var}_{\mathbf{P}(x,\cdot)}(g)$.
+  Donc $\frac{1}{n}\langle M\rangle_n\to\sigma^2(f)$ p.s.\
+  (th.~\ref{th:lgn-markov}, LGN pour la CM $X$, irréductible récurrente
+  positive car $E$ fini). D'autre part, la condition de Lindeberg du TLC
+  martingale (th.~\ref{th:tlcmart}) est vérifiée car toutes les fonctions sont
+  bornées. Donc $n^{-1/2}M_n\to\mathcal{N}(0,\sigma^2(f))$ en loi. Enfin,
+  comme $g$ est bornée, $\frac{1}{\sqrt{n}}(g(X_n)-g(X_0))\to0$ en
+  $\mathbb{P}$, donc
+  $-n^{-1/2}\sum_{k=1}^{n}(\mathbf{L}
+  g)(X_{k-1})\to\mathcal{N}(0,\sigma^2(f))$ en loi, d'où le résultat en
+  multipliant par $-1$ (loi gaussienne symétrique), et $\mathbf{L}g=f$.
+\end{proof}
+
+%
+
+%
+  
+\subsubsection{Spectre et période}
+
+\begin{theorem}{Spectre et période}{}
+  Soit $\mathbf{P}$ \ul{irréductible} sur $E$ \ul{fini}. Alors :
+  \begin{enumerate}[(i)]
+  \item La période est toujours $\leq|E|$.
+  \item Le spectre de $\mathbf{P}$ est inclus dans
+    $\{z\in\mathbb{C}:|z|\leq1\}$, est invariant par $z\mapsto\overline{z}$,
+    contient $1$. %
+    %
+    %
+  \item Les propriétés suivantes sont équivalentes :
+    \begin{enumerate}
+    \item $\mathbf{P}$ est apériodique.
+    \item il existe un entier $r$ tel que $\mathbf{P}^n(x,y)>0$ pour tous $x$
+      et $y$ et tout $n\geq r$.
+    \item $1$ est la seule valeur propre de $\mathbf{P}$ de module
+      $1$.
+    \end{enumerate}
+  \item Si $\mathbf{P}$ est de période $d$, alors son spectre contient des
+    racines de l'unité $\{\mathrm{e}^{\frac{2\pi k}{d}\mathrm{i}}:0\leq k\leq d-1\}$.
+  \item Si $\mathbf{P}$ est réversible alors son spectre est réel.
+  \end{enumerate}
+\end{theorem}
+
+%
+
+Comme $\mathbf{P}$ est irréductible, nous savons que $1$ est une valeur propre
+simple.
+
+Le spectre d'une matrice de permutation est l'union des racines de l'unité
+liées aux longueurs des cycles.
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Découle du partitionnement fourni par le théorème \ref{th:periode}.
+  \item Nous savons déjà que $1$ est dans le spectre, associée au vecteur
+    propre $(1,\ldots,1)$. Si $\lambda$ est valeur propre de $\mathbf{P}$,
+    associée au vecteur propre $v\neq0$, alors $\mathbf{P}v=\lambda v$, et il
+    existe $x$ tel que $|v_x|=\|v\|_\infty>0$, d'où
+    $|\lambda|\leq\sum_{y}\mathbf{P}(x,y)|v_y|/|v_x|\leq1$. L'invariance du
+    spectre par rapport à $z\mapsto\overline{z}$ vient du fait que
+    $\mathbf{P}$ est réelle.
+  \item (a)$\Rightarrow$(b). Pour tout $x\in E$, soit $n_x$ tel que
+    $\mathbf{P}^{nd}(x,x)>0$ pour tout $n\geq n_x$ (th.~\ref{th:periode}), et
+    $N=\max_{x\in E}n_x$. D'autre part, pour tous $x,y\in E$, il existe
+    $n_{x,y}$ tel que $\mathbf{P}^{n_{x,y}}(x,y)>0$. Soit
+    $N'=\max_{x,y\in E}n_{x,y}$. Alors pour tous $x,y\in E$,
+    $\mathbf{P}^{N+N'}(x,y)\geq\mathbf{P}^{n_{x,y}}(x,y)\mathbf{P}^{N+N'-n_{x,y}}(y,y)>0$.
+
+    (b)$\Rightarrow$(c). Si $\mathrm{e}^{\mathrm{i}\theta}$,
+    $\theta\in\mathbb{R}$, est valeur propre de module $1$ de $\mathbf{P}$,
+    donc valeur propre de $\mathbf{P}^\top$, alors il existe un vecteur ligne
+    $v$ tel que $v\mathbf{P}=\mathrm{e}^{\mathrm{i}\theta}v$, et donc
+    $v\mathbf{P}^n=\mathrm{e}^{\mathrm{i}n\theta}v$ pour tout
+    $n\in\mathbb{N}$. Par l'argument de Perron\,--\,Frobenius,
+    $|v|\mathbf{P}^n=|v|$, donc pour tout $x$,
+    \( |\sum_y\mathbf{P}^n(y,x)v_y|=\sum_y\mathbf{P}^n(y,x)|v_y|. \) Si
+    $n\geq r$ alors $\mathbf{P}^n(x,y)>0$ pour tout $y$, donc il existe
+    $\alpha\in\mathbb{R}$ tel que pour tout $y\in E$,
+    $v_y=\mathrm{e}^{\mathrm{i}\alpha}|v_y|$, autrement dit
+    $v=\mathrm{e}^{\mathrm{i}\alpha}|v|$. Or comme $|v|\mathbf{P}=|v|$, il vient
+    que $v\mathbf{P}=v$, et comme
+    $v\mathbf{P}=\mathrm{e}^{\mathrm{i}\theta}v$, cela donne enfin $\mathrm{e}^{\mathrm{i}\theta}=1$.
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+
+    (c)$\Rightarrow$(a). Supposons par l'absurde que la période $d$ vérifie
+    $d>1$. Soient $C_0,\ldots,C_{d-1}$ les classes irréductibles de
+    $\mathbf{P}^d$, comme dans le th.~\ref{th:periode}. Soit $\mu$ l'unique
+    loi invariante de la chaîne sur $C_0$ de noyau égal à la restriction de
+    $\mathbf{P}^d$ sur $C_0$. Le th.~\ref{th:periode} donne aussi que
+    $\mu\mathbf{P}^r$ est portée par $C_r$ pour tout $0\leq r\leq d-1$. Il en
+    découle que
+    $\nu=\sum_{r=0}^{d-1}\mathrm{e}^{\frac{2\pi
+      }{d}r\mathrm{i}}\mu\mathbf{P}^r\neq0$ tandis que
+    $\nu\mathbf{P}=\mathrm{e}^{-\frac{2\pi}{d}\mathrm{i}}\nu$, d'où la
+    contradiction.
+  \item L'argument de la preuve du (iii) permet de conclure.
+  \item Comme $\mathbf{P}$ est irréductible et $E$ fini, par le
+    th.~\ref{th:rec-fini}, il existe une unique loi invariante $\mu$, qui
+    charge tous les états. En particulier la matrice
+    $\mathbf{D}=\mathrm{diag}(\mu)$ est inversible. À présent, comme l'affirme
+    le th.~\ref{th:revfonc}, la réversibilité de $\mu$ donne
+    $\mathbf{S}=\sqrt{\mathbf{D}}\mathbf{P}\sqrt{\mathbf{D}^{-1}}=\sqrt{\mathbf{D}^{-1}}\mathbf{P}^\top\sqrt{\mathbf{D}}$.
+    Les matrices $\mathbf{P}$ et $\mathbf{S}$ sont semblables et ont donc le
+    même spectre. Or $\mathbf{S}$ est symétrique réelle, et a donc un spectre
+    réel.
+  \end{enumerate}
+\end{proof}
+
+\subsubsection{Convergence géométrique vers l'équilibre et couplage} 
+
+\begin{theorem}{Convergence géométrique vers l'équilibre}{cv-aper-exp-fini}
+  Soit $\mathbf{P}$ un noyau de transition sur $E$ \ul{fini}, \ul{irréductible
+    apériodique}, et soit $\mu$ sa loi invariante.\\
+  Alors il existe un réel $0<\rho<1$ et un entier $r>0$ qui dépendent de
+  $\mathbf{P}$ tels que
+  \[
+    \max_{x\in E}\VT{\mathbf{P}^n(x,\cdot)-\mu}\leq \rho^{\PENT{n/r}}
+    \limN{n}0.
+  \]
+\end{theorem}
+
+Ce théorème peut laisser croire que la convergence à l'équilibre suit un
+profil exponentiel. Il se trouve que pour les versions paresseuses de
+certaines chaînes, comme l'\ul{urne d'Ehrenfest} et la \ul{marche aléatoire
+  sur l'hypercube}, la convergence avec pire condition initiale se produit de
+manière \ul{abrupte} après un temps critique, et ce \ul{phénomène de coupure}%
+est d'autant plus marqué que le modèle est en \ul{grande dimension}.
+
+\begin{proof}
+  Comme $\mathbf{P}$ est irréductible apériodique sur $E$ fini, il existe
+  $r\geq1$ t.q.~$\varepsilon=\min_{x,y}\mathbf{P}^r(x,y)>0$. En particulier
+  $\mathbf{P}^r(x,y)\geq\varepsilon\geq\varepsilon\mu(y)$ pour tous $x$ et
+  $y$, inégalité connue sous le nom de \ul{condition de
+    Doblin}. %
+
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  Soient $X$ et $Y$ deux CM indépendantes de noyau $\mathbf{P}^r$ et de lois
+  initiales $\delta_x$ et $\mu$. Le \ul{couplage} $Z=(X,Y)$ est une CM sur
+  $E\times E$ de loi initiale $\delta_x\otimes\mu$ et de noyau
+  $\mathbf{C}((x,y),(x',y'))=\mathbf{P}^r(x,x')\mathbf{P}^r(y,y')$. En
+  particulier, $\min_{z,z'}\mathbf{C}(z,z')\geq\varepsilon^2$. Si $T_C$ est le
+  temps de couplage de $Z$, alors pour tout entier $k$, en notant $z_*=(x,x)$,
+  \[
+    \mathbb{P}(T_C>k) %
+    \leq \mathbb{P}(Z_1\neq z_*,\ldots,Z_k\neq z_*) 
+    =\sum_{y,z_1\neq z_*,\ldots,z_k \neq z_*}\mu(y)\mathbf{C}((x,y),z_1)\cdots\mathbf{C}(z_{k-1},z_k)\\
+    \leq (1-\varepsilon^2)^k.
+  \]
+  Comme $\mathrm{Loi}(Y_k)=\mu\mathbf{P}^{kr}=\mu$ et
+  $\mathrm{Loi}(X_k)=\delta_x\mathbf{P}^{kr}=\mathbf{P}^{kr}(x,\cdot)$, en procédant 
+  comme dans la preuve du th.~\ref{th:cv-aper},
+  \[
+    \DVT{\mathbf{P}^{kr}(x,\cdot)}{\mu}\leq (1-\varepsilon^2)^k.
+  \]
+  À présent, tout entier $n$ s'écrit $n=kr+i$ avec $k=\PENT{n/r}$ et
+  $0\leq i<r$. Enfin, par le lemme \ref{le:contraction-markov},
+  \[
+    \DVT{\mathbf{P}^n(x,\cdot)}{\mu}
+    =\DVT{\mathbf{P}^{kr}(x,\cdot)\mathbf{P}^i}{\mu}
+    \leq\DVT{\mathbf{P}^{kr}(x,\cdot)}{\mu}
+    \leq (1-\varepsilon^2)^{\PENT{n/r}}.
+  \]
+  %
+\end{proof}
+
+%
+%
+
+Ceci mène au résultat général suivant, au-delà des espaces d'états finis, bien que cela soit alors peu utile :
+
+\begin{remark}{Critère de Doblin pour la convergence exponentielle à l'équilibre}{doblin}
+  Pour tout noyau de transition $\mathbf{P}$ irréductible récurrent positif
+  apériodique sur un espace d'état au plus dénombrable, s'il existe une loi
+  $\nu$, $\varepsilon>0$, et $r\geq1$ tels que
+  $\mathbf{P}^r(x,y)\geq\varepsilon\nu(y)>0$ pour tous $x,y$, alors il y a
+  convergence exponentielle à l'équilibre, comme dans le théorème
+  \ref{th:cv-aper-exp-fini}.
+\end{remark}
+
+\end{skipable}
+
+%
+\section{Quelques exemples classiques}
+%
+
+\begin{skipable}
+
+%
+\subsection{Processus de vie ou de mort sur \texorpdfstring{$\mathbb{N}$}{N}}
+\label{se:vie}
+%
+
+Il s'agit des CM sur $\mathbb{N}$ dont le noyau vérifie $\mathbf{P}(x,y)=0$ si
+$|x-y|>1$. Elles permettent de modéliser des phénomènes discrets qui ne
+peuvent varier que d'une unité à chaque étape. Soient
+$p,q,r:\mathbb{N}\to[0,1]$ trois fonctions telles que $p+q+r=1$ sur
+$\mathbb{N}$ et $q(0)=0$. Le processus de vie ou de mort associé est la chaîne
+de Markov sur $\mathbb{N}$ de noyau de transition $\mathbf{P}$ donné par
+$\mathbf{P}(x,\cdot)=q(x)\delta_{x-1}+r(x)\delta_x+p(x)\delta_{x+1}$,
+c'est-à-dire par
+\[
+\mathbf{P}(x,y)=
+\begin{cases}
+  q(x) & \text{ si $y=x-1$} \\
+  r(x) & \text{ si $y=x$} \\
+  p(x) & \text{ si $y=x+1$}
+\end{cases}.
+\]
+
+\subsubsection{Cas irréductible général} 
+
+Supposons que $p>0$ sur $\mathbb{N}$, et $q>0$ sur $\mathbb{N}^*$, ce qui
+garantit que $\mathbf{P}$ est irréductible. Considérons le système d'équations
+associé à la probabilité d'atteinte de $0$ (théorème \ref{th:abs}).
+Recherchons la solution positive minimale
+$a_{\{0\}}(x)=\mathbb{P}^x(T_0<\infty)$. Si $a$ est solution, alors
+$(a(x+1)-a(x))p(x)=(a(x)-a(x-1))q(x)$ pour tout $x>0$, et $a(0)=1$. Pour tout
+$x>0$, il vient que $a(x+1)=1+(\gamma(0)+\cdots+\gamma(x)) (a(1)-1)$ où
+$\gamma(0)=1$ et $\gamma(x)=\frac{q(1)\cdots q(x)}{p(1)\cdots p(x)}$.\\
+Si $\sum_{x=0}^\infty\gamma(x)=\infty$, alors $0\leq a(x+1)\leq 1$ entraîne
+$a(1)=1$, et donc $a_{\{0\}}(x)=1$ pour tout $x$.\\
+Si $\sum_{x=0}^\infty\gamma(x)<\infty$, alors la solution positive minimale
+est donnée par
+$a_{\{0\}}(x)=\frac{\sum_{y=x}^{\infty}\gamma(y)}{\sum_{y=0}^\infty \gamma(y)}$.\\
+La propriété de Markov forte donne
+\(
+\mathbb{P}^0(T^*_0<\infty)=\mathbf{P}(0,0)+\mathbf{P}(0,1)\mathbb{P}^1(T^*_0<\infty).
+\) Or $\mathbf{P}(0,0)+\mathbf{P}(0,1)=1$ avec $\mathbf{P}(0,1)=p(0)>0$, et
+\( \mathbb{P}^1(T^*_0<\infty)=\mathbb{P}^1(T_0<\infty)=a_{\{0\}}(1). \)
+Ainsi, $\mathbf{P}$ est \ul{récurrent} ssi $a_{\{0\}}(1)=1$, c'est-à-dire ssi
+\[
+\sum_{x=0}^\infty\gamma(x)= \infty.
+\]
+En particulier $\mathbf{P}$ est récurrent lorsque
+$\varliminf_{x\to\infty}(q(x)/p(x))>1$, et transitoire lorsque
+$\varlimsup_{x\to\infty} (q(x)/p(x))<1$. Un calcul direct montre qu'une mesure
+$\mu$ sur $\mathbb{N}$ est invariante ssi
+$\mu(0)p(0)\cdots p(x)=\mu(x+1)q(1)\cdots q(x+1)$ pour tout $x\geq0$. Le
+théorème \ref{th:inv-irr-pos} entraîne alors que $\mathbf{P}$ est
+\ul{récurrent positif} ssi
+\[
+\sum_{x=0}^{\infty} \frac{1}{\gamma(x)p(x)} < \infty.
+\]
+%
+
+\subsubsection{Marche aléatoire simple sur $\mathbb{N}$ réfléchie en $0$} 
+
+Correspond au cas $r\equiv0$ et $p(x)=q(x)=1/2$ pour tout $x>0$. Dans ce cas,
+la chaîne est récurrente nulle, de période $2$, mais la mesure de comptage
+n'est pas invariante (la colonne $0$ somme à $1/2$ et non pas à $1$).
+
+\medskip
+
+\subsubsection{Processus de mort et processus de vie} 
+
+Le processus de mort correspond au cas où la fonction $p$ est identiquement
+nulle et où $q$ est strictement positive sur $\mathbb{N}^*$. L'état $0$ est
+absorbant, et tous les autres états sont transitoires. Les classes
+irréductibles sont des singletons. Les trajectoires sont décroissantes, et la
+chaîne est presque sûrement absorbée par $0$. Le processus de vie correspond
+au cas où la fonction $q$ est identiquement nulle et où $p$ est strictement
+positive. Les trajectoires sont croissantes. Tous les états sont transitoires,
+et les classes irréductibles sont des singletons. Lorsque $p$ est constante,
+on retrouve le processus de Bernoulli de l'exemple \ref{xp:bernoulli}.
+
+\medskip
+
+\subsubsection{Files d'attente à temps discret} 
+
+Dans cette interprétation, la v.a.\ $X_n$ est le nombre de clients dans la
+file à l'instant $n$. Conditionnellement à $\{X_n=x\}$, $p(x)$ (respectivement
+$q(x)$) est la probabilité que la file gagne (respectivement perde) un client.
+
+\bigskip
+\subsection{Marche aléatoire simple sur \texorpdfstring{$\mathbb{Z}^d$}{Zd}}
+
+Soit ${(X_n)}_{n\in\mathbb{N}}$ la marche aléatoire simple sur $\mathbb{Z}^d$,
+$d\geq1$, de l'exemple \ref{xp:mas}. Tous les états communiquent et la chaîne
+est irréductible. Les seules mesures invariantes sont les multiples de la
+mesure de comptage sur $\mathbb{Z}^d$. Elles sont de plus réversibles. Il n'y
+a pas de loi invariante. Il en découle que les états sont soit tous
+transitoires, soit tous récurrents nuls. La période vaut $2$. Lorsque $d=1$,
+les entiers relatifs $X_n-X_0$ et $n$ sont de même parité, et la suite
+$(\tfrac{1}{2}(X_n-X_0+n))$ est un processus de Bernoulli de paramètre $1/2$.
+Plus généralement, pour tout $d\geq1$ et tout $n\geq1$, la loi
+$\mathrm{Loi}(X_n-X_0)=\mathrm{Loi}(X_n\mid X_0=0)=\mathbf{P}^n(0,\cdot)$ est
+la loi image par l'application
+\[
+(k_1,\ldots,k_{2d})\in\mathbb{N}^{2d}\mapsto(k_1-k_2,\ldots,k_{2d-1}-k_{2d})\in\mathbb{Z}^d
+\]
+de la loi multinomiale symétrique sur $\mathbb{N}^{2d}$ ($n$ jets
+indépendants d'un dé à $2d$ faces, pile ou face si $d=1$): %
+\[
+\Bigr(\frac{\delta_{e_1}+\cdots+\delta_{e_{2d}}}{2d}\Bigr)^{*n} %
+=\frac{1}{(2d)^{n}}\sum_{k_1+\cdots+k_{2d}=n} %
+\frac{n!}{k_1!\cdots k_{2d}!}\delta_{(k_1,\ldots,k_{2d})}.
+\]
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+Cette formulation multinomiale fournit immédiatement pour tout $d$ et tout
+$n\geq1$,
+\[
+\mathbf{P}^n(0,0)=\frac{1}{(2d)^{n}}\sum_{2r_1+\cdots+2r_d=n}\frac{n!}{r_1!^2\cdots r_d!^2}.
+\]
+En particulier, $\mathbf{P}^{2n+1}(0,0)=0$ pour tous $n,d$, ce qui n'est pas
+surprenant car la période vaut $2$. Nous avons déjà vu dans l'exemple
+\ref{xp:mas-Z} la récurrence de $\mathbf{P}$ lorsque $d=1$, en démontrant que
+$\mathbf{G}(0,0)=\sum_{n=0}^\infty\mathbf{P}^n(0,0)=\infty$ grâce à la formule
+de Stirling. Lorsque $d=2$, par la formule de Vandermonde
+$\sum_{k=0}^n\binom{n}{k}^2=\binom{2n}{n}$,
+\[
+\mathbf{P}^{2n}(0,0)=\frac{1}{4^{{2n}}}\sum_{r_1+r_2=n}\frac{(2n)!}{r_1!^2r_2!^2}
+=\frac{(2n)!}{4^{2n} n!^2}\sum_{r_1+r_2=n}\PAR{\frac{n!}{r_1!r_2!}}^2
+=\frac{(2n)!}{4^{2n} n!^2}\frac{(2n)!}{n!^2},
+\]
+de sorte que $\mathbf{G}(0,0)=\sum_{n=0}^\infty\mathbf{P}^n(0,0)=\infty$ par
+la formule de Stirling. Ainsi, $\mathbf{P}$ est récurrent pour $d=2$. Il est
+possible de procéder ainsi pour établir que $\mathbf{P}$ est transitoire pour
+$d=3$. Pour établir que $\mathbf{P}$ est transitoire pour $d>3$, il est
+possible de se ramener au cas $d=3$, en considérant les trois premières
+coordonnées, qui forment une chaîne paresseuse, et une chaîne incluse non
+paresseuse.
+%
+%
+%
+%
+%
+Alternativement à cette approche combinatoire, il est possible d'utiliser
+l'analyse de Fourier. Rappelons que pour toute v.a.\ $Z$ sur $\mathbb{Z}^d$,
+\[
+  \mathbb{P}(Z=z)= \int_{[0,1)^d}\mathrm{e}^{2\pi\mathrm{i}\DP{z,x}}\varphi_Z(x)\,dx
+  \quad\text{où}\quad
+  \varphi_Z(x)=\mathbb{E}(\mathrm{e}^{-2\pi\mathrm{i}\DP{x,Z}})=\sum_{z\in\mathbb{Z}^d}\mathrm{e}^{-2\pi\mathrm{i}\DP{z,x}}\mathbb{P}(Z=z).
+\]
+Ensuite, en introduisant un paramètre $\rho\in[0,1)$ pour permuter série et
+intégrale, il vient que
+\begin{align*}
+  \sum_{n=0}^\infty\mathbf{P}^n(0,0)
+  %
+      =\lim_{\rho\uparrow1}
+    \sum_{n=0}^\infty\rho^n\mathbb{P}(\varepsilon_1+\cdots+\varepsilon_n=0)%
+     &
+        =\lim_{\rho\uparrow1}
+    \sum_{n=0}^\infty\int_{[0,1)^d}\rho^n
+    \mathrm{e}^{2\pi\mathrm{i}\DP{0,x}}\varphi_{\varepsilon_1+\cdots+\varepsilon_n}(x)\mathrm{d}x \\
+  &=\lim_{\rho\uparrow1}\sum_{n=0}^\infty
+    \int_{[0,1)^d}\!\rho^n\PAR{\varphi_{\varepsilon_1}(x)}^n\mathrm{d}x \\
+  &=\lim_{\rho\uparrow1}
+    \int_{[0,1)^d}\!\sum_{n=0}^\infty\rho^n\PAR{\varphi_{\varepsilon_1}(x)}^n\mathrm{d}x \\
+  &=\lim_{\rho\uparrow 1}
+    \int_{[0,1)^d}\!\frac{1}{1-\rho\varphi_{\varepsilon_1}(x)}\mathrm{d}x\\
+  &=\lim_{\rho\uparrow 1}
+    \int_{[0,1)^d}\frac{d}{\sum_{k=1}^d(1-\rho\cos(2\pi x_k))}\mathrm{d}x\\
+  &=\int_{[0,1)^d}\!\frac{d}{\sum_{k=1}^d(1-\cos(2\pi x_k))}\mathrm{d}x,
+\end{align*}
+où la commutation de la limite quand $\rho\uparrow1$ et de l'intégrale
+s'obtient par convergence monotone ou dominée. Le comportement de l'intégrale
+obtenue dépend uniquement du comportement de la fonction sous le signe somme
+au voisinage de $0$. Un passage en coordonnées sphériques ainsi qu'un
+développement limité en $0$ montrent que l'intégrale est finie ssi
+$r\geq0\mapsto r^{d-3}$ est intégrable en $0$, c'est-à-dire $d>2$,
+c'est-à-dire $d\geq3$ car $d$ est entier! Ainsi, tous les états sont
+récurrents nuls si $d\leq2$, et tous transitoires si $d\geq3$.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+
+\end{skipable}
+
+%
+\subsection{Urne d'Ehrenfest}
+\label{ss:ehrenfest}
+%
+
+Il s'agit de la chaîne de Markov ${(X_n)}_{n\in\mathbb{N}}$ sur
+$\{0,1,\ldots,d\}$ introduite dans l'exemple \ref{xp:markov},
+%
+%
+%
+de matrice de transition 
+\[
+\mathbf{P}=
+\left(
+  \begin{array}{ccccccc}
+    0 & 1 & 0 & & & & 0 \\
+    \frac{1}{d} & 0 & \frac{d-1}{d} & & & & \\
+    0 & \frac{2}{d} & 0 & \frac{d-2}{d} & & & \\
+    & & \ddots & \ddots & \ddots & \\
+    & & & \frac{d-2}{d} & 0 & \frac{2}{d} & 0\\
+    & & & &\frac{d-1}{d} & 0 & \frac{1}{d} \\
+    0 & & & & 0 & 1 & 0
+  \end{array}
+\right)
+\quad\text{autrement dit}\quad
+\mathrm{Loi}(X_{n+1}\mid X_n)
+=\frac{d-X_n}{d}\delta_{X_n+1}+\frac{X_n}{d}\delta_{X_n-1}.
+\]
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+Tous les états communiquent et la chaîne est donc irréductible récurrente
+positive car l'espace d'état est fini. La loi binomiale
+$\mu=\mathrm{Bin}(d,1/2)=2^{-d}\sum_{k=0}^d\binom{d}{k}\delta_k$ est
+réversible donc invariante. De plus,
+$\mathbb{E}^x(T^*_x)=1/\mu(x)=2^d/\binom{d}{x}$ pour tout $x$. Lorsque $d$ est
+pair, cette espérance est minimale pour $x=d/2$ et maximale pour $x=0$ et
+$x=d$. La formule de Stirling
+%
+donne $\mathbb{E}^{d/2}(T^*_{d/2})\sim\sqrt{\pi d/2}$ pour $d\to\infty$. De
+même, $\mathbb{E}^{d}(T^*_d)=\mathbb{E}^0(T^*_0)=2^d$, et cette quantité est
+considérable lorsque $d$ est de l'ordre du nombre d'Avogadro\footnote{Le
+  nombre de Amedeo Avogadro $a$ vaut environ $6.02\times 10^{23}$, ce qui est
+  énorme. Il est défini dans le système international comme étant égal au
+  nombre d'atomes dans $12$ grammes de carbone-$12$. Par définition, une mole
+  d'un gaz parfait contient $a$ molécules. Aux conditions normales de
+  température et de pression (0~°C et 101325 Pa), une mole d'un gaz
+  parfait occupe un volume d'environ 22.41 litres.} et ce fait sur ce modèle
+élémentaire a été mis en avant par Ehrenfest, ancien élève de Boltzmann, pour
+dépasser la contradiction apparente entre l'irréversibilité macroscopique en
+théorie cinétique des gaz (Boltzmann) et la récurrence des systèmes dynamiques
+(Poincaré). L'expression de $\mathrm{Loi}(X_{n+1}\mid X_n)$ fournit
+$\mathbb{E}(X_{n+1}\mid X_n)=(1-\frac{2}{d})X_{n}+1$, et par récurrence sur
+$n$, on obtient
+\[
+  \mathbb{E}(X_n\mid X_0=x)=\frac{d}{2}+\bigr(1-\frac{2}{d}\bigr)^n\bigr(x-\frac{d}{2}\bigr)
+  \limN{n}\frac{d}{2}.
+\]
+En moyenne, la chaîne oublie l'état initial. Cependant, la période vaut $2$,
+et la chaîne ne converge pas en loi pour une condition initiale déterministe.
+Mais d'après la remarque \ref{rm:per-per}, le modèle peut facilement être
+rendu apériodique : une fois la boule choisie, on tire à pile ou face pour
+décider de l'urne qui va l'accueillir. Cela ne change pas la mesure
+invariante, qui reste réversible.
+%
+%
+%
+%
+%
+%
+%
+%
+        %
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{skipable}
+
+%
+\subsection{Modèle de Wright\texorpdfstring{\,--\,}{--}Fisher}\label{ss:wf}
+%
+
+Il s'agit de la chaîne de Markov sur $\{0,1,\ldots,d\}$ considérée dans
+l'exemple \ref{xp:markov} et la section \ref{se:mart:xp}.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+Comme par construction
+$\mathrm{Loi}(X_{n+1}\mid X_n=x) = \mathrm{Bin}\bigr(d,\frac{x}{d}\bigr)$,
+sa matrice de transition est donnée par
+\[
+  \mathbf{P}(x,y) =\binom{d}{y}\Bigr(\frac{x}{d}\bigr)^y\bigr(1-\frac{x}{d}\Bigr)^{d-y}.
+\]
+Les états $0$ et $d$ sont absorbants donc récurrents, tandis que les états
+$1,\ldots,d-1$ communiquent et sont tous transitoires. Les lois invariantes
+sont les combinaisons convexes de $\delta_0=\mathrm{Bin}(d,0)$ et
+$\delta_d=\mathrm{Bin}(d,1)$. L'absorption par $0$ (respectivement $d$)
+correspond à l'extinction du type A (respectivement B). La suite $X/d$ est une
+chaîne de Markov sur $\{0/d,1/d,\ldots,d/d\}\subset[0,1]$, qui décrit
+l'évolution du paramètre $p_n=X_n/d$ d'une loi binomiale de taille $d$. Plus
+généralement, la version à $r$ types de la chaîne de Wright\,--\,Fisher décrit
+l'évolution du paramètre $p_n=(p_{n,1},\ldots,p_{n,r})$ d'une loi multinomiale
+de taille $d$ (loi binomiale pour $r=2$).
+
+\medskip
+
+\subsubsection{Probabilité d'extinction} 
+
+Le théorème \ref{th:rec-fini} entraîne que le temps d'extinction
+$T=\inf\{n\in\mathbb{N}:X_n\in\{0,d\}\}$ est un temps d'arrêt presque
+sûrement fini. Le théorème \ref{th:abs} indique que la probabilité $a_A(x)$
+que la chaîne partant de $x$ soit absorbée par $d$ (extinction de B) est
+donnée par $a_A(x)=x/d$. Par symétrie $a_B(x)=(d-x)/d$.
+
+\medskip
+
+\subsubsection{Martingale} 
+
+Comme observé dans la section \ref{se:mart:xp}, la suite $X$ est une
+martingale, bornée, elle converge donc p.s.\ et dans tout $L^{p\geq1}$ vers
+une v.a.\ $X_\infty$ bornée. On a
+$\mathrm{Loi}(X_\infty\mid X_0=x)=a_A(x)\delta_d+(1-a_A(x))\delta_0$, et par
+conséquent on obtient $x=\mathbb{E}^x(X_0)=\mathbb{E}^x(X_\infty)=a_A(x)d$. On
+retrouve bien $a_A(x)=x/d$, plus simplement que via le th.~\ref{th:abs}.
+
+\medskip
+
+\subsubsection{Temps moyen d'extinction} 
+
+Par le théorème \ref{th:abs}, le temps d'extinction moyen
+$m(x)=\mathbb{E}^x(T)$ vérifie, $m(x)=1+\sum_{y\in E}\mathbf{P}(x,y)m(y)$ pour
+tout $x\not\in\{0,d\}$. Il est difficile d'en déduire une expression explicite
+pour $m$ en fonction de $x$ et $d$. Cependant, lorsque $x/d\to p\in(0,1)$
+quand $d\to\infty$, le vecteur $m/d$ s'approche d'une fonction
+$m_*:[0,1]\to\mathbb{R}_+$ solution de l'EDO $p(1-p)m_*''(p)=-2$ pour $0<p<1$
+et $m_*(0)=m_*(1)=0$. Il en découle que
+\[
+m_*(p)=-2(p\log(p)+(1-p)\log(1-p))
+\quad\text{et donc}\quad
+m(x)\approx dm_*\bigr(\frac{x}{d}\bigr)\quad\text{quand $d\gg1$}.
+\]
+Pour une grande population, lorsque $x\approx d/2$, on a
+$m(x)\approx2\log(2)d\approx 1.39d$, tandis que $m(x)\approx 2\log(d)$ lorsque
+$x \approx 1$. Ainsi, lorsque $d$ est de l'ordre de $k$ milliards, le temps
+moyen d'extinction est de l'ordre de $d$ lorsque l'état initial est équilibré,
+tandis qu'il est de l'ordre de $\log k$ lorsque l'état initial est très
+déséquilibré.
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\medskip
+
+\subsubsection{Mutations} 
+
+Afin de rendre la chaîne de Wright\,--\,Fisher plus réaliste, on introduit la
+possibilité de mutations. Le passage de la génération $n$ à la génération
+$n+1$ se fait d'abord en procédant comme pour le cas sans mutation pour
+obtenir les $d$ individus de la génération $n+1$, puis en provoquant de façon
+indépendante pour chacun des $d$ individus de la génération $n+1$ une mutation
+de $A$ à $B$ avec probabilité $p_{AB}$ et une mutation de $B$ à $A$ avec
+probabilité $p_{BA}$. La nouvelle chaîne ${(X'_n)}_{n\in\mathbb{N}}$ est
+donnée par
+\[
+  \mathrm{Loi}(X'_{n+1}\mid X'_n=x') %
+  = \mathrm{Bin}\Bigr(d,q_{AB}\,\frac{x'}{d}+p_{BA}\,\PAR{1-\frac{x'}{d}}\Bigr) \\
+  = \mathrm{Bin}\Bigr(d,p_{BA}+(q_{AB}-p_{BA})\,\frac{x'}{d}\Bigr),
+\]
+où $q_{AB}=1-p_{AB}$ et $q_{BA}=1-p_{BA}$. L'état $0$ (respectivement $d$)
+n'est plus absorbant dès que $p_{BA}>0$ (respectivement $p_{AB}>0$). La chaîne
+est irréductible récurrente positive apériodique si $0<p_{AB}p_{BA}<1$. Dans
+ce cas, la suite $X'$ converge en loi vers l'unique loi invariante $\mu$.
+Cependant, elle n'est pas une sous-martingale ni une surmartingale puisque
+$\mathbb{E}(X'_{n+1}\mid X'_n)=dp_{BA}+(q_{AB}-p_{BA})X'_n$. Bien qu'il
+n'existe pas de formule explicite connue pour $\mu$, il est possible de
+calculer sa moyenne et sa variance. Pour la moyenne $m$, on écrit~:
+\[
+m=\sum_{x\in E}x\mu(x)
+=\sum_{x\in E}x\sum_{y\in E}\mu(y)\mathbf{P}'(y,x)
+=\sum_{y\in E}\mu(y)\sum_{x\in E}x\mathbf{P}'(y,x)
+\]
+et comme $\sum_{x\in E}x\mathbf{P}'(y,x)=dp_{BA}+(q_{AB}-p_{BA})y$, on obtient
+la formule simple \( m=\frac{dp_{BA}}{p_{AB}+p_{BA}}. \) Lorsque
+$q_{AB}=p_{BA}$, la suite ${(X'_n)}_{n\geq1}$ est i.i.d.\ de loi
+$\mathrm{Bin}(d,p_{BA})$, indépendante de $X_0'$. Cette étude du modèle de
+Wright\,--\,Fisher illustre une \ul{démarche générale} : étude du temps
+d'atteinte des classes de récurrence (singleton si états absorbants), et étude
+des lois invariantes portées par ces classes.
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\bigskip
+
+\subsection{Processus de \texorpdfstring{Galton\,--\,Watson}{Galton-Watson}}
+
+Le processus de Galton\,--\,Watson est un modèle de base qui joue un rôle
+presque aussi important que les marches aléatoires en modélisation. Il a été
+étudié notamment par Irénée-Jules Bienaymé vers 1845, puis par Francis Galton
+et Henri William Watson, vers 1875. Il décrit l'évolution d'une population
+asexuée au fil de générations qui ne se recoupent pas. Si $Z_n$ désigne le
+nombre d'individus de la génération $n\in\mathbb{N}$, alors
+\[
+Z_{n+1} = \sum_{k=1}^{Z_n} X_{n+1,k}
+\]
+où ${(X_{n,k})}_{n\geq1,k\geq1}$ sont i.i.d.\ de loi
+$P=p_0\delta_0+p_1\delta_1+\cdots$ sur $\mathbb{N}$, appelée \ul{loi de
+  reproduction}. Par convention, $\sum_\varnothing=0$, de sorte que si $Z_n=0$
+alors $Z_{n+1}=0$.
+%
+%
+%
+%
+%
+%
+%
+La suite ${(Z_n)}_{n\geq0}$ est %
+une CM sur $E=\mathbb{N}$, de noyau de transition $\mathbf{P}$ donné par
+$\mathbf{P}(z,\cdot)=P^{*z}$. L'état $0$ est absorbant (extinction de
+population), et le \ul{temps d'extinction} est
+\[
+T=\inf\{n\geq0:Z_n=0\}\in\mathbb{N}\cup\{\infty\}.
+\]
+La suite ${(Z_n)}_{n\geq0}$ issue de $Z_0=1$ se représente comme un \ul{arbre
+  aléatoire} dont la loi de branchement est $P$, de sorte que la variable
+$Z_n$ est le nombre de nœuds de profondeur $n$. L'arbre a pour \ul{profondeur}
+ou \ul{hauteur totale} $T-1$, $T=\inf\{n\in\mathbb{N}:Z_n=0\}$, pour \ul{largeur
+  totale} $\max_{n\in\mathbb{N}}Z_n$, et pour \ul{taille totale}
+$N=Z_0+\cdots+Z_{T-1}$.
+%
+%
+%
+%
+
+\begin{itemize}
+\item Le comportement de ${(Z_n)}_{n\geq0}$ se ramène au cas $Z_0=1$ car
+  conditionnellement à $\{Z_0=z\}$, la suite ${(Z_n)}_{n\geq0}$ a la loi de la
+  somme de $z$ copies i.i.d.\ partant de $1$.
+\item Si $p_z=1$ pour un $z\in\mathbb{N}$ alors $P=\delta_z$ d'où, pour tout $n\geq0$,
+  $Z_{n+1}=zZ_n=\cdots=z^{n+1}Z_0$.
+\item Si $p_0=0$ et $p_1<1$ alors $\mathbb{P}(Z_n\nearrow\infty\mid Z_0=1)=1$ en
+  comparant à un jeu de pile ou face.
+\item Si $p_0+p_1=1$ et $p_0\neq 0$, alors
+  $\mathbb{P}(Z_n\searrow 0\mid Z_0=1)=1$ en comparant à un jeu de pile ou
+  face, et le temps d'extinction $T$ suit alors la loi géométrique
+  $\mathrm{Geo}_{\mathbb{N}^*}(p_0)$.
+\end{itemize}
+Ces observations nous conduisent à supposer que dans toute la suite~:
+\( Z_0=1 \quad\text{et}\quad 0<p_0\leq p_0+p_1<1. \)\\
+Ceci implique que $p_z<1$ pour tout $z\in\mathbb{N}$. Ceci implique aussi que
+$Z_1\sim P$ car $Z_0=1$.\\
+Nous supposons également dans toute la suite que la moyenne
+$m=p_1+2p_2+\cdots$ de $P$ existe.
+
+\subsubsection{Trichotomie}
+
+Comme $\mathbb{E}(Z_n)=m^n$ pour tout $n$, on obtient la \ul{trichotomie} suivante:
+\begin{itemize}
+\item cas \ul{sous-critique} : $m<1$, $\mathbb{E}(Z_n)\searrow0$.
+\item cas \ul{critique} : $m=1$, $\mathbb{E}(Z_n)=1$ pour tout $n$.
+\item cas \ul{sur-critique} : $m>1$, $\mathbb{E}(Z_n)\nearrow\infty$.
+\end{itemize}
+
+\subsubsection{Fonction génératrice}
+
+La \ul{fonction génératrice} $g:[0,1]\to[0,1]$ de la loi $P$ est la série
+entière réelle $g(s)=\mathbb{E}(s^{X_{1,1}})=\sum_{z=0}^\infty p_zs^z$. Elle
+vérifie $g'(1^-)=m$. Pour tout $n\geq1$, la fonction génératrice $g_n$ de
+$Z_n$ vérifie
+\[
+  g_n=g^{\circ n}=g\circ\cdots\circ g\quad\text{(composée $n$ fois)}.
+\]
+En effet, $g_1=g$ car $Z_0=1$, et
+\(
+  g_{n+1}(s)
+  =\mathbb{E}(s^{Z_{n+1}}) %
+  =\mathbb{E}(\mathbb{E}(s^{Z_{n+1}}\mid Z_n)) 
+  =\mathbb{E}((\mathbb{E}(s^{X_{1,1}}))^{Z_n}) %
+  =\mathbb{E}(g(s)^{Z_n})
+  =g_n(g(s)).
+\)
+
+\subsubsection{Extinction et phénomène de seuil}
+
+Comme $p_0>0$, on a $\mathbf{P}(z,0)=p_0^z>0$ pour tout $z\in\mathbb{N}^*$, et
+comme $0$ est absorbant, on en déduit que tout $z\in\mathbb{N}^*$ est
+transitoire. Or presque sûrement, la chaîne ne visite qu'un nombre fini de
+fois chaque état transitoire, et donc presque sûrement, soit la chaîne est
+capturée par l'état absorbant $0$ soit elle diverge vers l'infini. Autrement
+dit, p.s.\ le processus finit par sortir, en temps suffisamment grand, de tout
+intervalle fini de $\mathbb{N}^*$. Ainsi, presque sûrement, soit le processus
+s'éteint, soit il tend vers l'infini (explosion):
+\[
+  \lim_{n\to\infty}Z_n
+  =
+  \begin{cases}
+    \infty & \text{si $T=\infty$}\\
+    0 & \text{si $T<\infty$}
+  \end{cases}.
+\]
+
+\subsubsection{Probabilité d'extinction}
+
+Comme $Z_n$ est entière, il vient que
+$\{T<\infty\}=\{Z_n\to0\}=\cup_{n\geq0}\{Z_n=0\}$. La suite
+$(\{Z_n=0\})_{n\geq0}$ est croissante et la \ul{probabilité d'extinction}
+vérifie
+$\mathbb{P}(T<\infty)=\mathbb{P}(Z_n\to0)=\mathbb{P}(\cup_{n\geq0}\{Z_n=0\})=\lim_{n\to\infty}\mathbb{P}(Z_n=0)$.
+Or nous avons $\mathbb{P}(Z_n=0)=g_n(0)=g^{\circ n}(0)$, et donc
+\[
+  \mathbb{P}(T<\infty) = \lim_{n\to\infty}g_n(0) = \lim_{n\to\infty}g^{\circ n}(0).
+\]
+Le réel $\rho=\mathbb{P}(T<\infty)=\lim_{n\to\infty}g^{\circ n}(0)$ est un
+\ul{point fixe} : il vérifie $g(\rho)=\rho$ car $g:[0,1]\to[0,1]$ est
+continue. La fonction $g$ est convexe car
+$g''(s)=\sum_{z=0}^\infty (z+2)(z+1)s^zp_{z+2}\geq0$. Comme $p_0+p_1<1$, la
+fonction $g$ est en fait strictement convexe (elle est affine lorsque
+$p_0+p_1=1$). D'autre part, $g(0)=p_0\in(0,1)$ et $g(1)=1$. Par conséquent, si
+$g'(1^-)=m\leq1$ alors le graphe de $g$ est au-dessus de la première
+bissectrice et $1$ est le seul point fixe. Si $g'(1^-)=m>1$ alors le graphe de
+$g$ traverse une et une seule fois la première bissectrice sur l'intervalle
+$(0,1)$ et $g$ admet un second point fixe $s_*\in(0,1)$.
+\begin{itemize}
+\item Si $m>1$ alors $g'(1^-)=m>1$ et donc $1$ n'est pas un point fixe
+  attractif.
+\item Si $m\leq1$ alors $g$ possède un unique point fixe, égal à $1$, et
+  $\mathbb{P}(T<\infty)=1$.
+\item Si $m>1$ alors $g$ possède deux points fixes : $1$ (répulsif), et
+  $s_*\in(0,1)$ (attractif), et $\mathbb{P}(T<\infty)=s_*$.
+\end{itemize}
+  Cela permet de préciser la \ul{trichotomie} précédente:  
+\begin{itemize}
+\item cas sous-critique ($m<1$)~: la population s'éteint presque sûrement.
+\item cas critique ($m=1$)~: la population s'éteint presque sûrement.
+\item cas sur-critique~($m>1$)~: la population s'éteint avec probabilité
+  $s_*\in(0,1)$.
+\end{itemize}
+Dans le cas d'une \ul{loi de reproduction poissonienne}
+$P=\mathrm{Poi}(\lambda)$, il vient que $m=\lambda$ et
+$g(s)=\mathrm{e}^{\lambda(s-1)}$, et donc si $\lambda\leq1$, alors la
+population s'éteint presque sûrement tandis que si $\lambda>1$, alors la
+probabilité d'extinction $s_*$ est l'unique solution sur $(0,1)$ de l'équation
+$\lambda=\log(s)/(s-1)$ en la variable $s$.
+
+Dans le cas d'une \ul{loi de reproduction géométrique},
+$P=\mathrm{Geo}_{\mathbb{N}}(p)=p\sum_{n\geq0}q^n\delta_n$, il vient que
+$m=q/p$ et $g(s)=p/(1-qs)$ et donc si $p\geq1/2$ alors la population s'éteint
+presque sûrement tandis que si $p<1/2$ alors la probabilité d'extinction $s_*$
+est l'unique solution sur $(0,1)$ de l'équation $qs^2-s+p=0$, d'où $s_*=p/q$.
+
+\subsubsection{Martingales}
+
+La suite ${(Y_n=\frac{Z_n}{m^n})}_{n\geq0}$ est une martingale positive pour
+la filtration naturelle de $Z$. Elle converge donc p.s.\ vers une v.a.r.\
+positive et intégrable $Y_\infty$, et en particulier $Y_\infty<\infty$
+p.s. Aussi $Z_n\sim_{n\to\infty}m^nY_\infty$ p.s.\ sur $\{Y_\infty>0\}$.
+
+Comme $Y_n=0$ si $n\geq T$, on obtient $\{T<\infty\}\subset\{Y_\infty=0\}$
+p.s. Dans le cas sous-critique ($m<1$) et dans le cas critique ($m=1$), comme
+vu précédemment, $\mathbb{P}(T<\infty)=1$, d'où $\mathbb{P}(Y_\infty>0)=0$.
+Néanmoins, si $m\leq1$ alors $\sup_{n\geq0}\frac{Z_n}{m^n}\not\in L^1$, car
+cela donnerait par convergence dominée
+$0=\mathbb{E}(Y_T)=\mathbb{E}(\lim_{n\to\infty}Y_n)=\lim_{n\to\infty}\mathbb{E}(Y_n)=1$.
+
+\medskip
+
+Il est possible d'étudier la probabilité d'extinction avec l'outil martingale.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\subsection*{Distribution quasi-stationnaire}
+
+Considérons le cas \ul{sous-critique} $m<1$. Nous savons que
+$\mathbb{P}(T<\infty)=1$ et $Z_n\to0$ p.s.\ et un \ul{théorème de Yaglom}
+affirme que $\mathrm{Loi}(Z_n\mid Z_n>0)$ converge étroitement lorsque
+$n\to\infty$ vers une loi $\mu$ sur $\mathbb{N}^*$, appelée \ul{distribution
+  quasi-stationnaire}, dont la fonction génératrice $h$ vérifie
+$(h-1)\circ g=m(h-1)$. Les populations sous-critiques conditionnées à ne pas
+mourir sont typiquement celles qu'on observe dans la nature.
+
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\medskip
+
+L'étude du processus peut être raffinée, notamment lorsque la variance de $P$
+est finie.
+
+\end{skipable}
+
+\begin{papl}{}{}
+  \begin{itemize}
+  \item Échantillonneur de Gibbs, modèle d'Ising.
+  \item Temps forts de stationnarité.
+  \item Temps de couverture ou de recouvrement.
+  \item Temps de mélange et phénomène de convergence abrupte à l'équilibre \cite{MR3726904}.
+  \item Marches aléatoires auto-évitantes, en paysage aléatoire, en environnement aléatoire.
+  \item Renouvellement, fiabilité des systèmes, et processus semi-markoviens.
+  \item Distributions quasi-stationnaires.
+  \item Réseaux électriques \cite{MR920811}.
+  \item Coalescence, couplage par le passé, algorithme de Propp\,--\,Wilson,
+    simulation parfaite \cite{MR1908939}.
+  \item Récurrence au sens de Harris et chaîne de Harris. %
+  \end{itemize}
+\end{papl}
+
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%

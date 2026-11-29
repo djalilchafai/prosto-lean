@@ -1,0 +1,943 @@
+\chapter{Vecteurs aléatoires gaussiens ou lois gaussiennes}
+\label{ch:vg}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.6\textwidth]{Mittag-Leffler-Library}
+  \caption{\label{th:IML} Bibliothèque de l'Institut Mittag Leffler à
+    Djursholm, près de Stockholm, Suède. L'univers des vecteurs gaussiens a
+    notamment été exploré par Harald Cramér (1893\,--\,1985), mathématicien et
+    actuaire suédois, professeur à l'université de Stockholm, qui s'est
+    intéressé à la théorie des nombres, aux probabilités, et à la
+    statistique.}
+\end{figure}
+
+%
+
+Les vecteurs gaussiens, ou plutôt leurs lois appelées lois gaussiennes,
+apparaissent naturellement par le phénomène TLC. En particulier, elles sont
+incontournables pour la modélisation des erreurs et du bruit. Le mouvement
+brownien, qui émerge comme limite d'échelle de marches aléatoires à incréments
+de carré intégrable par le phénomène TLC, est un vecteur gaussien de dimension
+infinie, et sa loi, appelée mesure de Wiener, est une mesure gaussienne sur
+l'espace des fonctions continues. Il s'avère que sur les espaces de dimension
+infinie, les mesures gaussiennes sont plus faciles à définir que la mesure de
+Lebesgue. Les mesures gaussiennes sont des objets riches et structurés,
+profondément reliés à l'analyse harmonique, à l'algèbre linéaire, et à la
+géométrie de la sphère de grande dimension. Elles permettent bien souvent des
+calculs explicites, y compris de nature combinatoire.
+
+\bigskip
+
+Si $X=(X_1,\ldots,X_n)^\top$ est un \ul{vecteur colonne aléatoire} de
+$\mathbb{R}^n$ à composantes \ul{de carré intégrable}, alors son \ul{vecteur
+  moyenne} et sa \ul{matrice de covariance} sont donnés par
+\[
+  m=\mathbb{E}(X)=(\mathbb{E}(X_1),\ldots,\mathbb{E}(X_n))^\top
+  \quad\text{et}\quad
+  K={\left(\mathbb{E}((X_j-m_j)(X_k-m_k))\right)}_{1\leq j,k\leq n}
+     =\mathbb{E}((X-m)(X-m)^\top)
+     =\mathbb{E}(XX^\top)-mm^\top.
+\]
+
+\begin{itemize}
+\item La matrice $K$ est symétrique et semi-définie positive. C'est la moyenne
+  de la matrice symétrique semi-définie positive aléatoire $(X-m)(X-m)^\top$
+  (de rang $\leq 1$, tandis que $K$ peut très bien être de rang plein).
+\item On dit que $X$ est \ul{isotrope} lorsque $m=0$ et $K=\sigma^2I_n$ pour $\sigma\geq0$.
+\item Si les composantes $X_1,\ldots,X_n$ sont \ul{indépendantes} alors $K$ est \ul{diagonale}.
+\item Si $a\in\mathbb{R}^d$ et $A\in\mathcal{M}_{d,n}(\mathbb{R})$ alors
+  $a+AX$ a pour moyenne $a+Am$ et covariance $AKA^\top$.\\
+  En effet, si $X$ est centré alors %
+  $\mathbb{E}(AX(AX)^\top)=A\mathbb{E}(XX^\top)A^\top=AKA^\top$.\\
+  En particulier, en prenant $d=1$, si $x\in\mathbb{R}^n$ alors $\langle
+  X,x\rangle$ a pour moyenne $\langle m,x\rangle$ et variance $\langle
+  Kx,x\rangle$.
+\item Toute matrice symétrique à spectre
+  $\geq0$ est une matrice de covariance. Plus précisément, il suffit de
+  trouver $A$ telle que
+  $K=AA^\top$, par exemple $A=O\mathrm{diag}(\sqrt{D_{kk}}:1\leq k\leq
+  n)O^\top$ où
+  $K=ODO^\top$ (diagonalisation de la matrice
+  $K\in\mathcal{S}^n_+$), ou bien
+  $A$ est triangulaire inférieure (décomposition de \ul{Choleski}, cas
+  particulier de $LU$).
+\item Il est possible d'éviter les lignes et les colonnes en utilisant la
+  notation tensorielle : $K=\mathbb{E}(X\otimes X)-m\otimes m$.
+\item $X\in L^2$ ssi la \ul{fonction caractéristique}
+  $\varphi_X(\cdot)=\mathbb{E}(\mathrm{e}^{\mathrm{i}\langle X,\cdot\rangle})$ est
+  dérivable deux fois en $0$, et dans ce cas
+  \[
+    m=\mathbb{E}(X)=-\mathrm{i}\nabla\varphi_X(0)
+    \quad\text{et}\quad
+    K+mm^\top=\mathbb{E}(XX^\top)=-\mathrm{Hess}\varphi_X(0).
+  \]
+\end{itemize}
+
+\section{Définition et simulation}
+
+\begin{theoremd}{Vecteurs gaussiens et lois gaussiennes}{}
+  Soit $X=(X_1,\ldots,X_n)^\top$ un \ul{vecteur aléatoire}. Les propriétés
+  suivantes sont \ul{équivalentes} :
+  \begin{enumerate}[(i)]
+  \item %
+    la variable aléatoire réelle $\langle t,X\rangle=t_1X_1+\cdots+t_nX_n$ est
+    gaussienne, pour tout $t\in\mathbb{R}^n$.
+  \item il existe $m\in\mathbb{R}^n$ et $K\in\mathcal{S}_n^+(\mathbb{R})$ tels
+    que
+    $\varphi_X(t)=\mathbb{E}(\mathrm{e}^{\mathrm{i}\langle t,X\rangle})
+    =\mathrm{e}^{\mathrm{i}\langle t,m\rangle-\frac{1}{2}\langle K
+      t,t\rangle}$ pour tout $t\in\mathbb{R}^n$.
+  \item $X\overset{\mathrm{loi}}{=}m+AZ$, où $m\in\mathbb{R}^n$,
+    $A\in\mathcal{M}_n(\mathbb{R})$, $Z=(Z_1,\ldots,Z_n)^\top$,
+    $Z_1,\ldots,Z_n$ i.i.d.\ $\mathcal{N}(0,1)$.
+  \end{enumerate}
+  On dit alors que $X$ est un \ul{vecteur gaussien}.
+  Sa moyenne est $m$ et sa matrice de covariance est $K$.\\
+  Sa loi ne dépend que de $m$ et $K$, et on parle de \ul{loi gaussienne} $\mathcal{N}(m,K)$.
+\end{theoremd}
+
+\begin{itemize}
+\item On dit également \ul{loi normale}, d'où la notation $\mathcal{N}$.
+ \ul{Gaussienne standard}:
+  $\mathcal{N}(0,I_n)=\mathcal{N}(0,1)^{\otimes n}$.
+\item Le (iii) dit que les lois gaussiennes sont les déformations affines de
+  la loi gaussienne standard $\mathcal{N}(0,I_n)$.
+\item Le (ii) affirme que les cumulants de $\langle t,X\rangle$ d'ordre $>2$
+  sont tous nuls.
+\item Toute matrice symétrique à spectre $\geq0$ est la matrice de covariance
+  d'un vecteur aléatoire gaussien.
+\item Simulation de $\mathcal{N}(m,K)$ par réduction à $\mathcal{N}(0,1)$ via
+  $K=AA^\top$ (diagonalisation, ou mieux : Cholesky).
+\item La définition implique une stabilité par prise de composantes : si
+  $X\sim\mathcal{N}(m,K)$ est un vecteur gaussien de $\mathbb{R}^n$ et
+  $I\subset\{1,\ldots,n\}$, $I\neq\varnothing$, alors $X_I\sim\mathcal{N}(m_I,K_{I,I})$ est un
+  vecteur gaussien de $\mathbb{R}^{|I|}$.
+\end{itemize}
+
+\begin{proof} Rappelons que\footnote{Si $f$ est une densité sur
+    $\mathbb{R}^d$, alors $f_\alpha=\alpha^df(\alpha\cdot)$ l'est aussi, pour
+    tout $\alpha>0$. D'autre part, si $Z\sim f$, alors
+    $\sigma Z\sim f_{1/\sigma}$ pour tout $\sigma>0$. En effet, le poids de
+    probabilité $f(x)$ est donné par $f_{1/\sigma}$ à la valeur $\sigma x$. Il
+    suffit donc de connaître par c{\oe}ur la densité de $\mathcal{N}(0,1)$ :
+    $(2\pi)^{-1/2}\mathrm{e}^{-x^2/2}$.}
+  $\varphi_{\mathcal{N}(m,\sigma^2)}(s)=\mathrm{e}^{\mathrm{i}ms-\frac{s^2}{2}\sigma^2}$
+  et pour s'en souvenir, se ramener à $m=0$ par translation, puis \ul{vecteur
+    propre de Fourier} lorsque $\sigma^2=1$, et \ul{principe d'incertitude}
+  pour $\sigma^2$ au numérateur !
+  
+  (i)$\Rightarrow$(ii). Les $X_1,\ldots,X_n$ sont gaussiennes (prendre
+  $t=e_i$) donc de carré intégrable, donc $X$ possède un vecteur moyenne $m$
+  et une matrice de covariance $K$. Si $t\in\mathbb{R}^n$ alors
+  $\langle t,X\rangle=t_1X_1+\cdots+t_nX_n\sim\mathcal{N}(\langle
+  t,m\rangle,\langle Kt,t\rangle)$ donc
+  $\varphi_X(t)=\varphi_{\langle t,X\rangle}(1)=\exp(\mathrm{i}\langle
+  t,m\rangle-\frac{1}{2}\langle Kt,t\rangle)$. 
+  
+%
+%
+%
+
+  (ii)$\Rightarrow$(iii) Soit $A$ telle que $AA^\top=K$ (factorisation de
+  Cholesky ou diagonalisation). Alors pour tout $t\in\mathbb{R}^n$,
+  \[
+    \varphi_{m+AZ}(t)
+    =\mathrm{e}^{\mathrm{i}\langle m,t\rangle}\mathbb{E}(\mathrm{e}^{\mathrm{i}\langle A^\top t,Z\rangle})
+    =\mathrm{e}^{\mathrm{i}\langle m,t\rangle}\varphi_Z(A^\top t)
+    =\mathrm{e}^{\mathrm{i}\langle m,t\rangle}
+      \mathrm{e}^{-\frac{1}{2}|A^\top t|^2}
+    =\mathrm{e}^{\mathrm{i}\langle m,t\rangle}
+      \mathrm{e}^{-\frac{1}{2}\langle AA^\top t,t\rangle}
+    =\varphi_X(t).
+  \]
+
+  (iii)$\Rightarrow$(i) Les composantes de $X$ sont des combinaisons linéaires
+  de v.a.\ gaussiennes indépendantes, donc pour tout $t\in\mathbb{R}^n$, il en
+  va donc de même pour $\langle t,X\rangle$, donc $\langle t,X\rangle$ est une
+  v.a.\ gaussienne (fonctions caractéristiques !).
+\end{proof}
+
+\section{Indépendance des composantes et densité}
+
+\begin{theorem}{Stabilité par transformation affine et indépendance des composantes}{vgcov}
+  \begin{enumerate}[(i)]
+  \item Si $X\sim\mathcal{N}(m,K)$ alors pour tout $m'\in\mathbb{R}^d$ et tout
+    $A\in\mathcal{M}_{d,n}(\mathbb{R})$, on a
+    $m'+AX\sim\mathcal{N}(m'+Am,AKA^\top)$.
+  \item Si $X\sim\mathcal{N}(m,K)$ alors les propriétés suivantes sont
+    équivalentes:
+    \begin{enumerate}[(a)]
+    \item les \ul{composantes} $X_1,\ldots,X_n$ de $X$ sont \ul{indépendantes} (mutuellement) 
+    \item les \ul{composantes} $X_1,\ldots,X_n$ de $X$ sont \ul{indépendantes} deux à deux
+    \item les \ul{composantes} $X_1,\ldots,X_n$ de $X$ sont \ul{décorrélées} c'est-à-dire que $K$ est \ul{diagonale}.
+    \end{enumerate}
+    Plus généralement, si $X\sim\mathcal{N}(m,K)$ et
+    $I_1,\ldots,I_r\subset\{1,\ldots,n\}$, $I_i\neq\varnothing$,
+    $I_i\cap I_j=\varnothing$ si $i\neq j$, alors $X_{I_1},\ldots,X_{I_r}$
+    sont indépendants ssi $K$ est \ul{diagonale par blocs} au sens où
+    $K_{I_i,I_j}=K_{I_j,I_i}^\top=0$ pour $i\neq j$.
+  \item Si $(X,Y)$ est un \ul{vecteur gaussien centré}, alors
+    $X$ et $Y$ \ul{indépendants} ssi $X_i\perp Y_j$ dans $L^2$ pour tous $i,j$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{itemize}
+\item Contrexemple : si $Z\sim\mathcal{N}(0,1)$ et
+  $\varepsilon\sim\frac{1}{2}(\delta_{-1}+\delta_1)$ sont indépendantes alors
+  $X=(Z,\varepsilon Z)$ n'est pas gaussien car
+  $X_1+X_2=Z+\varepsilon Z=(1+\varepsilon)Z$ vérifie
+  $\mathbb{P}(X_1+X_2=0)=1/2$, alors même que ses composantes sont
+  gaussiennes. De plus, la matrice de covariance de $X$ est diagonale car
+  $\mathbb{E}(X_1X_2)=\mathbb{E}(\varepsilon)\mathbb{E}(Z^2)=0$, c'est-à-dire
+  que les composantes $X_1$ et $X_2$ sont décorellées, mais elles ne sont pas
+  indépendantes car
+  $\mathrm{Loi}(X_1\mid X_2=x)=\frac{1}{2}(\delta_{-x}+\delta_{x})$.
+%
+%
+%
+\end{itemize}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Pour tout $t\in\mathbb{R}^d$, $\langle t,m'+AX\rangle=\langle
+    t,m'\rangle+\langle A^\top t,X\rangle$ qui est gaussienne car $X$ est gaussien.
+  \item Il est bien connu que $(a)\Rightarrow(b)\Rightarrow(c)$, et cela n'a
+    rien de gaussien. Il suffit donc d'établir que $(c)\Rightarrow(a)$. Si
+    $K=\mathrm{diag}(\sigma_1^2,\ldots,\sigma_n^2)$ alors $X_1,\ldots,X_n$
+    sont indépendantes car pour tout $t\in\mathbb{R}^n$,
+    \[
+      \varphi_X(t)
+      =\mathrm{e}^{\mathrm{i}\langle t,m\rangle-\frac{1}{2}\langle
+        Kt,t\rangle}
+      =\mathrm{e}^{\mathrm{i}\sum_{k=1}^nt_km_k-\frac{1}{2}\sum_{k=1}^n\sigma_k^2t_k^2}
+      =\prod_{k=1}^n\mathrm{e}^{\mathrm{i}t_km_k-\frac{1}{2}\sigma_k^2t_k^2}
+      =\prod_{k=1}^n\varphi_{X_k}(t_k).
+    \]
+    %
+    %
+  \item Découle immédiatement du (ii).
+  \end{enumerate}
+\end{proof}
+
+\begin{theorem}{Densité gaussienne}{gaudens}
+  La loi gaussienne $\mathcal{N}(m,K)$ sur $\mathbb{R}^n$ a une densité ssi
+  $K$ est \ul{inversible}, donnée par
+  \[
+    x\in\mathbb{R}^n
+    \mapsto
+    \frac{\exp\Bigl(-\frac{1}{2}\langle K^{-1}(x-m),x-m\rangle\Bigr)}{\sqrt{(2\pi)^n\det(K)}},
+  \]
+  et dans le cas contraire $\mathcal{N}(m,K)$ est portée par le
+  \ul{sous-espace affine strict} $m+\mathrm{Im}(K)$ de $\mathbb{R}^n$.
+\end{theorem}
+
+\begin{itemize}
+\item La \ul{loi gaussienne standard} $\mathcal{N}(0,I_n)=\mathcal{N}(0,1)^{\otimes n}$ a pour densité
+$x\in\mathbb{R}^n\mapsto(2\pi)^{-\frac{n}{2}}\mathrm{e}^{-\frac{|x|^2}{2}}$.
+\end{itemize}
+
+\begin{proof}
+  Soit $A\in\mathcal{S}_n^+(\mathbb{R})$ telle que $K=AA^\top$, de sorte que
+  $X\overset{\mathrm{d}}{=}m+AZ$, où
+  $Z\sim\mathcal{N}(0,I_n)=\mathcal{N}(0,1)^{\otimes n}$. Si $K$ est
+  inversible, alors $A$ est inversible, et comme $Z$ a pour densité
+  $\prod_{i=1}^n(2\pi)^{-\frac{1}{2}}\exp(-\frac{1}{2}z_i^2)=(2\pi)^{-\frac{n}{2}}\exp(-\frac{1}{2}|z|^2)$,
+  il vient par changement de variable affine que $m+AZ$ a pour densité la
+  formule de l'énoncé (jacobien: $\det(A)=\sqrt{\det(K)}$). Si $K$ n'est pas
+  inversible, alors $A$ ne l'est pas et $m+AZ$ prend ses valeurs dans
+  $m+A\mathbb{R}^n$. Or $\mathrm{Im}(A)=\mathrm{Im}(K)$.
+\end{proof}
+
+\section{Cas isotrope : théorème de Cochran, théorème de Maxwell, équation de
+  la chaleur}
+
+\MARG{$5\to 6$}
+
+\begin{itemize}
+\item
+  %
+  %
+  Les lois gaussiennes isotropes sont \ul{produit} :
+  $\mathcal{N}(0,\sigma^2I_n)=\mathcal{N}(0,\sigma^2)^{\otimes n}$. Densité
+  $x\in\mathbb{R}^n\mapsto\frac{\mathrm{e}^{-\frac{|x|^2}{2\sigma^2}}}{\sqrt{2\pi\sigma^2}^n}$
+  si $\sigma>0$.\\
+  Une loi gaussienne est isotrope ssi elle est \ul{invariante par
+    $\mathbb{O}_n(\mathbb{R})$} : $OX\overset{\mathrm{loi}}=X$ pour tout
+  $O\in\mathbb{O}_n(\mathbb{R})$.
+\item Si $X$ suit la \ul{loi uniforme sur la sphère}
+  $\{x\in\mathbb{R}^n:|x|=\sqrt{n}\}$, alors pour tout $k\geq1$ fixé,
+  \[
+    p_{\mathbb{R}^k}(X)=(X_1,\ldots,X_k)
+    \limL{n}
+    \mathcal{N}(0,I_k).
+  \]
+  En effet, $X\overset{\mathrm{loi}}{=}\sqrt{n}\frac{Z}{|Z|}$ où
+  $Z\sim\mathcal{N}(0,I_n)=\mathcal{N}(0,1)^{\otimes n}$ car $Z$ est
+  \ul{isotrope}\footnote{Utilisant les coordonnées sphériques $x=r\theta$,
+    $r\in\mathbb{R}_+$, $\theta\in\mathbb{S}^{n-1}$, si
+    $h:\mathbb{S}^{n-1}\to\mathbb{R}$ est continue et bornée ou positive,
+    alors, par le théorème de Fubini--Tonelli,
+    $\mathbb{E}(h(Z/|Z|))=(2\pi)^{-n/2}\int_{\mathbb{R}_+}\int_{\mathbb{S}^{n-1}}
+    h(\theta)\mathrm{e}^{-r^2/2}r^{n-1}\mathrm{d}r\mathrm{d}\theta=|\mathbb{S}^{n-1}|^{-1}\int_{\mathbb{S}^{n-1}}
+    h(\theta)\mathrm{d}\theta$, donc $Z/|Z|$ suit la loi uniforme sur
+    $\mathbb{S}^{n-1}$.} (loi \ul{invariante par rotation}), tandis que le
+  caractère i.i.d.\ des coordonnées (\ul{loi produit}) de $Z$ donne, par la
+  \ul{loi des grands nombres},
+  \[
+    \sqrt{n}\frac{(Z_1,\ldots,Z_k)}{\sqrt{Z_1^2+\cdots+Z_n^2}}
+    \limP{n}
+    (Z_1,\ldots,Z_k)\sim\mathcal{N}(0,I_k).
+  \]
+  Toute gaussienne standard est donc proche d'une \ul{loi uniforme sur une
+    sphère de grande dimension}\footnote{Cela est lié au fait que la loi
+    uniforme se concentre en grande dimension autour des hypersphères
+    équatoriales, phénomène lui-même lié au fait que les ensembles optimaux
+    pour le problème isopérimétrique sont les calottes sphériques. Ce résultat
+    dû à Paul Lévy a été étendu aux variétés riemanniennes à courbure de Ricci
+    positive par Mikhaïl Gromov. Le fait que la loi gaussienne standard se
+    concentre en grande dimension $n$ autour de la couronne radiale de rayon
+    $\sqrt{n}$ est connu sous le nom de \ul{phénomène couche mince},
+    \emph{thin shell} en anglais. Sa généralisation aux distributions
+    log-concaves isotropes était une conjecture célèbre résolue récemment par
+    Boaz Klartag, Joseph Lehec, et Yuansi Chen.}. Le théorème \ref{th:maxwell}
+  ci-dessous indique que l'argument ne fonctionne qu'avec des gaussiennes
+  (isotropes).
+\end{itemize}
+
+Notons $\chi^2(n)$ la loi de $Z_1^2+\cdots+Z_n^2$ où $Z_1,\ldots,Z_n$ sont des
+v.a.\ i.i.d.\ de loi $\mathcal{N}(0,1)$, c'est-à-dire la loi de $|Z|^2$ avec
+$Z\sim\mathcal{N}(0,I_n)$. Sa moyenne vaut $n$. Par récurrence sur $n$, il
+vient que $\chi^2(n)=\mathrm{Gamma}(\frac{n}{2},\frac{1}{2})$, où
+$\mathrm{Gamma}(a,\lambda)$ est la loi Gamma de paramètre de forme $a$ et de
+paramètre de taux $\lambda$, de densité
+$x\mapsto\frac{\lambda^a}{\Gamma(a)}x^{a-1}\mathrm{e}^{-\lambda
+  x}\mathbb{1}_{x\geq0}$.
+
+\begin{theorem}{Théorème de Cochran sur les gaussiennes isotropes}{cochran}
+  Si $Z=(Z_1,\ldots,Z_n)\sim\mathcal{N}(m,\sigma^2I_n)$, $\sigma>0$, 
+  $\mathbb{R}^n=E_1\oplus\cdots\oplus E_r$ avec $E_j\perp E_k$ si $j\neq k$,
+  alors les vecteurs aléatoires $\mathrm{proj}_{E_k}(Z)=P_kZ$,
+  $1\leq k\leq r$, sont \ul{indépendants} avec
+  $P_kZ\sim\mathcal{N}(P_km,\sigma^2P_k)$ et
+  $|P_k(Z-m)|^2/\sigma^2\sim\chi^2(\mathrm{dim}(E_k))$.
+\end{theorem}
+
+\begin{proof}
+  On se ramène\footnote{Alternativement, on peut se ramener par translation,
+    dilatation, et invariance par transformation orthogonale au cas où
+    $Z\sim\mathcal{N}(0,I_n)$ et où les $E_k$ sont engendrés par une partition
+    de la base canonique, ce qui donne directement les résultats voulus.} par
+  translation et dilatation au cas où $m=0$ et $\sigma^2=1$. On fait appel
+  ensuite au théorème \ref{th:vgcov}. Plus précisément, il vient par linéarité
+  que $P_kZ\sim\mathcal{N}(0,P_k{P_k}^\top)$, or $P_k{P_k}^\top=P_k^2=P_k$ car
+  $P_k$ est une matrice de projection orthogonale. Ensuite, le vecteur
+  aléatoire $(P_1Z,\ldots,P_rZ)$ de $\mathbb{R}^{nr}$ est gaussien et sa
+  matrice de covariance est diagonale par blocs car $P_iP_j=0$ si $i\neq j$,
+  donc les vecteurs aléatoires $P_1Z,\ldots,P_rZ$ sont indépendants. Enfin, si
+  $O_k\in\mathbb{O}_n(\mathbb{R})$ est telle que $P_k={O_k}^\top D_kO_k$ avec
+  $D_k=\mathrm{diag}(1,\ldots,1,0,\ldots,0)$, alors $|P_kZ|^2=|D_kO_kZ|^2$, et
+  comme $O_kZ$ et $Z$ ont même loi (invariance), il vient que $|P_kZ|^2$ a la
+  même loi que $|D_kZ|^2\sim\chi^2(\mathrm{dim}(E_k))$.
+\end{proof}
+
+\begin{corollary}{Échantillons gaussiens et studentisation}{}
+  Si les $X_1,\ldots,X_n$, $n\geq2$, sont des v.a.\ i.i.d.\ $\mathcal{N}(m,\sigma^2)$, $\sigma>0$,
+  alors les \ul{moyenne et variance empiriques}
+  \[
+    m_n=\frac{X_1+\cdots+X_n}{n}%
+    \quad\text{et}\quad%
+    \sigma^2_n=\frac{(X_1-m_n)^2+\cdots+(X_n-m_n)^2}{n-1}
+  \]
+  sont \ul{indépendantes}, $m_n\sim\mathcal{N}(m,\frac{\sigma^2}{n})$,
+  $\frac{n-1}{\sigma^2}\sigma^2_n\sim\chi^2(n-1)$, d'où
+  $\sqrt{n}\frac{m_n-m}{\sigma_n}\sim\frac{\mathcal{N}(0,1)}{\sqrt{\frac{\chi^2(n-1)}{n-1}}}=:\mathrm{Student}(n-1)$.
+\end{corollary}
+
+\begin{itemize}
+\item On qualifie d'\ul{empirique} ce qui est issu de l'expérience, ici
+  l'\ul{échantillonnage d'un phénomène aléatoire}.
+\item Le théorème de Cochran et son corollaire permettent la construction de
+  tests d'hypothèses statistiques.
+\end{itemize}
+
+\begin{proof}
+  $\mathbb{R}^n=E_1\oplus E_2$, $E_1=\mathbb{R}1_n$, $1_n=(1,\ldots,1)$,
+  $E_2=E_1^\perp$, d'où $\mathrm{proj}_{E_1}(X)=m_n1_n$ et
+  $\mathrm{proj}_{E_2}(X)=X-m_n1_n$. Or $m1_n\in E_1$ donne
+  $\mathrm{proj}_{E_2}(m1_n)=0$, d'où
+  $|X-m_n1_n|^2/\sigma^2=|\mathrm{proj}_{E_2}(X)-\mathrm{proj}_{E_2}(m1_n)|^2/\sigma^2\sim\chi^2(n-1)$.
+\end{proof}
+
+\begin{theorem}{Caractérisation géométrique de Maxwell des gaussiennes isotropes}{maxwell}
+  Une loi $\mu$ sur $\mathbb{R}^n$, $n\geq2$, est \ul{produit} et
+  \ul{invariante par rotation} ssi $\mu=\mathcal{N}(0,\sigma^2I_n)$ pour un
+  $\sigma\geq0$.
+\end{theorem}
+
+\begin{itemize}
+\item Quand $\sigma=0$, on dispose de la convention très naturelle
+  $\mathcal{N}(0,0I_n)=\delta_0=\delta_0^{\otimes n}$.
+\item Quand $n=1$, toute loi est produit, et l'invariance par rotation devient
+  la symétrie, or toute loi centrée symétrique n'est pas gaussienne, le
+  théorème n'a donc pas lieu pour $n=1$. La loi de Rademacher
+  $\frac{1}{2}\delta_{-\sigma}+\frac{1}{2}\delta_\sigma$ est centrée et
+  symétrique, ses deux premiers moments, $0$ et $\sigma^2$, sont identiques à
+  ceux de $\mathcal{N}(0,\sigma^2)$.
+\item Maxwell a obtenu ce résultat dans son exploration de la distribution des
+  vitesses en théorie cinétique des gaz, domaine scientifique dans lequel on a
+  coutume de parler de maxwellienne plutôt que de gaussienne ! L'argument de
+  symétrie de Maxwell est contestable, et a été critiqué notamment par
+  Paul Lévy \cite{levy}.
+\item Le théorème de Maxwell possède une version plus forte découverte
+  indépendamment par Mark Kac puis Sergei Bernstein vers 1940 puis renforcée
+  indépendamment par Georges Darmois et Victor Pavlovich Skitovich plus de dix
+  ans plus tard : si $X$ est un vecteur aléatoire de $\mathbb{R}^n$ à
+  coordonnées indépendantes et s'il existe $a,b\in\mathbb{R}^n$ tels que
+  $\langle X,a\rangle$ et $\langle X,b\rangle$ sont indépendantes, alors $X_i$
+  est gaussienne pour tout $i$ tel que $a_ib_i\neq0$.
+\end{itemize}
+
+\begin{proof}
+  Pour tout $\sigma>0$,
+  $\mathcal{N}(0,\sigma^2I_n)=\mathcal{N}(0,\sigma^2)^{\otimes n}$, de densité
+  \( \mathrm{e}^{-\frac{|x|^2}{2\sigma^2}-n\log\sqrt{2\pi\sigma^2}} \) est
+  produit et invariante par rotation. Réciproquement, soit $\mu$ une loi sur
+  $\mathbb{R}^n$, $n\geq2$, produit et invariante par rotation. Considérons
+  tout d'abord le cas où $\mu$ possède une densité
+  $f:\mathbb{R}^n\to\mathbb{R}_+$ de classe $\mathcal{C}^\infty$ et
+  strictement positive. L'invariance par rotation de $f$ donne
+  $\log(f(x))=g(|x|^2)$ où $g$ est
+  $\mathcal{C}(\mathbb{R}_+)\cap\mathcal{C}^\infty(\mathbb{R}_+^*)$, d'où
+  \[
+    \partial_i\log(f(x))=2g'(|x|^2)x_i
+  \]
+  pour tous $x\neq0$ et $1\leq i\leq n$. D'autre part, la nature produit donne
+  $\log(f(x))=h_1(x_1)+\cdots+h_n(x_n)$, d'où
+  \[
+    \partial_i\log(f(x))=h_i'(x_i).
+  \]
+  Donc $\partial_i\log(f(x))$, qui dépend de $|x|^2$ via $g'(|x|^2)$, ne
+  dépend que de $x_i$. Or $n\geq2$ par hypothèse, donc $g'$ ne peut être que
+  constante. Ensuite, comme $g'$ est constante, il existe $a,b\in\mathbb{R}$
+  tels que $g(u)=au+b$ pour tout $u$, et donc $f(x)=\mathrm{e}^{a|x|^2+b}$.
+  Comme $f$ est une densité, $a<0$ et $\mathrm{e}^b=(-a/\pi)^{n/2}$, et
+  $\mu=\mathcal{N}(0,\sigma^2I_n)$ avec $\sigma^2=-1/(2a)$.
+
+  Considérons à présent le cas général, et \ul{régularisons} $\mu$ en
+  considérant la loi $\mu_\varepsilon=\mu*\mathcal{N}(0,\varepsilon^2I_n)$,
+  $\varepsilon>0$, c'est-à-dire la loi de $X_\varepsilon=X+\varepsilon Z$ où
+  $X$ et $Z$ sont des vecteurs aléatoires indépendants avec $X\sim\mu$ et
+  $Z\sim\mathcal{N}(0,I_n)$. La loi $\mu_\varepsilon$ a une densité
+  $\mathcal{C}^\infty$ et strictement positive, et hérite de $\mu$ et
+  $\mathcal{N}(0,I_n)$ l'invariance par rotation et le caractère produit. Par
+  ce qui précède, nous savons que $X_\varepsilon$ est gaussien isotrope. Comme
+  $X_\varepsilon$ et $Z$ sont $L^2$ car gaussiens, et centrés, $X$ l'est
+  aussi. Si $K$ est la covariance de $X$, alors la covariance de
+  $X_\varepsilon$ est $K_\varepsilon=K+\varepsilon^2I_n$, et donc pour
+  $t\in\mathbb{R}^n$, par indépendance,
+  $\varphi_X(t)=\varphi_{X_\varepsilon}(t)/\varphi_Z(\varepsilon
+  t)=\exp(-\frac{1}{2}\langle(K_\varepsilon-\varepsilon^2I_n)t,t\rangle)=\varphi_{\mathcal{N}(0,K)}(t)$.
+  Cela ne nécessite pas $\varepsilon\to0$. Alternativement, quand
+  $\varepsilon\to0$, d'une part
+  $\varphi_{X_\varepsilon}(t)=\varphi_X(t)\varphi_Z(\varepsilon
+  t)\to\varphi_X(t)$ et d'autre part les deux premiers moments de
+  $X_\varepsilon$ convergent vers ceux de $X$, et comme $X_\varepsilon$ est
+  gaussien, on obtient que $X$ l'est aussi.
+
+  Exercice : écrire une preuve basée sur les fonctions caractéristiques.
+\end{proof}
+
+\begin{theoremd}{Équation et noyau de la chaleur}{chaleur}
+  Pour tout $t\geq0$, soit $\mu_t=\mathcal{N}(0,tI_n)$, avec la convention
+  $\mu_0=\delta_0$, et $Z_t\sim\mu_t$.
+  \begin{enumerate}[(i)]
+  \item $\mu_t\xrightarrow[t\to0]{\text{étr.}}\delta_0$.
+  \item $\mu_t\xrightarrow[t\to\infty]{\text{cond.}}\mathrm{Lebesgue}$ au sens où
+    \ul{en temps long} la masse se \ul{disperse} et s'\ul{uniformise} : pour tout
+    borélien $I\subset\mathbb{R}^n$ borné de mesure de Lebesgue non-nulle,
+    $\mathbb{P}(Z_t\in I)\xrightarrow[t\to\infty]{}0$ et
+    $\mathrm{Loi}(Z_t\mid Z_t\in
+    I)\xrightarrow[t\to\infty]{\text{étr.}}\mathrm{Uniforme}(I)$.
+  \item Pour tout $t>0$, la densité $p_t$ de $\mu_t$, appelée \ul{noyau de la
+      chaleur}, donnée par
+    $p_t(x)=(2\pi t)^{-\frac{n}{2}}\mathrm{e}^{-\frac{|x|^2}{2t}}$, vérifie
+    une \ul{équation aux dérivées partielles} appelée \ul{équation de la
+      chaleur} : pour tous $t>0$ et $x\in\mathbb{R}^n$,
+    \[
+      \partial_tp_t(x)=\tfrac{1}{2}\Delta_xp_t(x)
+      \quad\text{où}\quad
+      \Delta_x=\partial_{x_1}^2+\cdots+\partial_{x_n}^2.
+    \]
+    La famille ${(\mu_t)}_{t\in\mathbb{R}_+}$ est un \ul{semi-groupe de
+      convolution} appelé \ul{semi-groupe de la chaleur} :
+    $\mu_s*\mu_t=\mu_{s+t}$ pour tous $s,t\in\mathbb{R}_+$ et
+    $\mu_0=\delta_0$. Le (demi-)laplacien $\frac{1}{2}\Delta$ est son
+    \ul{générateur infinitésimal}.
+  \end{enumerate}
+\end{theoremd}
+
+\begin{itemize}
+\item Dans le même esprit que (ii), quand $n=1$, pour tout $x>0$,
+  $Z_t\ \mathrm{mod}\ x=Z_t-x\lfloor Z_t/x\rfloor\xrightarrow[t\to\infty]{\text{étr.}}\mathrm{Uniforme}([0,x])$.
+\item (i) et (ii) expriment le fait que la gaussienne isotrope $\mu_t$
+  \ul{interpole} entre $\delta_0$ ($t=0$) et $\mathrm{Lebesgue}$ ($t=\infty$).
+\item Comme $\mu_t\to\delta_0$ si $t\to0$, on dit que $p_t(x)$
+  est \ul{solution fondamentale} de l'équation de la chaleur.
+\item (iii) exprime le fait qu'au cours du temps, la chaleur au point $x$
+  augmente ou diminue selon que la densité de chaleur est
+  (sous-/sur)harmonique en ce point, ce qui produit à la fois une
+  \ul{dispersion} et une \ul{uniformisation}. Comme $p_t>0$ dès que $t>0$,
+  même si $\mu=\delta_0$, la \ul{vitesse de propagation} est \ul{infinie}, ce
+  qui est peu réaliste pour la diffusion de la chaleur, mais des versions à
+  vitesse maximale existent (dites relativistes, non-linéaires). Les modèles
+  mathématiques sont des caricatures, plus ou moins utiles à travers les
+  échelles d'approximation.
+\item Sur un espace non-linéaire comme une \ul{variété compacte connexe sans
+    bord}, on ne dispose pas de gaussiennes ni de convolution en général, mais
+  avec une structure \ul{riemannienne}, la \ul{solution fondamentale} associée
+  à l'\ul{opérateur de Laplace--Beltrami} permet à la fois de \ul{régulariser}
+  (temps petit) et d'\ul{interpoler} (entre masses de Dirac et mesure de
+  volume normalisée\footnote{L'idée a été reprise par Richard Hamilton et
+    Grigori Perelman (flot de Ricci pour aplatir la courbure) pour la
+    conjecture de Poincaré.}).
+\item Si ${(B_t)}_{t\in\mathbb{R}_+}$ est un \ul{mouvement brownien} issu de
+  $0$ (chapitre~\ref{ch:mb}), alors $B_t\sim\mu_t$ pour tout $t\geq0$.
+  L'équation de la chaleur exprime alors une \ul{évolution déterministe et
+    linéaire de la loi} de ce \ul{processus stochastique} au cours du temps.
+  Cela est typique des \ul{processus de Markov}, en particulier des chaînes de
+  Markov (chapitre~\ref{ch:markov}).
+\item En termes d'\ul{analyse harmonique},
+  $\partial_t\widehat{p}_t(\theta)=-\frac{|\theta|^2}{2}\widehat{p}_t(\theta)$
+  où $\widehat{p}_t(\theta)=\mathrm{e}^{-\frac{t}{2}|\theta|^2}$, et $\Delta$
+  est un \ul{multiplicateur Fourier}.
+\end{itemize}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Comme $Z_t$ et $\sqrt{t}Z_1$ ont même loi, pour toute $f:\mathbb{R}^n\to\mathbb{R}$ continue et bornée, par
+    convergence dominée,
+    \[
+      \mathbb{E}(f(Z_t))
+      =\mathbb{E}(f(\sqrt{t}Z_1))
+      \xrightarrow[t\to0]{}
+      f(0)=\int f\mathrm{d}\delta_0.
+    \]
+  \item Pour tout borélien $J\subset I$, par convergence dominée,
+    \[
+      \mathbb{P}(Z_t\in I) =(2\pi
+      t)^{-\frac{n}{2}}\int_I\mathrm{e}^{-\frac{|x|^2}{2t}}\mathrm{d}x
+      \limN{t} 0 \quad\text{et}\quad \mathbb{P}(Z_t\in J\mid Z_t\in I)
+      =\frac{\int_J\mathrm{e}^{-\frac{1}{2t}|x|^2}\mathrm{d}x}
+      {\int_I\mathrm{e}^{-\frac{1}{2t}|x|^2}\mathrm{d}x} \limN{t}
+      \frac{|J|}{|I|}.
+    \]
+  \item Calcul immédiat.
+    %
+  \end{enumerate}
+\end{proof}
+
+\section{Combinatoire des moments et formule de Wick}
+
+Soit $Z\sim\mathcal{N}(0,1)$. Comme $Z$ et $-Z$ ont même loi, les moments
+impairs de $Z$ sont tous nuls : $\mathbb{E}(Z^{2n+1})=0$ pour tout
+$n\in\mathbb{N}$, tandis que les moments pairs sont donnés par le produit des
+nombres impairs ou \ul{double factorielle}:
+\[
+  \mathbb{E}(Z^{2n})
+  =\frac{1}{\sqrt{2\pi}}\int_{\mathbb{R}}x^{2n}\mathrm{e}^{-\frac{1}{2}x^2}\mathrm{d}x %
+  =\frac{2^{n+\frac{1}{2}}}{\sqrt{2\pi}}\int_0^\infty y^{n-\frac{1}{2}}\mathrm{e}^{-y}\mathrm{d}y %
+  =\frac{2^{n+\frac{1}{2}}}{\sqrt{2\pi}}\Gamma(n+\tfrac{1}{2}) %
+  =\frac{(2n)!}{2^n n!}=(2n-1)!!.
+\]
+Le théorème suivant généralise ce résultat aux vecteurs aléatoires gaussiens
+centrés de $\mathbb{R}^d$. 
+
+\begin{theoremd}{Formule combinatoire d'Isserlis ou de Wick}{wick}%
+  \index{formule!de Wick} %
+  Si $X$ est un \ul{vecteur gaussien centré de} $\mathbb{R}^d$, et
+  $f_1,\ldots,f_{2n}$ des \ul{formes linéaires} sur $\mathbb{R}^d$, $n\geq1$, alors
+  \[
+  \mathbb{E}\Bigl(\prod_{k=1}^{2n}f_k(X)\Bigr)
+  =\sum_{\mathcal{A}_n}\prod_{r=1}^n
+  \mathbb{E}(f_{i_r}(X)f_{j_r}(X))
+  \]
+  où $\mathcal{A}_n$ est l'ensemble des \ul{appariements} : ensembles de
+  paires non-ordonnées $\{\{i_1,j_1\},\ldots,\{i_n,j_n\}\}$ où chacun des
+  entiers $1,\ldots,2n$ apparaît exactement une fois. De plus
+  $\mathrm{Card}(\mathcal{A}_n)=(2n-1)!!$.
+\end{theoremd}
+
+\begin{skipable}
+
+  \begin{itemize}
+  \item
+    %
+    %
+    Si $f_1,\ldots,f_{2n+1}$ sont des formes linéaires, alors
+    $\mathbb{E}(\prod_{k=1}^{2n+1}f_k(X))=0$ car $X\overset{\text{loi}}{=}-X$.
+  \item Chaque appariement peut être numéroté de manière unique de sorte qu'à
+    la fois $i_1<\cdots<i_n$ et $i_r<j_r$ pour tout $1\leq r\leq n$. Par
+    exemple, pour $n=2$, les éléments de $\mathcal{A}_2$ sont
+    $\{\{1,2\},\{3,4\}\}$, $\{\{1,3\},\{2,4\}\}$, et $\{\{1,4\},\{2,3\}\}$. Si
+    maintenant $X$ est un vecteur gaussien centré de $\mathbb{R}^2$ avec
+    $\mathrm{Var}(X_1)=2$, $\mathrm{Var}(X_2)=3$, et
+    $\mathrm{Cov}(X_1,X_2)=1$, alors la formule donne
+    $\mathbb{E}(X_1^2X_2^2)=\mathbb{E}(X_1X_1X_2X_2)=\cdots=2\times 3+1\times
+    1+1\times 1=8$.
+  \item $\mathcal{A}_n$ code aussi l'ensemble des partitions de l'ensemble
+    $\{1,\ldots,2n\}$ à $2n$ éléments en blocs de taille $2$.
+    %
+  \item
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    Le membre de droite de la formule de Wick ne dépend que de la matrice de
+    covariance de $X$. Pour tout $\alpha\in\mathbb{N}^d$, le moment
+    $\mathbb{E}(X_1^{\alpha_1}\cdots X_d^{\alpha_d})$ est nul lorsque
+    $\alpha_1+\cdots+\alpha_d$ est impair, tandis qu'il se calcule avec la
+    matrice de covariance de $X$ lorsque $\alpha_1+\cdots+\alpha_d$ est pair
+    via la formule de Wick.
+    %
+    %
+\end{itemize}
+
+\begin{proof}
+  On se ramène au cas où $X\sim\mathcal{N}(0,\mathrm{I}_d)$ en utilisant une
+  racine carrée matricielle, puis par multilinéarité au cas où $f_k=e_{\ell_k}^*$
+  pour tout $1\leq k\leq 2n$ où $\{\ell_1,\ldots,\ell_{2n}\}\subset\{1,\ldots,d\}$
+  et où $\{e_1^*,\ldots,e_d^*\}$ est la base canonique duale de
+  $\mathbb{R}^d$. En notant $\gamma_d(x)$ la densité de $\mathcal{N}(0,I_d)$, il suffit donc d'établir que
+  \[
+    \int_{\mathbb{R}^{d}}x_{\ell_1}\cdots x_{\ell_{2n}}\gamma_d(x)\mathrm{d}x
+    =\sum_{\mathcal{A}_n}\prod_{r=1}^n\int_{\mathbb{R}^{d}}x_{\ell_{i_r}}x_{\ell_{j_r}}\gamma_d(x)\mathrm{d}x,
+  \]
+  ce qui peut se faire par récurrence sur $n$ par intégration par parties.
+
+  Donnons une preuve alternative, plus combinatoire. En considérant le cas
+  particulier de blocs de coordonnées identiques, il suffit d'établir la
+  formule de Wick pour $d=2n$ et tout $n\geq1$. Pour tout
+  $\alpha\in\mathbb{R}^{2n}$, la variable aléatoire réelle
+  $\sum_{i=1}^{2n}\alpha_i X_i$ est gaussienne de variance
+  $\sigma^2=\sum_{i,j=1}^{2n}\alpha_i\alpha_j\mathbb{E}(X_iX_j)$. D'où, en
+  utilisant la formule donnant le moment d'ordre $2n$ d'une loi gaussienne
+  $\mathcal{N}(0,\sigma^2)$ sur $\mathbb{R}$, on obtient
+  \[
+  \mathbb{E}\Bigl(\Bigl(\sum_{i=1}^{2n}\alpha_i X_i\Bigr)^{2n}\Bigr)
+  =\sigma^{2n}(2n-1)!!
+  =(2n-1)!!\Bigl(\sum_{i,j=1}^{2n}\alpha_i\alpha_j\mathbb{E}(X_iX_j)\Bigr)^n.
+  \]
+  En développant les membres de gauche et de droite et en identifiant les
+  termes correspondant à $\alpha_1\cdots\alpha_{2n}$,
+  \[
+    (2n)!\mathbb{E}(X_1\cdots X_{2n})
+    =(2n-1)!!\sum_{\pi\in\Sigma}\prod_{(b,b')\in\pi}\mathbb{E}(X_bX_{b'})
+  \]
+  où $\Sigma$ désigne l'ensemble des suites ordonnées de $n$ paires ordonnées
+  qui partitionnent $\{1,\ldots,2n\}$. Pour se ramener à $\mathcal{A}_n$, on
+  ordonne les éléments des paires, ce qui donne $2^n$ choix possibles, puis
+  les paires, ce qui donne $n!$ choix possibles. Cela donne
+  \[
+    \sum_{\pi\in\Sigma}\prod_{(b,b')\in\pi}
+    \mathbb{E}(X_bX_{b'})
+    =2^nn!\sum_{\mathcal{A}_n}\prod_{r=1}^n\mathbb{E}(X_{i_r}X_{j_r}).
+  \]
+  Cela donne
+  $\mathbb{E}(X_1\cdots
+  X_{2n})=\sum_{\mathcal{A}_n}\prod_{r=1}^n\mathbb{E}(X_{i_r}X_{j_r})$, qui
+  est bien la formule de Wick pour $d=2n$. 
+  %
+  %
+  %
+  %
+\end{proof}
+
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\end{skipable}
+
+\section{Espérance conditionnelle et loi conditionnelle}
+
+Le théorème suivant
+%
+%
+%
+joue un rôle important dans l'étude des modèles linéaires gaussiens en
+statistique.
+
+\begin{theorem}{Loi conditionnelle et espérance conditionnelle}{vecteursgaussiens-loi-cond} %
+  Soit $(X,Y):(\Omega,\mathcal{A},\mathbb{P})\to\mathbb{R}^d$ un vecteur
+  gaussien de $\mathbb{R}^d=\mathbb{R}^p\times\mathbb{R}^q$, de matrice de covariance
+  \[
+    \Gamma=
+    \left(
+      \begin{array}{cc}
+        \mathrm{Cov}(X,X) & \mathrm{Cov}(X,Y) \\
+        \mathrm{Cov}(Y,X) & \mathrm{Cov}(Y,Y)
+      \end{array}
+    \right)
+    =\left(
+      \begin{array}{cc}
+        K &  C\\
+        C^\top & L
+      \end{array}
+    \right)\quad
+    \text{avec $K$ inversible.}
+  \]
+  Alors $\mathrm{Loi}(Y\mid X=x)$ est une \ul{loi gaussienne} sur $\mathbb{R}^q$, pour presque tout $x\in\mathbb{R}^p$~:
+  \[
+    \mathrm{Loi}(Y\mid X=x)=\mathcal{N}(m_x,S)
+    \quad\text{où}\quad
+    m_x=\mathbb{E}(Y)+C^\top K^{-1}(x-\mathbb{E}(X))
+    \quad\text{et}\quad S=L-C^\top K^{-1} C.
+  \]
+  Sa moyenne $m_x$ est \ul{affine} en $x$ tandis que sa covariance $S$ est \ul{constante} en
+  $x$. En particulier:
+  \begin{enumerate}[(i)]
+  \item $\mathbb{E}(Y\mid X)$ est un \ul{vecteur gaussien}, fonction
+    \ul{affine} de $X$ donnée par
+    \( \mathbb{E}(Y\mid X)=\mathbb{E}(Y)+C^\top K^{-1}(X-\mathbb{E}(X)). \)
+  \item
+    $Y=\mathbb{E}(Y\mid X)+\varepsilon$ où
+    $\varepsilon\sim\mathcal{N}(0,L-C^\top K^{-1} C)$ et $\varepsilon$ est
+    \ul{indépendant} de $X$.
+  \end{enumerate}
+\end{theorem}
+
+Le théorème reste valable lorsque $K$ n'est pas inversible, en remplaçant $K^{-1}$ par l'inverse généralisé $K^+$ de $K$, obtenu en inversant $K$ sur $\operatorname{Im}(K)$, et valant $0$ sur $\operatorname{Im}(K)^\perp=\operatorname{Ker}(K)$.
+Le support de la loi de $X$ est alors le sous-espace affine $\mathbb{E}(X)+\operatorname{Im}(K)$. La formule fournit une version de la loi conditionnelle sur tout ce support. Rappelons qu'une loi conditionnelle n'est déterminée qu'à $\mathrm{Loi}(X)$-presque partout près, et ses valeurs hors du support sont arbitraires.
+Pour le vérifier, si $u\in\operatorname{Ker}(K)$, alors $\operatorname{Var}(u^\top X)=u^\top Ku=0$, donc $u^\top(X-\mathbb{E}(X))=0$ presque sûrement et $C^\top u=0$.
+Ainsi $\operatorname{Ker}(K)\subset\operatorname{Ker}(C^\top)$, d'où $KK^+C=C$. Le résidu
+\(
+  \varepsilon=Y-\mathbb{E}(Y)-C^\top K^+(X-\mathbb{E}(X))
+\)
+est donc gaussien, de covariance $L-C^\top K^+C$, et de covariance croisée nulle avec $X$, donc indépendant de $X$. Cela prouve les formules annoncées, y compris lorsque la covariance conditionnelle $S$ est elle-même singulière.
+
+\begin{proof} On se ramène par translation au cas où le vecteur gaussien
+  $(X,Y)$ est centré.
+
+  Commençons par établir (i). Pour tout $1\leq j\leq q$, nous devons montrer
+  que $\mathbb{E}(Y_j\mid X)=(C^\top K^{-1}X)_j$. Nous avons
+  $Z_j=\mathbb{E}(Y_j\mid X)=\mathrm{proj}_F(Y_j)$ où
+  $F=L^2(\Omega,\sigma(X),\mathbb{P})$. Considérons le sous-espace
+  $F_0=\{b^\top X:b\in\mathbb{R}^p\}$ de $F$ et trouvons $b_j\in\mathbb{R}^p$
+  tel que $\mathrm{proj}_{F_0}(Y_j)=b_j^\top X$. La caractérisation
+  $\mathbb{E}(Zb_j^\top X)=\mathbb{E}(ZY_j)$, utilisée avec $Z=X_i\in F_0$
+  pour tout $1\leq i\leq p$, donne $Kb_j=C_{\cdot,j}$, d'où
+  $b_j^\top=(C^\top K^{-1})_{j,\cdot}$. Reste à montrer que
+  $\mathbb{E}(Y_j\mid X)=\mathrm{proj}_{F_0}(Y_j)$. La variable aléatoire
+  $\Delta_j=Y_j-\mathrm{proj}_{F_0}(Y_j)$ est orthogonale à $X_i$ dans $L^2$
+  pour tout $1\leq i\leq p$, et comme $(\Delta_j,X)$ est image linéaire de
+  $(X,Y)$, c'est un vecteur gaussien centré, et l'orthogonalité dans $L^2$
+  entraîne l'indépendance (th.~\ref{th:vgcov}), donc $\Delta_j$ et $X$ sont
+  indépendantes. Donc $\mathbb{E}(\Delta_j\mid X)=\mathbb{E}(\Delta_j)=0$,
+  d'où
+  $\mathbb{E}(Y_j\mid X)=\mathbb{E}(\Delta_j+\mathrm{proj}_{F_0}(Y_j)\mid
+  X)=\mathrm{proj}_{F_0}(Y_j)=b_j^\top X$, d'où (i).
+  
+  Pour tout $1\leq j\leq q$, comme $\varepsilon_j=Y_j-\mathbb{E}(Y_j\mid X)$
+  est un vecteur gaussien centré orthogonal à $X_i$ dans $L^2$ pour tout
+  $1\leq i\leq p$, il en découle que $\varepsilon$ est indépendant de $X$.
+  La matrice de covariance de $\varepsilon=Y-C^\top K^{-1}X$ est donnée par
+  \[
+    \mathbb{E}(\varepsilon\varepsilon^\top)
+    =\mathbb{E}(YY^\top+C^\top K^{-1}XX^\top K^{-1}C-YX^\top K^{-1}C-C^\top K^{-1}XY^\top)
+    =L+C^\top K^{-1}C-C^\top K^{-1}C-C^\top K^{-1}C=S.
+  \]
+  Ce qui donne bien (ii). Or (ii) revient à dire que $\mathrm{Loi}(Y\mid X=x)=\mathcal{N}(m_x,S)$.
+  
+  Donnons à présent une preuve alternative basée sur les densités, lorsque
+  $\Gamma$ est inversible. Il est toujours possible de se ramener à ce cas en
+  considérant $(X,Y+\varepsilon Y')$ où $\varepsilon\searrow0$ et
+  $Y'\sim\mathcal{N}(0,I_q)$ indépendant de $(X,Y)$. Comme $\Gamma$ et $K$
+  sont inversibles, d'après le théorème \ref{th:gaudens}, les vecteurs
+  aléatoires $(X,Y)$ et $X$ centrés ont pour densités
+  \[
+    z\mapsto((2\pi)^d\det(\Gamma))^{-\frac{1}{2}}\mathrm{e}^{-\frac{1}{2}\langle\Gamma^{-1}z,z\rangle}
+    \quad\text{et}\quad
+    x\mapsto((2\pi)^p\det(K))^{-\frac{1}{2}}\mathrm{e}^{-\frac{1}{2}\langle K^{-1}x,x\rangle},
+  \]
+  où $z=(x,y)^\top$. Le rapport des deux donne la densité de la loi conditionnelle $\mathrm{Loi}(Y\mid X=x)$ :
+  \[
+    y\mapsto\sqrt{\frac{\det(K)}{(2\pi)^q\det(\Gamma)}}\mathrm{e}^{-\frac{1}{2}(\langle\Gamma^{-1}z,z\rangle-\langle K^{-1}x,x\rangle)}.
+  \]
+  Or\footnote{Formule d'inversion par blocs. La matrice carrée $S$ est appelée
+    \ul{complément de Schur} de $K$ dans la matrice par blocs $\Gamma$. La
+    matrice $\Gamma$ est (symétrique positive) inversible ssi $K$ et son
+    complément de Schur $S$ dans $\Gamma$ le sont. Cette géométrie des
+    matrices inversibles et du cône des matrices symétriques positives est
+    importante, bien au-delà des vecteurs gaussiens. Voir par exemple
+    \cite{MR2394537} pour un point de vue panoramique.} $\Gamma^{-1}=
+  \begin{pmatrix}
+    K^{-1}+K^{-1}CS^{-1}C^\top K^{-1} 
+    & -K^{-1}CS^{-1} \\
+    -S^{-1}C^\top K^{-1} 
+      & S^{-1} \\
+  \end{pmatrix}$ où $S=L-C^{\top}K^{-1}C$, de plus
+  $\det(\Gamma)=\det(K)\det(S)$.\\ Après simplification, la densité de
+  $\mathrm{Loi}(Y\mid X=x)$ s'écrit ($S$ apparaît comme une \ul{variance
+    conditionnelle})
+  \[
+    y\mapsto((2\pi)^q\det(S))^{-\frac{1}{2}}\mathrm{e}^{-\frac{1}{2}\langle
+      S^{-1}(y-m),y-m\rangle},
+    \quad\text{où}\quad m=C^\top K^{-1}x.
+  \]
+  %
+  %
+  %
+  Enfin, par construction de la notion de loi conditionnelle, la moyenne de
+  $\mathrm{Loi}(Y\mid X=x)$ est $\mathbb{E}(Y\mid X=x)$.
+
+
+\end{proof}
+  
+%
+%
+%
+%
+%
+%
+%
+
+\MARG{$6\to7$}
+
+\begin{skipable}
+
+\begin{theoremd}{Indépendance conditionnelle}{vg-indep-cond}
+  Pour un vecteur aléatoire $Z=(X,Y)$ de
+  $\mathbb{R}^d=\mathbb{R}^p\times\mathbb{R}^q$, on dit que les composantes de
+  $Y$ sont \emph{conditionnellement indépendantes} sachant $X$ lorsque
+  $\mathrm{Loi}(Y\mid X=x)$ est produit pour presque tout $x$.
+  
+  Si $Z$ est un vecteur gaussien de matrice de covariance inversible $\Gamma$,
+  alors les composantes de $Y$ sont conditionnellement indépendantes sachant
+  $X$ ssi le bloc $(Y,Y)$ de $\Gamma^{-1}$ est diagonal.
+\end{theoremd}
+
+Ainsi, pour un vecteur gaussien, les zéros dans la matrice de covariance
+indiquent l'indépendance tandis que les zéros dans l'inverse de la matrice de
+covariance indiquent l'indépendance conditionnelle.
+
+\begin{proof}
+  On adopte la décomposition en blocs de $\Gamma$ du théorème
+  \ref{th:vecteursgaussiens-loi-cond}. Comme dans la preuve du théorème
+  \ref{th:vecteursgaussiens-loi-cond}, comme $\Gamma$ est inversible, les
+  matrices $K$ et $S=L-C^\top K^{-1} C$ le sont également, et pour tout $x$,
+  $\mathrm{Loi}(Y\mid X=x)$ est gaussienne de matrice de covariance $S$. Le
+  théorème \ref{th:vgcov} donne alors que les composantes de $Y$ sont
+  conditionnellement indépendantes sachant $X$ ssi $S$ est diagonale,
+  c'est-à-dire ssi $S^{-1}$ est diagonale. Enfin la formule d'inversion par
+  blocs de $\Gamma$ donne que le bloc $(Y,Y)$ de $\Gamma^{-1}$ est égal à
+  $S^{-1}$.
+  %
+\end{proof}
+
+\begin{example}{Processus auto-régressif gaussien}{} %
+  Le \ul{processus auto-régressif gaussien} AR$(1)$ est la suite
+  ${(X_n)}_{n\in\mathbb{N}}$ définie par
+  $X_{n+1}=\theta X_n+\varepsilon_{n+1}$ où $\theta\neq0$ est un réel fixé,
+  ${(\varepsilon_n)}_{n\in\mathbb{N}}$ sont des v.a.\ i.i.d.\ de loi
+  $\mathcal{N}(0,1)$, et $X_0=\varepsilon_0$. On observe que
+  $(\varepsilon_0,\ldots,\varepsilon_n)^\top=T(X_0,\ldots,X_n)^\top$ où $T$
+  est la matrice $(n+1)\times(n+1)$ triangulaire inférieure bidiagonale
+  $T_{i,j}=\mathbb{1}_{i=j}-\theta\mathbb{1}_{j=i-1}$. Il en découle que
+  $(X_0,\ldots,X_n)\sim\mathcal{N}(0,(T^\top T)^{-1})$. Comme l'inverse
+  $T^\top T$ de la matrice de covariance est tridiagonale, le théorème
+  \ref{th:vg-indep-cond} indique que pour tout $1\leq i<j\leq n$, si
+  $\ABS{i-j}>1$ alors $X_i$ et $X_j$ sont conditionnellement indépendantes
+  sachant les autres composantes de $(X_0,\ldots,X_n)$. On le vérifie par
+  exemple sur la loi de $(X_0,X_2)=(\varepsilon_0,\theta X_1+\varepsilon_2)$
+  sachant $X_1=\theta\varepsilon_0+\varepsilon_1=x_1$, égale à
+  $\mathcal{N}(\frac{\theta
+    x_1}{1+\theta^2},\frac{1}{1+\theta^2})\otimes\mathcal{N}(\theta x_1,1)$.
+  %
+  %
+  Les processus auto-régressifs, gaussiens ou pas, sont emblématiques de la
+  modélisation des séries chronologiques ou temporelles, et constituent des
+  exemples naturels de chaînes de Markov (martingale seulement si $\theta=1$).
+\end{example}
+
+\end{skipable}
+
+\begin{papl}{Vecteurs gaussiens}{}
+  \begin{itemize}
+  \item Caractérisation des gaussiennes comme maximum d'entropie de
+    Boltzmann\,--\,Shannon \cite{chafai}.
+  %
+  %
+%
+%
+%
+  \item Intégration par parties gaussienne et équation de Stein.
+  \item Maximum de v.a.\ i.i.d.\ gaussiennes, $\sqrt{\log(n)}$, loi de
+    Gumbel.%
+  \item Polynômes orthogonaux d'Hermite, décomposition en chaos, calcul de
+    Malliavin.
+  \item Lois gaussiennes et convergences en probabilité et $L^2$,
+    espaces gaussiens.
+  \item Séries aléatoires gaussiennes et pré-mouvement brownien.
+%
+%
+%
+  \item Filtre de Kalman gaussien, théorie du signal, séries temporelles, ARMA.
+  \item Matrices aléatoires de Wishart et factorisation de Bartlett,
+	  %
+   matrices aléatoires GOE/GUE \cite{chafai}.
+%
+  \item Matrices aléatoires de Ginibre, loi du spectre, théorèmes de Ginibre
+    et d'Edelman.
+%
+  \item Inégalité de Sobolev logarithmique gaussienne \cite{chafai}.
+    %
+    %
+    %
+  \item Chaos multiplicatif gaussien et cascades de Mandelbrot.
+  \item Loi gaussienne sur les espaces de Hilbert et de Banach, champ libre gaussien.
+  \item Simulation de la loi gaussienne par algorithme du Ziggurat.
+  \end{itemize}
+\end{papl}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.17\textwidth]{HaraldCramerChatGPT}
+  \caption{\label{th:ChatGPT} Portrait imaginaire de Harald Cramér généré par
+    ChatGPT. La génération d'image par apprentissage automatique profond fait
+    appel à des bruits gaussiens, qui sont des vecteurs gaussiens de grande
+    dimension.}
+  %
+  %
+\end{figure}
+
+%
+%
+%
+%
+%

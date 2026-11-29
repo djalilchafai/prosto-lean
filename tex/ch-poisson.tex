@@ -1,0 +1,2270 @@
+\chapter{Processus de Poisson et chaînes de Markov à temps continu et espace discret}
+\label{ch:berpoi}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.66\textwidth]{CentralTelephonique1904}
+  \caption{\label{fi:berpoi}Un central téléphonique vers 1904. Agner Krarup
+    Erlang (1878\,--\,1929), à la fois mathématicien, ingénieur, et
+    statisticien, a été membre de l'association danoise des mathématiciens, ce
+    qui lui a fait rencontrer le mathématicien amateur Johan Jensen (qui a
+    donné son nom à l'inégalité bien connue), ingénieur en chef de la
+    compagnie du téléphone de Copenhague, filiale de Bell. Erlang a travaillé
+    pour cette compagnie à partir de 1908, jusqu'à la fin de sa vie. Son étude
+    mathématique des réseaux téléphoniques a contribué à leur automatisation.
+    Aujourd'hui les processus de Poisson sont incontournables dans tous les
+    champs de la modélisation stochastique.}
+\end{figure}
+
+\MARG{$20\to 21$}
+
+Le processus de Poisson semble avoir été introduit vers 1909 par Agner Krarup
+Erlang pour l'étude de réseaux téléphoniques, et par Ernest Rutherford et Hans
+Geiger pour l'étude des désintégrations radioactives. Mais on le trouve
+également dans la thèse de Filip Lundberg vers 1903 pour l'étude des
+compagnies d'assurances. Tout cela se passe bien avant la formalisation
+moderne des probabilités, et en particulier des processus stochastiques.
+
+%
+
+%
+%
+Le processus de Poisson est l'analogue à temps continu du processus de
+Bernoulli. Il ouvre la voie à la fois aux processus ponctuels, aux processus
+de Lévy, et aux chaînes de Markov à temps continu, dont les files d'attente.
+
+\section{Processus de Bernoulli et lois géométriques}
+
+Le jeu de pile ou face avec probabilité de gain $p\in(0,1]$ est modélisé par
+le processus de Bernoulli ${(B_n)}_{n\in\mathbb{N}}$ de l'exemple
+\ref{xp:bernoulli}, défini par $B_0=0$ et $B_n=Y_1+\cdots+Y_n$ où
+${(Y_{n})}_{n\geq1}$ est une suite de v.a.\ i.i.d.\ de loi de Bernoulli
+$\mathrm{Bin}(1,p)=p\delta_1+(1-p)\delta_0$. La suite des temps de saut de $B$
+est définie par
+\[
+  T_0=0\quad\text{et}\quad T_{n+1}=\inf\{k>T_n:B_k\neq B_{T_n}\}.
+\]
+Pour $n\geq1$, la v.a.\ $T_n$ est l'instant du $n\ieme$ succès à pile ou face.
+Les durées inter-sauts\footnote{Ici l'usage de la lettre $E$ est motivable par
+  le mot « espacement » et sera plus tard motivé également par le mot «
+  exponentielle ».} ${(E_n=T_n-T_{n-1})}_{n\geq1}$ sont i.i.d.\ de loi
+\ul{géométrique}
+$\mathrm{Geo}_{\mathbb{N}^*}(p)=\sum_{n=1}^\infty p(1-p)^{n-1}\delta_n$ sur
+$\mathbb{N}^*$ de moyenne $1/p$. Pour tout $n\geq1$,
+\[
+T_n=E_1+\cdots+E_n
+\quad\text{et}\quad
+B_n%
+=\sum_{m\geq1}\mathbb{1}_{\{T_m\leq n\}}.
+\]
+Ainsi $B$ est aussi le \ul{processus de comptage} de tops espacés par des
+\ul{durées i.i.d.}\ de loi \ul{géométrique}.
+%
+%
+%
+
+\MARG{Dessin}
+
+\begin{lemma}{Caractérisation des lois géométriques par l'absence de mémoire
+    ou amnésie}{geomem}
+  Pour toute v.a.\ $X$ sur $\mathbb{N}^*$, les deux propriétés suivantes sont
+  équivalentes~:
+  \begin{enumerate}[(i)]
+  \item $\mathrm{Loi}(X)$ est une loi géométrique sur $\mathbb{N}^*$ non
+    dégénérée c'est-à-dire de paramètre $\mathbb{P}(X=1)\in(0,1)$.
+  \item $\mathrm{Loi}(X-n\mid X>n)=\mathrm{Loi}(X)$ pour tout $n\in\mathbb{N}$
+    (propriété d'absence de mémoire, ou d'amnésie).
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  La propriété (ii) s'écrit $G(n+m)=G(n)G(m)$ pour tous $n,m\in\mathbb{N}$, où
+  $G(n)=\mathbb{P}(X>n)$, ce qui donne $G(n)=G(1)^n$ pour tout
+  $n\in\mathbb{N}$, d'où $X\sim\mathrm{Geo}_{\mathbb{N}^*}(1-G(1))$.
+  Réciproquement, si $X\sim\mathrm{Geo}_{\mathbb{N}^*}(p)$ avec $0<p<1$, alors
+  $\mathbb{P}(X-n>m\mid X>n)=G(n+m)/G(n)=(1-p)^m$ pour tous
+  $n,m\in\mathbb{N}$, et donc $\mathrm{Loi}(X-n\mid X>n)=\mathrm{Loi}(X)$.
+\end{proof}
+
+%
+%
+%
+%
+
+\section*{Absence de mémoire des durées inter-sauts et propriété de Markov}
+
+La \ul{propriété de Markov} (faible) du processus de Bernoulli peut se déduire
+de l'\ul{absence de mémoire} des lois géométriques (lemme \ref{le:geomem}). En
+effet, fixons un temps $k\in\mathbb{N}$ et une position $m\in\mathbb{N}$, et
+plaçons-nous sur
+\[
+  \{B_k=m\}=\{T_m\leq k<T_{m+1}\}=\{T_m\leq k\}\cap\{E_{m+1}>k-T_m\}.
+\]
+Soient ${(E'_n)}_{n\geq1}$ les durées inter-sauts de
+$(B_{n+k}-B_k)_{n\in\mathbb{N}}$. Nous avons
+\[
+  E'_1=E_{m+1}-(k-T_m)%
+  \quad\text{et}\quad %
+  E'_n=E_{m+n},\quad n\geq2.
+\]
+\MARG{Dessin} Conditionnellement à $\{B_k=m\}$ et
+$\{E_1=g_1,\ldots,E_m=g_m\}$, la variable aléatoire $E'_1$ suit la loi
+géométrique $\mathrm{Geo}_{\mathbb{N}^*}(p)$ car
+\[
+  \mathrm{Loi}(E_{m+1}-(k-t_m)\mid E_{m+1}>k-t_m)
+  =\mathrm{Loi}(E_{m+1})=\mathrm{Geo}_{\mathbb{N}^*}(p)    
+\]
+où $t_m=g_1+\cdots+g_m$, grâce à la propriété d'absence de mémoire des lois
+géométriques (lemme \ref{le:geomem}). Ainsi, conditionnellement à l'événement
+$\{B_k=m\}$ et $\{E_1=g_1,\ldots,E_m=g_m\}$, les variables aléatoires
+${(E'_n)}_{n\geq1}$ sont i.i.d.\ de loi géométrique
+$\mathrm{Geo}_{\mathbb{N}^*}(p)$. Cette loi ne dépend pas de $m$ ni de
+$g_1,\ldots,g_m$.
+%
+Il en découle que ${(B_{n+k}-B_k)}_{n\in\mathbb{N}}$ est
+%
+%
+un processus de Bernoulli issu de $0$ et de paramètre $p$, indépendant de
+${(B_\ell)}_{0\leq \ell\leq k}$.
+
+\begin{remark}{Processus de Markov : indépendance et amnésie}{}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une $\mathrm{CM}(E,\mathbf{P},\nu)$
+  quelconque, pas forcément somme d'accroissements indépendants comme le
+  processus de Bernoulli. La section \ref{se:simu-markov} (algorithme de
+  construction événementielle de trajectoire) indique que les durées
+  inter-sauts de $X$ sont conditionnellement indépendantes et de lois
+  géométriques, plus forcément de même paramètre au fil du temps. Mais le
+  raisonnement précédent basé sur l'absence de mémoire reste valable, et
+  permet de retrouver la propriété de Markov (faible) : pour tous
+  $k\in\mathbb{N}$ et $x\in E$, et conditionnellement à $\{X_k=x\}$, le
+  processus ${(X_{n+k})}_{n\in\mathbb{N}}$ est une
+  $\mathrm{CM}(E,\mathbf{P},\delta_x)$ indépendante de
+  ${(X_\ell)}_{0\leq\ell\leq k}$. Cela suggère de concevoir les processus de
+  Markov comme étant à accroissements conditionnellement indépendants (au sens
+  des sauts spatiaux) et à temps inter-sauts conditionnellement indépendants
+  et sans mémoire.
+  %
+  %
+\end{remark}
+
+\section{Lois géométriques et lois exponentielles}
+
+%
+%
+%
+
+\begin{lemma}{Caractérisation des lois exponentielles par l'absence de mémoire
+    ou amnésie}{expmem} %
+  \label{loi!exponentielle}
+  Pour toute v.a.\ $X$ sur $\mathbb{R}_+$ dont la loi n'est pas $\delta_0$,
+  les deux propriétés suivantes sont équivalentes~:
+  \begin{enumerate}[(i)]
+  \item $\mathrm{Loi}(X)$ est une loi exponentielle.
+  \item $\mathrm{Loi}(X-t\mid X>t)=\mathrm{Loi}(X)$ pour tout
+    $t\in\mathbb{R}_+$ (propriété d'absence de mémoire, ou d'amnésie).
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  La loi de $X$ n'est pas $\delta_0$ ssi $\mathbb{P}(X=0)<1$, c'est-à-dire ssi
+  $\mathbb{P}(X>0)>0$ car $X$ est positive. Si $X\sim\mathrm{Exp}(\lambda)$,
+  alors
+  $\mathbb{P}(X-t>s\mid
+  X>t)=\mathbb{P}(X>t+s)/\mathbb{P}(X>t)=\mathrm{e}^{-\lambda s}$ pour tous
+  $s,t\in\mathbb{R}_+$, d'où $\mathrm{Loi}(X-t\mid X>t)=\mathrm{Loi}(X)$.
+  Réciproquement, la propriété (ii) s'écrit $G(t)G(s)=G(t+s)$ pour tous
+  $s,t\in\mathbb{R}_+$, où $G(t)=\mathbb{P}(X>t)$. Par continuité inférieure,
+  $G(\varepsilon)=\mathbb{P}(X>\varepsilon)\to\mathbb{P}(X>0)>0$ lorsque
+  $\varepsilon\to0^+$. Ainsi, $G(\varepsilon)>0$ pour $\varepsilon>0$ assez
+  petit. Si $t>0$ alors $t\leq n\varepsilon$ avec $n\in\mathbb{N}$ et donc
+  $G(t)=\mathbb{P}(X>t)\geq\mathbb{P}(X>n\varepsilon)=G(\varepsilon)^n$.
+  Ainsi, $G(t)>0$ pour tout $t\geq0$. Or les solutions non identiquement
+  nulles de l'équation fonctionnelle $G(t+s)=G(t)G(s)$, $s,t\in\mathbb{R}_+$,
+  sont de la forme $G(t)=G(1)^t$. En effet, nous savons déjà que cette
+  équation est vérifiée pour tout $t\in\mathbb{N}^*$. Cela est également vrai
+  pour $t\in\mathbb{Q}_+^*$ car si $t=a/b$ avec $a,b\in\mathbb{N}^*$, alors
+  $G(a/b)^b=G(a)=G(1)^a$. Enfin, pour $t\in\mathbb{R}_+^*$ irrationnel, le
+  résultat découle d'une approximation par une suite de rationnels et de la
+  continuité à droite de $G$. Alternativement, d'un encadrement par deux
+  suites adjacentes de rationnels, de la monotonie de $G$, et de la continuité
+  de $s\mapsto G(1)^s$.
+\end{proof}
+
+%
+%
+%
+
+\begin{lemma}{Lois exponentielles et géométriques}{geoexp}\ %
+  \begin{enumerate}[(i)]
+  \item \emph{Loi exponentielle comme contraction de la loi géométrique.} Soit
+    ${(p_n)}_{n\geq1}$ une suite dans $(0,1)$ telle que $np_n\to\lambda>0$,
+    c'est-à-dire $p_n\sim\frac{\lambda}{n}$. Alors, si
+    $X_n\sim\mathrm{Geo}_{\mathbb{N}^*}(p_n)$, il vient que
+    $\frac{1}{n}X_n\to\mathrm{Exp}(\lambda)$ en loi.
+  \item \emph{Loi géométrique comme discrétisation de la loi exponentielle.}
+    Si $Y\sim\mathrm{Exp}(\lambda)$ et si $\PENT{Y}$ désigne la partie entière
+    de $Y$, alors $\PENT{Y}$ et $Y-\PENT{Y}$ sont indépendantes et
+    $1+\PENT{Y}\sim\mathrm{Geo}_{\mathbb{N}^*}(1-\mathrm{e}^{-\lambda})$.
+  \end{enumerate}
+\end{lemma}
+
+La propriété (i) fait décroître la probabilité de gagner mais accélère le
+temps.
+
+\begin{proof}
+  La propriété (i) s'obtient par transformée de Fourier ou de
+  Laplace\footnote{Plus généralement,
+    $\mathrm{Gamma}(m,\lambda)=\mathrm{Exp}(\lambda)^{*m}$ est limite de lois
+    binomiales négatives
+    $\mathrm{NegBin}(m,p_n)=\mathrm{Geo}_{\mathbb{N}^*}(p_n)^{*m}$
+    renormalisées.}: pour tout $\theta>0$,
+  \[
+    \mathbb{E}(\mathrm{e}^{-\theta\frac{X_n}{n}})
+    =
+    \sum_{k=1}^\infty p_n\mathrm{e}^{-k\frac{\theta}{n}}(1-p_n)^{k-1}
+    =\frac{p_n\mathrm{e}^{-\frac{\theta}{n}}}
+    {1-\mathrm{e}^{-\frac{\theta}{n}}(1-p_n)}
+    =\frac{np_n\mathrm{e}^{-\frac{\theta}{n}}}{n(1-\mathrm{e}^{-\frac{\theta}{n}})+np_n\mathrm{e}^{-\frac{\theta}{n}}}
+  \xrightarrow[n\to\infty]{}
+  \frac{\lambda}{\theta+\lambda}.
+  \]
+  La propriété (ii) découle de 
+  $\mathbb{P}(Y>t+s\mid Y>s)=\mathbb{P}(Y>t)=\mathrm{e}^{-\lambda t}$,
+  $s,t\in\mathbb{R}_+$. Alternativement, pour $n\in\mathbb{N}$ et
+  $u\in[0,1)$,
+  \[
+    \mathbb{P}(\PENT{Y}=n,Y-\PENT{Y}\leq u)
+    =\mathbb{P}(Y\in [n,n+u])
+    =\int_n^{n+u}\lambda\mathrm{e}^{-\lambda s}\mathrm{d}s
+    =\mathrm{e}^{-\lambda n}(1-\mathrm{e}^{-\lambda u})
+    =\mathbb{P}(\PENT{Y}=n)\mathbb{P}(Y-\PENT{Y}\leq u),
+  \]
+  la dernière égalité provenant de la séparation produit de $n$ et $u$,
+  qui donne indépendance et lois marginales.
+\end{proof}
+
+\begin{remark}{Durées, durées de vie, rodage et vieillissement, fiabilité,
+    processus semi-markoviens}{}
+  En raison de leur absence de mémoire, les lois géométriques et
+  exponentielles sont adaptées à la modélisation des durées sans phénomène de
+  \ul{rodage} ni de \ul{vieillissement} : files d'attente, désintégrations
+  radioactives, etc. Pour la modélisation des \ul{durées de vie} avec rodage
+  et vieillissement, on leur préfère les \ul{lois de Weibull} par exemple. Les
+  processus de comptage associés ne sont plus markoviens, mais
+  \ul{semi-markoviens}, et jouent un rôle important pour la modélisation
+  stochastique de la \ul{fiabilité des systèmes} \cite{MR1619554}.
+\end{remark}
+
+L'\ul{absence de mémoire} des \ul{lois géométriques} est l'empreinte de la
+\ul{propriété de Markov} du \ul{processus de Bernoulli} sur les temps de saut.
+La version à temps continu des chaînes de Markov à espace d'état au plus
+dénombrable s'obtient en remplaçant les durées géométriques par des durées
+\ul{exponentielles}. Nous commençons par construire la version à temps continu
+du processus de Bernoulli : le \ul{processus de
+  Poisson}. %
+
+\section{Lois exponentielles et processus de Poisson}
+
+Le \ul{processus de Bernoulli} de paramètre $p$ est le \ul{processus de
+  comptage} de tops espacés dans le temps par des durées i.i.d.\ de \ul{loi
+  géométrique} sur $\mathbb{N}^*$ de paramètre $p$. Le \ul{processus de
+  Poisson} simple est le \ul{processus de comptage} de tops espacés dans le
+temps par des durées i.i.d.\ de \ul{loi exponentielle}. Il est au temps
+continu ce que le processus de Bernoulli est au temps discret. Soit
+${(E_n)}_{n\geq1}$ une suite de v.a.\ i.i.d.\ de loi exponentielle
+$\mathrm{Exp}(\lambda)$, $\lambda>0$. Pour tout $n\in\mathbb{N}$ et tout
+$t\in\mathbb{R}_+$, on définit les v.a.\ $T_n$ et $N_t$ à valeurs dans
+$\mathbb{R}_+$ et $\mathbb{N}$ par %
+\[
+  T_0=0,\quad T_n=E_1+\cdots+E_n,\quad\text{ et }\quad%
+  N_t= \sup\{n\geq0:T_n\leq t\}=\sum_{n\geq1}\mathbb{1}_{\{T_n\leq t\}}.
+\]
+En particulier, $N_0=0$. Le lemme suivant assure que $T_n\nearrow\infty$ p.s.\
+de sorte que $N_t<\infty$ pour tout $t\in\mathbb{R}_+$ p.s. Autrement dit, il
+n'y a \ul{pas d'accumulation ou d'explosion}, la trajectoire aléatoire
+$t\mapsto N_t$ est bien définie de $\mathbb{R}_+$ dans $\mathbb{N}$, p.s.
+
+\begin{lemma}{Loi du zéro-un pour les horloges exponentielles cumulées}{exp-loi-0-1} %
+  Soit ${(E_n)}_{n\geq1}$ une suite de v.a.\ telles que
+  $E_n\sim\mathrm{Exp}(\lambda_n)$, $0<\lambda_n<\infty$, pour
+  tout $n$.\\
+  Si $\sum_{n=1}^\infty \frac{1}{\lambda_n}<\infty$ alors $\mathbb{P}(\sum_{n=1}^\infty E_n=\infty)=0$.\\
+  Si $\sum_{n=1}^\infty \frac{1}{\lambda_n}=\infty$ et les ${(E_n)}_{n\geq1}$
+  sont indépendantes alors $\mathbb{P}(\sum_{n=1}^\infty E_n=\infty)=1$.
+\end{lemma}
+
+En particulier, lorsque les ${(E_n)}_{n\geq1}$ sont indépendantes, la série
+$\sum_{n=1}^\infty E_n$ diverge en moyenne ssi elle diverge p.s.
+
+\begin{proof}
+  La v.a.\ $T_\infty=\sum_{n=1}^\infty E_n$ prend ses valeurs dans
+  $\mathbb{R}_+\cup\{\infty\}$, et par convergence monotone, on obtient
+  $\mathbb{E}(T_\infty)=\sum_{n=1}^\infty 1/\lambda_n$ dans
+  $\mathbb{R}_+\cup\{\infty\}$. Par conséquent, si
+  $\sum_{n=1}^\infty 1/\lambda_n<\infty$ alors $\mathbb{E}(T_\infty)<\infty$
+  et donc $\mathbb{P}(T_\infty=\infty)=0$. L'indépendance n'a pas été
+  utilisée. Réciproquement, par convergence monotone et indépendance,
+  \[
+    \mathbb{E}\bigl(\mathrm{e}^{-T_\infty}\bigr)
+    =\prod_{n=1}^\infty\mathbb{E}\bigl(\mathrm{e}^{-E_n}\bigr)
+    =\prod_{n=1}^\infty\frac{\lambda_n}{1+\lambda_n}
+    =\Bigl(\prod_{n=1}^\infty\Bigl(1+\frac{1}{\lambda_n}\Bigr)\Bigr)^{-1}.
+  \]
+  Or $\prod_{n=1}^\infty (1+1/\lambda_n)=\infty$ ssi\footnote{Pour toute suite
+    ${(a_n)}_{n\geq1}$ de réels positifs, le produit infini
+    $\prod_{n=1}^\infty (1+a_n)$ converge ssi la série $\sum_{n=1}^\infty a_n$
+    converge.} $\sum_{n=1}^\infty 1/\lambda_n=\infty$. Ainsi, si
+  $\sum_{n=1}^\infty 1/\lambda_n=\infty$, alors
+  $\mathbb{E}(\mathrm{e}^{-T_\infty})=0$, d'où
+  $\mathbb{P}(T_\infty=\infty)=1$.
+\end{proof}
+
+Si ${(T_n)}_{n\in\mathbb{N}}$ modélise les tops espacés par des durées i.i.d.\
+de loi exponentielle $\mathrm{Exp}(\lambda)$, alors la v.a.\ $N_t$ donne le
+nombre de tops dans l'intervalle de temps $[0,t]$. Le \ul{processus de
+  comptage} ${(N_t)}_{t\in\mathbb{R}_+}$ de la suite croissante
+${(T_n)}_{n\in\mathbb{N}}$ est appelé \ul{processus de Poisson simple issu de
+  $0$ et d'intensité $\lambda$}. En abrégé $\mathrm{PPS}(0,\lambda)$. Comme
+$\mathbb{E}(E_n)=1/\lambda$, plus $\lambda$ est élevée, plus les durées sont
+courtes, et plus il y a de tops par unité de temps, d'où la terminologie.
+
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+Notons que pour tout entier $n\in\mathbb{N}$ et tout réel $t\in\mathbb{R}_+$,
+\[
+  N_{T_n}=n,\quad
+  T_{N_t}\leq t< T_{N_t+1},\quad
+  \{N_t=n\}=\{T_n\leq t<T_{n+1}\}=\{T_n\leq t\}\setminus\{T_{n+1}\leq t\}.
+\]
+On dispose également des expressions alternatives suivantes de $N_t$, pour
+tout réel $t>0$:
+\[
+N_t %
+= \inf\{m\in\mathbb{N}:T_{m+1}>t\} 
+= \sum_{n=0}^{\infty} n\mathbb{1}_{[T_n,T_{n+1})}(t) 
+= \sum_{n=1}^{\infty} \mathbb{1}_{[T_n,+\infty)}(t) 
+= \sum_{n=1}^{\infty} \mathbb{1}_{[0,t]}(T_n) 
+= |\{n\in\mathbb{N}^*:T_n\in [0,t]\}|.
+\]
+Presque sûrement, les trajectoires $t\in\mathbb{R}_+\mapsto N_t\in\mathbb{N}$
+de $(N_t)_{t\geq0}$ sont issues de $0$, \ul{croissantes}, \ul{constantes par
+  morceaux}, \ul{continues à droite avec limites à gauche} (càdlàg), les sauts
+valent $+1$ et $T_n$ est le $n\ieme$ temps de saut, cf.~figure \ref{fi:pps}.
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+
+  %
+  \draw[->] (0,0) -- (10,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,5) node[above] {$N_t$};
+
+  %
+  \foreach \y in {0,1,2,3,4}
+    \node at (-0.5,\y) {\y};
+
+  %
+  \node at (0,-0.5) {$T_0$};
+  \node at (1,-0.5) {$T_1$};
+  \node at (3,-0.5) {$T_2$};
+  \node at (4,-0.5) {$T_3$};
+  \node at (7,-0.5) {$T_4$};
+
+  %
+  \draw[<->, thin] (0.1,-1) -- (0.9,-1) node[midway, below] {$E_1$};
+  \draw[<->, thin] (1.1,-1) -- (2.9,-1) node[midway, below] {$E_2$};
+  \draw[<->, thin] (3.1,-1) -- (3.9,-1) node[midway, below] {$E_3$};
+  \draw[<->, thin] (4.1,-1) -- (6.9,-1) node[midway, below] {$E_4$};
+  \draw[<- , thin] (7.1,-1) -- (9,-1) node[midway, below] {$E_5$};
+  \draw[dotted, thin] (9,-1) -- (10,-1);
+
+  %
+  \draw[thick] (0,0) -- (1,0);
+  \filldraw[thick] (0,0) circle (2pt);
+
+  \draw[thick] (1,1) -- (3,1);
+  \filldraw[thick] (1,1) circle (2pt);
+
+  \draw[thick] (3,2) -- (4,2);
+  \filldraw[thick] (3,2) circle (2pt);
+
+  \draw[thick] (4,3) -- (7,3);
+  \filldraw[thick] (4,3) circle (2pt);
+
+  \draw[thick] (7,4) -- (9,4);
+  \filldraw[thick] (7,4) circle (2pt);
+  
+  \draw[thick, dotted] (9,4) -- (10,4);
+
+  %
+  \draw[dotted, thick] (1,0) -- (1,1);
+  \draw[dotted, thick] (3,0) -- (3,2);
+  \draw[dotted, thick] (4,0) -- (4,3);
+  \draw[dotted, thick] (7,0) -- (7,4);
+
+  %
+  \draw[dotted] (0,1) -- (1,1);
+  \draw[dotted] (0,2) -- (3,2);
+  \draw[dotted] (0,3) -- (4,3);
+  \draw[dotted] (0,4) -- (7,4);
+\end{tikzpicture}
+\end{center}
+\caption{Le début d'une trajectoire d'un processus de Poisson simple. La
+  simulation d'une trajectoire est immédiate en utilisant la définition comme
+  processus de comptage :
+  \texttt{cumsum(-log(rand(1,n))/lambda)}.\label{fi:pps}}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \begin{tikzpicture}[scale=1]
+    %
+    \coordinate (Tm) at (0,0);
+    \coordinate (Tp) at (4,0);
+    \coordinate (s)  at (1.3,0); %
+    %
+    \draw[.-.,thick] (Tm) -- (Tp) ;
+    %
+    \fill (Tm) circle (1pt) node[above] {$T_m$};
+    \fill (Tp) circle (1pt) node[above] {$T_{m+1}$};
+    \fill (s)  circle (1pt) node[above] {$s$};
+    %
+    \draw[decorate,decoration={brace,mirror,raise=4pt}]
+    (s) -- (Tp) node[midway,below=6pt] {$E_1'$};
+    %
+    \draw[decorate,decoration={brace,mirror,raise=4pt}]
+    (Tm) -- (s) node[midway,below=6pt] {$s-T_m$};
+    %
+    \draw[decorate,decoration={brace,raise=15pt}]
+    (Tm) -- (Tp) node[midway,above=16pt] {$E_{m+1}$};
+  \end{tikzpicture}
+  \caption{Premier temps de saut $E_1'$ de ${(N_{t+s}-N_s)}_{t\in\mathbb{R}_+}$ sur l'événement $\{N_s=m\}$.\label{fi:ppsmarkov}}
+\end{figure}
+
+\section{Propriété de Markov du processus de Poisson}
+\label{se:poimar}
+
+Nous savons que le processus de Bernoulli est une chaîne de Markov à temps
+discret, et que la propriété de Markov est reliée à la nature géométrique des
+temps de saut. Il en va de même du processus de Poisson simple.
+
+\begin{theorem}{Propriété de Markov faible du processus de Poisson
+    simple}{pps-markov-faible} %
+  Soient $(N_t)_{t\in\mathbb{R}_+}$ un $\mathrm{PPS}(0,\lambda)$,
+  $s\in\mathbb{R}_+$, et $\mathcal{F}_s=\sigma((N_u)_{u\in[0,s]})$.\\
+  Alors $(N_{s+t}-N_s)_{t\in\mathbb{R}_+}$ est un \ul{PPS}$(0,\lambda)$,
+  \ul{indépendant de} $\mathcal{F}_s$, en particulier indépendant de $N_s$.\\
+  Pour tout $m\in\mathbb{N}$, sachant $\{N_s=m\}$,
+  ${(N_{t+s})}_{t\in\mathbb{R}_+}$ est un $\mathrm{PPS}(m,\lambda)$
+  indépendant de $\mathcal{F}_s$.
+\end{theorem}
+
+Cette manière d'exprimer la propriété de Markov avec un accroissement est
+adaptée au fait que le PPS est en réalité à accroissements indépendants, tout
+comme le processus de Bernoulli, et le mouvement brownien.
+
+\begin{proof}
+  La méthode est la version à temps continu de celle à temps discret pour le
+  processus de Bernoulli. Soient ${(T_n)}_{n\in\mathbb{N}}$ les temps de saut
+  et ${(E_n)}_{n\geq1}$ les durées inter-sauts de $N$. Plaçons-nous sur
+  \[
+  \{N_s=m\}=\{T_m\leq s<T_{m+1}\}=\{T_m\leq s\}\cap\{E_{m+1}>s-T_m\}.
+  \]
+  Soient ${(E'_n)}_{n\geq1}$ les durées inter-sauts de
+  $(N_{s+t}-N_s)_{t\in\mathbb{R}_+}$. Nous avons
+  \[
+  E'_1=E_{m+1}-(s-T_m)%
+  \quad\text{et}\quad %
+  E'_n=E_{m+n},\quad n\geq2.
+  \]
+  Conditionnellement à $\{N_s=m\}$ et $\{E_1=e_1,\ldots,E_m=e_m\}$, la
+  variable aléatoire $E'_1$ suit la loi exponentielle $\mathrm{Exp}(\lambda)$
+  car
+  \[
+    \mathrm{Loi}(E_{m+1}-(s-t_m)\mid E_{m+1}>s-t_m)
+    =\mathrm{Loi}(E_{m+1})=\mathrm{Exp}(\lambda)    
+  \]
+  où $t_m=e_1+\cdots+e_m$, grâce à la propriété d'absence de mémoire des lois
+  exponentielles (lemme \ref{le:expmem}). Ainsi, conditionnellement à
+  l'événement $\{N_s=m\}$ et $\{E_1=e_1,\ldots,E_m=e_m\}$, les variables
+  aléatoires ${(E'_n)}_{n\geq1}$ sont i.i.d.\ de loi exponentielle
+  $\mathrm{Exp}(\lambda)$. Cette loi ne dépend pas de $m$ ni de
+  $e_1,\ldots,e_m$.
+  %
+  Il en découle que ${(N_{t+s}-N_s)}_{t\in\mathbb{R}_+}$ est
+  %
+  %
+  %
+  un processus de Poisson simple issu de $0$ et d'intensité $\lambda$,
+  indépendant de ${(N_u)}_{0\leq u\leq s}$.
+  %
+
+  La propriété sachant $\{N_s=m\}$ découle de la décomposition
+  $N_{t+s}=(N_{t+s}-N_s)+N_s$ et de l'indépendance de $N_{t+s}-N_s$ et $N_s$,
+  par calcul des probabilités des atomes (v.a.\ discrètes) ou transformée de
+  Laplace (v.a.\ positives).
+\end{proof}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{theorem}{Propriété de Markov forte du processus de Poisson}{strong:markov:pp}
+  %
+  %
+  %
+  Soit $N={(N_t)}_{t\in\mathbb{R}_+}$ un \ul{PPS$(0,\lambda)$}. Soit
+  ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ sa filtration naturelle
+  $\mathcal{F}_t=\sigma(N_s:s\in[0,t])$.\\%
+  Soit $T$ un \ul{temps d'arrêt} et
+  $\mathcal{F}_T=\{A\in\mathcal{F}:\forall t\in\mathbb{R}_+,A\cap\{T\leq
+  t\}\in\mathcal{F}_t\}$ sa \ul{tribu d'arrêt}.\\
+  Alors, sachant $\{T<\infty\}$, ${(N_{T+t}-N_T)}_{t\in\mathbb{R}_+}$ est un
+  \ul{PPS$(0,\lambda)$},
+  \ul{indépendant} de $\mathcal{F}_T$, en particulier de $N_T$.\\
+  Pour tout $m\in\mathbb{N}$, sachant $\{T<\infty\}\cap\{N_T=m\}$,
+  ${(N_{T+t})}_{t\in\mathbb{R}_+}$ est un $\mathrm{PPS}(m,\lambda)$
+  indépendant de $\mathcal{F}_T$.
+\end{theorem}
+
+\MARG{$21\to 22$}
+
+Un \ul{temps d'arrêt} est une variable aléatoire $T$ à valeurs dans $[0,\infty]$
+telle que $\{T\leq t\}\in\mathcal{F}_t$ pour tout $t\in\mathbb{R}_+$.
+
+La propriété $\{T_n\leq t\}=\{N_t\geq n\}\in\mathcal{F}_t$ montre que
+$T_n=E_1+\cdots+E_n=\inf\{t\geq0:N_t=n\}$ est bien un temps d'arrêt. Quelques
+exemples plus élaborés : $\inf\{t\geq0:N_t\geq at+b\}$ et
+$\inf\{t>0:\frac{N_t}{t}\not\in[a,b]\}$, pour $a$ et $b$ fixés quelconques.
+Dans un autre genre, il y a aussi par exemple
+$S\mathbf{1}_A+T\mathbf{1}_{A^c}$, avec $A\in\mathcal{F}_S\cap\mathcal{F}_T$,
+$S$ et $T$ temps d'arrêt quelconques.
+
+\begin{proof}\ %
+  Supposons tout d'abord que $\mathbb{P}(T<\infty)=1$. Posons
+  $N^*={(N_{T+t}-N_T)}_{t\in\mathbb{R}_+}$. Approchons $T$ par des temps
+  d'arrêt discrets, par excès pour bénéficier de la continuité à droite des
+  trajectoires de $N$. Pour tout $n\in\mathbb{N}$, soit
+  \[
+    T_n=\sum_{k=0}^\infty\tfrac{k+1}{2^n}\mathbb{1}_{T\in\left[\frac{k}{2^n},\frac{k+1}{2^n}\right)}
+  \]
+  sur $\{T<\infty\}$, et $T_n=\infty$ sur $\{T=\infty\}$. À ne pas confondre
+  avec les temps de sauts de $N$. Nous avons $T\leq T_n$ et $T_n$ est à
+  valeurs dans l'ensemble dyadique $D_n=\{k/2^n:k\in\mathbb{N}\}$. De plus
+  $T_n$ est un temps d'arrêt, et $T_n\searrow T$ quand $n\to\infty$. Observons
+  au passage que comme $N$ est p.s.\ à trajectoires \ul{continues à droite},
+  nous avons $N_{T+t}=\lim_{n\to\infty}N_{T_n+t}$ p.s.\ et donc $N_{T+t}$ est
+  bien mesurable. Soit $A\in\mathcal{F}_T$, $m\in\mathbb{N}$, et
+  $0=t_0<\cdots<t_m<\infty$. Par convergence dominée, pour toute
+  $\varphi:\mathbb{N}^m\to\mathbb{R}$ bornée (forcément continue), grâce au
+  fait que les trajectoires de $N$ sont p.s.\ \ul{continues à droite},
+  \begin{align*}
+    \mathbb{E}(\mathbb{1}_A\varphi(N_{t_1}^*,\ldots,N_{t_m}^*))
+    &=\mathbb{E}(\mathbb{1}_A\varphi(N_{T+t_1}-N_T,\ldots,N_{T+t_m}-N_T))\\
+    &=\lim_{n\to\infty}\mathbb{E}(\mathbb{1}_A\varphi(N_{T_n+t_1}-N_{T_n},\ldots,N_{T_n+t_m}-N_{T_n})).
+  \end{align*}
+  De plus $A\in\mathcal{F}_T\subset\mathcal{F}_{T_n}$ car $T\leq T_n$ et, en
+  utilisant $A\in\mathcal{F}_{T_n}$ et la \ul{propriété de Markov faible}
+  (th.~\ref{th:pps-markov-faible}),
+  \begin{align*}
+    \mathbb{E}(\mathbb{1}_A\varphi(N_{T_n+t_1}-N_{T_n},\ldots,N_{T_n+t_m}-N_{T_n}))
+    &=\sum_{r\in D_n}
+      \mathbb{E}(\mathbb{1}_{A\cap\{T_n=r\}}\varphi(N_{r+t_1}-N_r,\ldots,N_{r+t_m}-N_r))\\
+    &=\sum_{r\in D_n}
+      \mathbb{E}(\mathbb{1}_{A\cap\{T_n=r\}}\mathbb{E}(\varphi(N_{r+t_1}-N_r,\ldots,N_{r+t_m}-N_r)\mid\mathcal{F}_r))\\   
+    &=\sum_{r\in D_n}
+      \mathbb{P}(A\cap\{T_n=r\})\mathbb{E}(\varphi(N_{t_1},\ldots,N_{t_m}))\\
+    &=\mathbb{P}(A)\mathbb{E}(\varphi(N_{t_1},\ldots,N_{t_m})).
+  \end{align*}
+  Donc $N^*$ est indépendant de $\mathcal{F}_T$, et en prenant $A=\Omega$,
+  $N^*$ a les mêmes lois fini-dimensionnelles que $N$. Or la nature des
+  trajectoires de $N^*$ est héritée de celles de $N$: p.s.\ issues de $0$,
+  constantes par morceaux, càdlàg, avec des sauts de $+1$. Pour en déduire
+  que les temps de saut de $N$ et $N^*$ ont même loi, il suffit de se
+  ramener aux lois fini-dimensionnelles en observant que pour tout entier
+  $n\in\mathbb{N}$ et toute suite de réels $0=:t_0<\ldots<t_{n+1}$,
+  \[
+    \{T^*_1\leq t_1,\ldots,T^*_n\leq t_n,T^*_{n+1}>t_{n+1}\}
+    =\{N^*_{t_i}\geq i,1\leq i\leq n,N^*_{t_{n+1}}=n\}
+  \]
+  où cette fois-ci les $T^*_n$ sont les temps de sauts de $N^*$. Plus
+  généralement, pour un temps d'arrêt $T$ pouvant prendre la valeur $\infty$,
+  le même argument fonctionne avec $A$ remplacé par $A\cap\{T<\infty\}$.
+
+  La $\mathcal{F}_T$-mesurabilité de $N_T$ revient à établir que
+  $\{N_T\leq m\}\cap\{T\leq t\}=\{N_{T\wedge t}\leq m\}\cap\{T\leq
+  t\}\in\mathcal{F}_t$ pour tous $m\in\mathbb{N}$ et $t\in\mathbb{R}_+$, ce
+  qui peut s'établir en utilisant une approximation de $T\wedge t$ par une
+  suite décroissante de temps d'arrêt discrets finis à valeurs dans $[0,t]$,
+  et la continuité à droite de $N$.
+
+  Enfin, comme dans la preuve de la propriété de Markov faible, la propriété
+  sachant $\{T<\infty\}\cap\{N_T=m\}$ découle de la décomposition
+  $N_{T+t}=(N_{T+t}-N_T)+N_T$ et de l'indépendance de $N_{T+t}-N_T$ et $N_T$,
+  par calcul des probabilités des atomes (v.a.\ discrètes) ou transformée de
+  Laplace (v.a.\ positives). Par exemple, pour tous $t\in\mathbb{R}_+$ et
+  $\theta\in\mathbb{R}_+$,
+  \[
+    \mathbb{E}(\mathrm{e}^{-\theta N_{T+t}}\mathbb{1}_{\{T<\infty\}}\mid\mathcal{F}_T)
+    =\mathrm{e}^{-\theta N_T}\mathbb{E}(\mathrm{e}^{-\theta(N_{T+t}-N_T)}\mathbb{1}_{\{T<\infty\}}\mid\mathcal{F}_T)\mathbb{1}_{\{T<\infty\}}
+    =\mathrm{e}^{-\theta N_T}\mathbb{E}(\mathrm{e}^{-\theta N_t})\mathbb{1}_{\{T<\infty\}}
+    =\varphi(N_T)\mathbb{1}_{\{T<\infty\}}
+  \]
+  où
+  $\varphi(x)=\mathbb{E}(\mathrm{e}^{-\theta(x+N_t)})$,
+  argument qui s'adapte sans difficulté à plusieurs temps
+  $t_1\leq\cdots\leq t_n$ et $\theta\in\mathbb{R}_+^n$.
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+ %
+\end{proof}
+
+\begin{remark}{Topologies fonctionnelles}{}
+  Il est possible de concevoir un PPS comme une v.a.\ à valeurs dans un espace
+  de fonctions càdlàg muni de la tribu cylindrique. Cette loi est alors
+  caractérisée par la donnée des lois fini-dimensionnelles, c'est-à-dire la
+  loi jointe des accroissements. Cette tribu est strictement plus petite que
+  la tribu borélienne associée à la topologie de la convergence simple.
+  Anatoliy Skorokhod a défini plusieurs topologies sur l'espace des
+  trajectoires des processus stochastiques, qui font référence. Tout cela est
+  abordé en M2.
+\end{remark}
+
+\section{Structure des temps de saut et des accroissements du processus de Poisson}
+
+Si $B$ est un processus de Bernoulli de paramètre $p$ issu de $B_0=0$, alors
+pour tous $0\leq n_0\leq n_1\leq\cdots\leq n_k$, les v.a.\
+$B_{n_k}-B_{n_{k-1}},\ldots,B_{n_1}-B_{n_0}$ sont indépendantes et suivent les
+lois binomiales $\mathrm{Bin}(n_k-n_{k-1},p),\ldots,\mathrm{Bin}(n_1-n_0,p)$.
+Une propriété similaire a lieu pour le processus de Poisson simple, avec la
+loi de Poisson.
+
+Commençons par l'étude de la structure des temps de saut. Si $U_1,\ldots,U_n$
+sont des v.a.\ i.i.d.\ de loi uniforme sur $[0,t]$, alors la loi du vecteur
+$(U_1,\ldots,U_n)$ admet une densité donnée par
+\[
+(t_1,\ldots,t_n)\mapsto\frac{1}{t^{n}}\mathbb{1}_{\{0<t_1,\ldots,t_n<t\}}.%
+\]
+Il existe p.s.\ une unique permutation $\sigma$ de $\{1,\ldots,n\}$ t.q.\
+$U_{\sigma(1)}<\cdots<U_{\sigma(n)}$. La loi du vecteur aléatoire
+$(U_{\sigma(1)},\ldots,U_{\sigma(n)})$ est la \ul{statistique d'ordre} de
+taille $n$ de la loi uniforme sur $[0,t]$, notée $\mathrm{STU}(n,[0,t])$. Sa
+densité sur $\mathbb{R}^n$ est donnée par
+\[
+(t_1,\ldots,t_n)\mapsto \frac{n!}{t^{n}}\mathbb{1}_{\{0<t_1<\cdots<t_n<t\}}.%
+\]
+Pour le concevoir sans calcul, il suffit d'observer que le cube $[0,t]^n$ de
+mesure de Lebesgue $t^n$ est découpé en $n!$ morceaux isométriques à
+$\{0<t_1<\cdots<t_n<t\}$, qui correspondent à l'action du groupe symétrique.
+
+\begin{lemma}{Structure des temps de saut}{stato}
+  Si $(N_t)_{t\in\mathbb{R}_+}$ est un processus de Poisson simple issu de $0$
+  et d'intensité $\lambda$, de temps de saut ${(T_n)}_{n\in\mathbb{N}}$,
+  alors~:
+  \begin{enumerate}[(i)]
+  \item\label{it:le:-cpt-1} $\mathrm{Loi}((T_1,\ldots,T_n))$ a pour densité
+    $(t_1,\ldots,t_n)\mapsto \lambda^n\mathrm{e}^{-\lambda t_n}\mathbb{1}_{\{0<t_1<\cdots<
+      t_n\}}$.%
+  \item\label{it:le:-cpt-2} $\mathrm{Loi}(T_n)$ est la loi
+    $\mathrm{Gamma}(n,\lambda)$ de densité
+    $t\mapsto \frac{\lambda^n}{(n-1)!}t^{n-1}\mathrm{e}^{-\lambda
+      t}\mathbb{1}_{\{0<t\}}$. %
+  \item\label{it:le:-cpt-3} $\mathrm{Loi}((T_1,\ldots,T_n)\mid T_{n+1}=t)
+    =\mathrm{STU}(n,[0,t])$.
+  \item\label{it:le:-cpt-4} $\mathrm{Loi}(N_t)$ est la loi de Poisson
+    $\mathrm{Poi}(\lambda t)$.
+  \item\label{it:le:-cpt-5}
+    $\mathrm{Loi}((T_1,\ldots,T_n)\mid N_t=n)=\mathrm{STU}(n,[0,t])$.
+  %
+  %
+  \end{enumerate}
+\end{lemma}
+
+Il est commode de simuler une trajectoire d'un processus de Poisson simple en
+simulant un nombre $n$ prescrit de temps de saut. Lorsque c'est le temps final
+$t$ qui est prescrit plutôt que le nombre de sauts $n$, il est possible de
+procéder par simulation de $N_t\sim\mathrm{Poi}(\lambda t)$ puis
+conditionnellement par simulation de STU du lemme \ref{le:stato}.
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item S'obtient par le changement de variable linéaire triangulaire
+    $(s_1,s_2,\ldots,s_n)\mapsto(s_1,s_1+s_2,\ldots,s_1+\cdots+s_n)$ à partir
+    de la loi de $(T_1,T_2-T_1,\ldots,T_n-T_{n-1})$ de densité
+    $(s_1,\ldots,s_n)\mapsto\prod_{i=1}^n \lambda\mathrm{e}^{-\lambda
+      s_i}\mathbb{1}_{\{s_i>0\}}$.
+  \item S'obtient par récurrence sur $n$ car $T_{n}=T_{n-1}+E_n$, ou à partir
+    de (\ref{it:le:-cpt-1}) par intégration.
+  \item Découle de (\ref{it:le:-cpt-1}) et (\ref{it:le:-cpt-2}) en faisant le
+    rapport de la densité de $\mathrm{Loi}((T_1,\ldots,T_{n+1}))$ par la
+    densité de $\mathrm{Loi}(T_{n+1})$.
+  \item Nous avons
+    $\{N_t=n\}=\{T_n\leq t<T_{n+1}\}=\{T_n\leq t\}\setminus\{T_{n+1}\leq t\}$,
+    d'où $\mathbb{P}(N_t=n)=\mathbb{P}(T_n\leq t)-\mathbb{P}(T_{n+1}\leq t)$,
+    tandis que (\ref{it:le:-cpt-2}) donne, par intégration par parties,
+    $\mathbb{P}(T_{n+1}\leq t)=-\frac{(\lambda t)^n}{n!}\mathrm{e}^{-\lambda
+      t}+\mathbb{P}(T_n\leq t)$.
+  \item Nous avons $\{N_t=n\}=\{T_n\leq t<T_{n+1}\}$, événement sur le vecteur
+    aléatoire $(T_1,\ldots,T_{n+1})$, et il suffit alors d'utiliser la densité
+    de $\mathrm{Loi}((T_1,\ldots,T_{n+1}))$ fournie par (\ref{it:le:-cpt-1})
+    et la formule $\mathbb{P}(N_t=n)=\mathrm{e}^{-\lambda t}(\lambda t)^n/n!$
+    fournie par (\ref{it:le:-cpt-4}).
+  \end{enumerate}
+  %
+  %
+  %
+  %
+\end{proof}
+
+\begin{theorem}{Caractérisation du processus de Poisson simple}{pps-carac}
+  Soit $(N_t)_{t\in\mathbb{R}_+}$ un processus sur $\mathbb{N}$, issu de $0$,
+  et dont les trajectoires $t\mapsto N_t$ sont p.s.\ \ul{croissantes} et
+  \ul{continues à droite} (donc avec limites à gauche). Alors les propriétés
+  suivantes sont équivalentes, pour tout réel $\lambda>0$.
+  \begin{enumerate}[(i)]
+  \item\label{it:pps-1} \emph{Comptage.} $N$ est le processus de comptage de
+    tops espacés par des durées i.i.d.\ de loi $\mathrm{Exp}(\lambda)$.\\
+    Autrement dit, 
+    %
+    les sauts de $N$ valent $+1$ et les temps inter-sauts sont i.i.d.\ de loi
+    $\mathrm{Exp}(\lambda)$.
+  \item\label{it:pps-3} \emph{Structure des accroissements.} Pour tout entier
+    $n\geq1$ et tous réels $0\leq t_0\leq t_1\leq\cdots\leq t_n$, les
+    \ul{accroissements} $N_{t_n}-N_{t_{n-1}},\ldots,N_{t_1}-N_{t_0}$ sont
+    \ul{indépendants} et de lois de \ul{Poisson}
+    $\mathrm{Poi}(\lambda(t_n-t_{n-1})),\ldots,\mathrm{Poi}(\lambda(t_1-t_0))$.
+  \item\label{it:pps-4} \emph{Bernoulli infinitésimal.} Les \ul{accroissements} de
+    $N$ sont \ul{indépendants}, avec, uniformément en $t\in\mathbb{R}_+$,
+    \[
+      \mathbb{P}(N_{t+\varepsilon}-N_t=0)=1-\lambda\varepsilon+o_{\varepsilon\to0^+}(\varepsilon) %
+      \quad\text{et}\quad %
+      \mathbb{P}(N_{t+\varepsilon}-N_t=1)=\lambda\varepsilon+o_{\varepsilon\to0^+}(\varepsilon).%
+    \]
+  \end{enumerate}  
+\end{theorem}
+
+Dans (\ref{it:pps-3}), les \ul{accroissements} du processus sont
+\ul{stationnaires} : ils ne font intervenir que la durée ou différence de
+temps. Il s'agit d'un \ul{processus à accroissements indépendants et
+  stationnaires} (PAIS) de loi de Poisson.
+
+La propriété de Markov faible du théorème \ref{th:pps-markov-faible} peut être
+déduite de (\ref{it:pps-3}).
+
+La propriété (\ref{it:pps-4}) est une comparaison infinitésimale à un processus de
+Bernoulli de paramètre $\varepsilon\lambda$.
+
+\begin{proof}\ 
+  
+  %
+  (\ref{it:pps-1})$\Rightarrow$(\ref{it:pps-3}). Découle de la propriété de
+  Markov (th.~\ref{th:pps-markov-faible}) et du fait que
+  $N_t\sim\mathrm{Poi}(\lambda t)$ (lemme \ref{le:stato}
+  (\ref{it:le:-cpt-4})).
+  
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+
+  (\ref{it:pps-3})$\Rightarrow$(\ref{it:pps-4}). Découle de
+  $\mathbb{P}(N_{t+\varepsilon}-N_t=0)=\mathrm{e}^{-\lambda\varepsilon}$ et
+  $\mathbb{P}(N_{t+\varepsilon}-N_t=1)=\mathrm{e}^{-\lambda\varepsilon}\lambda\varepsilon$.
+
+  (\ref{it:pps-4})$\Rightarrow$(\ref{it:pps-3}). La propriété (\ref{it:pps-4})
+  donne
+  $\mathbb{P}(N_{t+\varepsilon}-N_t=m)=o_{\varepsilon\to0^+}(\varepsilon)$
+  uniformément en $t\in\mathbb{R}_+$, pour tout $m\geq2$. Par suite, en notant
+  $p_k(t)=\mathbb{P}(N_t=k)$, on obtient pour tout $m\geq1$,
+  $p_m(t+\varepsilon)=\sum_{n=0}^m\mathbb{P}(N_{t+\varepsilon}-N_t=n)p_{m-n}(t)$,
+  et donc
+  \[
+    \frac{p_m(t+\varepsilon)-p_m(t)}{\varepsilon}
+    =-\lambda p_m(t)+\lambda p_{m-1}(t)+o_{\varepsilon\to0^+}(1)
+  \]
+  uniformément en $t\in\mathbb{R}_+$. En exprimant cette propriété pour
+  $t-\varepsilon$, on obtient
+  \[
+  \frac{p_m(t)-p_m(t-\varepsilon)}{\varepsilon}%
+  =-\lambda p_m(t-\varepsilon)+\lambda p_{m-1}(t-\varepsilon)+o_{\varepsilon\to0^+}(1).
+  \]
+  La fonction $t\mapsto p_m(t)$ est donc dérivable et vérifie l'EDO
+  $p'_m(t)=-\lambda p_m(t)+\lambda p_{m-1}(t)$. De même
+  $p'_0(t)=-\lambda p_0(t)$. Les conditions initiales de ces EDO sont imposées
+  par $N_0=0$. Par récurrence sur $m$,
+  $p_m(t)=\mathrm{e}^{-\lambda t}\frac{(\lambda t)^m}{m!}$, c'est-à-dire que
+  $N_t\sim\mathrm{Poi}(\lambda t)$. Comme $(N_{s+t}-N_s)_{t\in\mathbb{R}_+}$
+  vérifie également (\ref{it:pps-4}), on obtient bien (\ref{it:pps-3}).
+
+  (\ref{it:pps-3})$\Rightarrow$(\ref{it:pps-1}). La propriété (\ref{it:pps-3})
+  spécifie la loi des trajectoires, et il existe donc un unique processus
+  vérifiant (\ref{it:pps-3}), qui est donc forcément le processus de Poisson
+  simple issu de $0$ et d'intensité $\lambda$ construit par (\ref{it:pps-1}).
+  Plus précisément, il est possible d'utiliser la même méthode que dans la
+  preuve de la propriété de Markov forte (th.~\ref{th:strong:markov:pp}): pour
+  tout entier $n\geq1$, en notant $T_k=\inf\{t\geq0:N_t\geq k\}$,
+  %
+  pour tous réels $0=:t_0<\cdots<t_n$,
+  \[
+    \{T_1\leq t_1,\ldots,T_n\leq t_n,T_{n+1}>t_n\}
+    =\{N_{t_i}\geq i,1\leq i\leq n,N_{t_n}=n\}
+  \]
+  qui permet de déduire la loi jointe des temps $T_k$ de la loi jointe des
+  accroissements (et réciproquement !). L'hypothèse de trajectoires continues
+  à droite intervient dans la preuve de la propriété de Markov forte.
+\end{proof}
+
+\begin{remark}{Processus ponctuels de Poisson}{PPP}
+  La v.a.\ $N_{t+s}-N_s$ compte les tops dans l'intervalle de temps $(s,t+s]$.
+  Plus généralement, si $I$ et $J$ sont deux intervalles disjoints bornés de
+  $\mathbb{R}_+$ de longueur $>0$, alors les nombres $N_I$ et $N_J$ de tops
+  dans $I$ et $J$ sont indépendants et de lois de Poisson
+  $\mathrm{Poi}(\lambda|I|)$ et $\mathrm{Poi}(\lambda|J|)$. De plus,
+  conditionnellement à $N_I=n$, les tops dans $I$ sont i.i.d.\ uniformes. La
+  mesure $\lambda\times\mathrm{Lebesgue}$ sur $\mathbb{R}_+$ est la \ul{mesure
+    d'intensité} de ce processus ponctuel sur l'espace $\mathbb{R}_+$. Le
+  temps est devenu un espace où se répartissent des points aléatoires. La
+  généralisation de cette structure à des espaces quelconques conduit à la
+  notion de \ul{processus ponctuel de Poisson}.
+\end{remark}
+
+\begin{remark}{Martingales}{}
+  Le processus de Bernoulli ${(B_n)}_{n\in\mathbb{N}}$ de paramètre $p$ est
+  une \ul{sous-martingale} pour sa filtration canonique, de compensateur
+  $A_n=np$, de sorte que sa \ul{décomposition de Doob} s'écrit
+  $B_n=B_n-np+np=M_n+A_n$. De même, le processus de Poisson
+  ${(N_t)}_{t\in\mathbb{R}_+}$ d'intensité $\lambda$ est une
+  \ul{sous-martingale} pour sa filtration canonique\footnote{Il s'agit d'une
+    filtration à temps continu, et de notre première martingale à temps
+    continu !}, de compensateur $A_t=\lambda t$, de sorte que sa
+  \ul{décomposition de Doob} s'écrit $N_t=N_t-\lambda t+\lambda t=M_t+A_t$.
+\end{remark}
+
+La LGN et le TLC pour les suites de
+v.a.\ i.i.d.\ de loi de Bernoulli $\mathrm{Bin}(p)=(1-p)\delta_0+p\delta_1$
+conduisent aux propriétés suivantes pour le processus de Bernoulli $B$ de
+paramètre $p$~: $\frac{B_n}{n}\to p$ p.s.\ et
+$\sqrt{n}(\frac{B_n}{n}-p)\to\mathcal{N}(0,p(1-p))$ en loi. Le théorème
+suivant fournit l'analogue pour le processus de Poisson simple.
+
+\begin{theorem}{Temps long : loi des grands nombres et théorème limite central}{pps-lgn-tlc}
+  Si $(N_t)_{t\in\mathbb{R}_+}$ est un processus de Poisson simple issu de $0$
+  et d'intensité $\lambda$, alors
+  \[
+  \frac{N_t}{t}\limPS{t}\lambda
+  \quad\text{ et }\quad
+  \sqrt{t}\PAR{\frac{N_t}{t}-\lambda}\limL{t}\mathcal{N}(0,\lambda).
+  \]
+\end{theorem}
+
+\begin{proof}
+  La convergence en loi vers $\mathcal{N}(0,\lambda)$ s'obtient en utilisant
+  les fonctions caractéristiques et le fait que
+  $N_t\sim\mathrm{Poi}(\lambda t)$ (lemme \ref{le:stato}). Pour la convergence
+  p.s.\ vers $\lambda$, la croissance de $t\mapsto N_t$ donne
+  $N_{\PENT{t}} \leq N_t\leq N_{\PENT{t}+1}$, où $\PENT{t}$ est la partie
+  entière de $t$. La décomposition
+  $N_{\PENT{t}}=N_1+(N_{2}-N_1)+\cdots+(N_{\PENT{t}}-N_{\PENT{t}-1})$ et le
+  théorème \ref{th:pps-carac} montrent que $N_{\PENT{t}}$ est la somme de
+  $\PENT{t}$ v.a.\ i.i.d.\ de loi $\mathrm{Poi}(\lambda)$. Donc
+  $t^{-1}N_{\PENT{t}}$ converge p.s.\ vers $\lambda$ par la LGN pour des v.a.\
+  i.i.d.\ de loi $\mathrm{Poi}(\lambda)$. Idem pour $t^{-1}N_{\PENT{t}+1}$, et
+  donc pour $t^{-1}N_t$, par encadrement. Alternativement, on peut observer
+  que $N_{T_n}/T_n=n/T_n$ et utiliser la LGN sur la suite
+  ${(T_{n+1}-T_n)}_{n\geq1}$, comme le suggère la remarque suivante.
+\end{proof}
+
+\begin{remark}{Estimation de l'intensité $\lambda$}{}
+  Considérons un processus de Poisson simple $(N_t)_{t\in\mathbb{R}_+}$ issu
+  de $0$ et d'intensité $\lambda$, de temps de saut ${(T_n)}_{n\geq1}$ et de
+  durées inter-sauts ${(E_n)}_{n\geq1}$. Une \ul{estimation sans biais} de
+  $1/\lambda$ peut être obtenue à partir d'une seule réalisation de la
+  trajectoire du processus grâce aux convergences suivantes, fournies par la
+  \ul{loi des grands nombres} et le \ul{théorème limite central} pour des
+  variables aléatoires i.i.d.\ de loi $\mathrm{Exp}(\lambda)$~:
+  \[
+  \frac{T_n}{n}=\frac{E_1+\cdots+E_n}{n}\limPS{n}\frac{1}{\lambda}
+  \text{\quad\quad et\quad\quad}
+  \sqrt{n}\PAR{\frac{T_n}{n}-\frac{1}{\lambda}}\limL{n}\mathcal{N}\PAR{0,\frac{1}{\lambda^2}}.
+  \]
+  La loi de $T_n/n$ est explicite car $T_n$ suit une loi Gamma (le.~
+  \ref{le:stato}). Il est donc possible d'utiliser cette loi pour la
+  détermination d'intervalles de confiance non asymptotiques. %
+  %
+  D'autre part, il est possible d'estimer $\lambda$ sans biais à partir d'une
+  seule réalisation de $N_t$ grâce à la convergence p.s.\ de $N_t/t$ vers
+  $\lambda$ (th.~\ref{th:pps-lgn-tlc}). Ici encore, la loi de $N_t/t$ est
+  explicite, et fournit des intervalles de confiance non asymptotiques.
+\end{remark}
+
+\section{Processus de Poisson comme limite de processus de Bernoulli}
+
+Le lemme \ref{le:geoexp} suggère que les temps inter-sauts du processus de
+Bernoulli convergent, lorsque le temps est contracté, vers ceux d'un processus
+de Poisson simple. Le théorème suivant confirme cette intuition. D'autre part,
+il est bien connu que $\mathrm{Bin}(n,p_n)\to\mathrm{Poi}(\lambda)$ lorsque
+$n\to\infty$ avec $np_n\to\lambda$. Le théorème suivant généralise cette
+propriété aux lois marginales du processus de Bernoulli. Le tableau
+\ref{tab:bern-poi} dresse une comparaison analogique.
+%
+
+\begin{table}[htbp]
+  \begin{center}{\small
+    \begin{tabular}{|r|l|} \hline Processus de Bernoulli (jeu de pile ou face)
+      & Processus de Poisson simple \\
+      \hline\hline
+      \multicolumn{2}{|c|}{Espace d'état $\mathbb{N}$ et loi initiale $\delta_0$} \\
+      Processus $(B_n)_{n\in\mathbb{N}}$ avec $B_0=0$
+      & Processus $(N_t)_{t\in\mathbb{R}_+}$ avec $N_0=0$ \\
+      Temps discret $n\in\mathbb{N}$ & Temps continu $t\in\mathbb{R}_+$ \\
+      Paramètre $p\in(0,1]$ & Paramètre $\lambda>0$ \\
+      \multicolumn{2}{|c|}{$T_0=0$ et $T_m=E_1+\cdots+E_m$} \\
+      $(E_m)_{m\in\mathbb{N}^*}$ i.i.d.\ géométrique $\mathrm{Geo}_{\mathbb{N}^*}(p)$ &
+      $(E_m)_{m\in\mathbb{N}^*}$ i.i.d.\ exponentielle $\mathrm{Exp}(\lambda)$\\
+      $B_n=\sum_{m\geq1}\mathbf{1}_{\{T_m\leq n\}}$ &
+      $N_t=\sum_{n\geq1}\mathbf{1}_{\{T_n\leq t\}}$ \\      
+      %
+      %
+      %
+      %
+      $\mathrm{Loi}(T_m)=\mathrm{Geo}_{\mathbb{N}^*}(p)^{*m}$ = loi binomiale négative &
+      $\mathrm{Loi}(T_m)=\mathrm{Exp}(\lambda)^{*m}$ = loi Gamma \\
+      $\mathrm{Loi}(B_n)=\mathrm{Bin}(n,p)$ = loi binomiale & $\mathrm{Loi}(N_t)=\mathrm{Poi}(\lambda t)$ = loi de
+      Poisson \\
+      $\mathbb{E}(B_n)=np$ & $\mathbb{E}(N_t)=\lambda t$ \\
+      $B_n=B_{n_k}-B_{n_{k-1}}+\cdots+B_{n_1}-B_{n_0}$ &
+      $N_t=N_{t_k}-N_{t_{k-1}}+\cdots+N_{t_1}-N_{t_0}$ \\
+      $0=n_0\leq n_1\leq\cdots\leq n_k=n$ & $0=t_0\leq
+      t_1\leq\cdots\leq t_k=t$\\
+      ${(B_{n_i}-B_{n_{i-1}})}_{1\leq i\leq k}$ indépendantes &
+      ${(N_{t_i}-N_{t_{i-1}})}_{1\leq i\leq k}$
+      indépendantes \\
+      $\mathrm{Loi}(B_{n_k}-B_{n_{k-1}})=\mathrm{Bin}(n_k-n_{k-1},p)$
+      & $\mathrm{Loi}(N_{t_k}-N_{t_{k-1}})=\mathrm{Poi}(\lambda(t_k-t_{k-1}))$\\
+      %
+      %
+      %
+      %
+      \multicolumn{2}{|c|}{$\lim_{n\to\infty}\mathrm{Bin}(\PENT{tn},p_n)=\mathrm{Poi}(\lambda t)$ quand
+        $\lim_{n\to\infty}np_n=\lambda$} \\ \hline
+  \end{tabular}}
+  \caption{Tableau analogique entre processus de Bernoulli et de Poisson.}
+  \label{tab:bern-poi}
+\end{center}  
+\end{table}
+
+\begin{theorem}{Processus de Poisson et de Bernoulli}{th:ber-poi}
+  Pour tout $n\geq1$, soit $B^{(n)}$ un processus de Bernoulli issu de $0$ et
+  de paramètre $p_n\in[0,1]$, tel que $\lim_{n\to\infty}np_n=\lambda>0$. Alors
+  $B^{(n)}$ converge en loi, quand $n\to\infty$, vers la loi d'un processus de
+  Poisson simple $N$ issu de $0$ et d'intensité $\lambda$, au sens des lois
+  fini-dimensionnelles : le vecteur aléatoire
+  $(B^{(n)}_{\PENT{t_1n}},\ldots,B^{(n)}_{\PENT{t_kn}})$ converge en loi,
+  quand $n\to\infty$, vers la loi de $(N_{t_1},\ldots,N_{t_k})$, pour tout
+  entier $k\geq1$ et tous réels $0\leq t_1\leq\cdots\leq t_k$.
+\end{theorem}
+
+\begin{proof}
+  Nous avons $\mathrm{Bin}(r_n,p_n)\to\mathrm{Poi}(\mu)$ si $r_n\to\infty$ et
+  $r_np_n\to\mu$. Pour $t\geq0$ fixé, posons $r_n=\PENT{tn}$. Comme
+  $r_n/n\to t$ et $np_n\to\lambda$, il vient que $r_np_n\to\lambda t$, et donc
+  $\mathrm{Bin}(\PENT{tn},p_n)\to\mathrm{Poi}(\lambda t)$. Or le processus de
+  Bernoulli est à accroissements indépendants et stationnaires, de lois
+  binomiales, tandis que le processus de Poisson simple est à accroissements
+  indépendants et stationnaires, de lois de Poisson, d'où le résultat.
+\end{proof}
+
+\MARG{$22\to23$}
+
+\section{Paradoxe de l'autobus}
+
+Soit $(N_t)_{t\in\mathbb{R}_+}$ un processus de Poisson simple issu de $0$,
+d'intensité $\lambda$, et de temps de saut ${(T_n)}_{n\in\mathbb{N}}$, avec
+$T_0=0$. Pour tout réel $t\geq0$, $T_{N_t}\leq t< T_{N_t+1}$ ce qui permet de
+considérer la dichotomie
+\[
+  [T_{N_t},T_{N_t+1}] = [T_{N_t},t]\cup[t,T_{N_t+1}],
+  \text{ de longueurs $U_t=t-T_{N_t}$  et $V_t=T_{N_t+1}-t$}.
+\]
+Or $\{U_t\geq u,V_t>v\}=\{N_{t+v}-N_{t-u}=0\}$ pour tous $0<u<t$ et $v>0$, et
+$N_{t+v}-N_{t-u}\sim\mathrm{Poi}(\lambda(u+v))$ (th.~\ref{th:pps-carac}), d'où
+\[
+  \mathbb{P}(U_t\geq u,V_t>v)
+  =\mathbb{P}(N_{t+v}-N_{t-u}=0)
+  =\mathrm{e}^{-\lambda(v+u)}
+  =\mathrm{e}^{-\lambda v}\mathrm{e}^{-\lambda u},
+\]
+ce qui montre à la fois que $U_t$ et $V_t$ sont indépendantes, que
+$V_t\sim \mathrm{Exp}(\lambda)$, et que
+$\mathbb{P}(U_t>u)=\mathrm{e}^{-\lambda u}$ si $0<u<t$, c'est-à-dire que $U_t$
+a la même loi\footnote{La loi de $U_t$ est
+  $\lambda\mathrm{e}^{-\lambda
+    u}\mathbb{1}_{[0,t]}(u)\mathrm{d}u+\mathrm{e}^{-\lambda t}\delta_t$,
+  composée d'une partie à densité sur l'intervalle $[0,t]$ et d'un atome en
+  $t$. Ce type de loi composite est typique des phénomènes de seuillage et de
+  saturation, très courants dans la nature. L'atome en $t$ vient du fait que
+  $\mathbb{P}(T_1>t)=\mathrm{e}^{-\lambda t}$.} que $\min(E,t)$ où
+$E\sim\mathrm{Exp}(\lambda)$.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+La formule $T_{N_t+1}-T_{N_t}=U_t+V_t$ donne
+\[
+  \mathbb{E}(T_{N_t+1}-T_{N_t})=\mathbb{E}(U_t)+\mathbb{E}(V_t) %
+  =\frac{1-\mathrm{e}^{-\lambda t}}{\lambda}+\frac{1}{\lambda}
+  \quad\text{car}\quad
+  \mathbb{E}(U_t)=\int_0^t\mathbb{P}(U_t>u)\mathrm{d}u.
+\]
+En particulier, $\mathbb{E}(T_{N_t+1}-T_{N_t})>1/\lambda$ si $t>0$ et
+$\lim_{t\to\infty}\mathbb{E}(T_{N_t+1}-T_{N_t})=2/\lambda$. En moyenne,
+l'intervalle $[T_{N_t},T_{N_t+1}]$ délimité par les deux tops encadrant un
+temps déterministe fixé $t$ est plus grand que la durée moyenne $1/\lambda$
+séparant deux tops consécutifs. Le rapport croît avec $t$ et tend même vers
+$2$ lorsque $t\to\infty$. Mais
+$\lim_{t\to0}\mathbb{E}(T_{N_t+1}-T_{N_t})=1/\lambda$.
+
+Si les tops représentent l'arrivée d'un autobus à la station, l'écart moyen
+entre le dernier passage avant le temps $t$ et le prochain passage après le
+temps $t$ est plus grand que la durée moyenne des passages des autobus à la
+station ! C'est le \ul{paradoxe de l'autobus}\footnote{Ou \ul{paradoxe de
+    l'inspection} : si les tops de $N$ modélisent les durées de vie des
+  ampoules successivement utilisées pour une lampe, alors la durée de vie
+  restante moyenne après inspection au temps $t$ est égale à la durée de vie
+  moyenne ! Cette version « ampoulée » est peu satisfaisante car les
+  phénomènes de rodage et de vieillissement font que les lois sans mémoire ne
+  sont pas adaptées à la modélisation des durées de vie.} Il est possible
+d'interpréter ce paradoxe en faisant appel à la notion d'information, qui est
+à la base de la théorie des probabilités. L'introduction du temps déterministe
+$t$ correspond à choisir implicitement un intervalle aléatoire, la loi de la
+longueur de cet intervalle est donc déformée par ce choix, qui constitue une
+information supplémentaire. Si $I_0,I_1,\ldots$ désignent les intervalles
+$[T_0,T_1],[T_1,T_2],\ldots$, alors l'intervalle $[T_{N_t},T_{N_t+1}]$ s'écrit
+$I_{N_t}$. Pour tout $n$, la loi de la longueur de $I_n$ est exponentielle,
+mais pour tout $t>0$, la loi de la longueur de $I_{N_t}$ n'est plus
+exponentielle car $N_t$ est aléatoire et dépend de la suite
+${(I_n)}_{n\in\mathbb{N}}$ via ${(T_n)}_{n\in\mathbb{N}}$, d'où le biais.
+
+%
+%
+%
+%
+%
+%
+Ce phénomène est à distinguer du simple et classique \ul{biais par la taille}
+en théorie de l'échantillonnage : estimer la taille moyenne des familles d'une
+population d'êtres humains en tirant au hasard des individus dans la population
+doit tenir compte de la sur ou sous-représentation des familles en fonction de
+leur taille. %
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\section{Poissonisation d'une chaîne de Markov à temps discret}
+\label{ss:poicomp}
+\label{se:poissonniation}
+
+\begin{example}{Processus de Poisson composé}{ppc}
+  Soit $E$ un groupe topologique muni de sa tribu borélienne. Soit
+  ${(Z_n)}_{n\in\mathbb{N}}$ une marche aléatoire (à droite) sur $E$, avec
+  ${(\varepsilon_{n+1}=Z_n^{-1}Z_{n+1})}_{n\in\mathbb{N}}$ v.a.\ i.i.d.\ sur
+  $E$ de loi $\eta$, indépendantes de $Z_0$. Soit $(N_t)_{t\in\mathbb{R}_+}$
+  un $\mathrm{PPS}(0,\lambda)$, indépendant de $Z$. Le processus
+  ${(Z_{N_t}=Z_0\varepsilon_1\cdots\varepsilon_{N_t})}_{t\in\mathbb{R}_+}$ est
+  un \ul{processus de Poisson composé}. Il vérifie
+  \[
+    \mathbb{P}(Z_{N_t}=y\mid Z_{N_0}=x) %
+    =\mathrm{e}^{-\lambda t}\sum_{n=0}^{\infty}\frac{(\lambda
+      t)^n}{n!}\mathbb{P}(x\varepsilon_1\cdots\varepsilon_n=y)
+    =\mathrm{e}^{-\lambda t}\sum_{n=0}^{\infty}\frac{(\lambda
+      t)^n}{n!}\eta^{*n}(x^{-1}y)
+  \]
+  par le théorème de Fubini\,--\,Tonelli. Si $\eta(\{e\})=0$, alors les temps
+  de saut de ${(Z_{N_t})}_{t\in\mathbb{R}_+}$ sont ceux du processus de
+  Poisson sous-jacent $(N_t)_{t\in\mathbb{R}_+}$. Dans le cas particulier où
+  ${(Z_n)}_{n\in\mathbb{N}}$ est un processus de Bernoulli de paramètre
+  $p\in[0,1]$, alors $\eta^{*n}=\mathrm{Bin}(n,p)$ et on obtient que
+  ${(Z_{N_t})}_{t\in\mathbb{R}_+}$ est un $\mathrm{PPS}(0,p\lambda)$.
+\end{example}
+
+\begin{remark}{Formules de Wald}{waldfor}
+  En reprenant l'exemple~\ref{xp:ppc} avec $E=\mathbb{R}$, si $T$ est
+  une v.a.\ sur $\mathbb{N}$ indépendante de
+  ${(\varepsilon_n)}_{n\in\mathbb{N}}$, $T,\varepsilon_1\in L^1$,
+  alors\footnote{Le conditionnement est visuel et intuitif, mais
+    l'indépendance permet de s'en affranchir grâce au théorème de
+    Fubini\,--\,Tonelli après réduction au cas positif, plus précisément,
+    $\mathbb{E}(\varepsilon_1+\cdots+\varepsilon_T)=\sum_{n}\mathbb{E}((\varepsilon_1+\cdots+\varepsilon_n)\mathbb{1}_{\{T=n\}})=\sum_nn\mathbb{E}(\varepsilon_1)\mathbb{P}(T=n)=\mathbb{E}(T)\mathbb{E}(\varepsilon_1)$.
+  }
+  \[ 
+  \mathbb{E}(\varepsilon_1+\cdots+\varepsilon_T)=\mathbb{E}(\mathbb{E}(\varepsilon_1+\cdots+\varepsilon_T\mid T))=\mathbb{E}(T)\mathbb{E}(\varepsilon_1).
+\]
+Comme ${(\varepsilon_n)}_{n\geq1}$ et ${(N_t)}_{t\in\mathbb{R}_+}$ sont
+indépendants et que $N_t\sim\mathrm{Poi}(\lambda t)$, on obtient
+  \[
+  \mathbb{E}(Z_{N_t}\mid Z_{N_0}=x) %
+  =x+\mathbb{E}(\varepsilon_1+\cdots+\varepsilon_{N_t}) %
+  =x+\mathbb{E}(N_t)\mathbb{E}(\varepsilon_1) %
+  =x+\lambda t\mathbb{E}(\varepsilon_1).
+  \]
+  La même méthode permet d'exprimer la fonction caractéristique de $Z_{N_t}$ en
+  fonction de celle de $\eta$.
+\end{remark}
+  
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{example}{Poissonisation d'une chaîne de Markov à temps discret}{pcm}
+  Reprenons la notion de processus de Poisson composé en la débarrassant de la
+  structure de groupe sur $E$. Soit ${(Z_n)}_{n\in\mathbb{N}}$ une \ul{chaîne
+    de Markov} d'espace d'état au plus dénombrable $E$ et de noyau de
+  transition $\mathbf{P}$. Soit $(N_t)_{t\in\mathbb{R}_+}$ un
+  $\mathrm{PPS}(0,\lambda)$, \ul{indépendant} de ${(Z_n)}_{n\in\mathbb{N}}$.
+  Le processus à temps continu et à espace discret
+  $(Z_{N_t})_{t\in\mathbb{R}_+}$ est appelé \ul{chaîne de Markov poissonisée}.
+  Pour tout réel $t\geq0$,
+  \[
+    Z_{N_t} = Z_n \quad{sur}\quad \{T_n\leq t <T_{n+1}\}.
+  \]
+  %
+  %
+  %
+  %
+  %
+  %
+  L'indépendance de $Z$ et $N$ et le fait que $N_t\sim\mathrm{Poi}(\lambda t)$
+  donnent, par le théorème de Fubini\,--\,Tonelli,
+  \[
+    \mathbb{P}(Z_{N_t}=y\mid Z_{N_0}=x) 
+    = \mathrm{e}^{-\lambda t}\sum_{n=0}^{\infty}\frac{(\lambda t)^n}{n!}\mathbf{P}^n(x,y).
+  \]
+  Les interventions du mécanisme de transition $\mathbf{P}$ sont espacées par
+  des temps aléatoires exponentiels indépendants
+  $(T_{n+1}-T_n)_{n\in\mathbb{N}}$. Or $\mathbf{P}$ ne provoque un saut qu'au
+  bout d'un nombre aléatoire géométrique de tentatives (section
+  \ref{se:simu-markov}). Ainsi, sachant la position, les temps inter-sauts de
+  $(Z_{N_t})_{t\in\mathbb{R}_+}$ sont des sommes géométriques de temps
+  exponentiels indépendants. Le lemme \ref{le:mix-gam-negbin} ci-dessous
+  affirme qu'ils sont exponentiels !
+\end{example}
+
+\begin{lemma}{Somme géométrique d'exponentielles}{mix-gam-negbin}
+  Soit ${(X_n)}_{n\geq1}$ une suite de v.a.\ i.i.d.\ de loi exponentielle
+  $\mathrm{Exp}(\lambda)$. Soit $Y$ une v.a.\ de loi géométrique
+  $\mathrm{Geo}_{\mathrm{N}^*}(p)$ avec $p\in(0,1]$, indépendante de
+  ${(X_n)}_{n\geq1}$. Alors $X_1+\cdots+X_Y$ suit la loi exponentielle
+  $\mathrm{Exp}(p\lambda)$.
+\end{lemma}
+
+\begin{proof}
+  Pour tout $n\in\mathbb{N}^*$,
+  $X_1+\cdots+X_n\sim\mathrm{Gamma}(n,\lambda)=\mathrm{Exp}(\lambda)^{*n}$. La
+  densité de $X_1+\cdots+X_Y$ est
+  \[
+    x\in\mathbb{R}_+\mapsto\sum_{n=1}^\infty \frac{\lambda^n}{(n-1)!}x^{n-1}\mathrm{e}^{-\lambda x}p(1-p)^{n-1}
+    =p\lambda\mathrm{e}^{-p\lambda x}.
+  \]
+  C'est un mélange géométrique de lois gammas. Alternativement, avec la
+  transformée de Laplace, pour tout $\theta>0$,
+  \[
+    \mathbb{E}(\mathrm{e}^{-\theta(X_1+\cdots+X_Y)})
+    =\mathbb{E}(\mathbb{E}(\mathrm{e}^{-\theta(X_1+\cdots+X_Y)}\mid Y))
+    =\mathbb{E}(\mathbb{E}(\mathrm{e}^{-\theta X_1})^Y)
+    =\sum_{n=1}^\infty
+    p(1-p)^{n-1}\Bigl(\frac{\lambda}{\lambda+\theta}\Bigr)^n
+    =\frac{p\lambda}{p\lambda+\theta}.
+  \]
+\end{proof}
+
+Plus généralement, la même méthode permet d'établir que si $Y$ suit la loi
+binomiale négative $\mathrm{Geo}_{\mathbb{N}^*}(p)^{*m}$, alors
+$X_1+\cdots+X_Y$ suit la loi Gamma $\mathrm{Exp}(p\lambda)^{*m}$. Il y a
+stabilité de la famille des lois Gamma par mélange géométrique. Cela
+correspond au phénomène observé dans l'exemple~\ref{xp:ppc} : le processus de
+Poisson composé d'intensité $\lambda$ obtenu à partir d'un processus de
+Bernoulli de paramètre $p$ est un processus de Poisson d'intensité
+$\lambda p$.
+
+\section{Chaînes de Markov à temps continu : construction}
+
+Nous allons à présent dépasser la temporisation d'une chaîne de Markov à temps
+discret par un processus de Poisson indépendant, en considérant une
+temporisation qui dépend de la position spatiale de la chaîne.
+
+%
+
+Soit ${(Z_n)}_{n\in\mathbb{N}}$ une chaîne de Markov sur $E$ au plus
+dénombrable de noyau de transition $\mathbf{P}$. On munit chaque état $z\in E$
+d'un nombre réel déterministe $\BS{\lambda}(z)>0$ et d'une suite
+$(E^{(z)}_n)_{n\geq1}$ de v.a.\ i.i.d.\ de loi exponentielle
+$\mathrm{Exp}(\BS{\lambda}(z))$. On suppose de plus que les v.a.\
+$(E_n^{(z)})_{z\in E,n\geq1}$ sont indépendantes, et indépendantes de
+${(Z_n)}_{n\in\mathbb{N}}$. Posons à présent
+\[
+  T_0=0,\quad\text{et}\quad T_n=E^{(Z_0)}_1+\cdots+E^{(Z_{n-1})}_n,\quad n\geq1.
+\]
+Cette construction assure que conditionnellement à
+$\{Z_0=z_0,\ldots,Z_n=z_n\}$, la v.a.\ $T_{n+1}$ est bien une somme de v.a.
+indépendantes de lois
+$\mathrm{Exp}(\BS{\lambda}(z_0)),\ldots,\mathrm{Exp}(\BS{\lambda}(z_n))$.
+Presque sûrement, la suite ${(T_n)}_{n\in\mathbb{N}}$ est strictement
+croissante. Par conséquent, pour tout réel $t$ vérifiant
+$0\leq t< \sup\{T_n:n\in\mathbb{N}\}$, il existe presque sûrement un unique
+entier aléatoire $N_t$ vérifiant $T_{N_t}\leq t<T_{N_t+1}$. Cela revient à
+dire que $N_t=n$ sur $\{T_n\leq t<T_{n+1}\}$, ou encore que
+\[
+N_t=\sum_{n=1}^\infty\mathbf{1}_{\{T_n\leq t\}}%
+\]
+Par définition, le \ul{temps d'explosion} est défini par
+\[
+  T_\infty=\sup\{T_n:n\in\mathbb{N}\}
+  =\lim_{n\to\infty}T_n =\sum_{n=1}^\infty E^{(Z_{n-1})}_n.
+\]
+C'est une v.a.\ qui prend ses valeurs dans $\mathbb{R}_+\cup\{\infty\}$. Pour
+tout réel $t\in[0,T_\infty)$, on définit la v.a.\ $X_t$ à valeurs dans $E$
+par %
+\[
+X_t=Z_{N_t}.
+\]
+Cette variable est définie pour tout réel $t\geq0$ ssi il n'y a pas explosion
+p.s.: $\mathbb{P}(T_\infty=\infty)=1$.
+
+Le processus ${(X_t)}_{t\in[0,T_\infty)}$ est une \ul{chaîne de Markov à temps
+  continu} sur l'espace discret $E$, associée à $\BS{\lambda}$ et
+$\mathbf{P}$.
+
+\begin{example}{Cas particulier de la poissonisation}{}
+  Lorsque l'intensité $\BS{\lambda}$ est constante, alors
+  ${(N_t)}_{t\in\mathbb{R}_+}$ est un processus de Poisson simple,
+  $\mathbb{P}(T_\infty=\infty)=1$, et
+  ${(X_t)}_{t\in\mathbb{R}_+}=(Z_{N_t})_{t\in\mathbb{R}_+}$ est la
+  poissonisation de la chaîne de Markov ${(Z_n)}_{n\in\mathbb{N}}$ de noyau de
+  transition $\mathbf{P}$. D'autre part, lorsque $E=\mathbb{N}$,
+  $\mathrm{Loi}(Z_0)=\delta_0$, et $\mathbf{P}(z,\cdot)=\delta_{z+1}$ pour
+  tout $z\in E$, alors ${(X_t)}_{t\in\mathbb{R}_+}$ est identique à
+  ${(N_t)}_{t\in\mathbb{R}_+}$.
+\end{example}
+
+\section{Chaînes de Markov à temps continu : non-explosion}
+
+Considérons la chaîne de Markov à temps continu ${(X_t)}_{t\in[0,T_\infty)}$
+sur $E$ construite comme précédemment à partir de $\BS{\lambda}$ et
+$\mathbf{P}$, de même que la suite ${(T_n)}_{n\in\mathbb{N}}$ associée, de
+sorte que $X_{T_n}=Z_n$ pour tout $n$, et en particulier $X_0=Z_{T_0}=Z_0$. La
+trajectoire $t\mapsto X_t$ pour $0\leq t<T_\infty$ est constante par morceaux,
+et ses temps de saut sont inclus dans la suite de v.a.\ ${(T_n)}_{n\geq1}$ (ce
+sont tous des temps de saut lorsque $\mathbf{P}$ est à diagonale nulle). Pour
+tout $z\in E$ et tout $n$,
+\[
+\mathrm{Loi}(T_{n+1}-T_n\mid X_{T_n}=z)=\mathrm{Exp}(\BS{\lambda}(z))
+\text{\quad et \quad}
+\mathrm{Loi}(X_{T_{n+1}}\mid X_{T_n}=z)
+=\mathbf{P}(z,\cdot).
+\]
+Les trajectoires $t\mapsto X_t$ ne sont définies que pour $t<T_\infty$. Le
+théorème \ref{th:nonexpl} ci-dessous montre que lorsque $\mathbf{P}$ est
+récurrent ou lorsque $\BS{\lambda}$ est bornée, alors
+$\mathbb{P}(T_\infty=\infty)=1$ et les trajectoires sont donc définies pour
+tout $t\in\mathbb{R}_+$.
+
+\begin{theorem}{Critère de non-explosion}{nonexpl}
+  La transformée de Laplace du temps  d'explosion $T_\infty$ est donnée pour
+  tout $\theta>0$ par
+  \[ 
+  \mathbb{E}(\mathrm{e}^{-\theta T_\infty}) %
+  =\mathbb{E}\Bigl(\prod_{k=0}^\infty
+  \Bigl(1+\frac{\theta}{\BS{\lambda}(Z_k)}\Bigr)^{-1}\Bigr),
+  \quad\text{en particulier}\quad
+  \mathbb{P}(T_\infty=\infty)=\mathbb{P}\Bigl(\sum_{n=0}^\infty\frac{1}{\BS{\lambda}(Z_n)}=\infty\Bigr).
+  \]
+  Ainsi, si $\BS{\lambda}$ est \ul{bornée} ou si $\mathrm{Loi}(Z_0)$ \ul{ne
+    charge pas d'état transitoire} de $\mathbf{P}$, alors la chaîne de Markov
+  à temps continu ${(X_t)}_{t\in[0,T_\infty)}$ n'\ul{explose pas} :
+  $T_\infty=\infty$ p.s., et $X_t$ est bien définie pour tout
+  $t\in\mathbb{R}_+$.
+\end{theorem}
+
+Pour une chaîne de Markov poissonisée, $\BS{\lambda}$ est constante donc
+bornée, donc $\mathbb{P}(T_\infty=\infty)=1$, même si $\mathbf{P}$ ne possède
+pas d'état récurrent. C'est le cas par exemple pour le processus de Poisson :
+$E=\mathbb{N}$ et $\mathbf{P}(z,\cdot)=\delta_{z+1}$.
+
+Il n'y a jamais explosion si $E$ est fini (car alors $\BS{\lambda}$ est
+bornée) ou si $\mathbf{P}$ est récurrent.
+
+\begin{proof}
+  Pour tout entier $n$, toute suite $z_0,\ldots,z_n$ dans $E$, et tout réel
+  $\theta>0$,
+  \[
+  \mathbb{E}(\mathrm{e}^{-\theta T_{n+1}}\mid Z_0=z_0,\ldots,Z_n=z_n)
+  =\mathbb{E}(\mathrm{e}^{-\theta(U_0+\cdots+U_n)}),
+  \]
+  où $U_0,\ldots,U_n$ sont indépendantes avec, pour tout $0\leq k\leq n$,
+  $U_k\sim\mathrm{Exp}(\BS{\lambda}(z_k))$. Il en découle que pour tout réel
+  $\theta>0$,
+  \[
+  \mathbb{E}(\mathrm{e}^{-\theta T_{n+1}}\mid Z_0,\ldots,Z_n) %
+  =\prod_{k=0}^n \Bigl(1+\frac{\theta}{\BS{\lambda}(Z_k)}\Bigr)^{-1}.
+  \]
+  Cela donne la transformée de Laplace de $T_{n+1}$ en prenant l'espérance,
+  puis celle de $T_\infty$ par convergence monotone:
+  \[ 
+  \mathbb{E}(\mathrm{e}^{-\theta T_\infty}) %
+  =\mathbb{E}\Bigl(\prod_{k=0}^\infty\Bigl(1+\frac{\theta}{\BS{\lambda}(Z_k)}\Bigr)^{-1}\Bigr).
+  \]
+  Or pour toute suite ${(a_k)}_{k\in\mathbb{N}}$ dans $\mathbb{R}_+$,
+  $\prod_{k=0}^\infty (1+\theta a_k)$ converge ssi
+  $\sum_{k=0}^\infty \theta a_k$ converge. Comme $\theta>0$, il en découle que
+  \[
+  \mathbb{E}\Bigl(\mathrm{e}^{-\theta T_\infty}\mathbb{1}_{\{T_\infty<\infty\}}\Bigr) %
+  =\mathbb{E}\Bigl(\prod_{k=0}^\infty\Bigl(1+\frac{\theta}{\BS{\lambda}(Z_k)}\Bigr)^{-1}
+    \mathbb{1}_{\{\sum_{k=0}^\infty(\BS{\lambda}(Z_k))^{-1}<\infty\}}\Bigr).
+  \]  
+  Les quantités $\mathrm{e}^{-\theta T_\infty}$ et
+  $\prod_{k=0}^\infty (1+\theta/\BS{\lambda}(Z_k))^{-1}$ sont monotones en
+  $\theta$. Lorsque $\theta\searrow0$, par convergence monotone, nous obtenons
+  $\mathbb{P}(T_\infty<\infty)=\mathbb{P}\PAR{\sum_{n=0}^\infty
+    1/\BS{\lambda}(Z_n)<\infty}$ comme attendu. En particulier, si
+  $\BS{\lambda}$ est bornée, alors $\sum_{n=0}^\infty 1/\BS{\lambda}(Z_n)$
+  diverge p.s. D'autre part $\sum_{n=0}^\infty 1/\BS{\lambda}(Z_n)$ diverge
+  sur l'événement $A=\BRA{\sum_{n=0}^\infty \mathbb{1}_{\{Z_n=Z_0\}}=\infty}$,
+  donc si $\mathrm{Loi}(Z_0)$ ne charge que des états récurrents de
+  $\mathbf{P}$, alors $\mathbb{P}(A)=1$ et
+  $\mathbb{P}(\sum_{n=0}^\infty1/\BS{\lambda}(Z_n)=\infty)=\mathbb{P}(\sum_{n=0}^\infty1/\BS{\lambda}(Z_n)=\infty\mid
+  A)\mathbb{P}(A)=1$.
+\end{proof}
+
+\MARG{$23\to24$}
+
+\begin{remark}{Non explosion et loi du zéro-un}{}
+  La loi du zéro-un pour les horloges exponentielles cumulées du lemme
+  \ref{le:exp-loi-0-1} est une conséquence directe du critère de non-explosion
+  du théorème \ref{th:nonexpl} appliqué au cas $E=\mathbb{N}$,
+  $\mathbf{P}(z,\cdot)=\delta_{z+1}$, et $\mathrm{Loi}(Z_0)=\delta_0$. Dans ce
+  cas ${(Z_n)}_{n\in\mathbb{N}}$ est déterministe et $Z_n=n$ pour tout $n$.
+  Par conséquent,
+  $\sum_{n=0}^\infty1/\BS{\lambda}(Z_n)=\sum_{n=0}^\infty1/\BS{\lambda}(n)$
+  est déterministe. D'autre part, $T_\infty=\sum_{n=1}^\infty E_n^{(n-1)}$ et
+  les v.a.\ ${(E_n^{(n-1)})}_{n\geq1}$ sont indépendantes, et
+  $E_n^{(n-1)}\sim\mathrm{Exp}(\BS{\lambda}(n-1))$.
+\end{remark}
+
+\section{Chaînes de Markov à temps continu : générateur}
+
+Considérons la chaîne de Markov à temps continu ${(X_t)}_{t\in[0,T_\infty)}$
+sur $E$ construite comme précédemment à partir de $\BS{\lambda}$ et
+$\mathbf{P}$. Supposons qu'il n'y a pas explosion:
+$\mathbb{P}(T_\infty=\infty)=1$, de sorte que $X_t$ est bien défini pour tout
+réel $t\in\mathbb{R}_+$. Le \ul{générateur} ou \ul{Q-matrice}
+$\mathbf{Q}:E\times E\to\mathbb{R}$ de cette \ul{chaîne à temps continu} est
+défini pour tout $(x,y)\in E\times E$ par
+\[
+\mathbf{Q}(x,y)=
+\begin{cases}
+  \BS{\lambda}(x)\mathbf{P}(x,y) & \text{ si $x\neq y$,} \\
+  \BS{\lambda}(x)(\mathbf{P}(x,x)-1) & \text{ si $x=y$.}
+\end{cases}
+\]
+En utilisant le produit matriciel, on obtient
+$\mathbf{Q}=\mathbf{D}_{\BS{\lambda}}(\mathbf{P}-\mathbf{I})$, où
+$\mathbf{D}_{\BS{\lambda}}:E\times E\to\mathbb{R}_+$ est la matrice diagonale définie par
+\[
+  \mathbf{D}_{\BS{\lambda}}(x,y)=\BS{\lambda}(x)\mathbb{1}_{x=y}.
+\]
+Notons que $\mathbf{P}-\mathbf{I}$ est le générateur de la \ul{chaîne à temps
+  discret} de noyau de transition
+$\mathbf{P}$.\\
+Les propriétés caractéristiques d'un générateur sont les suivantes~:
+\begin{enumerate}[(i)]
+\item $\mathbf{Q}(x,x)\leq0$ pour tout $x$ dans $E$.
+\item $\mathbf{Q}(x,y)\geq0$ pour tous $x$ et $y$ dans $E$ avec $x\neq y$.
+\item $\sum_{y\in E}\mathbf{Q}(x,y)=0$ pour tout $x$ dans $E$.
+\end{enumerate}
+Le \ul{générateur} fournit un nouvel \ul{algorithme de simulation des
+  trajectoires} en distinguant \ul{temps de saut} et \ul{sauts}. Soit
+${(S_n)}_{n\in\mathbb{N}}$ la suite des \ul{temps de saut} de
+$(X_t)_{t\in\mathbb{R}_+}$ à valeurs dans $\mathbb{R}_+\cup\{\infty\}$ définie
+par
+\[
+  S_0=0\quad\text{et}\quad
+  S_{n+1}=\inf\{t>S_n:X_t\neq X_{S_n}\},
+\]
+avec $\inf\emptyset=\infty$. La suite ${(S_n)}_{n\in\mathbb{N}}$ est
+strictement croissante, puis éventuellement constante et égale à $\infty$.
+
+\begin{theorem}{Algorithme de simulation des trajectoires basé sur le générateur}{carac-L}
+  Les propriétés suivantes ont lieu:
+  \begin{enumerate}[(i)]
+  \item  $S_n\nearrow T_\infty$ p.s.
+  \item Pour tous $x\in E$ et $n\in\mathbb{N}$, conditionnellement à
+    $\{S_n<\infty,X_{S_n}=x\}$,
+    \begin{enumerate}
+    \item si $\mathbf{Q}(x,x)=0$, alors $S_{n+1}=\infty$, et on dit que $x$ est
+      \ul{absorbant}.
+    \item si $\mathbf{Q}(x,x)\neq0$, alors $S_{n+1}<\infty$ p.s.,
+      $S_{n+1}-S_n$ et $X_{S_{n+1}}$ sont \ul{indépendantes}, et pour tout $y\in
+      E$, $y\neq x$,
+      \[
+        \mathrm{Loi}(S_{n+1}-S_n\mid X_{S_n}=x)=\mathrm{Exp}(-\mathbf{Q}(x,x))
+        \quad\text{et}\quad
+        \mathbb{P}(X_{S_{n+1}}=y\mid X_{S_n}=x) =-\frac{\mathbf{Q}(x,y)}{\mathbf{Q}(x,x)}.
+      \]
+    \end{enumerate}
+    En particulier la loi (des trajectoires) de $(X_t)_{t\in[0,T_\infty)}$ ne
+    dépend de $(\BS{\lambda},\mathbf{P})$ qu'à travers $\mathbf{Q}$.
+  \end{enumerate}
+\end{theorem}
+
+Les quantités $\mathbf{Q}(x,y)$ sont les \ul{taux de transition} de
+la chaîne de Markov à temps continu ${(X_t)}_{t\in\mathbb{R}_+}$.
+
+Tout générateur permet de construire une chaîne de Markov à temps continu.
+ 
+\begin{example}{Processus de Poisson composé}{ppc-gen}
+  Si $\BS{\lambda}$ est constante et égale à $\lambda$, alors le processus de
+  comptage ${(N_t)}_{t\in\mathbb{R}_+}$ de la suite ${(T_n)}_{n\in\mathbb{N}}$
+  est un processus de Poisson simple issu de $0$ et d'intensité $\lambda$,
+  indépendant de ${(Z_n)}_{n\in\mathbb{N}}$, et le générateur de
+  $(X_t)_{t\in\mathbb{R}_+}$ est
+  \[
+    \mathbf{Q}(x,y)=\lambda(\mathbf{P}-\mathbf{I})(x,y)
+    =\lambda
+    \begin{cases}
+      \mathbf{P}(x,y) & \text{si $x\neq y$,} \\
+      \mathbf{P}(x,x)-1 & \text{si $x=y$.}
+    \end{cases}
+  \]
+  C'est le cas par exemple pour le processus de Poisson composé de l'exemple~\ref{xp:ppc}.
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+\end{example}
+
+\begin{remark}{Simulation des trajectoires}{}
+  La simulation des trajectoires de $(X_t)_{t\in[0,T_\infty)}$ peut être menée
+  comme pour les chaînes à temps discret, soit en utilisant $\lambda$ et
+  $\mathbf{P}$, soit en utilisant le générateur et la décomposition en sauts
+  fournie par le théorème \ref{th:carac-L} (ii)(b) (approche événementielle).
+\end{remark}
+
+\begin{remark}{Prolongement minimal}{}
+  Lorsque le temps d'explosion $T_\infty$ n'est pas infini p.s.\ alors ni la
+  loi initiale ni le générateur ne précisent la manière dont le processus
+  redémarre après explosion. Il existe une infinité de manières de procéder,
+  et le prolongement le plus simple consiste à ajouter un point $\infty$ à
+  l'espace d'état $E$. Ce point est absorbant pour le processus prolongé, et
+  les trajectoires explosives sont choisies constantes et égales à $\infty$
+  après explosion. Ce prolongement particulier du processus après explosion
+  est appelé \ul{prolongement minimal}. Il n'élimine pas le phénomène
+  d'explosion, mais permet de définir le processus en tout temps positif.
+\end{remark}
+
+\begin{proof}[Preuve du théorème \ref{th:carac-L}]
+  Soient ${(T_n)}_{n\in\mathbb{N}}$ et ${(Z_n)}_{n\in\mathbb{N}}$ comme dans
+  la construction de $(X_t)_{t\in\mathbb{R}_+}$ précédente. Comme
+  $T_n\leq S_n$ pour tout entier $n$, il en découle que $S_n\nearrow T_\infty$
+  p.s. Soient ${(U_n)}_{n\in\mathbb{N}}$ les temps de saut de
+  ${(Z_n)}_{n\in\mathbb{N}}$, définis par
+  \[
+    U_0=0\quad\text{et}\quad U_{n+1}=\inf\{m>U_n:Z_m\neq Z_{U_n}\}.
+  \]
+  D'après la section \ref{se:simu-markov}, sachant $\{Z_{U_n}=x\}$, les variables aléatoires
+  $U_{n+1}-U_n$ et $Z_{U_{n+1}}$ sont indépendantes et
+  \[
+    U_{n+1}-U_n\sim\mathrm{Geo}_{\mathbb{N}^*}(1-\mathbf{P}(x,x))
+    \quad\text{et}\quad
+    Z_{U_{n+1}}\sim\sum_{y\neq
+      x}\frac{\mathbf{P}(x,y)}{1-\mathbf{P}(x,x)}\delta_y.
+  \]
+  Comme $X_{S_n}=Z_{U_n}$, il en découle tout d'abord que sachant
+  $\{X_{S_n}=x\}$, les variables aléatoires $S_{n+1}-S_n$ et $X_{S_{n+1}}$
+  sont indépendantes. En fait $X_t=X_{S_n}=Z_{U_n}$ pour tout
+  $t\in[S_n,S_{n+1})$.
+
+  Ensuite, comme $S_n=T_{U_n}$, nous avons $S_{n+1}-S_n=T_{U_{n+1}}-T_{U_n}$,
+  et donc, pour tout entier $m\geq1$,
+%
+%
+%
+%
+%
+%
+  \[
+    \mathrm{Loi}(S_{n+1}-S_n\mid X_{S_n}=x,U_{n+1}-U_n=m) =
+    \mathrm{Exp}(\BS{\lambda}(x))^{*m}=\mathrm{Gamma}(m,\BS{\lambda}(x)).
+  \]
+  Comme la loi de $U_{n+1}-U_n$ sachant $\{Z_{U_n}=x\}=\{X_{S_n}=x\}$ est
+  géométrique $\mathrm{Geo}_{\mathbb{N}^*}(1-\mathbf{P}(x,x))$, le lemme
+  \ref{le:mix-gam-negbin} donne
+  \[
+    \mathrm{Loi}(S_{n+1}-S_n\mid X_{S_n}=x)
+    =\mathrm{Exp}(\BS{\lambda}(x)(1-\mathbf{P}(x,x)))
+    =\mathrm{Exp}(-\mathbf{Q}(x,x)).
+  \]
+  Enfin, pour tout $x$ tel que
+  $-\mathbf{Q}(x,x)=\BS{\lambda}(x)(1-\mathbf{P}(x,x))>0$, on a pour tous
+  $y\in E$, $y\neq x$, et $n\in\mathbb{N}$,
+  \[
+    \mathbb{P}(X_{S_{n+1}}=y\mid X_{S_n}=x)
+    =\mathbb{P}(Z_{U_{n+1}}=y\mid Z_{U_n}=x)
+    =\frac{\mathbf{P}(x,y)}{1-\mathbf{P}(x,x)} 
+    =\frac{\BS{\lambda}(x)\mathbf{P}(x,y)}{\BS{\lambda}(x)(1-\mathbf{P}(x,x))} 
+    =-\frac{\mathbf{Q}(x,y)}{\mathbf{Q}(x,x)}.
+  \]
+  Si $\mathbf{Q}(x,x)=0$, alors $x$ est absorbant pour
+  $(X_t)_{t\in[0,T_\infty)}$, et $S_{n+1}=\infty$ sur l'événement
+  $\{X_{S_n}=x\}$.
+\end{proof}
+
+\begin{remark}{Représentation canonique, chaîne incluse et chaîne harmonisée}{choix-La-Q} %
+  L'écriture sous la forme
+  $\mathbf{Q}=\mathbf{D}_{\BS{\lambda}}(\mathbf{P}-\mathbf{I})$ n'est pas
+  unique. Plusieurs choix sont possibles. Il est commode de prendre pour
+  $\BS{\lambda}$ l'opposé en signe de la diagonale de $\mathbf{Q}$, et pour
+  $\mathbf{P}$ le noyau donné par
+  \[
+  \mathbf{P}(x,y) =\begin{cases}
+    0 & \text{si $x=y$ et $\mathbf{Q}(x,x)<0$,} \\
+    1 & \text{si $x=y$ et $\mathbf{Q}(x,x)=0$,} \\
+    -\frac{\mathbf{Q}(x,y)}{\mathbf{Q}(x,x)} & \text{si $x\neq y$ et $\mathbf{Q}(x,x)<0$,} \\
+    0 & \text{si $x\neq y$ et $\mathbf{Q}(x,x)=0$.} \\
+    \end{cases}
+  \]
+  Ce noyau $\mathbf{P}$ est appelé \ul{noyau inclus} dans $\mathbf{Q}$. La
+  \ul{chaîne incluse} saute à chaque étape vers un état différent, sauf bien
+  sûr si l'état courant est absorbant. La valeur de $\BS{\lambda}(z)$ pour les
+  états $z\in E$ tels que $\mathbf{Q}(z,z)=0$ n'a pas d'impact sur la loi des
+  trajectoires de $(X_t)_{t\in[0,T_\infty)}$. Ici comme ailleurs, il est
+  commode de stipuler qu'une horloge de taux nul ne sonne jamais. La diagonale
+  de $\mathbf{P}$ est constituée de $0$ et de $1$, et ces derniers
+  correspondent aux états absorbants. Avec ce choix de
+  $(\BS{\lambda},\mathbf{P})$, la suite des temps exponentiels
+  ${(T_n)}_{n\geq1}$ liée à $\BS{\lambda}$ dans la construction de
+  $(X_t)_{t\in[0,T_\infty)}$ \ul{coïncide} avec la suite des temps de saut
+  ${(S_n)}_{n\geq1}$ de $(X_t)_{t\in[0,T_\infty)}$.\\
+  Une autre paramétrisation de $\mathbf{Q}$ sous la forme
+  $\mathbf{Q}=\mathbf{D}_{\BS{\lambda}}(\mathbf{P}-\mathbf{I})$ s'obtient en
+  faisant en sorte que $\BS{\lambda}$ soit \ul{constante} et égale à
+  $\sup_x-\mathbf{Q}(x,x)$. Cela n'est possible que si ce supremum est
+  \ul{fini} c'est-à-dire que $\BS{\lambda}$ est \ul{bornée}. Le noyau
+  $\mathbf{P}$ associé est alors appelé \ul{noyau harmonisé}, et la chaîne
+  associée est appelée \ul{chaîne harmonisée}.
+\end{remark}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{remark}{Horloges exponentielles en compétition}{horcomp}
+  Pour tout $x\in E$, la ligne $\mathbf{Q}(x,\cdot)$ a une interprétation en
+  termes d'\ul{horloges exponentielles en compétition}.
+  \begin{itemize}
+  \item Si $\mathbf{Q}(x,x)=0$ alors $x$ est absorbant et le processus
+    devient constant.
+  \item Si $\mathbf{Q}(x,x)\neq0$ alors $x$ n'est pas absorbant et le
+    processus va sauter en un temps fini vers un état $y\neq x$ à déterminer.
+    Associons à chaque $y\neq x$ une horloge qui sonne au bout d'un temps
+    aléatoire de loi exponentielle de paramètre $\mathbf{Q}(x,y)$. Les
+    horloges des différents états $y\neq x$ sont choisies indépendantes. Le
+    saut se fera au bout d'un temps $T$ vers l'état $Y$ dont l'horloge aura
+    sonné en premier. En effet, le lemme \ref{le:exp-compet} entraîne que cet
+    état aléatoire $Y$ est presque sûrement bien défini, qu'il est indépendant
+    de $T$, que $\mathrm{Loi}(T)=\mathrm{Exp}(-\mathbf{Q}(x,x))$, et que
+    $\mathbb{P}(Y=y)=-\mathbf{Q}(x,y)/\mathbf{Q}(x,x)$ pour tout $y\neq x$. 
+  \end{itemize}
+  %
+  %
+\end{remark}
+
+L'interprétation en termes d'horloges exponentielles en compétition de la
+remarque \ref{rm:horcomp} est commode en temps continu. Le lemme
+\ref{le:exp-compet} n'a pas lieu lorsque les lois exponentielles sont
+remplacées par des lois géométriques, la probabilité d'égalité de deux v.a.\
+géométriques indépendantes n'est pas nulle.
+
+\begin{lemma}{Horloges exponentielles en compétition}{exp-compet} %
+  Si $U\sim\mathrm{Exp}(\lambda)$ et $V\sim\mathrm{Exp}(\mu)$ sont
+  \ul{indépendantes} alors
+  \[
+    \min(U,V)\sim\mathrm{Exp}(\lambda+\mu)
+    \quad\text{et}\quad
+    \mathbb{P}(\min(U,V)=U)=\frac{\lambda}{\lambda+\mu}.
+  \]
+  Plus généralement si $(V_z)_{z\in E}$ sont \ul{indépendantes}, où $E$ au
+  plus dénombrable et non-vide,\\
+  avec $V_z\sim\mathrm{Exp}(\lambda_z)$ et $\lambda_z>0$ pour tout $z\in E$,
+  et $\sum_{z\in E}\lambda_z<\infty$, alors
+  \[
+    V:=\inf_{z\in E} V_z\sim\mathrm{Exp}\Bigl(\sum_{z\in E}\lambda_z\Bigr)
+    \quad\text{et}\quad
+    \mathbb{P}(V=V_z)=\frac{\lambda_z}{\sum_{z'\in E}\lambda_{z'}}
+  \]
+  de plus l'infimum $V$ est atteint p.s.\ en un unique élément aléatoire de
+  $E$, \ul{indépendant} de $V$.
+\end{lemma}
+
+\begin{proof}
+  Soit $Z$ la v.a.\ sur $E\cup\{\infty\}$ valant $z$ si $V_{z'}>V_z$ pour tout
+  $z'\neq z$, et $\infty$ sinon. Déterminons la loi jointe de $(V,Z)$. Pour
+  tout $z\in E$ et tout réel $t\geq0$, comme $\{V\geq t,Z=z\} %
+  =\{V_z\geq t,V_{z'}>V_z\text{ pour tout $z'\neq z$}\}$ , nous
+  avons\footnote{Soit ${(X_n)}_{n\in\mathbb{N}}$ une suite de v.a.\ à valeurs
+    dans $[0,1]$ (donc unif.~intégrables) et indépendantes. La suite
+    ${(\prod_{n=0}^mX_n)}_{m\in\mathbb{N}}$ est décroissante, donc convergente
+    vers $\prod_{n\in\mathbb{N}}X_n$ p.s.\ dans $[0,1]$, et par convergence
+    monotone ou dominée, il vient que
+    $\lim_{m\to\infty}\mathbb{E}(\prod_{n=0}^mX_n)=\mathbb{E}(\prod_{n\in\mathbb{N}}X_n)$.
+    D'autre part, par indépendance et monotonie,
+    $\mathbb{E}(\prod_{n=0}^mX_n)=\prod_{n=0}^m\mathbb{E}(X_n)\xrightarrow[m\to\infty]{}\prod_{n\in\mathbb{N}}\mathbb{E}(X_n)$
+    car ${(\mathbb{E}(X_n))}_{n\in\mathbb{N}}$ est aussi à valeurs dans
+    $[0,1]$. }
+  \[
+    \mathbb{P}(V\geq t\text{ et }Z=z) %
+    =\int_t^\infty\!\!\!\lambda_z \mathrm{e}^{-s\lambda_z}\prod_{z'\neq z}\mathbb{P}(V_{z'}>s)\mathrm{d}s 
+    =\mathrm{e}^{-t\sum_{z'\in E}\lambda_{z'}}\frac{\lambda_z}{\sum_{z'\in E} \lambda_{z'}}.
+  \]
+  Cela donne la loi de $V$ et la loi de $Z$, en particulier le fait que
+  $\mathbb{P}(Z\in E)=1$, et l'indépendance de $V$ et $Z$.
+\end{proof}
+
+\section{Chaînes de Markov à temps continu : semi-groupe et équations de Kolmogorov}
+
+Une \ul{chaîne de Markov à temps continu} d'espace d'état au plus dénombrable
+$E$ est un processus $(X_t)_{t\in[0,T_\infty)}$ construit comme précédemment à
+partir d'un champ de temporisation $\BS{\lambda}$ et d'un noyau de transition
+$\mathbf{P}$. Par le théorème \ref{th:carac-L}, le générateur
+$\mathbf{Q}=\mathbf{D}_{\BS{\lambda}}(\mathbf{P}-\mathbf{I})$ caractérise la
+loi des trajectoires de $(X_t)_{t\in[0,T_\infty)}$. Nous supposons à partir de
+maintenant qu'il n'y a pas explosion : $T_\infty=\infty$ p.s. Pour tout réel
+$t\geq0$, on considère le noyau de transition
+\[
+(x,y)\in E\times E\mapsto\mathbf{P}_t(x,y)=\mathbb{P}(X_t=y\mid X_0=x)\in[0,1].
+\]
+En particulier $\mathbf{P}_0=\mathbf{I}$. Pour toute $f:E\to\mathbb{R}$ bornée
+ou positive et tout $t\geq0$, en notant $\nu=\mathrm{Loi}(X_0)$ la loi
+initiale,
+\[
+\mathbb{E}(f(X_t))=\sum_{x,y\in E}\nu(x)\mathbf{P}_t(x,y)f(y)=\nu\mathbf{P}_tf.
+\]
+En d'autres termes $X_t\sim\nu \mathbf{P}_t$. Il est possible d'établir les
+propriétés suivantes :
+\begin{enumerate}[(i)]
+\item \ul{Propriété de Markov.} Pour tous $x,y\in E$ et $s,t\in\mathbb{R}_+$,
+  \[
+    \mathbf{P}_{t+s}(x,y) =\sum_{z\in E}\mathbf{P}_s(x,z)\mathbf{P}_t(z,y)
+    =\sum_{z\in E}\mathbf{P}_t(x,z)\mathbf{P}_s(z,y).
+  \]
+  Matriciellement
+  $\mathbf{P}_{t+s}=\mathbf{P}_s \mathbf{P}_t=\mathbf{P}_t \mathbf{P}_s$, et
+  $\mathbf{P}_0=\mathbf{I}$. On dit que $(\mathbf{P}_t)_{t\geq0}$ est un
+  \ul{semi-groupe de Markov}.
+\item \ul{Équations de Kolmogorov rétrograde et progressive.} Pour tous
+  $x,y\in E$, la fonction $t\in\mathbb{R}_+\mapsto \mathbf{P}_t(x,y)$ est
+  dérivable (notamment à droite en $0$) et solution positive minimale des EDO
+  \[
+    \frac{\mathrm{d}}{\mathrm{d}t}\mathbf{P}_t(x,y)=(\mathbf{Q} \mathbf{P}_t)(x,y)
+    \quad\text{et}\quad
+    \frac{\mathrm{d}}{\mathrm{d}t}\mathbf{P}_t(x,y)=(\mathbf{P}_t\mathbf{Q})(x,y),
+  \]
+  En particulier
+  $\mathbf{Q}(x,y)=\partial_{t=0^+}\mathbf{P}_t(x,y)=\lim_{t\to0^+}
+  \frac{\mathbf{P}_t(x,y)-\mathbf{P}_0(x,y)}{t}$.\\
+  Si $E$ est fini, alors $\mathbf{P}_t=\mathrm{e}^{t\mathbf{Q}}$
+  (\ul{exponentielle de matrice}).
+\end{enumerate}
+
+\begin{example}{Processus de Poisson simple}{}
+  Pour le processus de Poisson simple d'intensité $\lambda>0$, on a $E=\mathbb{N}$ et
+  pour tous $x$ et $y$ dans $\mathbb{N}$
+  \[
+  \mathbf{Q}(x,y) = %
+  \begin{cases}
+    -\lambda & \text{si $y=x$} \\
+    +\lambda & \text{si $y=x+1$} \\
+    0  & \text{sinon}
+  \end{cases}, 
+  \quad\text{et}\quad
+  \mathbf{P}_t(x,y) =\mathrm{e}^{-t\lambda}%
+  \begin{cases}
+    \ds{\frac{(t\lambda)^{y-x}}{(y-x)!}} & \text{si $y\geq x$} \\
+    0  & \text{sinon}
+  \end{cases}.
+  \]
+  Ce processus n'explose pas car la diagonale de $\mathbf{Q}$ est constante,
+  et donc bornée. Les temps inter-sauts sont des lois exponentielles i.i.d.\
+  de paramètre $\lambda$. On peut écrire
+  $\mathbf{Q}=\lambda(\mathbf{P}-\mathbf{I})$ où $\mathbf{P}(x,x+1)=1$. On
+  reconnaît la loi de Poisson translatée sur les lignes de $\mathbf{P}_t$
+  puisque $\mathrm{Loi}(X_t\mid X_0=x)=\delta_x*\mathrm{Poi}(\lambda t)$ pour
+  tous $x\in E$ et $t\geq0$.
+\end{example}
+
+\section{Chaînes de Markov à temps continu : synthèse}
+
+\ul{Trois descriptions} de la loi d'une chaîne de Markov à temps continu
+$(X_t)_{t\in\mathbb{R}_+}$, liées par
+$\partial_{t=0^+}\mathbf{P}_t=\mathbf{Q}=\mathbf{D}_{\BS{\lambda}}(\mathbf{P}-\mathbf{I})$:
+\begin{itemize}
+\item par la donnée de $(\BS{\lambda},\mathbf{P})$.
+\item par la donnée de $\mathbf{Q}$ .
+\item par la donnée de $(\mathbf{P}_t)_{t\geq0}$.
+\end{itemize}
+Les deux premières descriptions fournissent un algorithme de simulation des
+trajectoires de la chaîne de Markov à temps continu, qui sont par construction
+constantes par morceaux, continues à droite avec limites à gauche.
+
+L'étude de la chaîne à temps continu ${(X_t)}_{t\in\mathbb{R}_+}$ se ramène à
+celle de la chaîne à temps discret sous-jacente de noyau $\mathbf{P}$. La
+récurrence/transience des états est héritée de celle de $\mathbf{P}$. Une
+mesure $\mu$ est invariante lorsque\footnote{À ne pas confondre avec
+  l'invariance pour la chaîne incluse lorsque $\BS{\lambda}$ n'est pas
+  constante.} $\mu\mathbf{P}_t=\mu$ pour tout $t\in\mathbb{R}_+$. Lorsqu'il
+n'y a pas explosion et que $\mu$ est finie, ceci est équivalent à
+$\mu\mathbf{Q}=0$.
+%
+%
+Une étude détaillée se trouve dans \cite{MR1600720}. La loi des grands nombres
+(théorème ergodique) et le théorème limite central s'écrivent formellement
+comme suit, sous des conditions convenables sur $X$, $\mu$, et $f$:
+\[
+  \frac{1}{t}\int_0^tf(X_s)\mathrm{d}s
+  \xrightarrow[t\to\infty]{\mathrm{p.s.}}
+  \int f\mathrm{d}\mu
+  \quad\text{et}\quad
+  \sqrt{t}\Bigl(\frac{1}{t}\int_0^tf(X_s)\mathrm{d}s-\int f\mathrm{d}\mu\Bigr)
+  \xrightarrow[t\to\infty]{\mathrm{loi}}
+  \mathcal{N}(0,\sigma_f^2).
+\]
+Le tableau \ref{tab:discr-cont} dresse une comparaison analogique entre
+chaînes à temps discret et continu, en particulier:
+\begin{itemize}
+\item la notion de période est spécifique au cas discret\footnote{%
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+      On pourrait penser que les phénomènes de période apparaissent également
+      lors de la simulation de chaînes à temps continu, puisque l'informatique
+      est le règne des structures discrètes. Cependant, les méthodes de
+      simulation des chaînes à temps continu font appel à des simulations
+      approximatives de variables exponentielles via des nombres réels
+      dyadiques. Ces approximations brisent la spécificité des modèles et
+      donnent naissance à des processus à temps discret qui ont toutes les
+      chances d'être apériodiques.} (mais subsiste pour la chaîne incluse).
+  \item la notion de temps d'explosion est spécifique au cas continu (et aux
+    espaces d'états infinis).
+  \item l'interprétation en termes d'horloges est commode pour le cas continu.
+  \item la notion de générateur est commune au cas discret et continu.
+  \end{itemize}
+
+\begin{table}[htbp]
+  \begin{center}
+    {\footnotesize\begin{tabular}{|r|l|} \hline
+        Chaîne à temps discret      & Chaîne à temps continu \\
+        \hline\hline \multicolumn{2}{|c|}{Espace d'état au plus dénombrable
+          $E$
+          et loi initiale $\nu$} \\
+        Suite $(X_n)_{n\in\mathbb{N}}$
+        avec $X_0\sim\nu$ & Processus $(X_t)_{t\geq0}$ avec $X_0\sim\nu$\\
+        $\mathbf{P}^n(x,y)=\mathbb{P}(X_n=y\mid X_0=x)$ &
+        $\mathbf{P}_t(x,y)=\mathbb{P}(X_t=y\mid X_0=x)$ \\
+        Rien d'équivalent
+        & Temps d'explosion $T_\infty$ à valeurs dans $[0,+\infty]$ \\
+        Semi-groupe de Markov $(\mathbf{P}^n)_{n\in\mathbb{N}}$
+        & Semi-groupe de Markov $(\mathbf{P}_t)_{t\in\mathbb{R}_+}$\\
+        Noyau de transition $\mathbf{P}$   & Rien d'équivalent\\
+        Générateur $\mathbf{L}=\mathbf{P}-\mathbf{I}$
+        & Générateur $\mathbf{L}=\lim_{t\to0^+}\frac{1}{t}(\mathbf{P}_t-\mathbf{I})$ \\
+        Rien d'équivalent
+        & Écriture temporisée $\mathbf{L}=\mathbf{D}_{\BS{\lambda}}(\mathbf{P}-\mathbf{I})$ \\
+        $\mathbb{E}(f(X_n))=\nu\mathbf{P}^n f$    & $\mathbb{E}(f(X_t))=\nu \mathbf{P}_t f$ \\
+        Notion de période & Rien d'équivalent \\
+        Sauts  & Sauts \\
+        $S_{n+1}=\inf\{k>S_n:X_k\neq X_{S_n}\}$ &
+        $S_{n+1}=\inf\{t>S_n:X_t\neq X_{S_n}\}$ \\
+        $\mathrm{Loi}(S_{n+1}-S_n\mid X_{S_n}=x)= \mathrm{Geo}_{\mathbb{N}^*}(-\mathbf{L}(x,x))$ &
+        $\mathrm{Loi}(S_{n+1}-S_n\mid X_{S_n}=x)=
+        \mathrm{Exp}(-\mathbf{L}(x,x))$ \\
+        \multicolumn{2}{|c|}{Chaîne incluse
+          $\mathbb{P}(X_{S_{n+1}}=y\mid X_{S_n}=x)=-\frac{\mathbf{L}(x,y)}{\mathbf{L}(x,x)}$, $y\neq x$} \\
+                    \multicolumn{2}{|c|}{$x$ absorbant ssi $\mathbf{L}(x,x)=0$} \\
+                    $\mu$ invariante ssi $\mu\mathbf{P}=\mu$ &
+                                                               $\mu$
+                                                               invariante ssi
+                                                               $\mu\mathbf{P}_t=\mu$
+                                                               pour tout $t\geq0$\\
+                    $\mu$ invariante ssi $\mu\mathbf{L}=0$
+                    &si $\mathbb{P}(T_\infty=\infty)=1$ alors $\mu$ finie invariante ssi $\mu\mathbf{L}=0$\\
+                    \hline
+  \end{tabular}}
+  \caption{Tableau analogique entre chaînes de Markov à temps discret et à temps
+  continu. Le générateur de la chaîne à temps continu est noté ici
+  $\mathbf{L}$ plutôt que $\mathbf{Q}$ pour renforcer l'analogie. Il ne doit
+  pas être confondu avec le générateur $\mathbf{P}-\mathbf{I}$ de la chaîne à
+  temps discret associée à une temporisation.
+  Les chaînes de Markov à temps continu et espace discret sont des processus
+  de sauts markoviens, au sens où l'aléa des trajectoires ne provient que des
+  sauts (et de la condition initiale). De tels processus peuvent être
+  définis sur des espaces quelconques, discrets ou non. Le mouvement brownien,
+  qui fait l'objet du chapitre suivant, est markovien, mais n'est pas un processus à sauts.
+  \label{tab:discr-cont}}
+\end{center}  
+\end{table}
+
+\section{Files d'attente et quelques autres exemples}
+
+\subsubsection{Exemple de processus explosif}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+Considérons le générateur $\mathbf{Q}$ sur $E=\mathbb{N}$ défini par
+$\mathbf{Q}(x,x+1)=-\mathbf{Q}(x,x)=a_x$ pour tout $x\in E$, où
+${(a_x)}_{x\in\mathbb{N}}$ est une suite de réels positifs telle que
+$\sum_{x=0}^\infty 1/a_x<\infty$. La représentation canonique
+$\mathbf{Q}=\mathbf{D}_{\BS{\lambda}}(\mathbf{P}-\mathbf{I})$ de $\mathbf{Q}$
+est donnée par $\BS{\lambda}(x)=a_x$ et $\mathbf{P}(x,x+1)=1$ pour tout
+$x\in E$. Par conséquent, toute chaîne de Markov ${(Z_n)}_{n\in\mathbb{N}}$ de
+noyau $\mathbf{P}$ vérifie $Z_n=Z_0+n$ pour tout $n\in\mathbb{N}$, et en
+particulier
+$\sum_{n=0}^\infty\frac{1}{\BS{\lambda}(Z_n)}=\sum_{z=Z_0}^\infty\frac{1}{a_z}<\infty.$
+Ainsi $\mathbb{P}(T_\infty=\infty)=0$. Explosion p.s. !
+
+\subsubsection{Files d'attente à temps continu}\label{se:MMI}
+
+Considérons des atomes radioactifs dont les arrivées dans un détecteur sont
+espacées par des durées aléatoires i.i.d.\ de loi exponentielle
+$\mathrm{Exp}(\lambda)$. Après arrivée, chaque atome survit pendant un temps
+aléatoire de loi $\mathrm{Exp}(\mu)$, puis se désintègre. Les atomes sont tous
+indépendants. On note $X_t$ le nombre d'atomes présents à l'instant $t$.
+Plaçons-nous sur l'événement $\{X_0=n\}$, $n\geq1$. Soient $V_1,\ldots,V_n$
+les temps de survie des $n$ atomes initiaux, $A$ le temps d'arrivée d'un
+nouvel atome, et $T=\min(A,V_1,\ldots,V_n)=\min(A,W)$ où
+$W=\min(V_1,\ldots,V_n)$. Notons que $X_t=n$ pour tout $t\in[0,T)$. De plus,
+$X_T=n-1$ sur l'événement $\{T=W\}$, et $X_T=n+1$ sur l'événement $\{T=A\}$.
+Or $A,V_1,\ldots,V_n$ sont indépendantes. De plus,
+$A\sim\mathrm{Exp}(\lambda)$ et $V_k\sim\mathrm{Exp}(\mu)$ pour tout
+$1\leq k\leq n$. Ainsi
+\[
+  T\sim\mathrm{Exp}(\lambda+n\mu),
+  \quad
+  \mathbb{P}(T=A)=\frac{\lambda}{\lambda+n\mu},
+  \text{\quad et\quad}
+  \mathbb{P}(T=W)=\frac{n\mu}{\lambda+n\mu}.
+\]
+Si $n=0$ alors l'étude est simplifiée car seul $A$ est présent. Cette
+construction peut être renouvelée de manière indépendante après le temps $T$,
+grâce à l'absence de mémoire des lois exponentielles. Ce modèle correspond à
+une chaîne de Markov à temps continu sur $E=\mathbb{N}$ avec temporisation
+donnée par $\BS{\lambda}(n)=\lambda+n\mu$ et noyau de transition donné par
+$\mathbf{P}(n,\cdot) =
+\frac{\lambda}{\lambda+n\mu}\delta_{n+1}+\frac{n\mu}{\lambda+n\mu}\delta_{n-1}$.
+Le générateur $\mathbf{Q}=\mathbf{D}_{\BS{\lambda}}(\mathbf{P}-\mathbf{I})$
+est donné par
+\[
+\mathbf{Q}(n,m)=
+\begin{cases}
+  n\mu & \text{si $m=n-1$} \\
+  \lambda  & \text{si $m=n+1$} \\
+  -(\lambda+n\mu) & \text{si $n=m$} \\
+  0 & \text{sinon}
+\end{cases}
+\quad\text{c'est-à-dire}\quad
+\mathbf{Q}(f)(n)=n\mu(f(n-1)-f(n))+\lambda(f(n+1)-f(n)).
+\]
+Le PPS correspond au cas extrême $\mu=0$. Revenons au cas $\mu>0$. Le noyau de
+vie ou de mort $\mathbf{P}$ est irréductible et sa période vaut $2$. Sa
+récurrence découle de la condition nécessaire et suffisante de récurrence des
+processus de vie ou de mort irréductibles sur $\mathbb{N}$ (section
+\ref{se:vie}). Comme $\mathbf{P}$ est récurrent, le temps d'explosion est
+infini p.s.\ et $X_t$ est bien défini pour tout réel $t\geq0$. Le semi-groupe
+de Markov $(\mathbf{P}_t)_{t\in\mathbb{R}_+}$ possède l'expression explicite
+suivante~:
+\[
+\mathbf{P}_t(n,\cdot) %
+=\mathrm{Loi}(X_t\mid X_0=n)
+=\mathrm{Bin}(n,\mathrm{e}^{-\mu
+  t})*\mathrm{Poi}\Bigl(\lambda\frac{1-\mathrm{e}^{-\mu t}}{\mu}\Bigr)
+\limN{t}
+\mathrm{Poi}\Bigl(\frac{\lambda}{\mu}\Bigr).
+\]
+En effet, on vérifie que c'est un semi-groupe et que
+$\partial_{t=0^+}\mathbf{P}_t(n,m)=\mathbf{Q}(n,m)$.
+%
+%
+Une vérification directe montre que la loi de Poisson
+$\mathrm{Poi}(\lambda/\mu)$ est invariante pour $\mathbf{Q}$. Ainsi, si
+$X_0\sim\mathrm{Poi}(\lambda/\mu)$, alors $X_t\sim\mathrm{Poi}(\lambda/\mu)$
+pour tout $t\in\mathbb{R}_+$.
+%
+%
+
+Le processus ${(X_t)}_{t\in\mathbb{R}_+}$ peut être interprété de la manière
+suivante~: des clients arrivent selon un processus de Poisson d'intensité
+$\lambda$, et ils sont servis immédiatement par un serveur dédié dont
+l'intensité de service est $\mu$. Les temps de service ne dépendent pas du
+processus des arrivées. La variable aléatoire $X_t$ représente le nombre de
+clients en cours de service à l'instant $t$. Ce processus est connu sous le
+nom de \ul{file d'attente} M/M/$\infty$. Les deux lettres M utilisées
+rappellent que les arrivées et les services suivent des lois exponentielles :
+ces processus sont Markoviens ou sans Mémoire. Cette terminologie due à
+Kendall est détaillée dans les premières pages de \cite{MR2117955}.
+
+Cette interprétation en termes de file d'attente suggère la généralisation
+suivante~: des clients arrivent selon un processus de Poisson d'intensité
+$\lambda$, mais seuls $s$ serveurs sont disponibles. Lorsque tous les serveurs
+sont occupés, les clients en surnombre attendent qu'un serveur se libère. Le
+processus associé compte le nombre de clients en attente et en cours de
+service. Ce processus est appelé file d'attente M/M/$s$. L'interprétation en
+termes d'horloges exponentielles en compétition suggère de considérer le
+générateur défini, pour tous $n,m\in\mathbb{N}$, par
+\[
+\mathbf{Q}(n,m)=
+\begin{cases}
+  \min(s,n)\mu & \text{si $m=n-1$} \\
+  \lambda  & \text{si $m=n+1$} \\
+  -(\lambda+\min(s,n)\mu) & \text{si $n=m$} \\
+  0 & \text{sinon}
+\end{cases}
+\quad\text{c'est-à-dire}\quad
+\mathbf{Q}(f)(n)=\min(s,n)\mu(f(n-1)-f(n))+\lambda(f(n+1)-f(n)).
+\]
+Le cas $s=\infty$ correspond à la file d'attente M/M/$\infty$.
+L'interprétation de $\mathbf{Q}$ en termes d'horloges exponentielles en
+compétition permet également de simuler ces files d'attente de manière
+intuitive. De manière générale, les processus de vie ou de mort sur
+$\mathbb{N}$ à temps continu sont des files d'attente.
+
+Il est également possible de construire un générateur qui tient compte de la
+présence d'une salle d'attente de capacité finie, de phénomènes d'impatience,
+de phénomènes de compétition entre clients ou entre serveurs, de politiques de
+service, de variation des intensités au cours du temps, etc. Les files
+d'attente font partie des processus markoviens les plus utilisés en
+modélisation~: lignes téléphoniques, aéroports, feux tricolores, caisses de
+supermarché, parkings, échanges de données sur les réseaux informatiques,
+allocation mémoire des ordinateurs, etc.
+%
+%
+%
+%
+%
+%
+%
+
+\subsubsection{Versions à temps continu de chaînes de Markov usuelles}
+
+Les versions à temps continu de la marche aléatoire simple sur $\mathbb{Z}^d$,
+des processus de vie ou de mort sur $\mathbb{N}$, de la chaîne d'Ehrenfest, et
+de la chaîne de Wright\,--\,Fisher sont faciles à construire à partir de leur
+noyau de transition et d'une temporisation par un champ d'exponentielles. Idem
+pour la version à temps continu du processus de Galton\,--\,Watson. Le
+processus de naissance pure à temps continu avec taux linéaires est appelé
+\ul{processus de Yule}.
+
+\bigskip
+
+\begin{papl}{}{}
+  \begin{itemize}
+  \item Processus ponctuels de Poisson \cite{MR2117955}.
+  \item Processus de Poisson composé avec dérive et ruine d'une compagnie
+    d'assurance \cite{MR3599925}.
+  \item Équations de Kolmogorov progressive et rétrograde pour les chaînes à
+    temps continu \cite[sec.~2.8]{MR1600720}.
+  \item Processus de Markov déterministes par morceaux (PDMP).
+  \item Processus TCP window-size, Processus de Yule, Processus de
+    croissance-fragmentation \cite{MR3599925}.
+  \end{itemize}
+\end{papl}
+
+%
+%
+%
+%
+%

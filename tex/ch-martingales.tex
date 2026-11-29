@@ -1,0 +1,3161 @@
+\chapter{Martingales à temps discret}
+\label{ch:mart}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[trim=2cm 2cm 2cm 2cm,clip,width=.66\textwidth]{CasinoLasVegasHotelRivieraRouletteTable1950}
+  \caption{\label{fi:Roulette} Table de jeu avec roulette, dans un casino de
+    Las Vegas, Nevada, dans les années 1950. Initialement développées comme
+    une généralisation des marches aléatoires pour la modélisation de jeux de
+    hasard, les martingales constituent aujourd'hui un outil puissant,
+    polyvalent, et élégant pour l'étude des processus stochastiques.}
+\end{figure}
+
+\begin{flushright}
+  « \emph{Le temps, cher ami, le temps amène l’occasion ; l’occasion c’est la
+    martingale de l’homme : plus on a engagé, plus on gagne quand on sait
+    attendre.} »
+  Alexandre Dumas (1802\,--\,1870),
+  \href{https://fr.wikisource.org/wiki/Les_Trois_Mousquetaires/Chapitre_42}{Les
+    trois mousquetaires (1844), chapitre 42}.
+\end{flushright}
+
+\section{Processus, filtrations, martingales}
+
+Dans ce chapitre, on se place toujours, sauf mention du contraire, sur un espace de probabilité
+$(\Omega,\mathcal{F},\mathbb{P})$. 
+
+Une suite croissante ${(\mathcal{F}_n)}_{n\in\mathbb{N}}$ de sous-tribus de
+$\mathcal{F}$ est appelée \ul{filtration}\footnote{Cette notion basée sur la
+  théorie de la mesure est spécifique aux probabilités et n'intervient pas
+  vraiment naturellement en analyse.} :
+\( \mathcal{F}_0\subset\mathcal{F}_1\subset\cdots\subset\mathcal{F}, \) tandis
+que le quadruplet
+$(\Omega,\mathcal{F},{(\mathcal{F}_n)}_{n\in\mathbb{N}},\mathbb{P})$ est un
+\ul{espace de probabilité filtré}. Cette notion provient des processus.
+
+Un \ul{processus stochastique} à \ul{temps discret} est une suite
+$X={(X_n)}_{n\in\mathbb{N}}$ de v.a.\ modélisant une expérience au fil du
+temps. L'\ul{information} ou champ des possibles accumulé au temps $n$ est
+donné par la sous-tribu
+\[
+  \mathcal{F}_n^X=\sigma(X_0,\ldots,X_n).
+\]
+Cela signifie que $\mathcal{F}_n^X$ est constituée par tous les événements que nous pouvons exprimer avec $X_0,\ldots,X_n$.
+
+La suite ${(\mathcal{F}_n^X)}_{n\in\mathbb{N}}$ est une filtration appelée
+\ul{filtration canonique} ou \ul{filtration naturelle} du processus.
+
+Un processus ${(X_n)}_{n\in\mathbb{N}}$ est \ldots
+\begin{itemize}
+\item \ul{adapté} à une filtration ${(\mathcal{F}_n)}_{n\in\mathbb{N}}$
+  lorsque $X_n$ est mesurable par rapport à $\mathcal{F}_n$, pour tout $n$\\et
+  la filtration canonique du processus est la plus petite filtration rendant
+  le processus adapté.
+\item \ul{prévisible} lorsque $X_n$ est mesurable par rapport à
+  $\mathcal{F}_{n-1}$ pour tout $n\geq1$, et $X_0=0$.
+\item \ul{intégrable} lorsque $\mathbb{E}(|X_n|)<\infty$ c'est-à-dire
+  $X_n\in L^1$ pour tout $n$.
+\item \ul{de carré intégrable} lorsque $\mathbb{E}(X_n^2)<\infty$ c'est-à-dire
+  $X_n\in L^2$ pour tout $n$.
+\item \ul{borné dans $L^p$} lorsque $\sup_{n\in\mathbb{N}}\mathbb{E}(|X_n|^p)<+\infty$.
+\item \ul{borné} lorsqu'il existe une constante réelle $C>0$ telle que
+  $|X_n|\leq C$ p.s.\ pour tout $n$.
+\item \ul{fini} lorsque $|X_n|<+\infty$ p.s.\ pour tout $n$.
+\item \ul{positif} lorsque $X_n\geq0$ p.s.\ pour tout $n$.
+\end{itemize}
+
+\bigskip
+
+Un \ul{processus} $X={(X_n)}_{n\in\mathbb{N}}$, \ul{adapté} à une filtration
+${(\mathcal{F}_n)}_{n\in\mathbb{N}}$ et \ul{intégrable}, est une
+\begin{itemize}
+\item\emph{martingale} lorsque $\mathbb{E}(X_{n+1}\mid\mathcal{F}_n)=X_n$
+  p.s.\ pour
+  tout $n$.
+\item\emph{sous-martingale} lorsque $\mathbb{E}(X_{n+1}\mid\mathcal{F}_n)\geq X_n$
+  p.s.\ pour tout $n$.
+\item\emph{surmartingale} lorsque
+  $\mathbb{E}(X_{n+1}\mid\mathcal{F}_n)\leq X_n$ p.s.\ pour tout $n$.
+\end{itemize}
+Être une martingale est équivalent à être à la fois une sous-martingale et une
+surmartingale.\\
+Les propriétés de l'espérance conditionnelle indiquent qu'il est possible de
+remplacer $n+1$ par tout $m\geq n+1$.\\
+Dans la suite de ce chapitre, on omet bien souvent le p.s.\ pour alléger les
+notations. Méfiance, toutefois.
+
+Les martingales sont des \ul{suites aléatoires constantes en moyenne} :
+\[
+  \mathbb{E}(M_0)=\cdots=\mathbb{E}(M_n)=\cdots.
+\]
+Une information sur $M_0$ est donc conservée\footnote{C'est une \ul{loi de
+    conservation}, où \emph{loi} a le même sens que dans \emph{loi de la
+    nature} et \emph{loi des grands nombres}. Alternativement, cette loi de
+  conservation peut être vue comme un \ul{invariant} de la suite. Identifier
+  les invariants d'un modèle est toujours utile pour son étude.} au fil du
+temps. De même, l'espérance est croissante le long des sous-martingales,
+suites croissantes en moyenne, et décroissante le long des surmartingales,
+suites décroissantes en moyenne. Une question naturelle, élucidée dans ce
+chapitre, est le comportement asymptotique des trajectoires du processus,
+au-delà de la moyenne, notamment la convergence presque sûre et en moyenne de
+${(M_n)}_{n\in\mathbb{N}}$.
+
+\begin{remark}{Comment ne plus se tromper entre sous-martingale et
+    surmartingale}{vocamart}
+  \begin{itemize}
+  \item Astuce mnémotechnique visuelle de l'auteur de ces notes : «~\emph{Pour
+      une suite convergente monotone, sous la limite = croître, sur la limite
+      = décroître}~». Mais il est possible de faire autrement, comme par
+    exemple Nathanaël Enriquez : «~\emph{Quand je demande aux étudiants de me
+      dire si un truc qui monte est plutôt "sous" ou "sur", ils me disent tous
+      "sur". Il faut donc retenir que c'est l'inverse de l'intuition !}~».
+  \item
+    %
+    À propos de la dénomination, voici un extrait d'une interview de J. L.
+    Doob par J.
+    L. Snell \cite{MR1619190}~:\\
+    Doob: «~\emph{[... ] The martingale definition led at once to the idea of
+      sub and super martingales, and it was clear that these were the
+      appropriate names but, as I remarked in my 1984 book (Classical
+      Potential Theory and Its Probabilistic Counterpart, Springer, 1984), the
+      name supermartingale was spoiled for me by the fact that every evening
+      the exploits of "Superman" were played on the radio by one of my
+      children. If I had been doing my work at the university rather than at
+      home I am sure I would not have used the ridiculous names semi- and
+      lower semimartingales for sub- and supermartingales in my 1953 book.
+      Perhaps I should have noted that one reason for the success of that book
+      is the prestigious sounding title, a translation of a name in a German
+      Khintchine paper.}~»
+  \item Ce que sous-entend Doob est que si $B$ est un mouvement brownien alors
+    $f(B)$ est une sous-martingale si $f$ est sous-harmonique, et une
+    surmartingale si $f$ est surharmonique, sous réserve d'intégrabilité, et
+    il en va de même pour la marche aléatoire simple pour le laplacien
+    discret. Comment distinguer (sous-/sur)harmonique ? En fait, les fonctions
+    surharmoniques sont littéralement sur les fonctions harmoniques, au sens
+    suivant: si $f$ est surharmonique et si $u$ est harmonique avec $f=u$ sur
+    $\partial D$ alors $f\geq u$, au moins lorsque
+    $f,u\in\mathcal{C}^2(D)\cap\mathcal{C}(\overline{D})$ et
+    $D\subset\mathbb{R}^d$ borné. Avant de devenir probabiliste, Doob était
+    analyste harmonique. Certains préfèrent les opérateurs positifs et
+    l'intégration par parties
+    $\int(-\Delta f)f\mathrm{d}x=\int|\nabla f|^2\mathrm{d}x\geq0$, qui fait
+    que $-\Delta$ est un opérateur positif, ce qui rend naturel de dire que
+    $f$ est surharmonique si $-\Delta f\geq0$.
+  \item Extrait du livre de 1984 de Doob \cite[p.~808]{MR731258}:
+    «~\emph{Before martingales had been formally christened, Lévy (1935,1937),
+      Bernstein (1937), and other mathematicians had analyzed some of their
+      properties in special contexts; usually the martingales in question
+      arose as partial sums $\sum_{j=0}^ny_j$ of a sequence y of random
+      variables under the condition $\mathbf{E}(y_j\mid y_0,\ldots,y_{j-1})=0$
+      so that the sums arose as generalizations of sums of independent random
+      variables with zero means. Ville (1939) defined a martingale very nearly
+      as a positive martingale is now defined but tied it to a sequence of
+      independent random variables under analysis. His fundamental tool, a
+      fact he proved, was that almost every sample sequence of a positive
+      martingale is bounded. Doob (1940) discussed martingales and proved the
+      basic convergence properties under the name "family of random variables
+      with the property E." ("E" was chosen not as the initial letter of
+      "expectation" but as the first letter in the alphabet following "D".)
+      Under the respective names "semimartingale" and "lower semimartingale,"
+      submartingales and supermartingales were introduced in (Snell 1952) and
+      (Doob 1953). This obviously inappropriate nomenclature was chosen under
+      the malign influence of the noise level of radio's SUPERman program, a
+      favorite supper-time program of Doob's son during the writing of (Doob
+      1953)". For further work in martingale theory see (Neveu 1972) (discrete
+      parameter context) and (Dellacherie and Meyer 1980) (continuous
+      parameter context).}~».
+  \end{itemize}
+\end{remark}
+
+Les martingales sont des généralisations des sommes de variables aléatoires
+indépendantes et centrées ou marches aléatoires, avec l'idée que chaque
+accroissement est \ul{conditionnellement centré sachant les précédents} :
+%
+%
+\[
+  M_n\in L^1(\mathcal{F}_n)
+  \quad\text{et}\quad
+  \mathbb{E}(M_{n+1}-M_n\mid\mathcal{F}_n)=0\quad\text{pour tout $n$.}
+\]
+Pour les martingales de carré intégrable, cela devient
+\[
+  M_{n+1}-M_n\perp L^2(\mathcal{F}_n)\quad\text{pour tout $n$.}
+\]
+Dans toute la suite, la tendance est de noter les martingales $M$, et
+autrement les autres processus.
+
+\section{Exemples de martingales}
+\label{se:mart:xp}
+
+Les propriétés de l'espérance conditionnelle font que les martingales sont
+polymorphes et assez répandues. 
+
+Dans les exemples suivants, la filtration est à deviner, en général il s'agit
+d'une filtration canonique.
+
+\bigskip
+
+\begin{itemize}
+\item \emph{Somme.} $S_0=x$, $S_n=S_{n-1}+X_n=x+X_1+\cdots+X_n$, $X_1,X_2,\ldots$
+  indépendantes de moyenne $m$,
+  \[
+    M_n=S_n-nm.
+  \]
+  C'est une marche aléatoire à pas indépendants centrés $X_1-m,\ldots,X_n-m$.\\
+  Dans le même esprit, $S_n$ est une surmartingale si $m\leq0$ et une
+  sous-martingale si $m\geq0$.
+\item \emph{Produit.} $P_0=x>0$, $P_n=P_{n-1}X_n=xX_1\cdots X_n$, $X_1,X_2,\ldots$ 
+  indépendantes, $\geq0$, de moyenne $m>0$,
+  \[
+    M_n=\frac{P_n}{m^n}.
+  \]
+  %
+  %
+\item \emph{Somme carrée.} $S_n=X_1+\cdots+X_n$, $X_1,X_2,\ldots$
+  indépendantes, de moyenne $m$ et de variance $\sigma^2$,
+  \[
+  M_n=(S_n-nm)^2-n\sigma^2.
+  \]
+\item \emph{Exponentielle de Wald.} $S_n=x+X_1+\cdots+X_n$,
+  $X_1,X_2,\ldots$ i.i.d.\ Rademacher $p\delta_1+q\delta_{-1}$, $0<p=1-q<1$, 
+  \[
+  M_n=\left(\frac{q}{p}\right)^{S_n}.
+  \]
+  Plus généralement, $S_n=x+X_1+\cdots+X_n$, $X_1,X_2,\ldots$
+  i.i.d.\ $\varphi(\alpha)=\log(\mathbb{E}(\mathrm{e}^{-\alpha X_1}))$ bien définie,
+  $\alpha>0$,
+  \[
+    M_n=\exp\left(-\alpha S_n-n\varphi(\alpha)\right).
+  \]
+  Lorsque $\varphi$ est finie dans un voisinage de $0$, les martingales somme
+  $-(S_n-nm)$ et somme carrée $(S_n-nm)^2-n\sigma^2$ sont les deux premières
+  dérivées en $\alpha=0$ de la martingale exponentielle $M_n$. Ces martingales
+  interviennent dans l'étude de la ruine du joueur (exemple \ref{xp:ruine}).
+  Plus généralement, l'ensemble des martingales pour une même filtration est
+  stable par combinaison linéaire, c'est un espace vectoriel. D'autre part,
+  les martingales précédentes sont toutes construites de la même façon : une
+  fonction (linéaire ou pas) d'une marche aléatoire, corrigée additivement ou
+  multiplicativement pour avoir une espérance constante.
+\item\emph{Martingale fermée ou de Doob.} $X\in L^1$, ${(\mathcal{F}_n)}_{n\in\mathbb{N}}$ filtration,
+  \[
+    M_n=\mathbb{E}(X\mid\mathcal{F}_n).
+  \]
+  Le théorème \ref{th:marfer} affirme que les martingales de cette forme sont
+  exactement les martingales u.i.!
+\item Si un processus ${(X_n)}_{n\in\mathbb{N}}$ est intégrable, adapté à une
+  filtration ${(\mathcal{F}_n)}_{n\in\mathbb{N}}$, et décroissant
+  (respectivement croissant), alors c'est une surmartingale (respectivement
+  sous-martingale).
+\item \emph{Modèle de Wright\,--\,Fisher (génétique des populations).} Une
+  population est formée de $N$ individus, de type $A$ ou $B$. Soit $X_n$ le
+  nombre d'individus de type $A$ à la génération $n$. La génération $n+1$ est
+  fabriquée en générant de manière i.i.d.\ les types des $N$ individus en
+  utilisant la fréquence du type $A$ dans la génération $n$. Cela s'écrit
+  $X_{n+1}=\sum_{k=1}^N\mathbb{1}_{\{U_{n+1,k}\leq X_n/N\}}$ où
+  ${(U_{n+1,k})}_{n\in\mathbb{N},1\leq k\leq N}$ sont i.i.d.\ de loi uniforme
+  sur $[0,1]$, indépendantes de $X_0$. Cela donne
+  $\mathrm{Loi}(X_{n+1}\mid X_0,\ldots,X_n)=\mathrm{Bin}(N,X_n/N)$, avec
+  $0\leq X_0\leq N$, et ${(X_n)}_{n\in\mathbb{N}}$ est une martingale.
+\item \emph{Urnes de Pólya (mécanisme de renforcement).} Une urne contient, au
+  temps $0$, $A_0=1$ boule blanche et $B_0=1$ boule noire. On tire
+  uniformément une boule, puis on la remet dans l'urne avec une nouvelle boule
+  de cette couleur, ce qui produit $A_1$ et $B_1$, etc. Si
+  ${(U_n)}_{n\in\mathbb{N}}$ i.i.d.\ uniformes sur $[0,1]$, alors
+  \[
+    \begin{pmatrix}A_0\\B_0\end{pmatrix}=\begin{pmatrix}1\\1\end{pmatrix},\quad
+    \begin{pmatrix}A_{n+1}\\B_{n+1}\end{pmatrix}
+    =\begin{pmatrix}A_n+\mathbb{1}_{U_n\leq M_n}\\
+      B_n+\mathbb{1}_{U_n>M_n}\end{pmatrix},\quad \text{et}\quad
+    {\Bigl(M_n=\frac{A_n}{A_n+B_n}=\frac{A_n}{n+2}\Bigr)}_{n\in\mathbb{N}}\text{ est une
+      martingale}.
+  \]
+\item \emph{Processus de Bienaymé\,--\,Galton\,--\,Watson (dynamique des
+    populations).} À la génération $n$, la population comporte $Z_n$
+  individus. Sachant $Z_n$, ces $Z_n$ individus font des enfants de manière
+  i.i.d.\ pour donner la génération $n+1$, d'où la récurrence aléatoire
+  $Z_{n+1}=\sum_{k=1}^{Z_n}X_{n+1,k}$, avec $X_{n+1,k}$ i.i.d.\ de même loi de
+  reproduction $\mu$ sur $\mathbb{N}$ de moyenne $m>0$. Soit $\rho\in[0,1]$ un
+  point fixe de la fonction génératrice de $\mu$. Nous avons deux martingales
+  :
+  \[
+    \rho^{Z_n}
+    \quad\text{et}\quad
+    \frac{Z_n}{m^n} \text{ lorsque $Z_0$ est intégrable et indépendante}.
+  \]
+\item \emph{Chaînes de Markov.} Si ${(X_n)}_{n\in\mathbb{N}}$ est une chaîne
+  de Markov (chapitre \ref{ch:markov}) d'espace d'état $E$ au plus
+  dénombrable, de noyau de transition $\mathbf{P}$, et si
+  $h:E\to\mathbb{R}$ est \ul{harmonique} : $\mathbf{P}h=h$, telle que $h(X_n)\in L^1$ pour tout $n\in\mathbb{N}$, alors le processus
+  ${(h(X_n)-h(X_0))}_{n\in\mathbb{N}}$ est une martingale pour la filtration naturelle de $X$. C'est fondamental !
+  %
+  %
+\end{itemize}
+
+\begin{lemma}{Déformations convexes}{marcvx}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ un processus \ul{adapté}, $\varphi:\mathbb{R}\to\mathbb{R}$
+  \ul{convexe} telle que $\varphi(X_n)\in L^1$ pour tout $n$. Alors~:
+  \begin{enumerate}[(i)]
+  \item Si ${(X_n)}_{n\in\mathbb{N}}$ est une \ul{martingale} alors ${(\varphi(X_n))}_{n\in\mathbb{N}}$ est une \ul{sous-martingale}.
+  \item Si ${(X_n)}_{n\in\mathbb{N}}$ est une \ul{sous-martingale} et $\varphi$ est
+    \ul{croissante} alors ${(\varphi(X_n))}_{n\in\mathbb{N}}$ est une
+    \ul{sous-martingale}. 
+  \end{enumerate}
+  En particulier~:
+  \begin{enumerate}[(a)]
+  \item si ${(X_n)}_{n\in\mathbb{N}}$ est une \ul{martingale} alors
+    ${(|X_n|)}_{n\in\mathbb{N}}$ est une \ul{sous-martingale}.
+  \item si ${(X_n)}_{n\in\mathbb{N}}$ est une \ul{martingale de carré
+      intégrable} alors ${(X_n^2)}_{n\in\mathbb{N}}$ est une
+    \ul{sous-martingale}.
+  \item si ${(X_n)}_{n\in\mathbb{N}}$ est une \ul{sous-martingale} alors
+    ${((X_n)^+)}_{n\in\mathbb{N}}$ est une \ul{sous-martingale}.
+  \end{enumerate}
+\end{lemma}
+
+Comme ${(X_n)}_{n\in\mathbb{N}}$ est une sous-martingale ssi
+${(-X_n)}_{n\in\mathbb{N}}$ est une surmartingale, et réciproquement, bien des
+résultats ne sont énoncés que pour l'une ou l'autre (attention alors aux
+autres hypothèses : positivité, etc.). En mathématiques, la tendance est à
+préférer la positivité à la négativité, la convexité à la concavité, le
+sous-harmonique au surharmonique, la croissance à la décroissance, les
+sous-martingales aux surmartingales, sauf quand ces dernières sont positives !
+Par ailleurs, \ul{on omet souvent de préciser la filtration} quand elle peut
+être devinée par le contexte.
+
+\begin{proof}
+  Découle de l'inégalité de Jensen pour l'espérance conditionnelle.
+\end{proof}
+
+Si ${(X_n)}_{n\in\mathbb{N}}$ et ${(H_n)}_{n\in\mathbb{N}}$ sont deux
+processus, le processus $H\cdot X={((H\cdot X)_n)}_{n\in\mathbb{N}}$ est
+défini par
+\[
+  (H\cdot X)_0=0
+  \quad\text{et}\quad
+  (H\cdot X)_n
+  =\sum_{k=1}^nH_k(X_k-X_{k-1})
+  \quad\text{si $n\geq1$}.
+\]
+La v.a.\ $H_0$ n'intervient pas. Si $H\equiv1$ alors $H\cdot X=X-X_0$. C'est
+une \ul{intégrale stochastique discrète} :
+$(H\cdot X)_n=\int_0^nH\mathrm{d}X$. Si $X$ est une \ul{marche aléatoire},
+alors $H\cdot X$ est une version à \ul{pas pondérés} de $X$.
+
+Le lemme suivant est fondamental, et intervient pour établir les théorèmes
+d'arrêt et de convergence.
+
+\begin{lemma}{Transformation de martingale ou intégrale stochastique}{marpon}
+  On se place sur un espace de probabilité filtré (cette hypothèse est
+  toujours implicite par la suite). 
+  \begin{enumerate}[(i)]
+  \item Si $H$ est \ul{adapté} (par exemple \ul{prévisible}) et $X$ est
+    \ul{adapté} alors $H\cdot X$ est \ul{adapté}.
+  \item Si $H$ est \ul{prévisible} \ul{borné} et $X$ est une \ul{martingale}
+    alors $H\cdot X$ est une \ul{martingale}\footnote{On parle parfois de
+      \ul{transformation prévisible} de la martingale $X$.}.
+  \item Si $H$ est \ul{prévisible} \ul{borné} \ul{positif} et $X$ est une
+    \ul{surmartingale} alors $H\cdot X$ est une \ul{surmartingale}.
+  \item Si $H$ est \ul{prévisible} \ul{borné} \ul{positif} et $X$ est une
+    \ul{sous-martingale} alors $H\cdot X$ est une \ul{sous-martingale}.
+  \end{enumerate}
+\end{lemma}
+
+Dans l'intégrale discrète $(H\cdot X)_n$, le processus $H$ est évalué à droite
+de chaque intervalle de temps discret $\{k-1,k\}$ lié à $X_k-X_{k-1}$, ce qui
+conduit à supposer $H$ prévisible pour que $H\cdot X$ soit une martingale. On
+aurait pu alternativement évaluer $H$ à gauche de chaque intervalle, ce qui
+aurait conduit à le supposer adapté.
+
+\begin{proof}
+  La propriété (i) est immédiate. Pour les autres, le processus $H\cdot X$ est
+  adapté et intégrable car $H$ est prévisible borné et $X$ est adapté
+  intégrable. De plus, comme $H$ est prévisible, pour tout $n\in\mathbb{N}$,
+  \[
+    \mathbb{E}((H\cdot X)_{n+1}\mid\mathcal{F}_n)
+    =\sum_{k=1}^{n+1}H_k\mathbb{E}(X_k-X_{k-1}\mid\mathcal{F}_n),
+  \]
+  et de plus, comme $X$ est intégrable et adapté,
+  \[
+    \mathbb{E}(X_k-X_{k-1}\mid\mathcal{F}_n)
+    =\begin{cases}
+      X_k-X_{k-1}
+      & \text{si $1\leq k\leq n$}\\
+      \mathbb{E}(X_{n+1}\mid\mathcal{F}_n)-X_n
+      &\text{si $k=n+1$}
+    \end{cases},
+  \]
+  ce qui permet d'exploiter la propriété de martingale sur $X$, et
+  celle de sous/surmartingale si $H$ est positif.
+\end{proof}
+
+%
+
+\begin{lemma}{Représentation de martingales ou universalité de l'intégrale
+    stochastique discrète}{martrepr}
+  Si ${(X_n)}_{n\in\mathbb{N}}$ est une \ul{marche aléatoire} à incréments
+  i.i.d.\ de loi $\frac{1}{2}(\delta_1+\delta_{-1})$, issue de $0$, alors pour
+  toute \ul{martingale} ${(M_n)}_{n\in\mathbb{N}}$ pour la filtration
+  canonique de $X$, il existe ${(H_n)}_{n\in\mathbb{N}}$ \ul{prévisible} t.q.\
+  $M-M_0=H\cdot X$.
+\end{lemma}
+
+De manière équivalente $M_n-M_{n-1}=H_n(X_n-X_{n-1})$ avec $X_n-X_{n-1}$
+prenant ses valeurs dans $\{\pm1\}$. L'universalité porte sur $M$, pas sur
+$X$. Lorsque $X$ est plus général, cette forme particulière n'est plus
+suffisante pour décrire les martingales $X$ mesurables. Par exemple pour la
+martingale carrée $M_n=(Z_1+\cdots+Z_n)^2-n$ avec ${(Z_n)}_{n\geq1}$ i.i.d.\
+gaussiennes standard, $M_1=Z_1^2-1$ ne peut pas être un multiple déterministe
+de $Z_1$ dans la filtration naturelle.
+%
+%
+%
+
+Il se trouve que le lemme \ref{le:martrepr} possède un analogue à temps et
+espace continu pour l'intégrale stochastique d'Itô par rapport au mouvement
+brownien, ce qui n'est pas surprenant (phénomène TLC).
+
+\begin{skipable}
+
+\begin{proof}
+  Pour tout $n\geq1$, $M_n$ est mesurable pour
+  $\mathcal{F}_n=\sigma(X_0,X_1,\ldots,X_n)=\sigma(Z_1,\ldots,Z_n)$ où
+  $Z_n=X_n-X_{n-1}$. Donc il existe $f_n:\mathbb{R}^n\to\mathbb{R}$ borélienne
+  telle que $M_n=f_n(Z_1,\ldots,Z_n)$, d'où
+  \[
+    M_n
+    =F_n^-\frac{1-Z_n}{2}+F_n^+\frac{1+Z_n}{2}
+    =\frac{F_n^++F_n^-}{2}+\frac{F_n^+-F_n^-}{2}Z_n
+    \quad\text{où}\quad
+    F_n^{\pm}=f_n(Z_1,\ldots,Z_{n-1},\pm 1).
+  \]
+  Or $\mathbb{E}(M_n\mid\mathcal{F}_{n-1})=M_{n-1}$, et $Z_n$ est indépendante
+  de $\mathcal{F}_{n-1}$ et centrée, d'où
+  $M_{n-1}=\frac{F_n^++F_n^-}{2}$, ce qui donne
+  \[
+    M_n-M_{n-1}=H_nZ_n\quad\text{où}\quad
+    H_n=\frac{F_n^+-F_n^-}{2}.
+  \]
+  Observons enfin que comme $X_0=0$ et $M_0$ est $\sigma(X_0)$-mesurable, il
+  vient que $M_0$ est constante.
+\end{proof}
+\end{skipable}
+
+\section{Martingales comme modélisation de stratégies}
+
+La notion mathématique de martingale\footnote{Le concept mathématique de
+  martingale est présent, sans être nommé de la sorte, dès les années 1930,
+  dans l'{\oe}uvre de Paul Lévy. Le terme \emph{martingale} apparaît vers 1939
+  dans l'{\oe}uvre de Jean Ville comme synonyme de « système de jeu », puis
+  dans celle de Joseph Leo Doob des années 1940 et 1950 pour nommer le concept
+  mathématique que nous connaissons aujourd'hui.} a été développée il y a un
+peu moins d'un siècle pour modéliser certains jeux de hasard, comme la célèbre
+roulette des casinos. Cette approche conduit en particulier à démontrer
+l'inexistence de stratégies gagnantes. Au fil du temps, les martingales sont
+devenues un outil mathématique puissant de la théorie des probabilités, bien
+au-delà de la modélisation des jeux de hasard. Alternativement, il est
+plaisant de penser qu'il y a des jeux de hasard dans bien des modèles
+aléatoires. Aussi, il est recommandé de rechercher les martingales cachées
+dans chaque modèle aléatoire afin de pouvoir bénéficier de l'arsenal de
+résultats pour ce type de suites aléatoires (arrêt, convergence, voir suite du
+chapitre).
+
+Au casino, un joueur, à l'instant $n\geq1$, mise une quantité d'argent $H_n$,
+qu'il décide librement au vu des parties précédentes. S'il gagne, il empoche
+$r>1$ fois sa mise, soit $rH_n$, et sinon il perd sa mise $H_n$. Son gain au
+temps $n$ est modélisable par $H_nZ_n$, où $Z_n$ est une v.a.\ prenant les
+valeurs $\{-1,r\}$. La \ul{fortune du joueur} à l'instant $n$ est
+\[
+  \sum_{k=1}^n H_kZ_k
+  =(H\cdot X)_n
+  \quad\text{où}\quad
+  X_n=Z_1+\cdots+Z_n.
+\]
+La tribu
+$\mathcal{F}_n=\sigma(Z_1,\ldots,Z_n)=\sigma(X_1,\ldots,X_n)$
+modélise l'information disponible au joueur après la $n$\ieme\ partie, et
+$H_n$ est $\mathcal{F}_{n-1}$-mesurable tandis que $X_n$ est
+$\mathcal{F}_n$-mesurable. Les processus de la forme $H\cdot X$ avec $H$
+prévisible et $X$ marche aléatoire à pas indépendants et centrés modélisent
+une manière de jouer basée sur une stratégie $H$, et c'est ce système de jeu
+que Jean Ville qualifie de martingale vers 1939. Ces processus sont à
+l'origine du concept mathématique de martingale introduit par Joseph Leo Doob
+vers 1940, et non l'inverse ! Autrement dit ces processus $H\cdot X$ sont des
+martingales originelles et archétypales.
+
+Le casino fait en sorte que ${(Z_n)}_{n\geq1}$ soit une suite de v.a.\ i.i.d.\
+centrées\footnote{La v.a.\ $Z_n$ suit une loi de Bernoulli centrée à support
+  asymétrique $\{-1,r\}$ :
+  $p=\mathbb{P}(Z_n=r)=1-\mathbb{P}(Z_n=-1)=1/(r+1)$.} , ce qui fait de $X$
+une marche aléatoire à pas i.i.d.\ centrés. Le jeu est équitable : en misant
+toujours la même somme, le gain est nul en moyenne à chaque instant. Pour
+notre joueur, le lemme \ref{le:marpon} est une mauvaise nouvelle, la
+conservation de la propriété de martingale indique que le jeu reste équitable
+pour tout $H$, la moyenne de la fortune reste constante. Il n'existe donc pas
+de stratégie gagnante, de choix de $H$ qui fasse en sorte que
+$\mathbb{E}(M_n)>\mathbb{E}(M_0)=0$ où $M=H\cdot X$, même pour $n$ grand. Les
+martingales, qui sont une déception pour le joueur de casino, s'avèrent utiles
+pour l'étude de modèles aléatoires variés, précisément grâce à leur loi de
+conservation. Se ruiner au casino, mais gagner au jeu de la quête de certitude
+! Rechercher des martingales dans un modèle est un jeu souvent plaisant, et
+payant, mais qui peut s'avérer difficile.
+
+Le joueur peut décider de quitter le jeu au bout d'un temps aléatoire $T$, par
+exemple dès que sa fortune atteint une valeur donnée, grande fortune ou ruine,
+ou plus généralement lorsqu'un critère est vérifié par l'information
+disponible accumulée : cela se modélise par la contrainte
+$\{T=n\}\in\mathcal{F}_n$ pour tout $n$. Supposons que $T$ soit fini p.s.
+Alors la fortune du joueur à sa sortie du jeu est $M_T$. Le théorème
+\ref{th:doobstopping} d'arrêt de Doob ci-après affirme que si $T$ est borné
+p.s.\ alors $\mathbb{E}(M_T)=\mathbb{E}(M_0)=0$. Par conséquent le joueur ne
+peut pas garantir un gain en moyenne en quittant le jeu au bout d'un temps
+borné !
+%
+%
+%
+Le cas $r=1$ et $H\equiv1$ est étudié dans l'exemple \ref{xp:ruine} (ruine du
+joueur). Au-delà, il existe un théorème fameux de Dubins et Savage sur les
+stratégies optimales \cite{MR410875,MR1382657}.\MARG{Devoir maison !}
+
+%
+
+\MARG{$7\to 8$}
+
+\section{Temps d'arrêt et théorème d'arrêt de Doob}
+
+Une variable aléatoire $T:\Omega\to\mathbb{N}\cup\{\infty\}$ est un \ul{temps d'arrêt} pour
+une \ul{filtration} ${(\mathcal{F}_n)}_{n\in\mathbb{N}}$ lorsque 
+\[
+  \{T=n\}\in\mathcal{F}_n\quad\text{pour tout $n\in\mathbb{N}$,}
+\]
+ou de manière équivalente, lorsque
+$\{T\leq n\}=\cup_{k=0}^n\{T=k\}\in\mathcal{F}_n$ pour tout
+$n\in\mathbb{N}$. L'exemple typique est le \ul{temps d'atteinte}
+$T_C=\inf\{n\in\mathbb{N}:X_n\in C\}$ d'un borélien $C\subset\mathbb{R}$ par
+un \ul{processus adapté} ${(X_n)}_{n\in\mathbb{N}}$ :
+\[
+  \{T_C=n\}=\{X_0\not\in C,\ldots,X_{n-1}\not\in C,X_n\in C\}
+  =\{X_0\in C\}^c\cap\cdots\cap\{X_{n-1}\in C\}^c\cap\{X_n\in
+  C\}\in\mathcal{F}_n.
+\]
+Notons que $\inf\varnothing=+\infty$. L'événement $\{T=+\infty\}$ signifie que
+$X$ n'atteint jamais $C$. De manière générale, 
+\[
+  \{T=+\infty\}
+  =\bigl(\cup_{n=0}^\infty\{T=n\}\bigr)^c
+  \in\sigma\bigl(\cup_{n=0}^\infty\mathcal{F}_n\bigr).
+\]
+Un temps d'arrêt modélise un temps de \ul{prise de décision}, et cela ne peut
+se faire qu'avec l'information disponible (accumulée) au moment de la
+décision, d'où la définition. En particulier, pour le temps d'atteinte,
+l'événement $\{T_C=n\}$ ne fait intervenir la connaissance de la trajectoire
+de $X$ que jusqu'au temps $n$. Contrexemple : pour tout $N$ fixé, la v.a.\
+$S_C=\sup\{n\leq N:X_n\in C\}$ n'est pas un temps d'arrêt, car
+\[
+  \{S_C=n\}=\{X_n\in C\}\cap\{X_{n+1}\in C\}^c\cap\cdots\cap\{X_N\in
+  C\}^c\not\in\mathcal{F}_n\text{ en général}.
+\]
+Il est possible de s'arrêter au premier feu rouge, mais pas au dernier car
+cette notion dépend du futur, inconnu. Autre exemple : si $T$ est un temps
+d'arrêt $\geq1$ comme
+$T=\inf\{n\geq1:X_n\in C\}$, alors $T-1$ ne l'est pas en général.
+%
+%
+%
+%
+%
+%
+
+Si $X={(X_n)}_{n\in\mathbb{N}}$ est \ul{adapté} et $T$ est un \ul{temps
+  d'arrêt} alors le \ul{processus arrêté}
+$X^T={(X_{n\wedge T})}_{n\in\mathbb{N}}$ est \ul{adapté}. En effet, cela
+découle du lemme \ref{le:marpon} et de la décomposition
+\[
+  X_{n\wedge T}=X_0+\sum_{k=1}^n\mathbb{1}_{\{T\geq k\}}(X_k-X_{k-1})
+  =X_0+(H\cdot X)_n\quad\text{où}\quad H_k=\mathbb{1}_{\{T\geq k\}}=1-\mathbb{1}_{\{T<k\}},
+\]
+car $H$ est prévisible donc adapté, car $T$ est un temps d'arrêt :
+$\{T<k\}=\{T\leq k-1\}\in\mathcal{F}_{k-1}\subset\mathcal{F}_k$.
+Alternativement, on peut découper selon la valeur de $T$ pour se ramener au
+cas déterministe : pour tout borélien $C\subset\mathbb{R}$ et tout
+$n\in\mathbb{N}$,
+\[
+  \{X_{n\wedge T}\in C\}
+  =\bigcup_{k\in\mathbb{N}\cup\{\infty\}}(\{X_{n\wedge T}\in C\}\cap\{T=k\})
+  =\bigcup_{k=0}^n(\{X_k\in C\}\cap\{T=k\})
+  \bigcup(\{X_n\in C\}\cap\{T\leq n\}^c)
+  \in\mathcal{F}_n.
+\]
+L'arrêt est une technique de \ul{troncature ou seuillage} qui \ul{conserve
+  l'adaptation} ! \MARG{Dessin !} La trajectoire du processus arrêté $X^T$
+suit celle de $X$ puis reste constante (s'arrête) à partir du temps
+(aléatoire) $T$. Cela conduit au théorème suivant:
+
+\begin{theorem}{Théorème d'arrêt de Doob}{doobstopping}
+  Soit ${(M_n)}_{n\in\mathbb{N}}$ une \ul{martingale} et $T$ un \ul{temps
+    d'arrêt} (sous-entendu pour la même filtration). Alors :
+  \begin{enumerate}[(i)]
+  \item Le processus arrêté $M^T={(M_{n\wedge T})}_{n\in\mathbb{N}}$ est une
+    \ul{martingale}, en particulier
+    \[
+      M_{n\wedge T}\in L^1
+      \quad\text{et}\quad
+      \mathbb{E}(M_{n\wedge T})=\mathbb{E}(M_0)\quad\text{pour tout $n$}.
+    \]
+  \item Si $T$ vérifie l'une des trois conditions suivantes :
+    \begin{enumerate}
+    \item $T$ est \ul{borné} (p.s.\ par une constante).
+    \item $T$ est \ul{fini} (p.s.) et
+      ${(M_{n\wedge T})}_{n\in\mathbb{N}}$ est \ul{u.i.}\ (par exemple dominée
+      par une v.a.\ intégrable).
+    \item $T$ est \ul{intégrable} et $M$ est à \ul{oscillations bornées} :
+      $\sup_{n\geq1}\mathbb{E}(|M_n-M_{n-1}|\mid\mathcal{F}_{n-1})\leq C$ p.s.
+    \end{enumerate}
+    alors
+    \[
+      M_T\in L^1\quad\text{et}\quad\mathbb{E}(M_T)=\mathbb{E}(M_0).
+    \]
+  \end{enumerate}
+  De même en remplaçant \ul{martingale} par \ul{sur ou sous-martingale}, et
+  $=$ par $\leq$ et $\geq$ respectivement.
+\end{theorem}
+
+Pour (ii)(b), si $M$ est u.i., alors $M^T$ l'est aussi. En effet,
+$M_{n\wedge T}=\mathbb{E}(M_n\mid\mathcal{F}_{n\wedge T})$, et l'u.i.\ est
+conservée par la prise d'espérance conditionnelle (critère de de Vallée
+Poussin et inégalité de Jensen conditionnelle). Mais la réciproque est fausse,
+même pour un temps d'arrêt fini, car $M^T$ ne contient aucune information sur
+$M$ après $T$. En effet, posons par exemple $M_0=M_1=0$ et
+$M_{n+1}=2^n\mathbb{1}_{\{\varepsilon_1=\cdots=\varepsilon_n=1\}}-1$ pour
+$n\geq1$, avec $(\varepsilon_n)_{n\geq1}$ i.i.d.\ de loi
+$\frac{1}{2}(\delta_{-1}+\delta_1)$. Alors $M$ est une martingale pour
+$\mathcal{F}_n=\sigma(\varepsilon_1,\ldots,\varepsilon_{n-1})$,
+$\mathcal{F}_0=\{\varnothing,\Omega\}$. Mais elle n'est pas u.i.\ puisque
+$M_n\to -1$ p.s.\ alors que $\mathbb{E}(M_n)=0$ pour tout $n$. Pour le temps
+d'arrêt déterministe $T=1$, on a $M_{n\wedge T}=0$ pour tout $n$, donc $M^T$
+est u.i.
+
+%
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Pour tout $n\in\mathbb{N}$, $M_{n\wedge T}=M_0+(H\cdot M)_n$ où
+    $H_n=\mathbb{1}_{\{T\geq n\}}=1-\mathbb{1}_{\{T<n\}}$ (\ul{somme télescopique}).\\
+    Or le processus ${(H_n)}_{n\geq1}$ est \ul{borné} et \ul{prévisible}. Le
+    résultat découle alors du lemme \ref{le:marpon}.\\
+    On peut aussi \ul{réduire au déterminisme par découpage} :
+    $M_{(n+1)\wedge
+      T}=\sum_{k=0}^nM_k\mathbb{1}_{\{T=k\}}+M_{n+1}\mathbb{1}_{\{T\leq
+      n\}^c}$.
+  \item
+    \begin{enumerate}
+    \item Soit $N$ tel que $T\leq N$ p.s. Alors par (i),
+      $M_T=M_{N\wedge T}=M^T_N\in L^1$ et
+      $\mathbb{E}(M_T)=\mathbb{E}(M_{N\wedge T})=\mathbb{E}(M_0)$.
+    \item Comme $T<\infty$ p.s.\ la v.a.\ $M_T$ fait sens p.s.\ et comme
+      $M_{n\wedge T}\to M_T$ p.s.\ et ${(M_{n\wedge T})}_{n\in\mathbb{N}}$ est
+      u.i., le théorème de convergence dominée généralisé u.i.\ donne
+      $M_T\in L^1$ et $\mathbb{E}(M_{n\wedge T})\to\mathbb{E}(M_T)$.
+    \item Comme $\mathbb{E}(T)<\infty$, il vient que $T<\infty$ p.s.\ ce qui
+      donne un sens à $M_T$ p.s.\ et nous savons que $M_{n\wedge T}\to M_T$
+      p.s.\ Montrons que ${(M_{n\wedge T})}_{n\in\mathbb{N}}$ est dominée par
+      une v.a.\ intégrable, ce qui donnera immédiatement le résultat par le
+      théorème de convergence dominée. Nous avons par sommation télescopique
+      \[
+        M_{n\wedge T}=M_0+\sum_{k=1}^{n\wedge T}(M_{k}-M_{k-1})
+        =M_0+\sum_{k=1}^\infty(M_{k}-M_{k-1})\mathbb{1}_{\{n\wedge T\geq k\}}.
+      \]
+      Donc
+      $|M_{n\wedge T}|\leq
+      D:=|M_0|+\sum_{k=1}^\infty|M_{k}-M_{k-1}|\mathbb{1}_{\{T\geq k\}}$. La
+      variable aléatoire $D$ à valeurs dans $[0,+\infty]$ ne dépend pas de
+      $n$, et le théorème de convergence monotone\footnote{Ou le théorème de
+        Fubini\,--\,Tonelli, pour commuter $\mathbb{E}$ et
+        $\sum_{n=0}^\infty$.} et les hypothèses faites sur $T$ et $M$ donnent
+      \[
+        \mathbb{E}(D)\leq\mathbb{E}(|M_0|)+\sum_{k=1}^{\infty}\mathbb{E}(\mathbb{1}_{\{T\geq k\}}\mathbb{E}(|M_{k}-M_{k-1}|\mid\mathcal{F}_{k-1}))
+        \leq \mathbb{E}(|M_0|)+C\mathbb{E}(T)<\infty.
+      \]
+      Donc $D\in L^1$ et $|M_{n\wedge T}|\leq D$ pour tout $n$, ce qui conduit au
+      résultat par convergence dominée.
+    \end{enumerate}
+  \end{enumerate}
+\end{proof}
+
+\begin{remark}{Théorème d'arrêt pour les sous-martingales et les surmartingales}{martST}
+  Dans la dernière propriété, le temps $0$ peut être remplacé par un temps
+  d'arrêt $S$, avec la contrainte $S\leq T$. Pour le voir, il est possible
+  d'utiliser le fait que si $T\leq N$ p.s.\ alors $X_T-X_S=(H\cdot X)_N$ où
+  $H$ est donné par
+  $H_n=\mathbb{1}_{\{S<n\leq T\}}=\mathbb{1}_{\{S\leq
+    n-1\}}-\mathbb{1}_{\{T\leq n-1\}}\geq0$.
+\end{remark}
+
+\begin{example}{Application du théorème d'arrêt au temps de sortie d'un intervalle}{sorint}
+  %
+  %
+  Soit ${(M_n)}_{n\in\mathbb{N}}$ une martingale à valeurs dans $\mathbb{Z}$
+  et à accroissements aux plus proches voisins (assure une continuité discrète
+  des trajectoires) : $M_{n+1}-M_n\in\{-1,0,1\}$ pour tout $n$. Soient $a<b$
+  dans $\mathbb{Z}$, et $T=\inf\{n\in\mathbb{N}:M_n\in\{a,b\}\}$. Supposons
+  que $M_0$ prend ses valeurs dans $[a,b]$. Le processus arrêté
+  ${(M_{n\wedge T})}_{n\in\mathbb{N}}$ est alors borné par construction, en
+  particulier u.i. Supposons de plus que $T$ est fini p.s. Alors le théorème
+  \ref{th:doobstopping} d'arrêt de Doob donne
+  $x=\mathbb{E}(M_0)=\mathbb{E}(M_T)=a\mathbb{P}(M_T=a)+b\mathbb{P}(M_T=b)$,
+  tandis que $\mathbb{P}(M_T=a)+\mathbb{P}(M_T=b)=1$, d'où
+  \[
+    \mathbb{P}(M_T=a)=\frac{b-x}{b-a}
+    \quad\text{et}\quad
+    \mathbb{P}(M_T=b)=\frac{x-a}{b-a}.
+  \]
+  Considérons à présent le cas particulier de la marche aléatoire
+  $M_n=M_0+Z_1+\cdots+Z_n$, où ${(Z_n)}_{n\geq1}$ est une suite de v.a.\
+  i.i.d.\ centrées de variance unité, indépendante de $M_0$, avec $M_0$
+  $\mathcal{F}_0$-mesurable. Alors
+  $\frac{M_n-M_0}{\sqrt{n}}\to\mathcal{N}(0,1)$ en loi (TLC\footnote{Au-delà
+    des marches aléatoires, un TLC pour les martingales fait l'objet du
+    théorème \ref{th:tlcmart}.}), d'où
+  $\mathbb{P}(T=\infty)\leq\mathbb{P}(T>n)\leq\mathbb{P}(M_n\in [a,b])\to0$,
+  d'où $T<\infty$ p.s. Comme $M$ est à oscillations bornées, il aurait suffi
+  d'établir que $T$ est intégrable. En fait $T$ est majoré par une constante
+  fois une v.a.\ géométrique non-dégénérée\footnote{En posant
+    $A_n=\{\sup_{0\leq k\leq\ell-1}|M_{n\ell+k}-M_{n\ell}|>b-a\}$, il vient
+    $\{T<\infty\}\supset\cup_{n\in\mathbb{N}}A_n\supset\varlimsup_nA_n$ dès
+    que $(\ell-1)c>b-a$ avec $\mathbb{P}(Z_1\geq c)>0$. Comme les incréments
+    de $M$ sont i.i.d., les $A_n$ sont indépendants et de même probabilité, et
+    d'autre part, comme les accroissements ne sont pas identiquement nuls,
+    $p=p_n=\mathbb{P}(A_n)>0$. Le lemme de Borel\,--\,Cantelli donne alors
+    $T<\infty$ p.s. En fait ${(\mathbb{1}_{A_n})}_{n\in\mathbb{N}}$ est un
+    \ul{jeu de pile ou face}, et $T\leq \ell T'+\ell-1\leq\ell(T'+1)$ où
+    $T'=\inf\{n\in\mathbb{N}:\mathbb{1}_{A_n}=1\}\sim\mathrm{Geo}_{\mathbb{N}}(p)$
+    est le temps de premier succès du jeu de pile ou face. Il s'agit de la
+    \ul{méthode de couplage} d'un processus d'intérêt avec un autre plus
+    simple à étudier.}, il admet donc un moment exponentiel et en particulier
+  tous ses moments sont finis, en particulier $T$ est intégrable. D'autre
+  part, en utilisant une martingale exponentielle, il est possible d'obtenir
+  la transformée de Laplace de $T$. Voir aussi l'exemple \ref{xp:ruine} (ruine
+  du joueur).
+\end{example}
+
+\begin{example}{Contrexemple}{arredoob}
+  Si $M$ est une martingale, et $x\neq\mathbb{E}(M_0)$, alors le temps d'arrêt
+  d'atteinte $T=\inf\{n\in\mathbb{N}:M_n=x\}$ ne peut pas vérifier les
+  hypothèses du théorème \ref{th:doobstopping} car cela donnerait
+  $\mathbb{E}(M_0)=\mathbb{E}(M_T)=x$. Dans le cas de la marche aléatoire
+  simple symétrique sur $\mathbb{Z}$, $M$ est à oscillations bornées, par
+  conséquent, d'après le théorème d'arrêt de Doob, $T$ n'est pas intégrable.
+  De plus, $T$ n'est pas fini p.s.\ ou bien
+  ${(M_{n\wedge T})}_{n\in\mathbb{N}}$ n'est pas u.i.
+\end{example}
+
+\begin{example}{Première occurrence de motif}{motif}
+  Considérons un \ul{jeu de pile ou face} modélisé par une suite
+  $X={(X_n)}_{n\geq1}$ de v.a.\ i.i.d.\ de loi de Bernoulli
+  $\mathbb{P}(X_1=1)=p$, $\mathbb{P}(X_1=0)=q=1-p$, $0<p\leq1$, et le temps de
+  première occurrence du motif $111$ dans $X$:
+  \[
+    T=\inf\{n\geq3:X_n=X_{n-1}=X_{n-2}=1\}.
+  \]
+  Définissons la suite ${(U_n)}_{n\in\mathbb{N}}$ par
+  \[
+    U_0=0\quad\text{et}\quad U_{n+1}=(U_n+1)\frac{X_{n+1}}{p},
+  \]
+  de sorte que $U_T=u_3:=\frac{1}{p}(1+\frac{1}{p}(1+\frac{1}{p}))$
+  (déterministe!) et $0\leq U_{n\wedge T}\leq u_3$. La notation $u_3$ vient du
+  fait que $U_T=U_3=u_3$ sur $\{T=3\}=\{(X_1,X_2,X_3)=(1,1,1)\}$. Pour tout
+  $n<T$, par construction $U_n$ prend ses valeurs dans
+  $\{0,u_1=1/p,u_2=1/p+1/p^2\}$. Le processus ${(M_n=U_n-n)}_{n\in\mathbb{N}}$
+  est une martingale pour la filtration naturelle de $X$, vérifiant $M_0=0$.
+  Procédons par couplage avec un jeu de pile ou face. Par élimination des
+  recouvrements partiels, $T\leq3(T'+1)$ où
+  $T':=\inf\{k\in\mathbb{N}:(X_{3k+1},X_{3k+2},X_{3k+3})=(1,1,1)\}$. Comme
+  $T'$ est géométrique de paramètre $p^3>0$, elle est intégrable, donc finie
+  p.s.\ d'où la même chose pour $T$. En outre, comme $U_T=u_3$ et
+  $0\leq U_{n\wedge T}\leq u_3$, nous avons
+  $|M_{n\wedge T}|\leq u_3+T\leq u_3+3(T'+1)\in L^1$ (domination). Donc $M^T$
+  est u.i., et le théorème \ref{th:doobstopping} d'arrêt de Doob donne alors
+  $\mathbb{E}(U_T)=\mathbb{E}(T)$, d'où
+  \[
+    \mathbb{E}(T)=\mathbb{E}(U_T) =U_T=
+    u_3=\frac{1}{p}\Bigl(1+\frac{1}{p}\Bigl(1+\frac{1}{p}\Bigr)\Bigr)
+    =\frac{1}{p}+\frac{1}{p^2}+\frac{1}{p^3}
+    \Bigl(\leq\frac{3}{p^3}=3\mathbb{E}(T'+1)\Bigr).
+  \]
+  Dans cet exemple, \ul{la martingale est purement instrumentale}, et fournit
+  à la fin une formule pour $\mathbb{E}(T)$. D'autres exemples d'usage des
+  martingales pour l'analyse d'algorithmes se trouvent dans
+  \cite{zbMATH01540682,zbMATH00053861,MR1797183}.
+\end{example}
+
+\MARG{$8\to9$}
+
+\MARG{Vu aussi en TD !}
+
+\begin{example}{Ruine du joueur de pile ou face}{ruine}
+  Un joueur de pile ou face a au temps $n=0$ une fortune initiale de $a$ €.
+  Son but est d'atteindre la richesse de $a+b$ €, avant d'être ruiné. On
+  suppose que $a,b\in\mathbb{N}^*$. Au temps $n\geq1$, il gagne $1$ € avec
+  probabilité $p\in(0,1)$, et perd $1$ € avec probabilité $q=1-p$, et ces
+  parties successives sont i.i.d. Son gain à l'issue de la $n\ieme$ partie est
+  $S_n=Z_1+\cdots+Z_n$, où ${(Z_n)}_{n\geq1}$ est une suite de v.a.\ i.i.d.\
+  de loi de Rademacher $p\delta_1+q\delta_{-1}$, portée par $\{-1,1\}$, de
+  moyenne $m=p-q=2p-1$ et de variance $\sigma^2=4pq$. Posons $S_0=0$. Le temps
+  d'arrêt d'intérêt est
+  \[
+    T=\inf\{n\geq1:S_n\in\{-a,b\}\}.
+  \]
+  Le jeu se termine par la ruine si $S_T=-a$ et par la fortune si $S_T=b$. Le
+  processus ${(S_n-nm)}_{n\in\mathbb{N}}$ est une marche aléatoire centrée, et
+  comme dans l'exemple \ref{xp:sorint}, la v.a.\ $T$ est majorée par une
+  constante fois une v.a.\ géométrique, elle est donc en particulier de carré
+  intégrable. Considérons les martingales
+  \[
+    A={(S_n-nm)}_{n\in\mathbb{N}}
+    \quad\text{et}\quad
+    B={((S_n-nm)^2-n\sigma^2)}_{n\in\mathbb{N}}.
+  \]
+  Les martingales arrêtées $A^T$ et $B^T$ ne sont pas forcément bornées, mais
+  sont u.i.\ car dominées par une v.a.\ intégrable. En effet, comme $S^T$ est
+  bornée par construction et que $T\in L^2$ (donc $T\in L^1$), on a
+  \[
+    |A^T_n|\leq|S^T_n|+|m|T\in L^1
+    \quad\text{et}\quad
+    |B^T_n|\leq2|S^T_n|^2+2m^2T^2+\sigma^2T\in L^1.
+  \]
+  Le théorème \ref{th:doobstopping} d'arrêt de Doob donne alors
+  \[
+    \mathbb{E}(S_T)=m\mathbb{E}(T)
+    \quad\text{et}\quad
+    \mathbb{E}((S_T-mT)^2)=\sigma^2\mathbb{E}(T).
+  \]
+  Considérons le \ul{cas équitable} $p=q=1/2$. Alors $m=0$ et $\sigma^2=1$, ce
+  qui donne
+  \[
+    0=\mathbb{E}(S_T)=-a\mathbb{P}(S_T=-a)+b\mathbb{P}(S_T=b)
+    \quad\text{et}\quad
+    \mathbb{E}(T)=\mathbb{E}(S_T^2)
+    =a^2\mathbb{P}(S_T=-a)+b^2\mathbb{P}(S_T=b).
+  \]
+  Comme $\mathbb{P}(S_T=-a)+\mathbb{P}(S_T=b)=1$, il en découle que dans le
+  cas équitable, la probabilité que le jeu se termine par la fortune et la
+  durée moyenne du jeu sont données par
+  \[
+    \mathbb{P}(S_T=b)=\frac{a}{a+b}
+    \quad\text{et}\quad
+    \mathbb{E}(T)=ab.
+  \]
+  Considérons le \ul{cas inéquitable} $p\neq1/2$, c'est-à-dire $q/p\neq1$. On
+  dispose de la martingale
+  \[
+    C={\Bigl(\Bigl(\frac{q}{p}\Bigr)^{S_n}\Bigr)}_{n\in\mathbb{N}}.
+  \]
+  La martingale arrêtée $C^T$ est bornée car $S^T$ est bornée, et le théorème
+  \ref{th:doobstopping} d'arrêt de Doob donne
+  \[
+    1=\mathbb{E}(C_0)=\mathbb{E}(C_T)
+    =\Bigl(\Bigl(\frac{q}{p}\Bigr)^{b}-\Bigl(\frac{q}{p}\Bigr)^{-a}\Bigr)\mathbb{P}(S_T=b)
+    +\Bigl(\frac{q}{p}\Bigr)^{-a},
+  \]
+  d'où
+  \[
+    \mathbb{P}(S_T=b)
+    =\frac{p^bq^a-p^{a+b}}{q^{a+b}-p^{a+b}}
+    \quad\text{et}\quad
+    \mathbb{E}(T)
+    =\frac{\mathbb{E}(S_T)}{m}
+    =\frac{1}{p-q}\Bigl((a+b)\frac{p^bq^a-p^{a+b}}{q^{a+b}-p^{a+b}}-a\Bigr).
+  \]
+  Il est enfin possible d'obtenir la transformée de Laplace de $T$ en
+  utilisant la martingale
+  \[
+    {\Bigl(\mathrm{e}^{\alpha S_n-n\log L(\alpha)}\Bigr)}_{n\in\mathbb{N}}
+    =    {\Bigl(\frac{\mathrm{e}^{\alpha S_n}}{L(\alpha)^n}\Bigr)}_{n\in\mathbb{N}}
+    \quad\text{où}\quad
+    L(\alpha)=\mathbb{E}(\mathrm{e}^{\alpha
+      Z_1})=p\mathrm{e}^\alpha+q\mathrm{e}^{-\alpha}, \alpha>0.
+  \]
+\end{example}
+
+Bien que certaines formules des exemples précédents puissent être obtenues à
+la main, elles illustrent la puissance et l'élégance des martingales, dont le
+champ d'application dépasse ce cadre discret restreint et englobe notamment le
+processus de Poisson (chapitre \ref{ch:berpoi}) et le mouvement brownien
+(chapitre \ref{ch:mb}).
+
+\begin{theorem}{Caractérisation des martingales ou réciproque du théorème d'arrêt}{}
+  Pour tout processus ${(X_n)}_{n\in\mathbb{N}}$, les deux propriétés
+  suivantes sont équivalentes :
+  \begin{enumerate}[(i)]
+  \item $X$ est \ul{adapté} et \ul{intégrable} et
+    $ \mathbb{E}(X_T)=\mathbb{E}(X_0)$ pour tout \ul{temps d'arrêt} $T$
+    \ul{borné}.
+  \item $X$ est une \ul{martingale}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (ii)$\Rightarrow$(i). Cela provient de la définition de martingale et du
+  théorème \ref{th:doobstopping} d'arrêt de Doob.\\(i)$\Rightarrow$(ii). Il
+  suffit d'établir que
+  $\mathbb{E}(X_{n+1}\mathbb{1}_A)=\mathbb{E}(X_n\mathbb{1}_A)$ pour tous $n$
+  et $A\in\mathcal{F}_n$, c'est-à-dire
+  $\mathbb{E}(X_{n+1})=\mathbb{E}(X_n\mathbb{1}_A+X_{n+1}\mathbb{1}_{A^c})$.
+  Or $\mathbb{E}(X_{n+1})=\mathbb{E}(X_T)$ pour le temps d'arrêt borné
+  constant $T\equiv n+1$, tandis que
+  $\mathbb{E}(X_n\mathbb{1}_A+X_{n+1}\mathbb{1}_{A^c})=\mathbb{E}(X_T)$ pour
+  le temps aléatoire borné $T=n\mathbb{1}_A+(n+1)\mathbb{1}_{A^c}$, qui se
+  trouve être un temps d'arrêt aussi. Enfin (i) donne l'égalité.
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+\section{Arrêt optimal et enveloppe de Snell}
+
+Le problème du \ul{contrôle} consiste à déterminer les valeurs des paramètres
+d'un système dynamique pour qu'il adopte un comportement donné : comment
+régler à chaque instant les moteurs d'une fusée pour qu'elle décolle de la
+Terre et se pose sur la Lune ! Lorsque les ingrédients sont aléatoires on
+parle de \ul{contrôle stochastique}. Cela permet de modéliser la \ul{prise de
+  décision}\footnote{C'est l'occasion de signaler que l'université
+  Paris--Dauphine\,--\,PSL compte un Département de formation d'Informatique
+  et de Mathématiques de la Décision (MIDO) ainsi qu'un Centre de Recherche en
+  Mathématiques de la Décision (CEREMADE). Le master offre notamment des cours
+  de contrôle des chaînes de Markov (M1) et de contrôle des équations
+  différentielles stochastiques (M2).} : faut-il approvisionner le stock ?
+louer l'appartement qu'on vient de visiter ? vendre ou acheter un actif ?
+arrêter ou démarrer la centrale nucléaire ? terminer le processus de
+recrutement ? arrêter de suivre ce cours ? Ces exemples sont tous des cas
+particuliers du problème de l'\ul{arrêt optimal}.
+
+Le problème de l'\ul{arrêt optimal}, emblématique du contrôle stochastique,
+peut être formalisé comme suit : pour un processus \ul{adapté} et
+\ul{intégrable} ${(X_n)}_{n\in\mathbb{N}}$ et un temps fini $N$ appelé
+\ul{horizon}, on s'intéresse à
+\[
+  S_N=\sup_{T\in\mathcal{T}_N}\mathbb{E}(X_T)
+\]
+où $\mathcal{T}_N$ est l'ensemble des temps d'arrêt $T\leq N$. Un temps
+d'arrêt $T_*\in\mathcal{T}_N$ est \ul{optimal} lorsque
+$\mathbb{E}(X_{T_*})=S_N$. Le but ultime est de proposer un \ul{algorithme}
+pour le calcul approché de $T_*$ et de $S_N=\mathbb{E}(X_{T_*})$.
+%
+%
+%
+Comme l'horizon $N$ est fini, on peut se contenter de ne connaître le
+processus $X$ que jusqu'au temps $N$ : $X_0,\ldots,X_N$.
+
+Le problème est élémentaire si $X$ est une martingale car dans ce cas le
+théorème \ref{th:doobstopping} d'arrêt de Doob donne
+$\mathbb{E}(X_T)=\mathbb{E}(X_0)$ pour tout $T\in\mathcal{T}_N$, et tout temps
+d'arrêt dans $\mathcal{T}_N$ est optimal, en particulier $T=0$.
+
+Lorsque $X$ n'est \ul{pas une martingale}, le théorème \ref{th:snell}
+ci-dessous construit la \ul{meilleure majoration} de $X$ par une
+\ul{surmartingale}, et donc, en l'utilisant pour $-X$, la \ul{meilleure
+  minoration} de $X$ par une \ul{sous-martingale}. Ces deux processus
+enveloppants coïncident au temps terminal $N$, et en tout temps
+$0\leq n\leq N$ lorsque $X$ est une martingale.
+
+\MARG{Dessin !}
+
+\begin{theoremd}{Enveloppe de Snell}{snell}
+  Soit ${(X_n)}_{0\leq n\leq N}$ un processus à \ul{horizon fini} $N$, \ul{adapté}
+  à une filtration ${(\mathcal{F}_n)}_{n\in\mathbb{N}}$, et \ul{intégrable}.
+  Alors~:
+  \begin{enumerate}[(i)]
+  \item La \ul{récurrence rétrograde} suivante fait sens et définit une
+    \ul{surmartingale} ${(Y_n)}_{0\leq n\leq N}$ \ul{majorant} $X$ :
+    \[
+      Y_N=X_N
+      \quad\text{et}\quad
+      Y_n=\max(X_n,\mathbb{E}(Y_{n+1}\mid\mathcal{F}_n))
+      \text{ pour $0\leq n\leq N-1$}.
+    \]
+  \item Le processus $Y$ est la \ul{plus petite} \ul{surmartingale} majorant
+    $X$.
+  \item La v.a.\ $T_*=\min\{0\leq n\leq N:Y_n=X_n\}$ est un \ul{temps
+      d'arrêt} et $Y^{T_*}={(Y_{n\wedge T_*})}_{0\leq n\leq N}$ est une
+    \ul{martingale}.
+  \item Le temps d'arrêt $T_*$ est \ul{optimal} et 
+    $\mathbb{E}(Y_0)=\sup_{T\in\mathcal{T}_N}\mathbb{E}(X_T)=\mathbb{E}(X_{T_*})=\mathbb{E}(Y_{T_*})$.
+  \end{enumerate}
+  Le processus $Y$ est appelé \ul{enveloppe de Snell} de $X$, c'est une
+  enveloppe par le haut, majorante.
+\end{theoremd}
+
+\MARG{Dessin !}
+
+J.~L.~Snell était un élève de J.~L.~Doob. Il a développé les applications des
+martingales notamment en finance mathématique. Il a par ailleurs écrit un
+livre \cite{MR920811} avec P.~G.~Doyle sur les marches aléatoires et les
+réseaux électriques.
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Le processus $Y$ est bien défini car $Y_N=X_N\in L^1$, et
+    $Y_n\in L^1\Rightarrow Y_{n-1}\in L^1$ car
+    \[
+      \mathbb{E}(|Y_{n-1}|)
+      \leq\mathbb{E}(|X_{n-1}|)
+      +\mathbb{E}(|\mathbb{E}(Y_n\mid\mathcal{F}_{n-1})|)
+      \leq\mathbb{E}(|X_{n-1}|)+\mathbb{E}(|Y_n|)<+\infty.
+    \]
+    De plus, par construction, $Y_n$ est $\mathcal{F}_n$-mesurable, et $Y_n\geq\mathbb{E}(Y_{n+1}\mid\mathcal{F}_n)$.
+  \item Soit ${(Z_n)}_{0\leq n\leq N}$ une surmartingale majorante :
+    $Z\geq X$. Par définition, $Z_N\geq X_N=Y_N$. Montrons que
+    $Z_n\geq Y_n\Rightarrow Z_{n-1}\geq Y_{n-1}$.
+    Comme  $Z$ est une surmartingale et $Z_n\geq Y_n$, il vient que 
+    \[
+      Z_{n-1}
+      \geq\mathbb{E}(Z_n\mid\mathcal{F}_{n-1})
+      \geq\mathbb{E}(Y_n\mid\mathcal{F}_{n-1}),
+    \]
+    or $Z_{n-1}\geq X_{n-1}$, d'où
+    $Z_{n-1}\geq\max(X_{n-1},\mathbb{E}(Y_n\mid\mathcal{F}_{n-1})) =Y_{n-1}$.
+  \item Comme $T_*=\min\{0\leq n\leq N:Y_n-X_n=0\}$, et $Y-X$ est adapté,
+    c'est un temps d'arrêt. Montrons maintenant que $Y^{T_*}$ est une
+    martingale. Sur $\{T_*\geq n+1\}^c=\{T_*\leq n\}$, il vient que
+    $Y^{T_*}_{n+1}-Y^{T_*}_n=0$ car
+    $Y_{T_*\wedge(n+1)}=Y_{T_*}=Y_{T_*\wedge n}$. D'autre part, sur
+    $\{T_*\geq n+1\}$, il vient que $Y_n>X_n$ donc
+    $Y_n=\mathbb{E}(Y_{n+1}\mid\mathcal{F}_n)$. Par conséquent, nous avons
+    \[
+      Y^{T_*}_{n+1}-Y^{T_*}_n
+      =(Y_{n+1}-Y_n)\mathbb{1}_{\{T_*\geq n+1\}}
+      =(Y_{n+1}-\mathbb{E}(Y_{n+1}\mid\mathcal{F}_n))\mathbb{1}_{\{T_*\geq n+1\}}.
+    \]
+    Or comme $\{T_*\geq n+1\}=\{T_*\leq n\}^c\in\mathcal{F}_n$,
+    il vient que $\mathbb{E}(Y^{T_*}_{n+1}-Y^{T_*}_n\mid\mathcal{F}_n)=0$
+    en prenant l'espérance
+    conditionnelle des deux membres par rapport à $\mathcal{F}_n$.
+    Ainsi, la surmartingale arrêtée $Y^{T_*}$ est bien une martingale.
+  \item La combinaison du fait que $X_{T_*}=Y_{T_*}$ et du théorème
+    \ref{th:doobstopping} d'arrêt de Doob pour la martingale $Y^{T_*}$ donne
+    \[
+      \mathbb{E}(X_{T_*})
+      =\mathbb{E}(Y_{T_*})
+      =\mathbb{E}(Y_0).
+    \]
+    De plus, comme $Y$ est une surmartingale, par le théorème
+    \ref{th:doobstopping} d'arrêt de Doob,
+    $\mathbb{E}(Y_T)\leq\mathbb{E}(Y_0)$. Or $Y\geq X$ donne en particulier
+    $\mathbb{E}(Y_T)\geq\mathbb{E}(X_T)$. Il en découle que
+    $\mathbb{E}(X_T)\leq\mathbb{E}(Y_0)$, avec égalité si $T=T_*$.
+  \end{enumerate}
+\end{proof}
+
+%
+%
+
+\begin{example}{Problème du recrutement}{recrutement}
+  Examinons un problème d'arrêt optimal célèbre, connu sous le nom de
+  \emph{problème des secrétaires} ou \emph{problème du mariage}. On observe
+  successivement $N\geq2$ candidatures et l'on doit arrêter définitivement le
+  recrutement au moment où l'on en choisit une. La qualité de la $n$\ieme\
+  candidature est modélisée par une variable aléatoire $Z_n$. On suppose que
+  $Z_1,\ldots,Z_N$ sont i.i.d.\ et de loi continue, afin d'éviter les ex
+  aequo. Dans la formulation classique, on n'observe que le classement relatif
+  des candidatures déjà rencontrées, et non leurs valeurs numériques. Pour
+  $1\leq n\leq N$, soit $A_n$ le rang absolu de $Z_n$ parmi $Z_1,\ldots,Z_N$,
+  le rang $1$ correspondant à la meilleure candidature, et soit
+  \( R_n=1+\sum_{k=1}^{n-1}\mathbb{1}_{\{Z_k>Z_n\}} \) son rang relatif parmi
+  les $n$ premières candidatures. Notons que $A_n$ et $R_n$ prennent leurs
+  valeurs dans $\{1,\ldots,N\}$ et $\{1,\ldots,n\}$ respectivement, $R_1=1$,
+  $R_N=A_N$, et $R_n\leq A_n$ pour tout $n$. La permutation $(A_1,\ldots,A_N)$
+  est uniforme sur le groupe symétrique, et les variables $R_1,\ldots,R_N$
+  sont indépendantes, avec $R_n$ uniforme sur $\{1,\ldots,n\}$. L'observation
+  est modélisée par la filtration
+  \[
+    \mathcal{F}_0=\{\varnothing,\Omega\},
+    \qquad
+    \mathcal{F}_n=\sigma(R_1,\ldots,R_n),\quad 1\leq n\leq N.
+  \]
+
+  L'événement $\{A_n=1\}$ dépend des candidatures futures et n'appartient pas,
+  en général, à $\mathcal{F}_n$. Comment déterminer une règle d'arrêt basée
+  sur l'information observée? Posons $X_0=0$ et, pour $1\leq n\leq N$,
+  \[
+    X_n=\mathbb{P}(A_n=1\mid\mathcal{F}_n)
+    =\mathbb{E}(\mathbb{1}_{\{A_n=1\}}\mid\mathcal{F}_n).
+  \]
+  La variable $X_n$ est la probabilité conditionnelle que la $n$\ieme\
+  candidature soit la meilleure des $N$, sachant l'information observée à
+  l'instant $n$ modélisée par $\mathcal{F}_n$. Pour tout temps d'arrêt $T$ à
+  valeurs dans $\{1,\ldots,N\}$,
+  \[
+    \mathbb{P}(A_T=1)
+    =\sum_{n=1}^N
+    \mathbb{E}(\mathbb{1}_{\{T=n\}}\mathbb{1}_{\{A_n=1\}})\\
+    =\sum_{n=1}^N
+    \mathbb{E}\left(\mathbb{1}_{\{T=n\}}
+      \mathbb{E}(\mathbb{1}_{\{A_n=1\}}\mid\mathcal{F}_n)\right)
+    =\mathbb{E}(X_T).
+  \]
+  Ainsi, trouver la meilleure stratégie en optimisant $T$ revient à considérer
+  l'\ul{enveloppe de Snell} de $X$.
+\end{example}
+
+\MARG{$9\to10$}
+
+Pour certains modèles aléatoires, il est possible d'expliciter le temps
+optimal $T_*$.
+
+\begin{skipable}
+
+   \begin{theorem}{Problème du recrutement : calcul effectif du temps optimal}{}
+    Pour le processus $X$ de l'exemple \ref{xp:recrutement} avec $N\geq3$, il existe un entier déterministe $m\in\{2,\ldots,N\}$ t.q. 
+    \[
+      T_*=N\wedge\inf\{m\leq n\leq N:R_n=1\}.
+    \]
+    De plus, la probabilité de succès $\mathbb{P}(A_{T_*}=1)$ de cette
+    stratégie vaut $g_N(m)=\frac{m-1}{N}\sum_{n=m}^N\frac{1}{n-1}$. 
+   \end{theorem}
+
+   La comparaison série-intégrale donne $g_N(\lfloor xN\rfloor)\to-x\log(x)$
+   quand $N\to\infty$, pour tout $x\in(0,1)$. En particulier, lorsque $N$ est
+   grand, la probabilité de succès maximale est proche de
+   $1/\mathrm{e}\approx 0.3679$ et elle est atteinte pour $m$ proche de
+   $N/\mathrm{e}$. Ainsi, une stratégie asymptotiquement optimale consiste à
+   rejeter les $\lfloor N/\mathrm{e}\rfloor$ premières candidatures, puis à
+   retenir la première candidature meilleure que toutes celles déjà examinées.
+   
+   \begin{proof}
+    Pour $1\leq n\leq N$, nous avons
+   \[
+       X_n=\frac{n}{N}\mathbb{1}_{\{R_n=1\}}.
+   \]
+     En effet, $\{A_n=1\}=\{R_n=1,R_{n+1}\neq1,\ldots,R_N\neq1\}$. Les rangs
+     relatifs étant indépendants sachant $\mathcal{F}_n$, cette probabilité
+     vaut $0$ si $R_n\neq1$, et
+     $\prod_{j=n+1}^{N}\mathbb{P}(R_j\neq1)=\prod_{j=n+1}^{N}\frac{j-1}{j}=\frac{n}{N}$
+     sur $\{R_n=1\}$. La récurrence de Snell s'écrit
+    \[
+      Y_N=\mathbb{1}_{\{R_N=1\}},
+      \qquad
+      Y_n=\max\left(
+      \frac{n}{N}\mathbb{1}_{\{R_n=1\}},
+      \mathbb{E}(Y_{n+1}\mid\mathcal{F}_n)
+      \right).
+    \]
+    Par récurrence rétrograde et par indépendance des rangs relatifs futurs,
+    la %
+    quantité $c_n:=\mathbb{E}(Y_{n+1}\mid\mathcal{F}_n)$ est déterministe. De
+    plus, $c_{n-1}=\mathbb{E}(Y_n)\geq\mathbb{E}(Y_{n+1})=c_n$, car $Y$ est
+    une surmartingale. Si $R_n\neq1$, le gain immédiat est nul et il est
+    optimal de continuer. Si $R_n=1$, il est optimal de s'arrêter exactement
+    lorsque $n/N\geq c_n$. Comme $n/N$ croît et $c_n$ décroît, cette condition
+    devient vraie à partir d'un seuil déterministe. Il existe donc un entier
+    $m\in\{1,\ldots,N\}$ tel que l'on rejette les candidatures avant $m$, puis
+    que l'on accepte le premier record, c'est-à-dire le premier $n\geq m$ tel
+    que $R_n=1$.
+
+    Notons $T_m=N\wedge\inf\{m\leq n\leq N:R_n=1\}$. Pour $m\geq2$, la
+    probabilité de succès vaut
+    \[
+      g_N(m)
+      =\sum_{n=m}^{N} \mathbb{P}(A_n=1,\ R_m\neq1,\ldots,R_{n-1}\neq1)
+      =\sum_{n=m}^{N} \frac{1}{N}\prod_{j=m}^{n-1}\frac{j-1}{j}
+      =\frac{m-1}{N} \sum_{n=m}^{N}\frac{1}{n-1}.
+    \]
+    Dans la deuxième égalité, l'événement $\{A_n=1\}$, qui dépend de
+    $R_n,\ldots,R_N$, est indépendant de $\sigma(R_m,\ldots,R_{n-1})$ et a
+    probabilité $1/N$. La stratégie de seuil $1$ a une probabilité de succès
+    égale à $1/N$, tandis que
+    $g_N(2)=\frac{1}{N}\sum_{j=1}^{N-1}\frac{1}{j}\geq\frac{1}{N}$. Nous
+    pouvons donc choisir un seuil optimal $m\in\{2,\ldots,N\}$ maximisant
+    $g_N$.
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \end{proof}
+\end{skipable}
+
+%
+%
+
+\section{Tribu d'arrêt et propriété de martingale à des temps aléatoires}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{lemma}{Propriétés des temps d'arrêt et tribu d'arrêt}{}
+  \begin{enumerate}[(i)]
+  \item Si $S$ et $T$ sont des temps d'arrêt, alors $S\wedge T$ et $S\vee T$
+    le sont.    
+  \item Si ${(T_k)}_{k\in\mathbb{N}}$ est une suite de temps d'arrêt, alors
+    $\inf_kT_k$, $\sup_kT_k$, $\varliminf_kT_k$, et $\varlimsup_kT_k$ le sont.
+  \item Si $T$ est un temps d'arrêt, alors
+    $\mathcal{F}_T=\{A\in\mathcal{F}_\infty:=\sigma(\cup_n\mathcal{F}_n):\forall
+    n,A\cap\{T=n\}\in\mathcal{F}_n\}$, est une \ul{tribu}, de plus\\
+    la variable aléatoire $T$ est $\mathcal{F}_T$-mesurable.
+  \item Si $S$ et $T$ sont des temps d'arrêt et $S\leq T$ alors
+    $\mathcal{F}_S\subset\mathcal{F}_T$, en particulier
+    $\mathcal{F}_{n\wedge T}\subset\mathcal{F}_T$ pour tout $n\in\mathbb{N}$.
+  \item Si $S$ et $T$ sont des temps d'arrêt alors $\mathcal{F}_{S\wedge T}=\mathcal{F}_S\cap\mathcal{F}_T$.
+  \end{enumerate}
+\end{lemma}
+
+Si $T$ est constant et égal à $n$, alors $\mathcal{F}_T=\mathcal{F}_n$, d'où
+la notation\footnote{Si $T=n$ p.s.\ alors $\{T=n\}$ est de probabilité $1$
+  mais n'est pas forcément égal à $\Omega$, de même que pour $k\neq n$,
+  l'événement $\{T=k\}$ est de probabilité $0$ mais n'est pas forcément égal à
+  $\varnothing$. Ces événements ne sont donc pas forcément dans
+  $\mathcal{F}_n$, ce qui fait que $\mathcal{F}_T$ n'est pas forcément égale à
+  $\mathcal{F}_n$. Pour cette raison, il est parfois commode de supposer que
+  l'ensemble $\mathcal{N}$ des événements de $\mathcal{F}$ de probabilité
+  nulle est inclus dans $\mathcal{F}_0$, et donc dans $\mathcal{F}_n$ pour
+  tout $n\in\mathbb{N}$, quitte à remplacer $\mathcal{F}_n$ par la tribu
+  augmentée, élargie, ou \ul{grossie}
+  $\mathcal{F}'_n=\sigma(\mathcal{N},\mathcal{F}_n)$ pour tout
+  $n\in\mathbb{N}$. La famille
+  $\{A\in\mathcal{F}:\exists B\in\mathcal{F}_n,\mathbb{P}(A\Delta B)=0\}$ est
+  une tribu, qui contient $\mathcal{N}\cup\mathcal{F}_n$, et coïncide avec
+  $\mathcal{F}'_n$. Si $M={(M_n)}_{n\in\mathbb{N}}$ est une martingale pour
+  ${(\mathcal{F}_n)}_{n\in\mathbb{N}}$ alors $M$ est une martingale pour
+  ${(\mathcal{F}'_n)}_{n\in\mathbb{N}}$. En effet, si $A\in\mathcal{F}'_n$
+  alors il existe $B\in\mathcal{F}_n$ tel que $\mathbb{P}(A\Delta B)=0$, d'où
+  $\mathbb{E}(M_{n+1}\mathbb{1}_A)=\mathbb{E}(M_{n+1}\mathbb{1}_B)=\mathbb{E}(M_n\mathbb{1}_B)$.}.
+
+La tribu $\mathcal{F}_T$ est appelée \ul{tribu d'arrêt} de $T$ ou \ul{tribu
+  des événements antérieurs} à $T$. Elle regroupe tous les événements qu'on
+peut écrire avec les processus adaptés arrêtés en $T$, c'est-à-dire avec leurs
+trajectoires jusqu'au temps aléatoire $T$, c'est-à-dire avec
+${(X_n)}_{0\leq n\leq T}$, c'est-à-dire le \ul{passé} du processus par rapport
+au temps aléatoire $T$.
+
+\begin{proof}\ %
+   \begin{enumerate}[(i)]
+   \item Découle de $\{S\wedge T\leq n\}=\{S\leq n\}\cup\{T\leq n\}$,
+     et $\{S\vee T\leq n\}=\{S\leq n\}\cap\{T\leq n\}$.
+   \item Découle des formules $\{\inf_kT_k\leq n\}=\cup_k\{T_k\leq n\}$ et
+     $\{\liminf_kT_k\leq n\}=\cap_m\cup_{k\geq m}\{T_k\leq n\}$, et,
+     symétriquement, des formules $\{\sup_kT_k\leq n\}=\cap_k\{T_k\leq n\}$
+     et $\{\limsup_kT_k\leq n\}=\cup_m\cap_{k\geq m}\{T_k\leq n\}$.
+   \item Se vérifie à partir des axiomes de définition des tribus. La
+     stabilité par passage au complémentaire découle de
+     $A^c\cap\{T=n\}=\{T=n\}\setminus(A\cap\{T=n\})\in\mathcal{F}_n$. La
+     mesurabilité de $T$ découle de $\{T\leq n\}\in\mathcal{F}_T$ pour tout
+     $n$.
+   \item Si $A\in\mathcal{F}_S$, alors pour tout $n$,
+     \(
+     A\cap\{T=n\}=\cup_{k=0}^n(A\cap\{S=k\})\cap\{T=n\}\in\mathcal{F}_n.
+     \)
+   \item Comme $S\wedge T\leq S$ et $S\wedge T\leq T$ il vient 
+     $\mathcal{F}_{S\wedge T}\subset\mathcal{F}_S\cap\mathcal{F}_T$.
+     Réciproquement, si $A\in\mathcal{F}_S\cap\mathcal{F}_T$, alors pour
+     tout $n\in\mathbb{N}$,
+     \[
+       A\cap\{S\wedge T\leq n\}=(A\cap\{S\leq n\})\cup(A\cap\{T\leq
+       n\})\in\mathcal{F}_n.
+     \]
+   \end{enumerate} 
+\end{proof}
+
+\begin{theorem}{Extension de la propriété de martingale à des temps aléatoires}{}
+  Soit $M$ une \ul{martingale} et $S$ et $T$ deux \ul{temps d'arrêt} tels que
+  $S\leq T$.\\
+  Si $S$ et $T$ vérifient l'une des hypothèses du (ii) du théorème
+  \ref{th:doobstopping} d'arrêt de Doob, alors
+  $\mathbb{E}(M_T\mid\mathcal{F}_S)=M_S$.
+\end{theorem}
+
+\begin{itemize}
+\item Il en découle que $M$ est une \ul{martingale} ssi pour toute \ul{suite
+    croissante} ${(T_n)}_{n\in\mathbb{N}}$ de \ul{temps d'arrêt} bornés, le
+  processus ${(M_{T_n})}_{n\in\mathbb{N}}$ est une \ul{martingale} pour la
+  filtration ${(\mathcal{F}_{T_n})}_{n\in\mathbb{N}}$. En effet, la nécessité
+  de la condition provient du théorème, tandis que sa suffisance s'obtient en
+  prenant $T_n\equiv n$ car alors $\mathcal{F}_{T_n}=\mathcal{F}_n$.
+\item La prise d'espérance donne $\mathbb{E}(M_T)=\mathbb{E}(M_S)$, ce qui est
+  la conclusion du théorème \ref{th:doobstopping} d'arrêt de Doob.
+\item Ce théorème est aussi disponible pour les \ul{sous-martingales} et les
+  \ul{surmartingales}, en remplaçant $=$ par $\geq$ et $\leq$ respectivement,
+  avec essentiellement la même preuve.
+\end{itemize}
+
+\begin{proof}
+  Supposons d'abord $T\leq N$ p.s. Alors $S\leq N$ p.s. et, pour tout
+  $A\in\mathcal{F}_S$, nous avons le découpage
+  \[
+    \mathbb{E}(\mathbb{1}_A M_T)
+    =\sum_{n=0}^{N}
+    \mathbb{E}\left(
+      \mathbb{1}_{A\cap\{S=n\}}
+      \mathbb{E}(M_T\mid\mathcal{F}_n)
+    \right)\\
+    =\sum_{n=0}^{N}
+      \mathbb{E}(\mathbb{1}_{A\cap\{S=n\}}M_{n\wedge T})
+      =\mathbb{E}(\mathbb{1}_A M_S).
+  \]
+  En effet, $M^T$ est une martingale et $M_T=M_{N\wedge T}$, donc
+  $\mathbb{E}(M_T\mid\mathcal{F}_n)=M_{n\wedge T}$ pour $n\leq N$.
+
+  Supposons à présent que $S$ et $T$ sont finis p.s.\ et que $M^S$ et $M^T$
+  sont u.i. Fixons $A\in\mathcal{F}_S$ et posons $A_N=A\cap\{S\leq N\}$. Alors
+  $A_N\in\mathcal{F}_{S\wedge N}$ et le cas borné donne
+  $\mathbb{E}(\mathbb{1}_{A_N}M_{T\wedge
+    N})=\mathbb{E}(\mathbb{1}_{A_N}M_{S\wedge N})$. Or
+  $\mathbb{1}_{A_N}\to\mathbb{1}_A$ p.s., tandis que $M_{T\wedge N}\to M_T$ et
+  $M_{S\wedge N}\to M_S$ dans $L^1$. Le passage à la limite donne
+  $\mathbb{E}(\mathbb{1}_A M_T)=\mathbb{E}(\mathbb{1}_A M_S)$.
+
+  Enfin, lorsque $S$ et $T$ sont intégrables et que $M$ est à oscillations
+  bornées, les variables $M_{S\wedge N}$ et $M_{T\wedge N}$ sont dominées par
+  les variables intégrables construites dans la preuve du théorème
+  \ref{th:doobstopping} d'arrêt de Doob. 
+\end{proof}
+
+\section{Décomposition de Doob et inégalité maximale de Doob}
+
+\begin{theoremd}{Décomposition de Doob, compensateur, processus
+    croissant}{doobdecomp}
+  \begin{enumerate}[(i)]
+  \item Si ${(X_n)}_{n\in\mathbb{N}}$ est \ul{adapté} et \ul{intégrable},
+    alors les processus ${(M_n)}_{n\in\mathbb{N}}$ et
+    ${(A_n)}_{n\in\mathbb{N}}$ définis par $M_0=A_0=0$ et
+    \[
+      M_n=X_n-X_0-A_n\quad\text{et}\quad
+      A_n=\sum_{k=1}^n\mathbb{E}(X_k-X_{k-1}\mid\mathcal{F}_{k-1}),\quad n\geq1,
+    \]
+    sont respectivement une \ul{martingale} et un processus \ul{prévisible
+      intégrable}. De plus cette décomposition $X-X_0=M+A$ en somme de
+    martingale et de processus prévisible issus de $0$ est \ul{unique}.\\
+    Le processus $A$ est le \ul{compensateur} de $X$ : $X-A$ est une
+    \ul{martingale} obtenue en compensant $X$ par $A$.
+  \item Si $X$ est une \ul{sous-martingale}, alors $A$ est \ul{croissant} et
+	  \ul{positif}, et donc, dans $[0,\infty]$,
+    \[
+      0\leq A_n\underset{n\to\infty}{\nearrow} A_\infty\quad\text{p.s.}
+    \]
+  \item Si $M$ est une \ul{martingale de carré intégrable}, alors le
+    compensateur de la sous-martingale $X=M^2$, appelé \ul{processus
+      croissant} de $M$, noté $\langle M\rangle$ et appelé \ul{crochet
+      oblique}\footnote{À ne pas confondre avec le \ul{crochet droit} ou
+      \ul{variation quadratique} $[M]_n:=\sum_{k=1}^n(M_k-M_{k-1})^2$.} de
+    $M$, vérifie, pour tout $n\geq1$,
+    \[
+      \langle
+      M\rangle_n=\sum_{k=1}^n\mathbb{E}((M_k-M_{k-1})^2\mid\mathcal{F}_{k-1})
+      =\sum_{k=1}^n\mathbb{E}(M_k^2-M_{k-1}^2\mid\mathcal{F}_{k-1})
+      \quad\text{et}\quad
+      \mathbb{E}(\langle
+		  M\rangle_\infty)=\sup_{n\in\mathbb{N}}\mathbb{E}(M_n^2)-\mathbb{E}(M_0^2).
+    \]
+    En particulier $M$ est bornée dans $L^2$ ssi $\langle M\rangle_\infty\in L^1$.
+  \end{enumerate}
+\end{theoremd}
+
+La propriété (i) exprime le fait qu'il y a une manière naturelle de corriger
+additivement un processus adapté intégrable pour en faire une martingale, en
+lui retranchant la somme de ses accroissements conditionnés, que ce terme
+correctif additif constitue un processus prévisible, et que la décomposition
+obtenue de la sorte est unique.
+
+%
+%
+%
+
+Si par exemple $M_n=Z_1+\cdots+Z_n$ est une marche aléatoire à pas i.i.d.\
+centrés et de variance $\sigma^2$, alors on sait que $M_n^2-\sigma^2n$ est une
+martingale, ce qui fait que le processus croissant de $M$ est donné par
+$\langle M\rangle_n=\sigma^2n$ (déterministe!).
+
+Dans (i) et (ii), le processus $X-A-X_0$ est une martingale et en particulier
+$\mathbb{E}(A_n)=\mathbb{E}(X_n)-\mathbb{E}(X_0)$ pour tout $n$. Dans (iii),
+le processus $M^2-\langle M\rangle-M_0^2$ est une martingale, et en
+particulier
+$\mathbb{E}(\langle M\rangle_n)=\mathbb{E}(M^2_n)-\mathbb{E}(M_0^2)$ pour tout
+$n$.
+
+%
+%
+%
+%
+
+Si ${(M_n)}_{n\in\mathbb{N}}$ et ${(M'_n)}_{n\in\mathbb{N}}$ sont des
+martingales de carré intégrable pour la même filtration, alors
+${(M_nM'_n)}_{n\in\mathbb{N}}$ est adapté et intégrable, et son compensateur
+est noté
+$\langle M,M'\rangle_n=\frac{1}{4}(\langle M+M'\rangle_n-\langle
+M-M'\rangle_n)$ (identité de polarisation de forme quadratique). Dans la même
+veine, pour une filtration fixée, l'ensemble des \ul{martingales bornées} dans
+$L^2$ est un \ul{espace de Hilbert} pour le \ul{produit scalaire}
+$\langle M,M'\rangle:=\mathbb{E}(M_0M'_0)+\mathbb{E}(\langle M,M'\rangle_\infty)$.
+
+Si $X$ est de carré intégrable, son \ul{crochet droit} ou \ul{variation
+  quadratique} est défini par $[X]_n:=\sum_{k=1}^n(X_k-X_{k-1})^2$. Plus
+généralement,
+$[X,Y]_n:=\sum_{k=1}^n(X_k-X_{k-1})(Y_k-Y_{k-1})=\frac{1}{4}([X+Y,X+Y]_n-[X-Y,X-Y]_n)$.
+Le (iii) indique que
+$\mathbb{E}([M]_n)=\mathbb{E}(M_n^2-M_0^2)=\mathbb{E}(\langle M\rangle_n)$. En
+fait, pour une martingale de carré intégrable $M$, le processus $[M]$ est une
+sous-martingale (positive) de processus croissant $\langle M\rangle$, et
+$[M]-\langle M\rangle$ est une martingale\footnote{Pour les martingales à
+  temps continu et à trajectoires continues, les deux crochets se confondent.
+  Ce n'est plus le cas en général pour les martingales càdlàg en raison de la présence de sauts. Les martingales à temps discret peuvent être vues comme
+  des martingales à temps continu spéciales dont les trajectoires constantes
+  par morceaux n'ont que des sauts en quelque sorte. Le crochet droit
+  intervient naturellement dans les inégalités de Burkholder--Davis--Gundy,
+  tandis que l'isométrie d'Itô peut faire intervenir indistinctement les deux
+  crochets car leur différence est une martingale donc l'intégrale contre un
+  processus prévisible a la même espérance.}.
+
+\begin{proof}
+  La décomposition proposée vérifie bien les propriétés annoncées. Pour
+  l'unicité, si $X=X_0+M+A$ est une décomposition avec $M$ martingale et $A$
+  prévisible et $M_0=A_0=0$, alors $A=X-X_0-M$ est intégrable, et
+  \[
+    \mathbb{E}(X_n-X_{n-1}\mid\mathcal{F}_{n-1})
+    =A_n-A_{n-1}+\mathbb{E}(M_n-M_{n-1}\mid\mathcal{F}_{n-1})
+    =A_n-A_{n-1},
+  \]
+  et comme $A_0=0$, on obtient, pour tout $n\geq1$,
+  $A_n=\sum_{k=1}^n\mathbb{E}(X_k-X_{k-1}\mid\mathcal{F}_{k-1})$, ce qui fixe
+  aussi $M_n=X_n-X_0-A_n$.
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  
+  Pour finir, si $X$ est une sous-martingale, alors pour tout $n\geq1$, on a
+  \[
+    A_n-A_{n-1}
+    =\mathbb{E}(A_n-A_{n-1}\mid\mathcal{F}_{n-1})\\
+    =\mathbb{E}(X_n-X_{n-1}\mid\mathcal{F}_{n-1})
+    -\mathbb{E}(M_n-M_{n-1}\mid\mathcal{F}_{n-1})\\
+    =\mathbb{E}(X_n-X_{n-1}\mid\mathcal{F}_{n-1})
+    \geq0\quad\text{p.s.}
+  \]
+  Pour le (iii), la seconde formule pour $\langle M\rangle_n$ provient de la propriété de martingale de $M$ :
+  \[
+    \mathbb{E}((M_k-M_{k-1})^2\mid\mathcal{F}_{k-1})
+    %
+    =\mathbb{E}(M_k^2\mid\mathcal{F}_{k-1})-2M_{k-1}\mathbb{E}(M_k\mid\mathcal{F}_{k-1})+M_{k-1}^2
+    =\mathbb{E}(M_k^2-M_{k-1}^2\mid\mathcal{F}_{k-1}).
+  \]
+  D'autre part, comme $\langle M\rangle_0=0$ et $\langle M\rangle_n\nearrow\langle M\rangle_\infty$ dans $[0,\infty]$,
+  en combinant propriété de martingale pour $M^2-\langle M\rangle$ et convergence monotone pour $\langle M\rangle$, il vient que
+  $\mathbb{E}(M_n^2)=\mathbb{E}(\langle M\rangle_n)+\mathbb{E}(M_0^2)\nearrow\mathbb{E}(\langle M\rangle_\infty)+\mathbb{E}(M_0^2)$
+  dans $[0,\infty]$.
+\end{proof}
+
+Si $X_k\in L^p$ pour tout $0\leq k\leq n$, alors
+$\max_{0\leq k\leq n}|X_k|\leq |X_0|+\cdots+|X_n|\in L^p$, et ceci ne
+nécessite rien. Peut-on rendre cela quantitatif ? Qu'advient-il en horizon
+infini $n\to\infty$? Voici une réponse pour les sous-martingales positives.
+
+\begin{theorem}{Inégalité maximale de Doob}{doobmaxineq}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une \ul{sous-martingale positive}, par
+  exemple une \ul{fonction convexe positive d'une martingale}.
+  \begin{enumerate}[(i)]
+  \item Pour tout $n\in\mathbb{N}$ et tout réel $r>0$,
+    \[
+      \mathbb{P}\Bigl(\max_{0\leq k\leq n}X_k\geq r\Bigr)
+      \leq\frac{\mathbb{E}(X_n\mathbb{1}_{\{\max_{0\leq k\leq n}X_k\geq r\}})}{r}
+      \leq\frac{\mathbb{E}(X_n)}{r}.
+    \]
+  \item Pour tout $n\in\mathbb{N}$ et tout réel $p>1$,
+    \[
+      \max_{0\leq k\leq n}\mathbb{E}(X_k^p)
+      \leq\mathbb{E}\Bigl(\max_{0\leq k\leq n}X_k^p\Bigr)
+      \leq\left(\frac{p}{p-1}\right)^p\mathbb{E}(X_n^p),
+    \]
+    en particulier, par convergence monotone,
+    \[
+      \sup_{n\in\mathbb{N}}\mathbb{E}(X_n^p)
+      \leq\mathbb{E}\Bigl(\sup_{n\in\mathbb{N}}X_n^p\Bigr)
+      \leq\Bigl(\frac{p}{p-1}\Bigr)^p\sup_{n\in\mathbb{N}}\mathbb{E}(X_n^p).
+    \]
+    En particulier, pour toute \ul{sous-martingale positive} ou
+    \ul{martingale} ${(X_n)}_{n\in\mathbb{N}}$ et tout réel $p>1$ :
+    \begin{itemize}
+    \item $X$ est \ul{bornée} dans $L^p$ ssi $X$ est \ul{dominée} dans $L^p$
+      au sens où $\sup_{n\in\mathbb{N}}|X_n|\in L^p$.
+    \end{itemize}
+  \end{enumerate}
+\end{theorem}
+
+La dernière propriété relie, pour les martingales, deux critères
+d'\ul{uniforme intégrabilité} (exemple \ref{xp:exui}).
+
+Observons que $q=p/(p-1)$ est l'indice conjugué de Hölder de $p$. Si $p=2$
+alors $(p/(p-1))^p=4$.
+
+Il est possible d'établir que la constante $p/(p-1)$ est optimale, et que
+la valeur optimale est infinie si $p=1$.
+
+L'inégalité maximale de Doob exprime le fait que le \ul{moment} (ou queue de
+distribution) du \ul{maximum} sur un intervalle de temps est contrôlable par
+le moment du \ul{temps terminal}. Il s'agit d'une généralisation au cadre
+martingale de l'\ul{inégalité maximale de Kolmogorov} qui concerne les marches
+aléatoires (sommes de v.a.\ i.i.d.).
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Si $T=\inf\{n\in\mathbb{N}:X_n\geq r\}$, alors
+    $\{T=k\}=\{X_0<r,\ldots,X_{k-1}<r,X_k\geq r\}\in\mathcal{F}_k$ pour tous
+    $0\leq k\leq n$ et $r>0$, d'où, en utilisant la définition de $T$, la
+    positivité de $X$, et la propriété de sous-martingale, il vient
+    \[
+      r\mathbb{1}_{\{T=k\}}
+      \leq X_k\mathbb{1}_{\{T=k\}}
+      \leq \mathbb{E}(X_n\mid\mathcal{F}_k)\mathbb{1}_{\{T=k\}}
+      =\mathbb{E}(X_n\mathbb{1}_{\{T=k\}}\mid\mathcal{F}_k),
+    \]
+    d'où, en prenant l'espérance,
+    $r\mathbb{P}(T=k)\leq\mathbb{E}(X_n\mathbb{1}_{T=k})$, puis en sommant sur $0\leq k\leq n$,
+    \[
+      r\mathbb{P}(T\leq n)\leq\mathbb{E}(X_n\mathbb{1}_{\{T\leq n\}}).
+    \]
+    Il reste à observer que $\{\max_{0\leq k\leq n}X_k\geq r\}=\{T\leq n\}$.
+  \item L'inégalité de gauche est immédiate par monotonie. Établissons
+    l'inégalité de droite. Si $\mathbb E(X_n^p)=+\infty$, alors l'inégalité
+    désirée est immédiate. Supposons donc $\mathbb E(X_n^p)<+\infty$. Alors,
+    pour tout $k\leq n$, la propriété de sous-martingale et l'inégalité de
+    Jensen conditionnelle donnent $\mathbb E(X_k^p)\leq\mathbb E(X_n^p)$ de
+    sorte que $X_n^*:=\max_{0\leq k\leq n}X_k$ appartient à $L^p$. À présent,
+    de (i) nous avons
+    $r\mathbb{P}(X^*_n\geq r)\leq\mathbb{E}(X_n\mathbb{1}_{\{X^*_n\geq r\}})$
+    pour tout $r>0$. Exploitons l'indicateur dans le membre de droite de cette
+    inégalité pour obtenir une estimation auto-référente. La liaison entre
+    moments et queue de distribution\footnote{ Le théorème de
+      Fubini\,--\,Tonelli donne
+      $\mathbb{E}(U(|X|))-U(0)=\mathbb{E}\int_0^{|X|}U'(r)\mathrm{d}r=\int_0^\infty
+      U'(r)\mathbb{P}(|X|\geq r)\mathrm{d}r$.} donne, pour tout réel $p>1$,
+    dans $[0,+\infty]$,
+    \[
+      \int_0^\infty r\mathbb{P}(X^*_n\geq r)pr^{p-2}\mathrm{d}r
+      \leq\int_0^\infty\mathbb{E}(X_n\mathbb{1}_{\{X^*_n\geq r\}})pr^{p-2}\mathrm{d}r,
+    \]
+    qui se réécrit au moyen du théorème de Fubini\,--\,Tonelli en
+    \[
+      \mathbb{E}\int_0^\infty r\mathbb{1}_{\{X^*_n\geq r\}}pr^{p-2}\mathrm{d}r
+      \leq\mathbb{E}\int_0^\infty X_n\mathbb{1}_{\{X^*_n\geq r\}}pr^{p-2}\mathrm{d}r,
+    \]
+    c'est-à-dire (ici on utilise $p>1$ qui donne $p-1>0$)
+    \[
+      \mathbb{E}\int_0^{X^*_n} pr^{p-1}\mathrm{d}r
+      \leq\frac{p}{p-1}\mathbb{E}\Bigl(X_n\int_0^{X^*_n}(p-1)r^{p-2}\mathrm{d}r\Bigr),
+    \]
+    en d'autres termes,
+    \[
+      \mathbb{E}((X_n^*)^p)\leq\frac{p}{p-1}\mathbb{E}(X_n(X^*_n)^{p-1}).
+    \]
+    L'inégalité de Hölder appliquée au membre de droite donne
+    \[
+      \mathbb{E}(X_n(X_n^*)^{p-1})
+      \leq\mathbb{E}(X_n^p)^{1/p}\mathbb{E}((X^*_n)^p)^{1-1/p},
+      \quad\text{d'où enfin}\quad
+      \mathbb{E}((X_n^*)^p)\leq\Bigl(\frac{p}{p-1}\Bigr)^p\mathbb{E}(X_n^p).
+    \]
+    La dernière étape fait appel à une division par
+    $\mathbb{E}((X^*_n)^p)^{1-1/p}$, quantité finie car $X^*_n\in L^p$.
+  \end{enumerate}
+\end{proof}
+
+\section{Convergence par la voie du carré intégrable (vallée de Doob)}
+
+\MARG{$10\to11$}
+
+\begin{theorem}{Martingales bornées dans $L^2$}{martborL2}
+  Si ${(M_n)}_{n\in\mathbb{N}}$ est une \ul{martingale bornée dans $L^2$} :
+  $\sup_{n\in\mathbb{N}}\mathbb{E}(M_n^2)<\infty$, alors il existe
+  $M_\infty\in L^2$ t.q.
+  \[
+    \lim_{n\to\infty}M_n=M_\infty\quad\text{p.s.\ et dans $L^2$.}
+  \]
+  En particulier $\lim_{n\to\infty}M_n=M_\infty$ dans $L^1$ et
+  $\mathbb{E}(M_0)=\mathbb{E}(M_\infty)$. De plus
+  $\mathbb{E}(M_0^2)=\mathbb{E}(M_\infty^2)-\mathbb{E}(\langle
+  M\rangle_\infty)$.
+\end{theorem}
+
+En somme, un certain type de suites aléatoires constantes en moyenne et
+bornées sont convergentes.
+
+Rappelons que si $X_n\in L^p\to X_\infty\in L^p$ dans $L^p$ alors
+$\mathbb{E}(|X_n|^p)\to\mathbb{E}(|X_\infty|^p)$ car la norme $L^p$ est
+continue.
+
+\begin{proof}
+  Pour tous $n\geq1$ et $1\leq k<n$, on a, en notant $\Delta M_k=M_k-M_{k-1}$,
+  \[
+    \mathbb{E}(\Delta M_k\Delta M_n)
+    =\mathbb{E}(\mathbb{E}(\Delta M_k\Delta M_n\mid\mathcal{F}_{n-1}))
+    =\mathbb{E}(\Delta M_k\mathbb{E}(\Delta M_n\mid\mathcal{F}_{n-1}))
+    =0.
+  \]
+  Cette \ul{orthogonalité des accroissements de martingale de carré intégrable} donne, pour tous
+  $n,m\in\mathbb{N}$,
+  \[
+    \mathbb{E}((M_{n+m}-M_n)^2)
+    =\sum_{k=n+1}^{n+m}\mathbb{E}((\Delta M_k)^2).
+  \]
+  En particulier, comme 
+  $\sup_{n\in\mathbb{N}}\mathbb{E}((M_n-M_0)^2)<\infty$ car
+  $\sup_{n\in\mathbb{N}}\mathbb{E}(M_n^2)<\infty$ par \ul{hypothèse}, on obtient
+  \[
+    \sum_{k\geq1}\mathbb{E}((\Delta M_k)^2)<\infty.
+  \]
+  Il en découle que ${(M_n)}_{n\in\mathbb{N}}$ est \ul{de Cauchy dans $L^2$},
+  donc elle converge dans $L^2$ vers une limite notée $M_\infty\in L^2$. Il
+  reste à établir la convergence p.s. Il suffit de montrer que
+  ${(M_n)}_{n\in\mathbb{N}}$ est \ul{de Cauchy p.s.} Pour cela, définissons
+  \[
+    X_n=\sup_{i,j\geq n}|M_i-M_j|.
+  \]
+  Il suffit d'établir que $\lim_{n\to\infty}X_n=0$ p.s. Or
+  $0\leq X_n\searrow X_\infty$ p.s.\ quand $n\to\infty$, où $X_\infty\geq0$.
+  Il suffit donc d'établir que $\mathbb{E}(X_\infty^2)=0$ où le carré est
+  choisi par commodité. Par
+  %
+  le lemme de Fatou, il suffit d'établir que
+  $\lim_{n\to\infty}\mathbb{E}(X_n^2)=0$. Or
+  \[
+    X_n\leq\sup_{i\geq n}|M_i-M_n|+\sup_{j\geq n}|M_n-M_j|=2Y_n
+    \quad\text{où}\quad
+    Y_n=\sup_{k\geq n}|M_k-M_n|.
+  \]
+  Il suffit d'établir que $\mathbb{E}(Y_n^2)\to0$. L'\ul{inégalité maximale de
+    Doob} (th.~\ref{th:doobmaxineq}) pour la \ul{martingale}
+  ${(M_{n+k}-M_n)}_{k\geq 0}$ donne
+  \[
+    \mathbb{E}(Y_n^2)
+    =\mathbb{E}(\sup_{k\geq n}|M_k-M_n|^2)
+    \leq 4\sup_{k\geq n}\mathbb{E}((M_k-M_n)^2)
+    =4\sum_{k=n+1}^\infty\mathbb{E}((\Delta M_k)^2),
+  \]
+  reste d'une série convergente ! Enfin les limites $L^2$ et p.s.\ coïncident
+  par unicité de la limite en probabilité.
+\end{proof}
+
+\begin{skipable}
+
+  \begin{theorem}{Formules de Wald}{wald}
+    Si $M$ est une \ul{martingale de carré intégrable} et $T$ un \ul{temps
+      d'arrêt fini p.s.}\ tel que $\langle M\rangle_T\in L^1$ alors
+    \[
+      M_T\in L^2,\quad 
+      \mathbb{E}(M_T)=\mathbb{E}(M_0),\quad
+      \mathbb{E}(M_T^2)=\mathbb{E}(M_0^2)+\mathbb{E}(\langle M\rangle_T),\quad
+      \text{d'où}\quad
+      \mathrm{Var}(M_T)=\mathrm{Var}(M_0)+\mathbb{E}(\langle M\rangle_T).
+    \]
+  \end{theorem}
+
+  %
+  %
+  %
+  %
+  
+  Ce théorème peut être vu comme une généralisation du théorème
+  \ref{th:doobstopping} d'arrêt de Doob.
+  
+  Si $M_n=S_n-nm$ avec $S_n=Z_1+\cdots+Z_n$
+  et ${(Z_n)}_{n\geq1}$ i.i.d.\ de moyenne $m$ et de variance $\sigma^2$, alors
+  $\langle M\rangle_n=\sigma^2n$. Cela peut être utilisé pour la ruine du
+  joueur de pile ou face de l'exemple \ref{xp:ruine}.
+
+  \begin{proof} Par le théorème \ref{th:doobstopping} d'arrêt de Doob,
+    ${(M_{n\wedge T})}_{n\in\mathbb{N}}$ est une martingale,
+    $\mathbb{E}(M_{n\wedge T})=\mathbb{E}(M_0)$, et la décomposition de Doob
+    de $M_{n\wedge T}^2$ donne
+    $\mathbb{E}(M_{n\wedge T}^2)=\mathbb{E}(M_0^2)+\mathbb{E}(\langle
+    M\rangle_{n\wedge T})$, car $\langle M^T\rangle=\langle M\rangle^T$. Or
+    par convergence monotone,
+    $\mathbb{E}(\langle M\rangle_{n\wedge T})\to\mathbb{E}(\langle
+    M\rangle_T)$, tandis qu'en procédant comme dans la preuve du théorème
+    \ref{th:martborL2}, ${(M_{n\wedge T})}_{n\in\mathbb{N}}$ est de Cauchy
+    dans $L^2$, donc $M_{n\wedge T}\to M_T$ dans $L^2$ et dans $L^1$, d'où les
+    formules.
+\end{proof}
+\end{skipable}
+
+\begin{theorem}{Surmartingales positives}{doobsurmartpos}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une \ul{surmartingale positive}. Alors:
+  \begin{enumerate}[(i)]
+    \item Il existe $X_\infty\geq0$ telle que $X_\infty\in L^1$ et
+      %
+      $\displaystyle\lim_{n\to\infty}X_n=X_\infty$ p.s.
+    \item Pour tout $n$, $X_n\geq\mathbb{E}(X_\infty\mid\mathcal{F}_n)$, donc
+      $\mathbb{E}(X_n)\geq\mathbb{E}(X_\infty)$.
+    \item Il y a de plus convergence dans $L^1$ ssi ${(X_n)}_{n\in\mathbb{N}}$
+      est u.i.
+    \end{enumerate}
+\end{theorem}
+
+En somme, un certain type de suites aléatoires positives et décroissantes en moyenne sont convergentes.
+
+\begin{proof}
+  Posons $Y_n=f(X_n)$ où $f:[0,+\infty)\to(0,1]$ est \ul{convexe},
+  \ul{strictement décroissante}, et réalise une bijection, comme par exemple
+  $f(x)=\mathrm{e}^{-x}$ ou
+  $f(x)=1/(1+x)$. Alors, comme $X$ est une \ul{surmartingale}, $Y$ est une
+  \ul{sous-martingale} à valeurs dans $[0,1]$. Sa \ul{décomposition de Doob}
+  (théorème \ref{th:doobdecomp}) s'écrit
+  \[
+    Y_n=Y_0+M_n+A_n,
+    \qquad M_0=A_0=0,
+  \]
+  où $M$ est une martingale et $A$ est prévisible et croissant. Pour tout
+  $n$,
+  \[
+    \mathbb{E}(A_n)=\mathbb{E}(Y_n-Y_0)\leq1.
+  \]
+  Le théorème de \ul{convergence monotone} donne donc
+  $A_n\nearrow A_\infty<\infty$ p.s.\ et $A_\infty\in L^1$.
+
+  Il reste à établir la convergence de $M$. Pour $R>0$, posons
+  \[
+    T=T_R=\inf\{n\geq0:A_{n+1}>R\}.
+  \]
+  Comme $A$ est prévisible, $A_{n+1}$ est $\mathcal{F}_n$-mesurable, $T$ est
+  un temps d'arrêt, et $A_{n\wedge T}\leq R$ car\footnote{En temps discret,
+    les trajectoires ne progressent que par sauts, donc pour obtenir
+    $A_n\leq R$ pour $A$ croissant issu de $0$, il faut considérer le premier
+    $n$ tel que $A_{n+1}>R$. Ce décalage d'indice disparaît pour les processus
+    à temps continu et à trajectoires continues.} $A$ est croissant et issu de
+  $0$. Ainsi le processus arrêté $M^T$ est borné par $1+R$, puisque
+  $M_{n\wedge T}=Y_{n\wedge T}-Y_0-A_{n\wedge T}$. D'autre part, il s'agit
+  d'une \ul{martingale} par le \ul{théorème d'arrêt de Doob}
+  (th.~\ref{th:doobstopping}). Il s'agit donc d'une \ul{martingale de carré
+    intégrable}. En développant $Y_{n\wedge T}^2$ et en prenant les
+  espérances, les termes contenant un unique accroissement de $M^T$
+  s'annulent, car les autres facteurs sont prévisibles. Les autres termes
+  faisant intervenir $A^T$ sont positifs. Cela donne
+  \[
+    \mathbb{E}\bigl(
+    \sum_{k=1}^{n}(\Delta M^T_k)^2
+    \bigr)
+    \leq \mathbb{E}(Y_{n\wedge T}^2)\leq1,
+  \]
+  et donc, par \ul{orthogonalité des accroissements de martingale de carré intégrable},
+  \[
+    \mathbb{E}(M_{n\wedge T}^2)\leq1.
+  \]
+  La borne ne dépend maintenant plus du seuil de troncature $R$. Comme p.s.\
+  $A_n<\infty$ pour tout $n$, il vient que\footnote{Si
+    $a={(a_n)}_{n\in\mathbb{N}}$ est une suite de réels et
+    $t=\inf\{n\in\mathbb{N}:a_n>R\}$, alors $t\to+\infty$ quand $R\to+\infty$.
+    Notons que si $a$ est majorée, alors $t=+\infty$ pour
+    $R>\sup_{n\in\mathbb{N}}a_n$. Il n'en va pas de même en temps continu, en
+    raison du possible phénomène d'explosion en temps fini.} $T\to+\infty$
+  quand $R\to+\infty$ p.s. À $n$ fixé, le \ul{lemme de Fatou} donne
+  alors\footnote{L'idée de contrôler la norme $L^2$ de la partie martingale
+    d'une surmartingale positive bornée à partir de l'espérance du processus
+    croissant semble être due à Paul-André Meyer vers 1962, lors de sa
+    généralisation au temps continu de la décomposition de Doob. Dans le même
+    esprit, si ${(M_n)}_{n\in\mathbb{N}}$ est une martingale de carré
+    intégrable, et $T=\inf\{n\in\mathbb{N}:\langle M\rangle_{n+1}>R\}$, $R>0$,
+    alors $M^T={(M_{n\wedge T})}_{n\in\mathbb{N}}$ est une martingale bornée
+    dans $L^2$. En effet, tout d'abord $M^2-M^2_0-\langle M\rangle$ est une
+    martingale issue de $0$ (décomposition de Doob de $M^2$). Cela donne alors
+    la majoration
+    $\mathbb{E}(M_{n\wedge T}^2)=\mathbb{E}(M_0^2)+\mathbb{E}(\langle
+    M\rangle_{n\wedge T})\leq\mathbb{E}(M_0^2)+R$. Cette technique de
+    troncature de martingale et ses variantes est très courante.}  
+  \[
+    \mathbb{E}(M_n^2)
+    \leq\varliminf_{R\to\infty}
+    \mathbb{E}(M_{n\wedge T}^2)
+    \leq1.
+  \]
+  Ainsi $M$ est une \ul{martingale bornée dans $L^2$}. Donc par le théorème
+  \ref{th:martborL2}, elle converge p.s.\ et dans $L^2$ vers une variable
+  $M_\infty\in L^2$. Par conséquent, $Y_n$ converge p.s. vers
+  $Y_\infty=Y_0+M_\infty+A_\infty\in[0,1]$. En posant
+  $X_\infty=f^{-1}(Y_\infty)$, avec la convention $f^{-1}(0)=+\infty$, on
+  obtient $X_n\to X_\infty$ p.s.\ dans $[0,+\infty]$. Le \ul{lemme de Fatou}
+  donne
+  \[
+    \mathbb{E}(X_\infty)
+    \leq\varliminf_{n\to\infty}\mathbb{E}(X_n)
+    \leq\mathbb{E}(X_0)<\infty.
+  \]
+  Ainsi $X_\infty$ est fini p.s.\ et appartient à $L^1$.
+
+  Pour $m\geq n$, la propriété de \ul{surmartingale} donne
+  $\mathbb{E}(X_m\mid\mathcal{F}_n)\leq X_n$. Le \ul{lemme de Fatou
+    conditionnel} entraîne donc
+  $\mathbb{E}(X_\infty\mid\mathcal{F}_n)\leq\varliminf_{m\to\infty}\mathbb{E}(X_m\mid\mathcal{F}_n)\leq
+  X_n$. Enfin, puisque $X_n\to X_\infty$ p.s., la convergence a lieu dans
+  $L^1$ ssi la famille ${(X_n)}_{n\in\mathbb{N}}$ est u.i.\ et ceci ne fait
+  pas appel à la nature du processus.
+\end{proof}
+
+\begin{theorem}{Sous-martingales bornées dans
+    $\mathrm{L}^1$}{doobsousmartborL1}
+  Soit ${(X_n)}_{n\in\mathbb{N}}$ une \ul{sous-martingale bornée dans $L^1$}.
+  Alors:
+  \begin{enumerate}[(i)]
+  \item Il existe $X_\infty\in L^1$ telle que
+    $\displaystyle\lim_{n\to\infty}X_n=X_\infty$ p.s.
+  \item Il y a de plus convergence dans $L^1$ ssi ${(X_n)}_{n\in\mathbb{N}}$
+    est u.i.
+  \item La bornitude dans $L^1$ est équivalente à l'hypothèse d'apparence plus
+    faible $\sup_{n\in\mathbb{N}}\mathbb{E}(X_n^+)<\infty$.
+  \end{enumerate}
+\end{theorem}
+
+En somme, un certain type de suites aléatoires croissantes en moyenne et
+majorées sont convergentes.
+
+\begin{proof}
+  La propriété (ii) n'a rien à voir avec les martingales et concerne le lien
+  général entre les convergences p.s.\ et $L^1$ des suites de v.a. Le fait que
+  $X_\infty\in L^1$ découle tout simplement du lemme de Fatou :
+  \[
+    \mathbb{E}(|X_\infty|)
+    =\mathbb{E}(\varliminf_n|X_n|)
+    \leq\varliminf_n\mathbb{E}(|X_n|)
+    \leq\sup_n\mathbb{E}(|X_n|)<\infty.
+  \]
+  Concernant la reformulation de l'hypothèse de bornitude, comme
+  $\mathbb{E}(X_n^+)-\mathbb{E}(X_n^-)=\mathbb{E}(X_n)\geq\mathbb{E}(X_0)$, il
+  vient
+  \[
+    \mathbb{E}(X_n^-)\leq\sup_{n\in\mathbb{N}}\mathbb{E}(X_n^+)-\mathbb{E}(X_0).
+  \]
+  Démontrons à présent la convergence p.s. Soit
+  $C=\sup_n\mathbb{E}(|X_n|)<\infty$. Il suffit d'établir que\footnote{Cette
+    idée semble être due à Klaus Krickeberg.}
+  \[
+    X=Y-Z
+  \]
+  où ${(Y_n)}_{n\in\mathbb{N}}$ et ${(Z_n)}_{n\in\mathbb{N}}$ sont des
+  \ul{surmartingales positives} et d'utiliser le théorème
+  \ref{th:doobsurmartpos}\footnote{Comme $Y_\infty$ et $Z_\infty$ sont dans
+    $L^1$, elles sont finies p.s.\ et $X_\infty=Y_\infty-Z_\infty$ fait sens,
+    et est dans $L^1$.}.
+  
+  Comme $x^+=\max(x,0)$ est convexe et croissante, le processus
+  ${(X_n^+)}_{n\in\mathbb{N}}$ est une \ul{sous-martingale}. Soit
+  \[
+    X_n^+=X_0^++M_n+A_n
+  \]
+  sa \ul{décomposition de Doob} (théorème \ref{th:doobdecomp}), où
+  $0\leq A_n\nearrow A_\infty$ p.s.\ dans $[0,\infty]$. Comme
+  $\mathbb{E}(A_n)=\mathbb{E}(X_n^+)-\mathbb{E}(X_0^+)\leq C$, il vient que
+  $\mathbb{E}(A_\infty)\leq C$ par convergence monotone. Introduisons à
+  présent le processus ${(Y_n)}_{n\in\mathbb{N}}$ défini par
+  \[
+    Y_n=X_0^++M_n+\mathbb{E}(A_\infty\mid\mathcal{F}_n).
+  \]
+  Le processus ${(Y_n)}_{n\in\mathbb{N}}$ est une \ul{martingale} en
+  particulier une \ul{surmartingale}, \ul{positive} car
+  \( Y_n\geq X_0^++M_n+A_n=X_n^+\geq0.
+  \)\\
+  Enfin $Z_n=Y_n-X_n$ définit une \ul{surmartingale} (\ul{somme d'une
+    martingale et d'une surmartingale}), \ul{positive} car
+  \[
+    Z_n\geq X_n^+-X_n=X_n^-\geq0.
+  \]
+  %
+  %
+\end{proof}
+
+\begin{skipable}
+\begin{remark}{Surmartingales à partie négative uniformément bornée dans $L^1$}{}
+  Si ${(Y_n)}_{n\in\mathbb{N}}$ est une surmartingale telle que
+  $\sup_{n\in\mathbb{N}}\mathbb{E}(Y_n^-)<\infty$ alors $-Y$ est une
+  sous-martingale vérifiant $\sup_n\mathbb{E}((-Y_n)^+)<\infty$. Le théorème
+  \ref{th:doobsousmartborL1} montre donc que $Y_n$ converge p.s.\ vers une
+  variable intégrable. Cette formulation est l'analogue, pour les
+  surmartingales, du critère de plafond intégrable pour les sous-martingales.
+  Il ne suffit pas, en revanche, de retrancher à $Y_n$ la constante
+  $\sup_n\mathbb{E}(Y_n^-)$ pour obtenir une surmartingale positive.
+\end{remark}
+
+\end{skipable}
+
+\begin{remark}{Martingales positives}{}
+  Une \ul{martingale positive} est toujours bornée dans $L^1$. En tant que
+  sous-martingale bornée dans $L^1$ (théorème \ref{th:doobsousmartborL1}) ou
+  surmartingale positive (théorème \ref{th:doobsurmartpos}), elle converge
+  p.s.\ vers une v.a.\ intégrable. C'est le cas notamment pour le modèle des
+  urnes de Pólya et celui de Wright\,--\,Fisher.
+\end{remark}
+
+\begin{remark}{Équivalence de deux théorèmes de convergence}{}
+  La preuve du théorème \ref{th:doobsousmartborL1} (sous-martingales bornées
+  dans $L^1$) ci-dessus est une réduction au théorème \ref{th:doobsurmartpos}
+  (surmartingales positives) faisant usage de la décomposition de Doob
+  (théorème \ref{th:doobdecomp}). Or il est à l'inverse possible de déduire
+  très simplement le théorème \ref{th:doobsurmartpos} du théorème
+  \ref{th:doobsousmartborL1}. En effet, si ${(X_n)}_{n\in\mathbb{N}}$ est une
+  \ul{surmartingale positive}, alors ${(-X_n)}_{n\in\mathbb{N}}$ est une
+  \ul{sous-martingale} vérifiant
+  $\sup_{n\in\mathbb{N}}\mathbb{E}((-X_n)^+)=0<\infty$. Cette observation
+  suggère de rechercher une preuve alternative directe du théorème
+  \ref{th:doobsousmartborL1}. Une telle preuve est proposée dans la section
+  \ref{se:montdesc}, au moyen de l'\ul{inégalité des montées et des descentes
+    de Doob}.
+\end{remark}
+
+Le théorème suivant généralise le théorème \ref{th:martborL2} de convergence
+des martingales bornées dans $L^2$.
+
+\begin{theorem}{Martingales bornées dans $L^p$, $p>1$}{martborLp}
+  Soit ${(M_n)}_{n\in\mathbb{N}}$ une \ul{martingale}
+  ou une \ul{sous-martingale positive}.\\
+  Si ${(M_n)}_{n\in\mathbb{N}}$ est \ul{bornée dans $L^p$}
+  : $\sup_{n\in\mathbb{N}}\mathbb{E}(|M_n|^p)<\infty$, pour un réel $p>1$, alors :
+  \begin{enumerate}[(i)]
+  \item Il existe $M_\infty\in L^p$ tel que
+    \(
+    \lim_{n\to\infty}M_n=M_\infty\text{ p.s.\ et dans $L^p$.}    
+    \)
+  \item $\sup_{n\in\mathbb{N}}|M_n|\in L^p$,
+    $\mathbb{E}(\sup_{n\in\mathbb{N}}|M_n|^p)\leq\bigr(\frac{p}{p-1}\bigr)^p\mathbb{E}(|M_\infty|^p)$,
+    $\mathbb{E}(|M_\infty|^p)=\lim_{n\to\infty}\mathbb{E}(|M_n|^p)=\sup_{n\in\mathbb{N}}\mathbb{E}(|M_n|^p)$.
+  \end{enumerate}
+  %
+  %
+\end{theorem}
+
+Une telle martingale est une \ul{martingale fermée} (théorème
+\ref{th:marfer}).
+
+\begin{proof}
+  Comme ${(M_n)}_{n\in\mathbb{N}}$ est une \ul{sous-martingale bornée dans $L^1$},
+  $M_n\to M_\infty$ p.s.\ où $M_\infty\in L^1$ (théorème
+  \ref{th:doobsousmartborL1}). De plus le lemme de Fatou donne
+  $\mathbb{E}(|M_\infty|^p)\leq\varliminf_{n\to\infty}\mathbb{E}(|M_n|^p)\leq\sup_{n\in\mathbb{N}}\mathbb{E}(|M_n|^p)<\infty$,
+  donc $M_\infty\in L^p$. 
+
+  Pour tout $1\leq r<p$, comme ${(|M_n|^r)}_{n\in\mathbb{N}}$ est bornée dans
+  $L^{p/r}$, $p/r>1$, elle est \ul{u.i.} par le critère de de la Vallée
+  Poussin (théorème \ref{th:ui}), et le théorème \ref{th:cvdui} de convergence
+  dominée u.i.\ $L^r$ indique que $M_\infty\in L^r$ et $M_n\to M_\infty$ dans
+  $L^r$. Cela établit la convergence dans $L^r$, $1\leq r<p$, du (i) sans
+  utiliser la propriété de martingale de ${(M_n)}_{n\in\mathbb{N}}$.
+
+  Reste à obtenir %
+  la convergence dans $L^p$, et (ii). L'\ul{inégalité maximale de Doob} du
+  théorème \ref{th:doobmaxineq} pour la \ul{sous-martingale positive}
+  ${(|M_n|)}_{n\in\mathbb{N}}$ donne, par convergence monotone,
+  $\mathbb{E}(\sup_{n\in\mathbb{N}}|M_n|^p)\leq(\frac{p}{p-1})^p\sup_{n\in\mathbb{N}}\mathbb{E}(|M_n|^p)<\infty$,
+  d'où $\sup_{n\in\mathbb{N}}|M_n|\in L^p$. Autrement dit
+  $\sup_{n\in\mathbb{N}}|M_n|^p\in L^1$, d'où, par convergence dominée,
+  \[
+    \mathbb{E}(|M_\infty|^p)
+    =\lim_{n\to\infty}\mathbb{E}(|M_n|^p)
+    =\sup_{n\in\mathbb{N}}\mathbb{E}(|M_n|^p)<\infty,
+  \]
+  où la dernière égalité vient de la croissance de
+  ${(\mathbb{E}(|M_n|^p))}_{n\in\mathbb{N}}$, car
+  ${(|M_n|^p)}_{n\in\mathbb{N}}$ est aussi une \ul{sous-martingale} car
+  $x\geq0\mapsto x^p$ est convexe croissante. Ceci redémontre que
+  $M_\infty\in L^p$, donne
+  $\mathbb{E}(|M_\infty|^p)=\sup_{n\in\mathbb{N}}\mathbb{E}(|M_n|^p)$, et
+  donne également (ii). Enfin, la convergence dans $L^p$ dans (i) s'obtient
+  par convergence dominée en observant que
+  \[
+    |M_n-M_\infty|^p\leq2^{p-1}(\sup_{n\in\mathbb{N}}|M_n|^p+|M_\infty|^p)\in L^1.
+  \]
+\end{proof}
+
+%
+%
+
+%
+
+\begin{example}{Contrexemple de martingale non u.i.~: marche aléatoire}{}
+  Soit ${(M_n)}_{n\in\mathbb{N}}$ la martingale de carré intégrable définie
+  par $M_0=0$ et $M_n=Z_1+\cdots+Z_n$, $n\geq1$, où ${(Z_n)}_{n\geq1}$ sont
+  i.i.d.\ de loi $\frac{1}{2}(\delta_{-1}+\delta_1)$. Considérons le temps
+  d'arrêt $T=\inf\{n\in\mathbb{N}:M_n=1\}$. Il est possible d'établir que
+  $T<\infty$ p.s.\ et $\mathbb{E}(T)=\infty$. La martingale
+  $M^T={(M_{T\wedge n})}_{n\in\mathbb{N}}$ n'est pas u.i.\ car si elle
+  l'était, comme $M_{T\wedge n}\to M_T$ p.s.\ quand $n\to\infty$, on aurait
+  $0=\mathbb{E}(M_0)=\mathbb{E}(M_{T\wedge n})\to\mathbb{E}(M_T)=1$ ce qui est
+  impossible. En particulier, la suite ${(M_{T\wedge n})}_{n\in\mathbb{N}}$
+  n'est bornée dans aucun $L^p$, $p>1$, et la v.a.\ dominante
+  $\sup_{n\in\mathbb{N}}|M_{T\wedge n}|$ n'est pas intégrable. Les v.a.\ $T$
+  et $\sup_{n\in\mathbb{N}}|M_{T\wedge n}|$ ont une queue lourde, en raison
+  des excursions arbitrairement amples et complexes du côté de $-\infty$, en
+  partant de $0$ et avant de toucher $1$.
+  
+\end{example}
+
+\MARG{Partiel 2024\,--\,25}
+
+\MARG{$11\to12$}
+
+\begin{example}{Contrexemple de martingale non u.i.~: Galton\,--\,Watson critique}{}
+  Considérons le processus de branchement de Galton\,--\,Watson, de la forme
+  \[
+    M_{n+1}=X_{n+1,1}+\cdots+X_{n+1,M_n},\quad M_0=1,
+  \]
+  %
+  où ${(X_{j,k})}_{j,k\geq1}$ sont i.i.d.\ de loi $\mu$ sur $\mathbb{N}$ telle
+  que $\mu(0)>0$. Plaçons-nous dans le cas \ul{critique} où $\mu$ est de
+  moyenne $1$. Comme ${(M_n)}_{n\geq1}$ est une \ul{martingale positive}, elle
+  converge p.s.\ vers $M_\infty\in L^1$ (théorème \ref{th:doobsurmartpos}). La
+  probabilité d'extinction $\mathbb{P}(T<\infty)$ où $T=\inf\{n\geq0:M_n=0\}$
+  est point fixe de la fonction génératrice de $\mu$, et il est possible
+  d'établir que dans le cas présent, $\mathbb{P}(T<\infty)=1$ donc
+  $M_\infty=0$ p.s.\footnote{Alternativement, $M$ est aussi une \ul{chaîne de
+      Markov} sur $\mathbb{N}$. L'état $0$ est absorbant et tous les autres
+    états peuvent mener à $0$ et sont donc transitoires. Il en découle que
+    p.s.\ soit ${(M_n)}_{n\in\mathbb{N}}$ converge vers $0$ soit vers
+    $\infty$, et comme $M_\infty \in L^1$, il vient que $M_\infty=0$ p.s.} La
+  convergence de ${(M_n)}_{n\in\mathbb{N}}$ ne peut pas avoir lieu dans $L^1$
+  car cela donnerait la contradiction suivante :
+  $1=\mathbb{E}(M_n)\to\mathbb{E}(M_\infty)=0$. La martingale
+  ${(M_n)}_{n\in\mathbb{N}}$ n'est donc pas u.i.\ donc bornée dans aucun
+  $L^p$, $p>1$. Étant positive, elle est bornée dans $L^1$, mais elle n'est
+  pas dominée dans $L^1$ : $\sup_{n\in\mathbb{N}}|M_n|\not\in L^1$, le maximum
+  de sa trajectoire a une \ul{queue lourde}. Cela explique le caractère
+  déroutant des simulations naïves des trajectoires de ce processus.
+\end{example}
+
+\section{Convergence par la voie des montées et descentes (arête de Doob)}
+\label{se:montdesc}
+
+ 
+Dans la section précédente, le théorème \ref{th:doobsurmartpos} de convergence
+de surmartingales positives puis le théorème \ref{th:doobsousmartborL1}
+de convergence de sous-martingales bornées dans $L^1$, qui sont
+équivalents, sont démontrés successivement, via la décomposition de Doob
+(théorème \ref{th:doobdecomp}), par réduction au théorème \ref{th:martborL2}
+de convergence des martingales bornées dans $L^2$,
+lui-même démontré via l'inégalité maximale de Doob (théorème
+\ref{th:doobmaxineq}). Dans cette section, on adopte l'approche d'origine de
+Doob, basée sur les montées et les descentes, plus inattendue, qui établit
+directement le théorème \ref{th:doobsousmartborL1} de convergence des
+sous-martingales bornées dans $L^1$. Avec le recul, cette approche par montées
+et descentes reste très spécifique aux martingales, tandis que celle par
+réduction au cas hilbertien est plus universelle (c'est par exemple celle
+adoptée pour la construction de l'espérance conditionnelle).
+
+%
+
+Soit $x={(x_n)}_{n\in\mathbb{N}}$ une suite réelle déterministe. Pour tous
+réels $a<b$, soient ${(S_k(x))}_{k\geq1}$ et ${(T_k(x))}_{k\geq1}$ les suites
+à valeurs dans $\mathbb{N}\cup\{+\infty\}$ définies par récurrence comme suit
+($\inf\varnothing=+\infty$) :
+\[
+  \begin{cases}
+    S_{k+1}(x)&=\inf\{n\geq T_k(x):x_n\leq a\}\\
+    T_{k+1}(x)&=\inf\{n\geq S_{k+1}(x):x_n\geq b\},
+  \end{cases}
+  \quad\text{avec }T_0(x)=0.
+\]
+En particulier $T_k(x)\leq S_{k+1}(x)\leq T_{k+1}(x)$ pour tout $k\geq0$. Posons à présent
+\[
+  N_n([a,b],x)=\sum_{k=1}^\infty\mathbb{1}_{\{T_k(x)\leq n\}}
+  \quad\text{et}\quad
+  N_\infty([a,b],x)=\sum_{k=1}^\infty\mathbb{1}_{\{T_k(x)<\infty\}}.
+\]
+La quantité $N_n([a,b],x)$ est le \ul{nombre de montées} pour l'intervalle
+$[a,b]$
+effectuées par la suite $x_0,\ldots,x_n$.\\
+La quantité $N_\infty([a,b],x)$ est le \ul{nombre de montées} pour
+l'intervalle $[a,b]$ effectuées par la suite ${(x_n)}_{n\in\mathbb{N}}$.
+
+\begin{lemma}{Caractérisation de la convergence par les montées}{mondes}
+  Une suite ${(x_n)}_{n\in\mathbb{N}}$ converge dans
+  $\overline{\mathbb{R}}=[-\infty,+\infty]$ ssi $N_\infty([a,b],x)<\infty$
+  pour tous rationnels $a<b$.
+\end{lemma}
+
+\begin{proof}
+  Supposons que $x_n\to x\in\overline{\mathbb{R}}$. Si $x\in\mathbb{R}$, alors
+  ${(x_n)}_{n\in\mathbb{N}}$ est à partir d'un certain rang dans un intervalle
+  arbitrairement petit contenant $x$, et si son diamètre est plus petit que
+  celui de $[a,b]$, alors le nombre de montées pour $[a,b]$ est fini. Si
+  $x=+\infty$ (respectivement $x=-\infty$) alors, à partir d'un certain rang,
+  ${(x_n)}_{n\in\mathbb{N}}$ reste au-dessus (respectivement au-dessous) de
+  $[a,b]$, et le nombre de montées pour $[a,b]$ est fini.
+
+  Réciproquement, supposons que ${(x_n)}_{n\in\mathbb{N}}$ ne converge pas
+  dans $\overline{\mathbb{R}}$.
+  %
+  Alors en considérant des rationnels $a<b$ tels que
+  $\varliminf_nx_n<a<b<\varlimsup_nx_n$, on obtient une infinité de termes
+  $<a$ et une infinité de termes $>b$, et en particulier une infinité de
+  montées à travers $[a,b]$.
+\end{proof}
+
+Nous allons exploiter ce lemme d'analyse pour les \ul{trajectoires de sous-martingales}.
+
+Si ${(X_n)}_{n\in\mathbb{N}}$ est \ul{adapté} alors $S_k(X)$ et $T_k(X)$ sont
+des \ul{temps d'arrêt}, et donc $N_n([a,b],X)$ est
+\ul{$\mathcal{F}_n$-mesurable} :
+%
+%
+\[
+  \{T_k(X)\leq n\}
+  =\cup_{0\leq m_1<n_1<\cdots<m_k<n_k\leq n}
+  \{X_{m_1}\leq a,X_{n_1}\geq b,\cdots,X_{m_k}\leq a,X_{n_k}\geq b\}
+  \in\mathcal{F}_n\quad\text{(idem pour $S_k$)}.
+\]
+
+
+\begin{lemma}{Inégalité sur les montées de Doob}{doobup}
+  Si ${(X_n)}_{n\in\mathbb{N}}$ est une \ul{sous-martingale} alors pour tous
+  réels $a<b$ et pour tout $n\in\mathbb{N}$,
+  \[
+    (b-a)\mathbb{E}(N_n([a,b],X))
+    \leq \mathbb{E}((X_n-a)^+-(X_0-a)^+).
+  \]
+\end{lemma}
+
+%
+
+\begin{proof}
+  Comme $x\mapsto (x-a)^+$ est convexe et croissante,
+  ${(Y_n=(X_n-a)^+)}_{n\in\mathbb{N}}$ est une \ul{sous-martingale}.
+  %
+  Notons $S_k$, $T_k$, et $N_n$ sans $X$ ni $[a,b]$ pour alléger. Pour faire
+  apparaître $(b-a)$, l'idée est de considérer les \ul{traversées montantes} de $[a,b]$, c'est-à-dire les montées qui suivent une descente.
+  Pour cela, on introduit, pour tout $n\in\mathbb{N}$,
+  \[
+    Y_n-Y_0 = \sum_{k=1}^n(Y_k-Y_{k-1}) = \sum_{k=1}^n(H_k+K_k)(Y_k-Y_{k-1})
+    =((K+H)\cdot Y)_n
+  \]
+  où 
+  \[
+    H_n=\sum_{k=1}^\infty\mathbb{1}_{\{S_k<n\leq T_k\}}
+    =\begin{cases}
+      1 & \text{si $n$ est entre une descente et la montée suivante}\\
+      0 & \text{sinon}
+    \end{cases}
+    \quad\text{et}\quad
+    K_n=1-H_n.
+  \]
+  Comme $(H+K)\cdot Y=H\cdot Y+K\cdot Y$, nous pouvons évaluer
+  $(H\cdot Y)_n$ et $(K\cdot Y)_n$ séparément. Nous avons
+  \[
+    (H\cdot Y)_n
+    =\sum_{k=1}^nH_k(Y_{k}-Y_{k-1})
+    =\sum_{k=1}^{N_n}(Y_{T_k}-Y_{S_k})+(Y_n-Y_{S_{N_n+1}})\mathbb{1}_{\{S_{N_n+1}<n\}}.
+  \]
+  Or $Y_{S_{N_n+1}}=0$ sur $\{S_{N_n+1}<\infty\}$ par définition de $Y$ et
+  $S$, et comme $Y_n\geq0$, il
+  vient $(H\cdot Y)_n \geq\sum_{k=1}^{N_n}(Y_{T_k}-Y_{S_k})$, d'où
+  \[
+    \mathbb{E}((H\cdot Y)_n)\geq(b-a)\mathbb{E}(N_n).
+  \]
+  D'autre part ${(H_n)}_{n\geq1}$ est \ul{prévisible} car
+  $\{S_k<n\leq T_k\}=\{S_k\leq n-1\}\cap\{T_k\leq n-1\}^c\in\mathcal{F}_{n-1}$
+  car $S_k$ et $T_k$ sont des temps d'arrêt, et comme il prend ses valeurs
+  dans $[0,1]$, le processus $K=1-H$ est également \ul{positif}, et
+  \ul{prévisible}. Il en découle, par le lemme \ref{le:marpon}, que le
+  processus $K\cdot Y$ est une \ul{sous-martingale}, et en particulier
+  \[
+    \mathbb{E}((K\cdot Y)_n)\geq\mathbb{E}((K\cdot Y)_0)=0.
+  \]
+  En combinant les deux minorations en moyenne obtenues, cela donne finalement
+  \[
+    (b-a)\mathbb{E}(N_n)
+    \leq\mathbb{E}((H\cdot Y)_n)
+    \leq\mathbb{E}((H\cdot Y)_n+(K\cdot Y)_n)
+    =\mathbb{E}(Y_n-Y_0).
+  \]  
+\end{proof}
+
+\begin{proof}[Preuve du théorème \ref{th:doobsousmartborL1} de convergence des
+  sous-martingales bornées dans $L^1$ via lemme des montées de Doob]\ \\
+  Pour tous rationnels $a<b$, l'\ul{inégalité sur les montées de Doob} (lemme
+  \ref{le:doobup}) donne, pour tout $n\geq1$,
+  \[
+    (b-a)\mathbb{E}(N_n([a,b],X))
+    \leq\mathbb{E}((X_n-a)^+)
+    %
+    \leq|a|+\sup_{k\in\mathbb{N}}\mathbb{E}(X_k^+),
+  \]
+  d'où, par \ul{convergence monotone},
+  \[
+    (b-a)\mathbb{E}(N_\infty([a,b],X))
+    <\infty,
+  \]
+  qui donne $N_\infty([a,b],X)<\infty$ p.s. Soit $\Omega_{a,b}\in\mathcal{F}$ l'ensemble p.s.\ associé. Comme
+  $\cap_{a,b\in\mathbb{Q}:a<b}\Omega_{a,b}$ est encore p.s.\ il vient que
+  p.s.\ pour tous rationnels $a<b$, $N_\infty([a,b],X)<\infty$. Le lemme
+	d'analyse \ref{le:mondes} donne alors la convergence p.s.\ de $X$ dans $\overline{\mathbb{R}}$. Enfin, par le \ul{lemme de Fatou}, la
+  limite p.s.\ est intégrable, donc finie p.s.
+\end{proof}
+
+\section{Martingales fermées ou uniformément intégrables}
+
+\begin{theorem}{Martingales fermées}{marfer}
+  Si ${(M_n)}_{n\in\mathbb{N}}$ est une \ul{martingale} alors les conditions
+  suivantes sont équivalentes :
+  \begin{enumerate}[(i)]
+  \item ${(M_n)}_{n\in\mathbb{N}}$ converge p.s.\ et dans $L^1$ vers
+    $M_\infty\in L^1$.
+  \item ${(M_n)}_{n\in\mathbb{N}}$ est une \ul{martingale fermée} : il existe
+    $X\in L^1$ t.q.\ $M_n=\mathbb{E}(X\mid\mathcal{F}_n)$ pour
+    tout $n\in\mathbb{N}$.
+  \item ${(M_n)}_{n\in\mathbb{N}}$ est \ul{uniformément intégrable}.
+  \end{enumerate}
+  %
+  De plus, dans ce cas, $M_\infty=\mathbb{E}(X\mid\mathcal{F}_\infty)$ où
+  $\mathcal{F}_\infty=\sigma(\cup_{n=0}^\infty\mathcal{F}_n)$ et
+  $M_n=\mathbb{E}(M_\infty\mid\mathcal{F}_n)$ pour tout $n\in\mathbb{N}$.
+\end{theorem}
+
+%
+
+%
+
+C'est le cas en particulier des martingales bornées dans $L^p$, $p>1$, du
+théorème \ref{th:martborLp}.
+
+\begin{proof}
+  (i)$\Rightarrow$(ii). Pour tous $m\geq n$,
+  $M_n=\mathbb{E}(M_m\mid\mathcal{F}_n)$, d'où
+  $M_n=\mathbb{E}(M_\infty\mid\mathcal{F}_n)$ quand $m\to\infty$, par
+  continuité de $\mathbb{E}(\cdot\mid\mathcal{F}_n)$ dans $L^1$, ou par
+  contraction
+  $\mathbb{E}(\mathbb{E}(|M_n-\mathbb{E}(M_\infty\mid\mathcal{F}_n)|))=\mathbb{E}(|\mathbb{E}(M_m-M_\infty\mid\mathcal{F}_n)|)\leq\mathbb{E}(|M_m-M_\infty|)\to0$.
+  
+  (ii)$\Rightarrow$(i). La suite ${(M_n)}_{n\in\mathbb{N}}$ est une
+  sous-martingale bornée dans $L^1$, donc par le théorème
+  \ref{th:doobsousmartborL1}, il existe $M_\infty\in L^1$ telle que
+  $M_n\to M_\infty$ p.s. La convergence dans $L^1$ découle enfin du fait
+  qu'une martingale fermée est toujours u.i.
+
+  En fait, pour toute famille ${(\mathcal{F}_i)}_{i\in I}$ de sous-tribus et
+  toute $X\in L^1$, la famille
+  ${(Y_i=\mathbb{E}(X\mid\mathcal{F}_i))}_{i\in I}$ est u.i. En effet, comme
+  le singleton $\{X\}$ est u.i., par le critère de de La Vallée Poussin, il
+  existe $\varphi:\mathbb{R}_+\to\mathbb{R}_+$ convexe et croissante telle que
+  $\varphi(x)/x\to+\infty$ quand $x\to+\infty$, et $\varphi(|X|)\in L^1$. Or
+  par l'inégalité de Jensen conditionnelle,
+  \[
+    \mathbb{E}(\varphi(|Y_i|))
+    \leq\mathbb{E}(\varphi(\mathbb{E}(|X|\mid\mathcal{F}_i)))
+    \leq\mathbb{E}(\mathbb{E}(\varphi(|X|)\mid\mathcal{F}_i))
+    =\mathbb{E}(\varphi(|X|)),
+  \]
+  quantité finie qui ne dépend pas de $i$, donc par le critère de de La
+  Vallée Poussin, ${(Y_i)}_{i\in I}$ est u.i.
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  
+  (i)$\Rightarrow$(iii). Découle du fait que la convergence
+  dans $L^1$ implique l'uniforme intégrabilité.
+  
+  (iii)$\Rightarrow$(i). Comme ${(M_n)}_{n\in\mathbb{N}}$ est u.i.\, elle est
+  bornée dans $L^1$, d'où (i) par le théorème \ref{th:doobsousmartborL1}.
+
+  Il ne reste plus qu'à établir que (i)-(ii)-(iii) impliquent
+  $M_\infty=\mathbb{E}(X\mid\mathcal{F}_\infty)$. Comme $M_n$ est
+  $\mathcal{F}_\infty$-mesurable pour tout $n$, il en est de même pour
+  $M_\infty$. De plus, pour tout $B\in\mathcal{F}_n$,
+  $\mathbb{E}(X\mathbb{1}_B)
+  =\mathbb{E}(M_n\mathbb{1}_B)=\mathbb{E}(M_\infty\mathbb{1}_B)$. Ceci
+  implique que $\mathbb{E}(X\mathbb{1}_B)=\mathbb{E}(M_\infty\mathbb{1}_B)$
+  sur $\cup_{n=0}^\infty\mathcal{F}_n$, donc sur
+  $\sigma(\cup_{n=0}^\infty\mathcal{F}_n)=\mathcal{F}_\infty$ par le théorème
+  des classes monotones.
+\end{proof}
+
+\begin{skipable}
+
+Si ${(M_n)}_{n\in\mathbb{N}}$ est une martingale u.i.\
+%
+%
+alors $M_T$ fait sens pour tout temps d'arrêt $T$, fini ou pas, avec la
+convention $M_T=M_\infty$ sur $\{T=\infty\}$. Cela conduit à une version
+étendue du théorème d'arrêt de Doob :
+%
+
+\begin{theorem}{Théorème d'arrêt pour les martingales u.i.}{stoppingui}
+  Si ${(M_n)}_{n\in\mathbb{N}}$ est une \ul{martingale u.i.}
+  %
+  alors pour tout temps d'arrêt $T$ quelconque, \ul{fini ou pas},
+  \[
+    M_T=\mathbb{E}(M_\infty\mid\mathcal{F}_T),
+    \quad\text{en particulier}\quad
+    \mathbb{E}(M_T)=\mathbb{E}(M_n)
+    \quad\text{pour tout $n\in\mathbb{N}\cup\{\infty\}$.}
+  \]
+  Plus généralement, si $S$ est un autre temps d'arrêt quelconque tel que $S\leq T$ alors
+  \[
+    M_S=\mathbb{E}(M_T\mid\mathcal{F}_S).
+    %
+    %
+  \]
+  Si ${(T_n)}_{n\in\mathbb{N}}$ est une suite croissante de temps d'arrêt,
+  alors ${(M_{T_n})}_{n\in\mathbb{N}}$ est une
+  ${(\mathcal{F}_{T_n})}_{n\in\mathbb{N}}$-martingale. %
+\end{theorem}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+
+\begin{proof}
+  Le découpage selon $T$ donne, en notant
+  $\mathcal{F}_\infty=\sigma(\cup_n\mathcal{F}_n)$, que $M_T\in L^1$ :
+  \[
+    \mathbb{E}(|M_T|)
+    =\sum_{n\in\mathbb{N}\cup\{\infty\}}\mathbb{E}(\mathbb{1}_{\{T=n\}}|\mathbb{E}(M_\infty\mid\mathcal{F}_n)|)\\
+    \leq\sum_{n\in\mathbb{N}\cup\{\infty\}}\mathbb{E}(\mathbb{1}_{\{T=n\}}\mathbb{E}(|M_\infty|\mid\mathcal{F}_n))\\
+    =\mathbb{E}(|M_\infty|)<\infty,
+  \]
+  où la commutation $\mathbb{E}\sum_n=\sum_n\mathbb{E}$ provient du théorème
+  de Fubini\,--\,Tonelli. De même $M_T=\mathbb{E}(M_\infty\mid\mathcal{F}_T)$
+  car pour tout $A\in\mathcal{F}_T$, grâce au fait que
+  $A\cap\{T=n\}\in\mathcal{F}_n$, et
+  $M_n=\mathbb{E}(M_\infty\mid\mathcal{F}_n)$ (théorème \ref{th:marfer}),
+  \[
+    \mathbb{E}(\mathbb{1}_AM_T)
+    =\sum_{n\in\mathbb{N}\cup\{\infty\}}\mathbb{E}(\mathbb{1}_{A\cap\{T=n\}}M_n)\\
+    =\sum_{n\in\mathbb{N}\cup\{\infty\}}\mathbb{E}(\mathbb{1}_{A\cap\{T=n\}}\mathbb{E}(M_\infty\mid\mathcal{F}_n))\\
+    =\mathbb{E}(\mathbb{1}_AM_\infty).
+  \]
+  Enfin $S\leq T$ donne $\mathcal{F}_S\subset\mathcal{F}_T$, d'où
+  $M_S=\mathbb{E}(M_\infty|\mathcal{F}_S)=\mathbb{E}(\mathbb{E}(M_\infty|\mathcal{F}_T)\mid\mathcal{F}_S)=\mathbb{E}(M_T\mid\mathcal{F}_S)$.
+\end{proof}
+
+\end{skipable}
+
+%
+%
+
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\section{Martingales rétrogrades ou renversées et application à la loi des
+  grands nombres}
+
+%
+%
+%
+    
+Dans cette section, on se place sur $(\Omega,\mathcal{F},\mathbb{P})$ muni
+d'une \ul{suite décroissante} ${(\mathcal{F}_n)}_{n\in\mathbb{N}}$ de
+sous-tribus de $\mathcal{F}$.\\
+Un processus ${(X_n)}_{n\in\mathbb{N}}$ est une \ul{martingale renversée}
+lorsque pour tout $n$,
+\[
+  X_n\in L^1(\mathcal{F}_n)
+  \quad\text{et}\quad
+  \mathbb{E}(X_n\mid\mathcal{F}_{n+1})=X_{n+1}.
+\]
+
+\begin{example}{Moyenne empirique de v.a.\ i.i.d.\ intégrables}{marenviid}
+  Soit ${(Z_n)}_{n\geq1}$ une suite de \ul{v.a. i.i.d. intégrables} et, pour tout $n\geq1$,
+  \[
+    X_n=\frac{S_{n}}{n}\quad\text{où}\quad
+    S_{n}=Z_1+\cdots+Z_{n}
+	\quad\text{et}\quad
+    \mathcal{F}_n=\sigma(X_n,X_{n+1},\ldots)=\sigma(S_n,S_{n+1},\ldots)=\sigma(S_n,Z_{n+1},Z_{n+2},\ldots).
+  \]
+  Par définition, $X_n\in L^1(\mathcal{F}_n)$ pour tout $n$. De plus, pour
+  tout $n\geq1$,
+  \[
+    S_n
+    =\mathbb{E}(S_n\mid\mathcal{F}_n)
+    =\sum_{k=1}^n\mathbb{E}(Z_k\mid\mathcal{F}_n)
+    \overset{*}{=}\sum_{k=1}^n\mathbb{E}(Z_k\mid S_n)
+    \overset{**}{=}n\mathbb{E}(Z_1\mid S_n)
+    =n\mathbb{E}(X_1\mid S_n)
+    =n\mathbb{E}(X_1\mid\mathcal{F}_n).
+  \]
+  Donc $X_n=\frac{S_n}{n}=\mathbb{E}(X_1\mid\mathcal{F}_n)$ pour tout $n$.
+  Mais alors $\mathcal{F}_n\supset\mathcal{F}_{n+1}$ donne, pour tout
+  $n\geq1$,
+  \[
+    \mathbb{E}(X_n\mid\mathcal{F}_{n+1})=\mathbb{E}(\mathbb{E}(X_1\mid\mathcal{F}_n)\mid\mathcal{F}_{n+1})=\mathbb{E}(X_1\mid\mathcal{F}_{n+1})=X_{n+1}.
+  \]
+  En posant $X_0=X_1$ et $\mathcal{F}_0=\mathcal{F}_1$,
+  le processus ${(X_n)}_{n\in\mathbb{N}}$ est donc une
+  \ul{martingale renversée}.\\
+  Pour $*$ : si $\mathcal{G}'$ est une tribu \ul{indépendante} de
+  $\sigma(\sigma(U)\cup\mathcal{G})$ alors on dispose de la propriété de
+  \ul{grossissement}
+  \[
+    \mathbb{E}(U\mid\sigma(\mathcal{G}\cup\mathcal{G}'))
+    =\mathbb{E}(U\mid\mathcal{G}),
+  \]
+  utilisée avec $U=Z_k$, $\mathcal{G}=\sigma(S_n)$, et
+  $\mathcal{G}'=\sigma(Z_{n+1},Z_{n+2},\ldots)$ de sorte que
+  $\mathcal{F}_n=\sigma(S_n,Z_{n+1},Z_{n+2},\ldots)=\sigma(\mathcal{G},\mathcal{G}')$.\\
+  Pour $**$ : $\mathbb{E}(Z_k\mid S_n)=h_k(S_n)$ et
+  $h_k(s)=\mathbb{E}(Z_k\mid S_n=s)$ ne dépend pas de $k$, les lois
+  conditionnelles sont identiques car la loi de $(Z_1,\ldots,Z_n)$ est
+  \ul{échangeable}, c'est-à-dire invariante par permutation des indices.
+\end{example}
+
+\begin{theorem}{Convergence des martingales renversées}{cvmarenv}
+  Si ${(X_n)}_{n\in\mathbb{N}}$ est une \ul{martingale renversée} alors il
+  existe $X_\infty\in L^1$ t.q.\ $X_n\to X_\infty$ p.s.\ et dans $L^1$.
+\end{theorem}
+
+%
+L'usage d'un \ul{temps négatif}, avec ${(\mathcal{F}_n)}_{n\leq0}$
+\ul{croissante}, permet la formule habituelle
+$\mathbb{E}(X_{n+1}\mid\mathcal{F}_n)=X_n$ pour ${(X_n)}_{n\leq0}$.
+Avec ces notations renversantes, le théorème \ref{th:cvmarenv} s'écrit
+$X_n\to X_{-\infty}\in L^1$ p.s.\ et dans $L^1$, quand $n\to-\infty$.
+
+\begin{proof}
+  Fixons $K\in\mathbb{N}$ et définissons, pour $0\leq n\leq K$,
+  $Y^K_n=X_{K-n}$ et $\mathcal{F}^K_n=\mathcal{F}_{K-n}$. Alors $Y^K$ est une
+  martingale sur l'horizon $K$. Pour des réels $a<b$, appliquons l'inégalité
+  sur les montées de Doob à la martingale $-Y^K$ et à l'intervalle
+  $[-b,-a]$. Une montée de $-Y^K$ à travers $[-b,-a]$ correspond exactement à
+  une montée de la suite $X_0,\ldots,X_K$ à travers $[a,b]$. Nous avons donc
+  \[
+    (b-a)\mathbb{E}(N_K([a,b],X))
+    \leq \mathbb{E}((b-X_0)^+).
+   \]
+  En faisant tendre $K$ vers l'infini et en utilisant la convergence monotone,
+   \[
+    (b-a)\mathbb{E}(N_\infty([a,b],X))
+    \leq \mathbb{E}((b-X_0)^+)<\infty.
+   \]
+   Pour tous rationnels $a<b$, le nombre de montées est donc fini p.s. Le
+   lemme \ref{le:mondes} de caractérisation de la convergence par les montées
+   de Doob entraîne que $X_n$ converge p.s.\ dans $\overline{\mathbb{R}}$. La
+   propriété de martingale renversée donne
+   \[
+     \mathbb{E}(|X_{n+1}|)
+    \leq\mathbb{E}(|X_n|)
+    \leq\mathbb{E}(|X_0|).
+  \]
+  Le lemme de Fatou montre que la limite est finie p.s.\ et appartient à
+  $L^1$. De plus, par itération, $X_n=\mathbb{E}(X_0\mid\mathcal{F}_n)$. La
+  famille ${(X_n)}$ est donc uniformément intégrable. La convergence p.s.\ a
+  par conséquent lieu aussi dans $L^1$. La décroissance des tribus des
+  martingales renversées simplifie l'étude de la convergence !
+\end{proof}
+
+Comme corollaire, la loi des grands nombres classique pour les sommes de
+variables indépendantes et identiquement distribuées, avec une preuve
+assez courte et distincte de la preuve classique par troncature.
+
+\begin{corollary}{Loi des grands nombres pour les v.a.\ i.i.d.}{}
+  Si ${(Z_n)}_{n\geq1}$ est une suite de v.a.\ i.i.d.\ intégrables alors
+  $\frac{Z_1+\cdots+Z_n}{n}\to\mathbb{E}(Z_1)$ p.s.\ et dans $L^1$.
+\end{corollary}
+
+\begin{proof}
+  Le théorème \ref{th:cvmarenv} pour la martingale renversée de l'exemple
+  \ref{xp:marenviid} affirme l'existence de $X_\infty\in L^1$ telle que
+  $\frac{S_n}{n}\to X_\infty$, p.s.\ et dans $L^1$. En particulier,
+  $\mathbb{E}(Z_1)=\mathbb{E}(\frac{S_n}{n})\to\mathbb{E}(X_\infty)$. Enfin,
+  la v.a.\ $X_\infty=\lim_{n\to\infty}\frac{S_n}{n}$ est constante car
+  mesurable par rapport à la \ul{tribu terminale} de ${(Z_n)}_{n\geq1}$, qui
+  est triviale par la \ul{loi du zéro-un de Kolmogorov}\footnote{La loi du
+    zéro-un de Kolmogorov affirme que si ${(\mathcal{G}_n)}_{n\geq1}$ est une
+    suite de sous-tribus indépendantes alors $\mathbb{P}(A)\in\{0,1\}$ pour
+    tout
+    $A\in\varlimsup\mathcal{G}_n=\cap_{n\geq1}\sigma(\cup_{m\geq
+      n}\mathcal{G}_m)$. Les événements de cette \ul{tribu terminale} sont
+    indépendants d'eux-mêmes. Dans notre cas, $\mathcal{G}_m=\sigma(Z_m)$, et
+    $X_\infty$ est $\sigma(\cup_{m\geq n}\mathcal{G}_m)$ mesurable pour tout
+    $n\geq1$ car $X_\infty=\lim_{m\to\infty}\frac{Z_{n+1}+\cdots+Z_{m}}{m}$
+    car la contribution des $n$ premiers termes, divisée par $m$, tend vers
+    zéro. Il en découle que $X_\infty$ est mesurable pour
+    $\sigma(Z_{n+1},Z_{n+2},\ldots)$ pour tout $n$, et donc par rapport à la
+    tribu terminale. Elle est donc constante. La loi du zéro-un fournie par le
+    lemme de Borel\,--\,Cantelli est un cas particulier : si
+    ${(A_n)}_{n\geq1}$ est une suite d'événements indépendants alors
+    $\varlimsup A_n$ est dans la tribu terminale des
+    $\mathcal{G}_n=\sigma(A_n)=\{\varnothing,A_n,A_n^c,\Omega\}$, qui est
+    triviale par la loi du zéro-un de Kolmogorov, donc
+    $\mathbb{P}(\varlimsup A_n)\in\{0,1\}$.}.
+
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+\end{proof}
+
+\begin{skipable}
+  Le théorème \ref{th:cvmarenv} possède le raffinement suivant :
+  $X_\infty=\mathbb{E}(X_n\mid\mathcal{F}_\infty)$ pour tout $n$, où
+  $\mathcal{F}_\infty=\cap_n\mathcal{F}_n$.
+  D'autre part,
+  %
+  %
+  %
+  ce théorème se généralise aux surmartingales et aux sous-martingales
+  renversées bornées dans $L^1$.
+  %
+\end{skipable}
+
+Au-delà de la loi des grands nombres pour les suites i.i.d., les martingales
+renversées permettent d'étudier les suites échangeables, d'établir la loi du
+zéro-un de Hewitt\,--\,Savage, et le théorème de représentation de de Finetti.
+
+L'expérience accumulée depuis le siècle dernier montre que l'inégalité sur les
+montées de Doob et les martingales renversées ont peu d'usage en dehors de
+ceux mis en avant ici. En revanche les théorèmes de convergence de martingales
+et les TLC pour les (sur-/sous)martingales sont très utilisés dans les
+applications.
+
+C'est le moment d'un rappel sur les sources de convergence p.s. La plupart des
+preuves de convergence p.s.\ reposent au bout du compte sur l'une des deux
+propriétés élémentaires suivantes (parfois via le lemme de
+Borel\,--\,Cantelli) : si $X$ est à valeurs dans $[0,\infty]$, alors
+$\mathbb{E}(X)<\infty$ implique $X<\infty$ p.s.\ et $\mathbb{E}(X)=0$ implique
+$X=0$ p.s.
+
+\section{Théorème limite central pour les martingales de carré intégrable}
+
+\MARG{$12\to 13$}
+
+Si $M$ est une martingale de carré intégrable, alors $\langle M\rangle$ est
+une sorte de variance conditionnelle, et il est naturel de s'attendre à ce que
+$M/\sqrt{\langle M\rangle}$ converge en loi, possiblement vers
+$\mathcal{N}(0,1)$. Lorsque $M$ est bornée dans $L^2$, c'est-à-dire que
+$\langle M\rangle_\infty\in L^1$, alors le théorème \ref{th:martborL2} indique
+que $M/\sqrt{\langle M\rangle}\to M_\infty/\sqrt{\langle M\rangle_\infty}$
+p.s.\ sur l'événement $\{\langle M\rangle_\infty>0\}$. À l'opposé, le théorème
+suivant donne une réponse quand $\langle M\rangle_\infty\equiv\infty$, sous
+certaines hypothèses supplémentaires.
+
+\begin{theorem}{Théorème limite central pour les martingales de carré intégrable}{tlcmart}
+  Soit ${(M_n)}_{n\in\mathbb{N}}$ une \ul{martingale de carré intégrable} et
+  $0<\sigma_n\to+\infty$ une suite déterministe telle que :
+  \begin{enumerate}[(i)]
+  \item
+    $\displaystyle\frac{\langle M\rangle_n}{\sigma^2_n}
+    \overset{\mathbb{P}}{\underset{n\to\infty}{\longrightarrow}}1$, autrement
+    dit $\langle M\rangle_n\underset{n\to\infty}{\sim}\sigma^2_n$ en
+    probabilité.
+  \item \ul{Condition de Lindeberg}:
+    $\displaystyle\frac{1}{\sigma^2_n}\sum_{k=1}^n\mathbb{E}(|\Delta_k|^2\mathbb{1}_{\{|\Delta_k|>\varepsilon\sigma_n\}}\mid\mathcal{F}_{k-1})
+    \overset{\mathbb{P}}{\underset{n\to\infty}{\longrightarrow}}0$ pour tout
+    $\varepsilon>0$, où $\Delta_k:=M_{k}-M_{k-1}$.
+  \end{enumerate}
+  Alors
+  $\displaystyle\frac{M_n}{\sigma_n}\xrightarrow[n\to\infty]{\mathrm{loi}}\mathcal{N}(0,1)$.
+\end{theorem}
+
+%
+
+\begin{itemize}
+\item La preuve permet d'établir plus généralement un TLC pour un \ul{tableau
+    triangulaire} d'\ul{incréments de martingales}, avec une filtration pour
+  chaque ligne, c'est-à-dire pour $M_n:=\sum_{k=1}^n\Delta_{n,k}$ où
+  $\mathbb{E}(\Delta_{n,k}\mid\mathcal{F}_{n,k-1})=0$.
+\item Par le \ul{lemme de Slutsky}, la conclusion est équivalente à un \ul{TLC auto-normalisé}:
+  \[
+    \frac{M_n}{\sqrt{\langle M\rangle_n}}\mathbb{1}_{\{\langle M\rangle_n>0\}}    
+    \xrightarrow[n\to\infty]{\mathrm{loi}}\mathcal{N}(0,1)
+  \]
+  où par convention la variable aléatoire à gauche est nulle sur l'événement
+  $\{\langle M\rangle_n=0\}$. En effet, la propriété (i) donne
+  $\mathbb{P}(\langle M\rangle_n=0)\leq\mathbb{P}(|\frac{\langle
+    M\rangle_n}{\sigma_n^2}-1|\geq\frac{1}{2})\to0$, d'où
+  $\frac{\sigma_n}{\sqrt{\langle M\rangle_n}}\mathbb{1}_{\{\langle
+    M\rangle_n>0\}}\to1$ en probabilité.
+\item Comme $\langle M\rangle_n\to\infty$ en probabilité par (i), cela donne
+  en particulier une \ul{LGN faible} :
+  \[
+    \frac{M_n}{\langle M\rangle_n}\mathbb{1}_{\{\langle M\rangle_n>0\}}
+    \xrightarrow[n\to\infty]{\mathbb{P}}
+    0.
+  \]
+  \MARG{Partiel 2024-25} Sous certaines hypothèses, elle peut être renforcée en
+  une LGN forte (convergence presque sûre).
+\item La \ul{condition de Lindeberg}\footnote{À ne pas confondre avec la
+    \ul{méthode de remplacement de Lindeberg}, qui consiste à démontrer un TLC
+    en remplaçant un à un les accroissements par des accroissements gaussiens.
+    Elle pourrait être utilisée pour établir le théorème \ref{th:tlcmart},
+    mais donnerait une preuve plus longue.} (ii) exprime le fait qu'il est
+  possible de procéder à une troncature pour se ramener à une martingale à
+  accroissements bornés\footnote{La troncature est une technique classique
+    pour réduire les hypothèses de moments dans les théorèmes limites comme la
+    LGN et le TLC.}. Cette condition est automatiquement vérifiée lorsque $M$
+  est à accroissements uniformément bornés car $\sigma_n\to+\infty$, ce qui
+  annule les indicateurs pour $n$ assez grand. La condition exclut notamment
+  qu'un accroissement porte une part non négligeable de la variance totale,
+  une telle contribution pouvant empêcher l'émergence d'une gaussienne par
+  moyennisation (phénomène central limite), même si l'échec de Lindeberg
+  n'exclut pas à lui seul une limite gaussienne. Une condition suffisante est
+  donnée par la \ul{condition de Liapounov}, qui est plus simple :
+  \vspace{.5em}
+  \begin{flushleft}
+    (ii') il existe un réel $p>1$ tel que 
+    $\displaystyle\frac{1}{\sigma_n^{2p}}\sum_{k=1}^n\mathbb{E}\left(|\Delta_k|^{2p}\mid\mathcal{F}_{k-1}\right)
+    \overset{\mathbb{P}}{\underset{n\to\infty}{\longrightarrow}}0$.
+  \end{flushleft}
+  %
+  En effet, l'inégalité de Markov
+  $\mathbb{1}_{\{|\Delta_k|\geq\varepsilon\sigma_n\}}\leq\Bigl(\frac{|\Delta_k|}{\varepsilon\sigma_n}\Bigr)^{2(p-1)}$
+  donne
+  $\displaystyle\mathbb{E}(|\Delta_k|^2\mathbb{1}_{\{|\Delta_k|\geq\varepsilon\sigma_n\}}\mid\mathcal{F}_{k-1})
+  \leq\frac{\mathbb{E}(|\Delta_k|^{2p}\mid\mathcal{F}_{k-1})}{(\varepsilon\sigma_n)^{2(p-1)}}$.\\
+  Lorsque par exemple $\sigma_n^2=n$, la condition de Lyapounov (ii') est
+  à son tour vérifiée lorsque les moments conditionnels d'ordre $>2$ des
+  incréments sont uniformément bornés, ce qui est encore plus simple:
+  \vspace{.5em}
+  \begin{flushleft}
+    (ii'') il existe un réel $p>1$ et une constante $C$ tels que
+    $\displaystyle\sup_{k\geq1}\mathbb{E}(|\Delta_k|^{2p}\mid\mathcal{F}_{k-1})\leq
+    C$.
+  \end{flushleft}
+  \vspace{.5em}  
+\item Le théorème s'applique en particulier à la martingale
+  $M_n=Z_1+\cdots+Z_n$ où ${(Z_n)}_{n\geq1}$ est une suite de v.a.\
+  indépendantes, centrées, de carré intégrable, mais pas nécessairement de
+  même loi. C'est dans ce contexte non i.i.d.\ qu'ont été développées
+  historiquement les conditions de Lindeberg et de Liapounov. Dans ce cas cela
+  donne $\langle M\rangle_n=s_1^2+\cdots+s_n^2$ où $s_i^2=\mathbb{E}(Z_i^2)$,
+  de sorte que si $s_i^2=1/i$ alors
+  $\langle M\rangle_n\sim_{n\to\infty}\log(n)$. Ce TLC peut donc donner accès
+  à des \ul{fluctuations à vitesses différentes de $\sqrt{n}$} ! Il est très
+  utilisé dans les applications.
+  %
+  %
+  %
+\item Il n'est pas possible de remplacer (i) par
+  $\mathbb{P}(\langle M\rangle_n>0)=1$ pour $n$ assez grand. En effet,
+  considérons par exemple $M_n=A\sum_{k=1}^n\varepsilon_k$, pour la filtration
+  $\mathcal{F}_n=\sigma(A,\varepsilon_1,\ldots,\varepsilon_n)$, où $A$, de loi
+  $\frac{1}{2}(\delta_1+\delta_2)$, est indépendante de
+  $(\varepsilon_k)_{k\geq1}$, suite i.i.d.\ de loi
+  $\frac{1}{2}(\delta_{-1}+\delta_1)$. Alors $\langle M\rangle_n=nA^2>0$ p.s.,
+  et la condition de Lindeberg est vérifiée avec $\sigma_n=\sqrt n$
+  (incréments bornés par $2$). Pourtant $M_n/\sqrt n\to A Z$ en loi, où
+  $Z\sim\mathcal{N}(0,1)$ est indépendant de $A$ : la limite est le mélange
+  $\frac12\mathcal{N}(0,1)+\frac12\mathcal{N}(0,4)$, et non
+  $\mathcal{N}(0,1)$. C'est précisément la condition (i) qui exclut cette
+  variance limite aléatoire. Un TLC martingale à variance aléatoire est
+  considéré dans le partiel 2026--2027!
+\end{itemize}
+
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{proof}
+  Nous procédons tout d'abord à quelques réductions. Comme $M-M_0$ est une
+  martingale de carré intégrable de mêmes incréments et donc de même crochet
+  oblique que $M$, et comme $M_0/\sigma_n\to0$ dans $L^2$, nous pouvons
+  supposer que $M_0=0$. Ensuite, pour tous $n\geq1$ et tout $1\leq k\leq n$,
+  posons
+  \[
+    X_{n,k}=\frac{\Delta M_k}{\sigma_n},
+    \quad
+    S_{n,k}=\sum_{j=1}^k X_{n,j},
+    \quad
+    v_{n,k}=\mathbb{E}(X_{n,k}^2\mid\mathcal{F}_{k-1}),
+    \quad
+    V_{n,k}=\sum_{j=1}^k v_{n,j}.
+  \]
+  Soit également $S_n:=S_{n,n}$, $V_n:=V_{n,n}$, $S_{n,0}:=0$, $V_{n,0}:=0$. Soit
+  enfin
+  $L_n(\varepsilon) := \sum_{k=1}^n\mathbb
+  E\bigl(X_{n,k}^2\mathbb{1}_{\{|X_{n,k}|>\varepsilon\}}\mid\mathcal
+  F_{k-1}\bigr)$.
+  
+  \begin{lemma}{Réduction par troncature ou localisation}{tlcm-trunc}
+    \begin{enumerate}[(a)]
+    \item Il suffit d'établir que
+      $\frac{M_n}{\sigma_n}\xrightarrow[n\to\infty]{\mathrm{loi}}\mathcal{N}(0,1)$
+      sous l'hypothèse alternative suivante:
+      \[
+        V_n\xrightarrow[n\to\infty]{\mathbb{P}}1,\ %
+        0\leq V_n\leq C
+        \text{ p.s.\ pour une constante $C<\infty$ et tout $n\in\mathbb{N}$,
+          et }
+        \mathbb{E}(L_n(\varepsilon))
+        \xrightarrow[n\to\infty]{}0
+        \text{ pour tout }\varepsilon>0.
+      \]
+    \item L'hypothèse alternative en (a) entraîne que 
+      $\mathbb{E}\bigl(\sum_{k=1}^n
+      v_{n,k}^2\bigr)\xrightarrow[n\to\infty]{}0$.
+    \end{enumerate}
+  \end{lemma}
+
+  \begin{skipable}
+  \begin{proof}[Preuve du lemme \ref{le:tlcm-trunc}]\ %
+    \begin{enumerate}[(a)]
+    \item Les hypothèses (i) et (ii) s'écrivent $V_n\to1$ en probabilité et
+      $L_n(\varepsilon)\to0$ en probabilité pour tout $\varepsilon>0$. Fixons
+      $C>1$ et considérons
+      $X_{n,k}^{(C)}:=X_{n,k}\mathbb{1}_{\{V_{n,k}\leq C\}}$. Comme $V_{n,k}$
+      est $\mathcal{F}_{k-1}$-mesurable, ces variables sont encore des
+      différences de martingale. Leur variance prévisible totale est
+      $V_n^{(C)}=\sum_{k=1}^n v_{n,k}\mathbb{1}_{\{V_{n,k}\leq C\}}\leq C$.
+      Sur l'événement $\{V_n\leq C\}$, aucune différence n'est modifiée et
+      $V_n^{(C)}=V_n$. Or l'hypothèse $V_n\to1$ en probabilité entraîne
+      $\mathbb{P}(V_n>C)\to0$. La somme localisée $S_n^{(C)}$ diffère donc de
+      $S_n$ avec une probabilité tendant vers zéro. Elle vérifie encore la
+      reformulation de (i) et (ii), et sa quantité de Lindeberg est majorée
+      par $L_n(\varepsilon)$. Il suffit ainsi de traiter le cas où pour un
+      $C>1$ fixé, nous avons $0\leq V_n\leq C$ p.s.\ pour tout
+      $n\in\mathbb{N}$. Dans ce cas, $0\leq L_n(\varepsilon)\leq C$ pour tout
+      $n\in\mathbb{N}$, ce qui donne bien
+      $\mathbb{E}(L_n(\varepsilon))\longrightarrow 0$ pour tout
+      $\varepsilon>0$.
+    \item Pour tout $\delta>0$, nous avons
+      $v_{n,k} \leq \delta^2+
+      \mathbb{E}\bigl(X_{n,k}^2\mathbb{1}_{\{|X_{n,k}|>\delta\}}\mid\mathcal{F}_{k-1}\bigr)$,
+      d'où $\max_{1\leq k\leq n}v_{n,k} \leq \delta^2+L_n(\delta)$, d'où, en
+      utilisant l'hypothèse alternative (a), $\max_{1\leq k\leq n}v_{n,k}\to0$
+      en probabilité. Or toujours par (a), cette variable est majorée par $C$,
+      elle converge donc vers zéro dans $L^1$, d'où
+      $\mathbb{E}\bigl(\sum_{k=1}^n v_{n,k}^2\bigr) \leq
+      C\mathbb{E}\bigl(\max_{1\leq k\leq n}v_{n,k}\bigr)\to0$.
+  \end{enumerate}    
+  \end{proof}
+  \end{skipable}
+  
+  Utilisons maintenant les fonctions caractéristiques. Fixons $t\in\mathbb R$.
+  Soit $a:=t^2/2$. Pour tout $\delta>0$, la quantité
+  \[
+    R_t(x):=\mathrm{e}^{\mathrm{i}tx}-(1+\mathrm{i}tx-ax^2)
+    \quad\text{vérifie}\quad
+    |R_t(x)|\leq
+    \begin{cases}
+      \frac{|t|^3\delta}{6}x^2 &\text{si $|x|\leq\delta$\quad (formule de Taylor)}\\
+      \left(\frac{2}{\delta^2}+\frac{|t|}{\delta}+a\right)x^2
+                               &\text{si $|x|>\delta$\quad (car $|R_t(x)|\leq 2+|t||x|+ax^2$)}
+    \end{cases}.
+  \]
+  La propriété $\mathbb{E}(X_{n,k}\mid\mathcal{F}_{k-1})=0$ donne
+  \[
+    \mathbb{E}(\mathrm{e}^{\mathrm{i}tX_{n,k}}\mid\mathcal{F}_{k-1})
+    =
+    1-av_{n,k}+r_{n,k}
+    \quad\text{où}\quad
+    r_{n,k}:=\mathbb{E}(R_t(X_{n,k})\mid\mathcal{F}_{k-1}).
+  \]
+  L'estimation sur $R_t(x)$ précédente donne
+  \[
+    \sum_{k=1}^n\mathbb{E}(|r_{n,k}|)
+    \leq{}
+    \frac{|t|^3\delta}{6}\,\mathbb{E}(V_n)
+    +\left(\frac{2}{\delta^2}+\frac{|t|}{\delta}+a\right)
+    \mathbb{E}(L_n(\delta)).
+  \]
+  En utilisant la partie (a) du lemme \ref{le:tlcm-trunc}, puis en prenant
+  d'abord la limite $n\to\infty$ et ensuite $\delta\to0$, nous obtenons
+  \[
+    \sum_{k=1}^n\mathbb{E}(|r_{n,k}|)\xrightarrow[n\to\infty]{}0.
+  \]
+  Nous souhaitons établir que
+  $\mathbb{E}(\mathrm{e}^{\mathrm{i}tS_n})\to\mathrm{e}^{-a}=\mathrm{e}^{-t^2/2}$
+  quand $n\to\infty$. Pour cela, définissons à présent 
+  \[
+    Y_{n,k} := \mathrm{e}^{\mathrm{i}tS_{n,k}-a(1-V_{n,k})}.
+  \]
+  La quantité $\mathrm{i}tS_{n,k}-a(1-V_{n,k})$ interpole entre $-a$ pour $k=0$,
+  et $\mathrm{i}tS_n-a(1-V_n)$ pour $k=n$, qui est proche de $\mathrm{i}tS_n$
+  quand $n\to\infty$. Nous avons $Y_{n,0}=\mathrm{e}^{-a}$,
+  $Y_{n,k}=Y_{n,k-1}\mathrm{e}^{\mathrm{i}tX_{n,k}+av_{n,k}}$ pour
+  $1\leq k\leq n$, et, en conditionnant par $\mathcal{F}_{k-1}$,
+  \[
+    \mathbb{E}(Y_{n,k}-Y_{n,k-1}) = \mathbb{E}(Y_{n,k-1}q_{n,k})
+    \quad\text{où}\quad
+    q_{n,k} :=\mathrm{e}^{av_{n,k}}(1-av_{n,k}+r_{n,k})-1.
+  \]
+  La fonction $v\mapsto \mathrm{e}^{av}(1-av)-1$ et sa dérivée s'annulent en
+  zéro, et il existe donc une constante finie $K=K_{t,C}$ telle que
+  $|\mathrm{e}^{av}(1-av)-1|\leq Kv^2$ sur l'intervalle compact $[0,C]$.
+  Cela donne 
+  \[
+    |q_{n,k}|
+    \leq
+    Kv_{n,k}^2+\mathrm{e}^{aC}|r_{n,k}|.
+  \]
+  La partie (a) du lemme \ref{le:tlcm-trunc} donne
+  $|Y_{n,k-1}|\leq \mathrm{e}^{aC}$, puis, en utilisant la propriété (b) du
+  lemme \ref{le:tlcm-trunc},
+    \[
+      |\mathbb{E}(Y_{n,n})-\mathrm{e}^{-a}|
+      \leq\sum_{k=1}^n|\mathbb{E}(Y_{n,k}-Y_{n,k-1})|
+      \leq
+      \mathrm{e}^{aC}
+      \Bigl(
+        K\mathbb{E}\Bigl(\sum_{k=1}^n v_{n,k}^2\Bigr)
+        +\mathrm{e}^{aC}\sum_{k=1}^n\mathbb{E}(|r_{n,k}|)
+      \Bigr)
+      \xrightarrow[n\to\infty]{}0.
+    \]
+    Ainsi
+    $\mathbb{E}(\mathrm{e}^{\mathrm{i}tS_n-a(1-V_n)})\to\mathrm{e}^{-a}$. Or
+    $V_n\to 1$ en probabilité et, sous l'hypothèse alternative (a) du lemme
+    \ref{le:tlcm-trunc}, la variable $\mathrm{e}^{-a(1-V_n)}$ est uniformément
+    bornée. Elle converge donc vers $1$ dans $L^1$, d'où enfin
+    $\mathbb{E}(\mathrm{e}^{\mathrm{i}tS_n})\to\mathrm{e}^{-a}=\mathrm{e}^{-t^2/2}$.
+\end{proof}
+
+
+\begin{papl}{}{}
+  \begin{itemize}
+  \item Échangeabilité et martingales renversées, loi du zéro-un de Hewitt\,--\,Savage
+    \cite{legall} %
+    th.~de de Finetti \cite{MR2893652}. %
+  \item Plus sur (la LGN et) le TLC pour les martingales
+    \cite[Cor.~3.1]{MR0624435} et \cite[Sec.~2.8.2]{MR732786}.
+  \item Plus d'applications des martingales en modélisation
+    \cite{bercu2007modelisation,MR3599925,bodineau}.
+  \end{itemize}
+\end{papl}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{.95\linewidth}{!}{%
+  \begin{tikzpicture}[>=stealth,every node/.style={shape=rectangle,draw,rounded corners}]
+    %
+    \node (c1) {Inégalité maximale de Doob};
+    \node (c2) [right=of c1]{Décomposition de Doob};
+    \node (c3) [right=of c2]{Inégalité sur les montées de Doob};
+    \node (c4) [below right =of c2]{Sous-martingales bornées dans $L^1$};
+    \node (c5) [below left=of c2]{Martingales bornées dans $L^2$};
+    \node (c6) [below =of c2]{Surmartingales positives};
+    \node (c7) [below left=of c6]{Martingales fermées};
+    \node (c8) [below =of c6]{Martingales bornées dans $L^{p>1}$};
+    \node (c9) [below right =of c6]{Martingales renversées};
+    \node (c10) [below= of c9]{Loi forte des grands nombres i.i.d.};
+    %
+    \draw[->] (c1) to (c8);
+    \draw[->] (c1) to (c5);
+    \draw[->] (c5) to (c6);
+    \draw[->] (c8) to (c5);
+    \draw[->] (c4) to[out=160,in=30] (c6);
+    \draw[->] (c6) to (c4);
+    \draw[->] (c4) to (c7);
+    \draw[->] (c4) to (c8);
+    \draw[->] (c3) to (c9);
+    \draw[->] (c2) to[out=270,in=150] (c6.west);
+    \draw[->] (c2) to[out=270,in=150] (c4.west);
+    \draw[->] (c3) to (c4);
+    \draw[->] (c9) to (c10);
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \end{tikzpicture}%
+  }
+  \caption{\label{fi:convmart}Liens entre propriétés générales et théorèmes de
+    convergence de martingales. Les inégalités maximales et les résultats de
+    convergence en norme $L^p$ se formulent aussi pour des martingales à valeurs
+    dans un espace de Banach, sous les hypothèses appropriées. En revanche, les
+    théorèmes fondés sur la monotonie reposent sur l'ordre des variables
+    aléatoires réelles et ne se transposent pas directement au cadre
+    vectoriel.}
+\end{figure}
+
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%

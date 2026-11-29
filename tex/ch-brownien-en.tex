@@ -1,0 +1,2185 @@
+\chapter{Brownian motion}
+\label{ch:mb}
+
+\MARG{$24\to25$}
+
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+
+%
+%
+%
+
+%
+%
+
+About the normal or Gaussian law in the central limit theorem, referred to at
+the time as the law of errors: «\emph{This law is not obtained
+  by rigorous deductions; more than one proof that one has wanted to give of
+  it is crude, among others the one that rests on the assertion that
+  the probability of deviations is proportional to the deviations. Everyone
+  believes it nevertheless, Mr. Lippmann once told me, because experimenters
+  imagine that it is a theorem of mathematics, and mathematicians
+  that it is an experimental fact.} » In \emph{Le calcul des Probabilités}
+(1896) p. 149, Henri Poincaré (1854--1912). This was before the work of Paul
+Lévy (1886--1971) in particular. As the physicist Oriol
+Bohigas~i~Guardiola (1925--2021) says, nowadays, we know that it is both an
+experimental fact and a theorem of mathematics! Just like the central limit
+theorem, Brownian motion, thanks to multiple contributions, is both a physical
+phenomenon and a mathematical phenomenon; see Figures~\ref{fi:bm},~\ref{fi:bm-perrin-wikipedia}, and
+\ref{fi:bmtraj}. This chapter discusses a few aspects of mathematical Brownian
+motion.
+
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}
+    \begin{scope}[blend group = soft light]
+      \path[circle, draw = black, fill = red!30!white] ( 90:3) circle (5);
+      \path[circle, draw = black, fill = green!30!white] (210:3) circle (5);
+      \path[circle, draw = black, fill = blue!30!white]  (330:3) circle (5);
+      \path[circle, draw = black, fill = blue!30!white]  (90:2) circle (3);
+    \end{scope}
+    \node at ( 90:4)    {Lévy processes};
+    \node at ( 90:6)    {Markov processes};
+    \node at ( 210:5)   {Martingales};
+    \node at ( 330:5)   {Gaussian processes};
+    \node [font=\Large] {Brownian motion};
+  \end{tikzpicture}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+  \includegraphics[scale=.3]{bm1}
+  \includegraphics[scale=.3]{bm2}\\
+  \includegraphics[scale=.3]{bm3}
+  \includegraphics[scale=.3]{bm4}
+  \caption{\label{fi:bm}First steps of four approximate trajectories of planar
+    Brownian motion started from the origin, using a random walk with Gaussian
+    steps, simulated with the code \texttt{plot(cumsum(randn(2,1000)))}.
+    The function \texttt{plot} automatically performs a linear interpolation
+    between the points, which are the coordinates of the vector passed as an
+    argument.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+  \includegraphics[scale=.5]{bm-perrin-wikipedia}
+  \caption{\label{fi:bm-perrin-wikipedia} Excerpt from the famous book
+    \cite{perrin} entitled « Les Atomes » (1913) by
+    \href{https://en.wikipedia.org/wiki/Jean_Baptiste_Perrin}{Jean Perrin}
+    (1870\,--\,1942): three plots of the trajectory of mastic grains of radius
+    0.53 µm, observed under a microscope. Successive positions, every 30
+    seconds, connected by linear segments (mesh size 3.1 µm). These
+    experiments, inspired by the historical observations of
+    \href{https://en.wikipedia.org/wiki/Robert_Brown_(botanist,_born_1773)}{Robert
+      Brown} (1773\,--\,1858), made it possible to test the atomistic or
+    molecular hypothesis put forward by
+    \href{https://en.wikipedia.org/wiki/Ludwig_Boltzmann}{Ludwig Boltzmann}
+    (1844\,--\,1906),
+    \href{https://en.wikipedia.org/wiki/Albert_Einstein}{Albert Einstein}
+    (1879\,--\,1955),
+    \href{https://en.wikipedia.org/wiki/Marian_Smoluchowski}{Marian
+      Schmoluchovski} (1872\,--\,1917), among others. «~\emph{Thus, the
+      molecular theory of Brownian motion can be regarded as experimentally
+      established, and, at the same time, it becomes rather difficult to deny
+      the objective reality of molecules.}~».
+    \href{https://en.wikipedia.org/wiki/Louis_Bachelier}{Louis Bachelier}
+    (1870\,--\,1946) independently identified a similar physical phenomenon
+    for financial assets.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+  \includegraphics[scale=.5]{bm}
+  \caption{\label{fi:bmtraj}Atomistic interpretation of physical Brownian
+    motion: a dust particle in a liquid is subject to a large number of
+    collisions with the molecules of the liquid, much smaller and disordered
+    by heat. In reality, the ratio of diameters is large; for example the
+    radius of the mastic grain observed by Perrin is 0.53 µm whereas a water
+    molecule has a radius of about 0.17 nm, which gives a ratio of about 3000.
+    Moreover, in reality, the density of molecules is high; the distance
+    between molecules is about 0.31 nm for water. In this atomistic
+    interpretation, physical Brownian motion is a kind of random walk in
+    continuous time and continuous space, with trajectories made of a
+    succession of jumps at random times and random positions, viewed at a
+    time--space scale that makes it close to mathematical Brownian motion, its
+    idealized scaling limit. Models are caricatures, scaling limits are
+    caricatures of caricatures.}
+\end{figure}
+
+\begin{definition}{Brownian motion or Wiener process}{bm}
+  A Brownian motion (BM) in $\mathbb{R}^d$ started from $B_0$, defined on a
+  probability space $(\Omega,\mathcal{F},\mathbb{P})$, is a \ul{continuous-time
+    process} $B={(B_t)}_{t\in\mathbb{R}_+}$ with values in $\mathbb{R}^d$, that
+  is, a mapping $(t,\omega)\in\mathbb{R}_+\times\Omega\mapsto B_t(\omega)\in\mathbb{R}^d$ such
+  that $\omega\mapsto B_t(\omega)$ is a random variable for every
+  $t\in\mathbb{R}_+$, satisfying the following properties:
+  \begin{enumerate}
+  \item \ul{its trajectories $t\mapsto B_t$ are almost surely continuous};
+    one says that $B$ is a \ul{continuous process}.
+  \item \ul{its increments are independent, stationary, and Gaussian}:
+    \begin{itemize}
+    \item $B_{t_1}-B_{t_0},\ldots,B_{t_n}-B_{t_{n-1}}$ are independent for all
+      $0=t_0<t_1<\cdots<t_n$, $n\geq0$.
+    \item $B_t-B_s\sim\mathcal{N}(0,(t-s)I_d)$ for all $0\leq s\leq t$.
+    \end{itemize}
+  \end{enumerate}
+\end{definition}
+
+\begin{itemize}
+\item The structure of the increments is inspired by that of the Poisson process.
+\item At this stage, $B$ is not viewed as an r.v.\ with values in
+  $\mathcal{C}(\mathbb{R}_+,\mathbb{R}^d)$; this will come later.
+\item $B$ is a kind of Gaussian vector on
+  $(\mathbb{R}^d)^{\mathbb{R}_+}$ (infinite dimension!)
+\item There is no condition on $B_0$; in particular $B_t=B_0+B_t-B_0$
+  may fail to be Gaussian!
+\item Stationarity means that the law of the increment depends only on the time lag.
+\item For all $t>0$, $d\geq1$, the density of $\mathcal{N}(0,tI_d)$ on
+  $\mathbb{R}^d$ is
+  $x\in\mathbb{R}^d\mapsto p_t(x)
+  =\frac{\mathrm{e}^{-\frac{|x|^2}{2t}}}{(\sqrt{2\pi t})^d}$, where
+  $|x|^2=x_1^2+\cdots+x_d^2$, and
+  \[
+    p_{t+s}(x)
+    =(p_t*p_s)(x)
+    =\int_{\mathbb{R}^d}p_t(x-z)p_s(z)\mathrm{d}z,\quad s,t>0.
+  \]
+  Theorem~\ref{th:chaleur} yields
+  $\partial_t\mathbb{E}(f(B_t)\mid
+  B_0=x)=\partial_t(p_t*f)(x)=\frac{1}{2}\Delta(p_t*f)(x)$ (the heat equation).
+\end{itemize}
+
+\begin{remark}{BM as a time--space scaling limit: Donsker's invariance
+    principle}{donsker}
+  If $X_1,X_2,\ldots$ are i.i.d.\ centered with variance $\sigma^2<\infty$, then for
+  all $0=t_0<t_1<\cdots<t_k$, $k\geq1$, by the CLT,
+  \[
+    \bigl(S^{(n)}_{t_1},\ldots,S^{(n)}_{t_k}\bigr)
+    \xrightarrow[n\to\infty]{\mathrm{loi}}
+    \mathrm{Loi}((B_{t_1},\ldots,B_{t_k}))
+    \quad\text{where}\quad
+    S^{(n)}_t=\frac{X_1+\cdots+X_{\lfloor nt\rfloor}+(nt-\lfloor nt\rfloor)X_{\lfloor nt\rfloor+1}}{\sqrt{n\sigma^2}}.
+  \]
+  This expresses the convergence of a random walk renormalized in time and
+  space toward a BM:
+  \[
+    {\bigl(S^{(n)}_t\bigr)}_{t\in\mathbb{R}_+} 
+    \xrightarrow[n\to\infty]{}
+    {(B_t)}_{t\in\mathbb{R}_+}
+  \]
+  in the sense of finite-dimensional marginal laws. With a tightness argument,
+  this can be strengthened into convergence of laws on paths, by viewing these
+  processes as r.v.'s on
+  $\mathcal{C}(\mathbb{R}_+,\mathbb{R})$ endowed with the cylindrical
+  $\sigma$-field, which coincides with the Borel $\sigma$-field of the
+  topology of uniform convergence on compacts. This \ul{trajectory-level
+    central limit phenomenon}, called \ul{Donsker's invariance principle},
+  expresses the fact that BM is a universal Gaussian limit object, as soon as
+  the increments of the random walk are centered and have finite variance. In
+  contrast, when the increments of the random walk have infinite variance,
+  one speaks of a \ul{Lévy flight}: the universality class is no longer the
+  same, the limit theorem is \ul{Lévy's stable CLT}, and the scaling limit is
+  a Lévy process.
+  %
+  The random « thermal bath » modeling of the particles in the liquid
+  advantageously replaces the deterministic modeling by a large number
+  (Avogadro) of hard spheres satisfying Newton's equations.
+\end{remark}
+
+\begin{tcblisting}{listing only, minted style = emacs, minted language =
+    python}
+  # Python code simulating trajectories of random walks with iid Gaussian increments  
+  import numpy as np ; import matplotlib.pyplot as plt
+  for i in range(1,11):
+      plt.plot(np.cumsum(np.random.randn(1,1000)[0]),'k-',linewidth=1)
+  plt.axis('off') ; plt.show()
+\end{tcblisting}
+
+\begin{tcblisting}{listing only, minted style = emacs, minted language = julia}
+  # Julia code simulating trajectories of random walks with iid Gaussian increments
+  using Plots # using Pkg ; Pkg.add("Plots") 
+  for i=1:10
+    plot!(cumsum(randn(1000,1),dims = 1),lw=1,legend=false,grid=false,axes=([],false))
+  end
+  gui() # the resulting plot is the one appearing on the cover of these notes!
+\end{tcblisting}
+
+\begin{itemize}
+\item\emph{Finite-dimensional distributions.} A \ul{continuous} process
+  ${(X_t)}_{t\geq0}$ in $\mathbb{R}^d$ started from $x\in\mathbb{R}^d$ is a BM iff
+  for every $n\geq1$, all $0<t_1<\cdots<t_n$, and all
+  $A_i\in\mathcal{B}_{\mathbb{R}^d}$, $1\leq i\leq n$, one has
+  \[
+    \mathbb{P}(X_{t_1}\in A_1,\ldots,X_{t_n}\in A_n)
+    =\int_{A_1\times\cdots\times A_n}
+    p_{t_1}(x_1-x)p_{t_2-t_1}(x_2-x_1)\cdots p_{t_n-t_{n-1}}(x_n-x_{n-1})
+    \mathrm{d}x_1\cdots\mathrm{d}x_n.
+  \]
+\item\emph{Reduction to the centered case.} $B={(B_t)}_{t\in\mathbb{R}_+}$ is a BM
+  iff $B-B_0={(B_t-B_0)}_{t\in\mathbb{R}_+}$ is a BM started from $0$.
+\item\emph{Reduction to the one-dimensional case.} If ${(X_t)}_{t\geq0}$ is
+  $d$-dimensional and $X_t=(X_t^1,\ldots,X_t^d)$ are its coordinates in
+  $\mathbb{R}^d$, then $X$ is a BM started from $0$ iff the following two
+  properties hold:
+  \begin{enumerate}[(i)]
+  \item ${(X_t^i)}_{t\geq0}$ is a BM on $\mathbb{R}$ started from $0$, for every
+    $1\leq i\leq d$.
+  \item ${(X_t^1)}_{t\geq0},\ldots,{(X_t^d)}_{t\geq0}$ are \ul{independent}
+    processes.
+  \end{enumerate}
+  When $X_0$ is not deterministic, the coordinates of $X$ may be
+  correlated.
+\end{itemize}
+
+\begin{definition}{Gaussian processes}{gauss}
+  A process $X={(X_t)}_{t\in\mathbb{R}_+}$ on $\mathbb{R}$ is a
+  \ul{Gaussian process} when all its finite-dimensional distributions are
+  Gaussian: the random vector $(X_{t_1},\ldots,X_{t_n})$ is
+  \ul{Gaussian} for every $n\geq1$ and all $0\leq t_1<\cdots<t_n$. This
+  amounts to saying that both $X_0$ and the increments of $X$ are
+  Gaussian, in the sense that the random vector
+  $(X_{t_0},X_{t_1}-X_{t_0},\ldots,X_{t_n}-X_{t_{n-1}})$ is Gaussian for
+  every $n\geq1$ and all $0=t_0<t_1<\cdots<t_n$.
+\end{definition}
+
+A BM is Gaussian when its initial condition is Gaussian and
+independent of its increments.
+
+\begin{remark}{Lévy processes}{levy}
+  If $B$ is a BM, then for every $n\geq1$ and $0=t_0<\cdots<t_n$, the
+  increments $B_{t_1}-B_{t_0},\ldots,B_{t_n}-B_{t_{n-1}}$ are
+  independent, and stationary in the sense that their law depends only on the
+  differences $t_1-t_0,\ldots,t_n-t_{n-1}$ between successive times. Thus the
+  BM has \ul{independent and stationary increments}, and such processes are
+  called \ul{Lévy processes}, a subclass of \ul{Markov processes}. The \ul{Poisson
+    process} of Chapter~\ref{ch:berpoi} is also a Lévy process, for which the
+  increments have a Poisson law, and the trajectories are piecewise constant,
+  right-continuous with left limits.
+\end{remark}
+
+\section{Characterizations, martingales, scaling invariance}
+
+\begin{theorem}{Characterization of a BM by Gaussianity and covariance}{bmcov}
+  Let $X={(X_t)}_{t\in\mathbb{R}_+}$ be a process on $\mathbb{R}$, started from
+  $0$, \ul{continuous}.\\
+  Then $X$ is a BM iff $X$ is \ul{Gaussian}, \ul{centered}, with
+  \ul{covariance} given by $\mathbb{E}(X_tX_s)=s\wedge t$ for all
+  $s,t\in\mathbb{R}_+$.
+\end{theorem}
+
+\begin{proof}\ %
+  Let ${(X_t)}_{t\geq0}$ be a BM started from $0$. We already know that it is
+  centered Gaussian. Moreover, for every $n\geq1$ and $0=t_0<t_1<\cdots<t_n$, the
+  r.v.'s $X_{t_1}-X_{t_0},X_{t_2}-X_{t_1},\ldots,X_{t_n}-X_{t_{n-1}}$ are
+  Gaussian, centered, independent, with variances
+  $t_1-t_0,\ldots,t_n-t_{n-1}$, hence the random vector
+  $(X_{t_1}-X_{t_0},X_{t_2}-X_{t_1},\ldots,X_{t_n}-X_{t_{n-1}})$ is centered Gaussian,
+  so the random vector $(X_{t_1},\ldots,X_{t_n})$ is also (linear image).
+  Moreover, for all $0\leq s\leq t$,
+  \[
+    \mathbb{E}(X_sX_t)=\mathbb{E}(X_s(X_t-X_s))+\mathbb{E}(X_s^2)=0+s=s=s\wedge
+    t.
+  \]
+  Conversely, if ${(X_t)}_{t\in\mathbb{R}_+}$ is Gaussian, centered, with
+  $\mathbb{E}(X_sX_t)=s\wedge t$ for all $s,t\geq0$, then for every
+  $n\geq1$ and $0=t_0<t_1<\cdots<t_n$, the random vector
+  $(X_{t_1}-X_{t_0},X_{t_2}-X_{t_1},\ldots,X_{t_n}-X_{t_{n-1}})$ is Gaussian,
+  centered, with covariance
+  \[
+    K_{i,j}=
+    \mathbb{E}((X_{t_{i+1}}-X_{t_i})(X_{t_{j+1}}-X_{t_j}))
+    =t_{i+1}\wedge t_{j+1}+t_{i}\wedge t_{j}
+    -t_{i+1}\wedge t_j-t_{i}\wedge t_{j+1}
+    =t_{i+1}+t_i-t_{i+1}\wedge t_j-t_i=(t_{i+1}-t_i)\mathbb{1}_{i=j}
+  \]
+  when $i\leq j$, hence it is diagonal, equal to
+  $\mathrm{diag}(t_1-t_0,t_2-t_1,\ldots,t_n-t_{n-1})$, which implies
+  independence of the increments
+  $X_{t_1}-X_{t_0},X_{t_2}-X_{t_1},\ldots,X_{t_n}-X_{t_{n-1}}$, their Gaussianity, and
+  stationarity; thus ${(X_t)}_{t\in\mathbb{R}_+}$ is a BM.
+\end{proof}
+
+\begin{corollary}{Space--time rescaling invariance (scaling)}{spacetimeinv}
+  If $B={(B_t)}_{t\in\mathbb{R}_+}$ is a BM on $\mathbb{R}$, started from $0$,
+  then ${\Bigl(\frac{1}{\sqrt{c}}B_{ct}\Bigr)}_{t\geq0}$ is also a BM, for any
+  real $c>0$.
+\end{corollary}
+
+\begin{proof}
+  The process ${\Bigl(\frac{1}{\sqrt{c}}B_{ct}\Bigr)}_{t\geq0}$ is continuous,
+  Gaussian, with the covariance of a BM.
+  Link « $\Delta t=(\Delta x)^2$ ».
+\end{proof}
+
+\begin{theorem}{Fourier/Laplace martingale characterization of BM}{bmfourierlaplace}
+  Let ${(X_t)}_{t\in\mathbb{R}_+}$ be a process on $\mathbb{R}^d$, started from
+  $0$, \ul{continuous}, and let ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ be its natural filtration,
+  $\mathcal{F}_t=\sigma(X_s:s\in[0,t])$.\\ Then the following properties
+  are equivalent:
+  \begin{enumerate}[(i)]
+  \item $X$ is a BM.
+  \item $X_t-X_s$ is independent of $\mathcal{F}_s$ and
+    $X_t-X_s\sim\mathcal{N}(0,(t-s)I_d)$, for all $0\leq s<t$.
+  \item
+    $\mathbb{E}(\mathrm{e}^{\mathrm{i}\lambda\cdot(X_t-X_s)}\mid\mathcal{F}_s)
+    =\exp\bigl(-\frac{|\lambda|^2(t-s)}{2}\bigr)$ for all $0\leq s<t$ and
+    $\lambda\in\mathbb{R}^d$.
+  \item
+    ${(M_t^\lambda)}_{t\in\mathbb{R}_+}={(\mathrm{e}^{\mathrm{i}\lambda\cdot
+        X_t+\frac{|\lambda|^2t}{2}})}_{t\in\mathbb{R}_+}$ is a
+    \ul{martingale} for ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$, for every
+    $\lambda\in\mathbb{R}^d$.
+    %
+  \item
+    ${(N_t^\lambda)}_{t\in\mathbb{R}_+}={(\mathrm{e}^{\lambda\cdot
+        X_t-\frac{|\lambda|^2t}{2}})}_{t\in\mathbb{R}_+}$ is a
+    \ul{martingale} for ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$, for every
+    $\lambda\in\mathbb{R}^d$. %
+  \end{enumerate}
+\end{theorem}
+
+\begin{itemize}
+\item The notion of martingale extends to continuous time: if
+  ${(M_t)}_{t\in\mathbb{R}_+}$ is a process on
+  $(\Omega,\mathcal{F},\mathbb{P})$, and ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$
+  is an increasing family of sub-$\sigma$-fields of $\mathcal{F}$ (a
+  continuous-time filtration), then $M$ is a martingale when $M_t$ is
+  $\mathcal{F}_t$-measurable (adaptedness), $M_t\in L^1$ (integrability), and
+  $\mathbb{E}(M_t\mid\mathcal{F}_s)=M_s$, for all $t\geq s\geq0$.
+\item The notion of martingale also immediately extends to complex-valued
+  processes.
+\end{itemize}
+
+\begin{proof}
+  The implication \textrm{(i)}$\Rightarrow$\textrm{(ii)} is immediate.
+  The equivalence \textrm{(ii)}$\Leftrightarrow$\textrm{(iii)} follows from
+  properties of conditional expectation and the conditional characteristic
+  function. The implication \textrm{(iii)}$\Rightarrow$\textrm{(i)}
+  is obtained by using the tower property of conditional expectations to
+  recover the law of the vector of increments.
+
+  %
+  %
+  %
+  %
+  %
+  The equivalence \textrm{(iii)}$\Leftrightarrow$\textrm{(iv)} uses the
+  following fact: an r.v.\ $X$ is independent of a $\sigma$-field
+  $\mathcal{F}$ iff $\mathbb{E}(f(X)\mid\mathcal{F})$ is (almost surely)
+  constant for a family of test functions $f$ that characterizes the law
+  (example: conditional Fourier or Laplace transforms). Indeed, in that case
+  $\mathbb{E}(f(X)\mid\mathcal{F})=\mathbb{E}(f(X))$, and for any bounded
+  $\mathcal{F}$-measurable r.v.\ $Z$, we have
+  $\mathbb{E}(Zf(X))=\mathbb{E}(Z\mathbb{E}(f(X)\mid\mathcal{F}))=\mathbb{E}(Z)\mathbb{E}(f(X))$,
+  valid for every bounded measurable $f$ by the monotone class argument.
+
+  Property \textrm{(v)} is just the Laplace version of \textrm{(iv)}
+  (Fourier). %
+\end{proof}
+
+\begin{definition}{BM with respect to a filtration}{bmfiltr}
+  Let $(\Omega,\mathcal{F},{(\mathcal{F}_t)}_{t\in\mathbb{R}_+},\mathbb{P})$
+  be a filtered probability space. A process ${(X_t)}_{t\in\mathbb{R}_+}$
+  on $\mathbb{R}^d$ started from $0$ is a \ul{BM} for
+  ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ if $X$ is adapted and satisfies one,
+  and hence all, of the properties (ii), (iii), (iv), (v) of
+  Theorem~\ref{th:bmfourierlaplace}.
+\end{definition}
+
+\begin{itemize}
+\item If ${(X_t)}_{t\in\mathbb{R}_+}$ is a BM for
+  ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$, then $X$ is a BM in the sense of
+  Definition~\ref{df:bm}. Conversely, if ${(X_t)}_{t\in\mathbb{R}_+}$ is a BM
+  in the sense of Definition~\ref{df:bm}, then it is a BM for its natural
+  filtration.
+\item Being a BM is a matter of the law of the paths: think of an
+  infinite-dimensional Gaussian vector. It is shown later that if $B$ is a
+  BM then the process defined by $X_0=0$ and $X_t=tB_{1/t}$ for every $t>0$
+  is a BM, for its natural filtration, but not for that of $B$.
+\end{itemize}
+
+\begin{theorem}{Martingale properties}{bmdm}
+  Let $B={(B_t)}_{t\in\mathbb{R}_+}$ be a BM on $\mathbb{R}^d$ for
+  ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$
+  and let $B_t=(B_t^1,\ldots,B_t^d)$ denote its coordinates.
+  For all $1\leq j,k\leq d$,
+  \begin{enumerate}[(i)]
+  \item ${(B_t^j)}_{t\in\mathbb{R}_+}$ is a martingale for
+    ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ when $B_0\in L^1$.
+  \item ${(B_t^jB_t^k-\mathbb{1}_{j=k}t)}_{t\in\mathbb{R}_+}$ is a martingale for
+    ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ when $B_0\in L^2$, that is,
+    $\langle B^j,B^k\rangle=t\mathbb{1}_{j=k}$.
+  \end{enumerate}
+\end{theorem}
+
+A famous theorem of Paul Lévy, usually covered in a second-year master's
+course in stochastic calculus, states that these properties characterize BM in
+a fairly broad class of continuous processes.
+
+\begin{proof}
+  Measurability and integrability are clear.
+  For all $1\leq j\leq d$,
+  $0\leq s\leq t$,
+  \[
+    \mathbb{E}(B_t^j-B_s^j\mid\mathcal{F}_s)=\mathbb{E}(B^j_t-B^j_s)=0
+    \quad\text{hence}\quad
+    \mathbb{E}(B^j_t\mid\mathcal{F}_s)
+    =\mathbb{E}(B^j_t-B^j_s+B^j_s\mid\mathcal{F}_s)
+    =B^j_s.
+  \]
+  For (ii), the case $j=k$ is familiar: omitting the coordinate, we obtain,
+  for all $0\leq s\leq t$,
+  \[
+    \mathbb{E}(B_t^2-t\mid\mathcal{F}_s)=\mathbb{E}((B_t-B_s)^2+2B_sB_t-B_s^2\mid\mathcal{F}_s)-t=\mathbb{E}((B_t-B_s)^2)+2B_s^2-B_s^2-t=(t-s)+B_s^2-t=B_s^2-s.
+  \]
+  More generally, for all $1\leq j,k\leq d$ and all $0\leq s\leq t$, using in
+  addition independence of the components,
+  \[
+    \mathbb{E}((B_t^j-B_s^j)(B_t^k-B_s^k)\mid\mathcal{F}_s)
+    =\mathbb{E}((B_t^j-B_s^j)(B_t^k-B_s^k))
+    =(t-s)\mathbb{1}_{j=k}
+  \]
+  hence
+  \[
+    \mathbb{E}(B_t^jB_t^k-t\mathbb{1}_{j=k}\mid\mathcal{F}_s)
+    =\mathbb{E}((B_t^j-B_s^j)(B_t^k-B_s^k)+B_t^jB_s^k+B_s^jB_t^k-B_s^jB_s^k-t\mathbb{1}_{j=k}\mid\mathcal{F}_s)
+    =B_s^jB^k_s-s\mathbb{1}_{j=k}.
+    %
+  \]
+\end{proof}
+
+Does the mathematical object BM really exist? An explicit construction is
+given in Section~\ref{se:bmconstruct}.
+%
+%
+
+\section{Path variation and quadratic variation}
+
+Regarding the regularity of trajectories, the continuity property conflicts with
+that of independent increments.
+
+\begin{theorem}{Variation and quadratic variation of BM}{bmvar}  
+  Let $B={(B_t)}_{t\in\mathbb{R}_+}$ be a BM on $\mathbb{R}$ started from $0$,
+  $[u,v]$ a real interval with $0\leq u<v$, and $\delta$ a partition or
+  subdivision of $[u,v]$, $\delta:u=t_0<\cdots<t_n=v$, $n\geq1$. Consider the
+  following quantities:
+  \[
+    r_1(\delta)=\sum_{i=0}^{n-1}|B_{t_{i+1}}-B_{t_i}|
+    \quad\text{and}\quad
+    r_2(\delta)=\sum_{i=0}^{n-1}|B_{t_{i+1}}-B_{t_i}|^2.
+  \]
+  Then the following properties hold:
+  \begin{enumerate}[(i)]
+  \item $\lim_{|\delta|\to0}r_2(\delta)=v-u$ in $L^2$ and hence in
+    $\mathbb{P}$, where $|\delta|=\sup_{0\leq i\leq n-1}(t_{i+1}-t_i)$.\\
+    Thus the \ul{quadratic variation} of $B$ on a finite interval is given by
+    the length of the interval.
+  \item $\sup_{\delta\in\mathcal{P}}r_1(\delta)=+\infty$ a.s., where
+    $\mathcal{P}$ is the set of partitions or subdivisions of $[u,v]$.\\
+    Thus the trajectories of $B$ have \ul{infinite variation} on every
+    interval, a.s.
+  \end{enumerate}
+\end{theorem}
+
+\begin{itemize}
+\item Property (i) reveals the irregularity of BM paths. Indeed, for a
+  $\mathcal{C}^1$ function $f:[u,v]\mapsto\mathbb{R}$, by the mean value
+  inequality,
+  $r_2(\delta)\leq\|f'\|_\infty^2|\delta|\sum_{i=0}^{n-1}(t_{i+1}-t_i)=\|f'\|_\infty
+  ^2|\delta|(v-u)\to0$ if $|\delta|\to0$.
+  %
+  This analysis can be refined beyond the class $\mathcal{C}^1$ by using the
+  notions of $p$-variation and Hölder regularity.
+\item Property (ii) causes trouble for defining the stochastic Stieltjes
+  integral $\int_a^b\varphi_t\mathrm{d}B_t(\omega)$ of a continuous function
+  $\varphi$ with respect to the trajectory $t\mapsto B_t(\omega)$ via Riemann
+  sums. However, as Döblin and Itô noticed, property (i) is the key to an
+  $L^2$ (or $\mathbb{P}$) definition of this stochastic integral, covered in a
+  course in stochastic calculus, and which makes it possible to solve SDEs
+  (stochastic ODEs).
+\end{itemize}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item If $Z\sim\mathcal{N}(0,1)$ then
+    $\sqrt{t}Z\sim\mathcal{N}(0,t)$ and
+    $\mathbb{E}((\sqrt{t}Z)^4)=3t^2$.
+    The \ul{increment properties} of BM give
+    \begin{align*}
+      \mathbb{E}((r_2(\delta))^2)
+      &=\mathbb{E}\bigl(\bigl(\sum_i|B_{t_{i+1}}-B_{t_i}|^2\bigr)^2\bigr)\\
+      &=\sum_i\mathbb{E}(|B_{t_{i+1}}-B_{t_i}|^4)
+        +2\sum_{i<j}\mathbb{E}(|B_{t_{i+1}}-B_{t_i}|^2|B_{t_{j+1}}-B_{t_j}|^2)\\
+      &=3\sum_i(t_{i+1}-t_i)^2+2\sum_{i<j}(t_{i+1}-t_i)(t_{j+1}-t_j)\\
+      &=2\sum_i(t_{i+1}-t_i)^2+\bigl(\sum_i(t_{i+1}-t_i)\bigr)^2
+      =2\sum_i(t_{i+1}-t_i)^2+(v-u)^2.
+    \end{align*}
+    Moreover $\mathbb{E}(r_2(\delta))=\sum_i(t_{i+1}-t_i)=v-u$. Therefore
+    \[
+      \mathbb{E}((r_2(\delta)-(v-u))^2)
+      =2\sum_i(t_{i+1}-t_i)^2
+      \leq2\max_i(t_{i+1}-t_i)(v-u)
+      \underset{|\delta|\to0}{\longrightarrow}0.
+    \]
+  \item The first property implies the existence of a sequence 
+    ${(\delta^k)}_k$ of subdivisions of $[u,v]$ such that
+    \[
+      \lim_{k\to\infty}|\delta^k|=0
+      \quad\text{and}\quad
+      \lim_{k\to\infty}r_2(\delta^k)
+      =\lim_{k\to\infty}\sum_i|B_{t^k_{i+1}}-B_{t^k_i}|^2
+      =v-u\quad\text{a.s.}
+    \]
+    and thus, almost surely,
+    \[
+    \sup_\delta r_1(\delta)
+    \geq
+    r_1(\delta^k)
+    =\sum_i|B_{t^k_{i+1}}-B_{t^k_i}|
+    \geq
+    \frac{\sum_i|B_{t^k_{i+1}}-B_{t^k_i}|^2}{\max_i|B_{t^k_{i+1}}-B_{t^k_i}|}
+    \underset{k\to\infty}{\longrightarrow}+\infty,
+    \]
+    where we used the fact that $\max_i|B_{t^k_{i+1}}-B_{t^k_i}|\to0$ a.s.\
+    as $k\to\infty$, because $|\delta^k|\to0$ and almost surely the
+    trajectories of $B$ are \ul{continuous}, hence uniformly continuous on any
+    \ul{finite interval}, hence compact such as $[u,v]$ (Heine's theorem).
+  \end{enumerate}
+\end{proof}
+
+\begin{itemize}
+\item The proof of property (i) remains valid beyond the Gaussian setting,
+  provided the increments are independent, stationary, centered, with linear
+  variance, and with a finite fourth moment.
+\item The proof of property (ii) reveals a stronger fact: from any sequence of
+  subdivisions $(\delta^k)$ of $[u,v]$ such that $|\delta^k|\to0$, one can
+  extract a subsequence along which $r_1$ diverges almost surely to $+\infty$.
+\end{itemize}
+
+\MARG{$25\to26$}
+
+\section{Blumenthal's zero--one law and its consequences, \texorpdfstring{Bachelier\,--\,Lévy}{Bachelier--Lévy} law}
+
+%
+%
+%
+%
+
+\begin{theorem}{Path properties of BM}{bmprop}
+  Let $B={(B_t)}_{t\in\mathbb{R}_+}$ be a BM on $\mathbb{R}$ started from $0$, and
+  $\mathcal{F}_t=\sigma(B_s:s\in[0,t])$. Then:
+  \begin{enumerate}[(i)]
+  \item Blumenthal's zero--one law: $\mathbb{P}(A)\in\{0,1\}$ for every
+    $A\in\mathcal{F}_{0^+}$, where $\mathcal{F}_{0^+}=\cap_{t>0}\mathcal{F}_t$.
+  \item Almost surely, $\inf_{s\in[0,\varepsilon]}B_s<0$ and
+    $\sup_{s\in[0,\varepsilon]}B_s>0$ for every $\varepsilon>0$.
+  \item Almost surely\footnote{This does not imply that almost surely
+      $\lim_{t\to\infty}|B_t|=+\infty$.
+      %
+    }, $\inf_{t\geq0}B_t=\varliminf_{t\to\infty}B_t=-\infty$ and
+    $\sup_{t\geq0}B_t=\varlimsup_{t\to\infty}B_t=+\infty$.
+  \item Almost surely\footnote{On the other hand, $T_a$ is not bounded, as can
+      be shown by an optional stopping argument
+      (Example~\ref{xp:arredoob}).}, $\{t\geq0:B_t=a\}$ is unbounded, hence
+    $T_a=\inf\{t\geq0:B_t=a\}<+\infty$, for every $a\in\mathbb{R}$.
+  \item Almost surely, the function $t\in\mathbb{R}_+\mapsto B_t$ is not monotone
+    on any non-singleton interval.
+\end{enumerate}
+\end{theorem}
+
+\MARG{Sketch!}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item The idea is to show that $\mathcal{F}_{0^+}$ is \ul{independent of
+      itself}. For any $A\in\mathcal{F}_{0^+}$, any $k\geq1$, any bounded
+    continuous $f:\mathbb{R}^k\to\mathbb{R}$, and any $0<t_1<\cdots<t_k$, the
+    continuities of $f$ and of $B$ give, by dominated convergence,
+    \[
+      \mathbb{E}(\mathbb{1}_Af(B_{t_1},\ldots,B_{t_k}))
+      =\lim_{\varepsilon\to0^+}\mathbb{E}(\mathbb{1}_Af(B_{t_1}-B_\varepsilon,\ldots,B_{t_k}-B_\varepsilon)).
+    \]
+    Now when $0<\varepsilon<t_1$, the r.v.'s
+    $B_{t_1}-B_\varepsilon,\ldots,B_{t_k}-B_\varepsilon$ are independent of
+    $\mathcal{F}_\varepsilon$
+    %
+    and hence %
+    of $\mathcal{F}_{0^+}$. Therefore
+    \[
+      \mathbb{E}(\mathbb{1}_Af(B_{t_1},\ldots,B_{t_k}))
+      =\lim_{\varepsilon\to0^+}\mathbb{P}(A)\mathbb{E}(f(B_{t_1}-B_\varepsilon,\ldots,B_{t_k}-B_\varepsilon))
+      =\mathbb{P}(A)\mathbb{E}(f(B_{t_1},\ldots,B_{t_k})).
+    \]
+    Thus $\mathcal{F}_{0^+}$ is independent of\footnote{If $X,Y,Z$ are r.v.'s
+      with $X$ independent of $Y$ and of $Z$, then $X$ is not necessarily
+      independent of $(Y,Z)$. It is therefore not sufficient to show that $A$
+      is independent of $\sigma(B_t)$ for each $t>0$; this is why we consider
+      multi-time events.} $\sigma(B_{t_1},\ldots,B_{t_k})$ for all $k\geq1$ and
+    $0<t_1<\cdots<t_k$, hence independent of the $\sigma$-field
+    $\sigma(B_t:t>0)$ by the monotone class theorem\footnote{Let $\mathrm{H}$
+      be the set of bounded r.v.'s independent of $A$, i.e.\ of $\mathbb{1}_A$.
+      It is a vector space, containing constants, stable under monotone
+      convergence. Let $\mathrm{K}$ be the set of bounded r.v.'s of the form
+      $f(B_{t_1},\ldots,B_{t_k})$ for some $k\geq1$ and arbitrary
+      $0<t_1<\cdots<t_k$. This set is stable under multiplication. We have
+      already shown that $\mathrm{K}\subset\mathrm{H}$, hence by the
+      \ul{functional monotone class theorem}, $\mathrm{H}$ contains all bounded
+      r.v.'s measurable with respect to the $\sigma$-field generated by
+      $\mathrm{K}$, which is nothing but $\sigma(B_t:t>0)$. This argument is no
+      longer valid if $\mathrm{K}$ is replaced by the set of bounded r.v.'s of
+      the form $f(B_t)$ for an arbitrary $t>0$, because that set is not stable
+      under products.}. Now $\sigma(B_t,t>0)=\sigma(B_t,t\geq0)$ since $B_0=0$,
+    and $\mathcal{F}_{0^+}\subset\sigma(B_t,t\geq0)$.
+  \item For the supremum statement, it suffices to show that $\mathbb{P}(A)=1$
+    where $A=\bigcap_n\bigl\{\sup_{s\in[0,1/n]}B_s>0\bigr\}$. Note that
+    $A\in\bigcap_n\mathcal{F}_{1/n}=\bigcap_{t>0}\mathcal{F}_t=\mathcal{F}_{0^+}$.
+    Moreover,
+    \[
+      \mathbb{P}\Bigl(\sup_{s\in[0,1/n]}B_s>0\Bigr)\underset{n\to\infty}{\searrow}\mathbb{P}(A)
+      \quad\text{while}\quad
+      \mathbb{P}\Big(\sup_{s\in[0,1/n]}B_s>0\Bigr)
+      \geq\mathbb{P}(B_{1/n}>0)=\frac{1}{2},
+    \]
+    hence $\mathbb{P}(A)\geq1/2$, so $\mathbb{P}(A)=1$ by (i). The infimum
+    statement is obtained by using $-B$ instead of $B$.
+  \item (ii) gives
+    $\mathbb{P}\bigl(\sup_{s\in[0,1]}B_s>\varepsilon\bigr)\underset{\varepsilon\to0}{\nearrow}\mathbb{P}\bigl(\sup_{s\in[0,1]}B_s>0\bigr)=1$.
+    By scaling invariance (Cor.~\ref{co:spacetimeinv}),
+    \[
+      \mathbb{P}\Bigl(\sup_{s\in[0,1]}B_s>\varepsilon\Bigr)
+      =\mathbb{P}\Bigl(\sup_{s\in[0,\varepsilon^{-2}]}\varepsilon^{-1}B_{\varepsilon^2 s}>1\Bigr)
+      =\mathbb{P}\Bigl(\sup_{s\in[0,\varepsilon^{-2}]}B_s>1\Bigr)
+      \underset{\varepsilon\to0}{\nearrow}
+      \mathbb{P}\Bigl(\sup_{s\geq0}B_s>1\Bigr).
+    \]
+    Hence $\mathbb{P}\bigl(\sup_{s\geq0}B_s>1\bigr)=1$. Again by scaling, for
+    every $R>0$, and replacing $B$ by $-B$,
+    \[
+      \mathbb{P}\Bigl(\sup_{s\geq0}B_s>R\Bigr)=1
+      \quad\text{and}\quad
+      \mathbb{P}\Bigl(\inf_{s\geq0}B_s<-R\Bigr)=1.
+    \]
+    Taking the countable monotone intersection $\cap_{R\in\mathbb{N}}$, we get
+    $\sup_{s\geq0}B_s=+\infty$ and $\inf_{s\geq0}B_s=-\infty$ a.s. Finally,
+    $\sup_{s\geq0}B_s=\varlimsup_{s\to\infty}B_s$ and
+    $\inf_{s\geq0}B_s=\varliminf_{s\to\infty}B_s$ a.s.\ since $B$ is a.s.\
+    continuous on $[0,+\infty)$.
+
+    %
+    %
+    %
+  \item This follows from (iii), from the a.s.\ continuity of the paths of
+    $B$, and from the intermediate value theorem.
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \item Combining property (ii) about the sup and inf with the increment
+    structure, we get that almost surely, for every
+    $t\in\mathbb{Q}\cap\mathbb{R}_+$ and every $\varepsilon>0$,
+    $\inf_{s\in[t,t+\varepsilon]}B_s<B_t$ and
+    $\sup_{s\in[t,t+\varepsilon]}B_s>B_t$, hence the result.
+  \end{enumerate}
+\end{proof}
+
+\begin{corollary}{Hitting time law via Laplace transform}{bmhit}
+  If ${(B_t)}_{t\in\mathbb{R}_+}$ is a BM on $\mathbb{R}$ started from $0$,
+  then for every $a>0$, the hitting time $T_a=\inf\{t\geq0:B_t=a\}$ has
+  Laplace transform
+  $\lambda\geq0\mapsto\mathbb{E}(\mathrm{e}^{-\lambda
+    T_a})=\mathrm{e}^{-a\sqrt{2\lambda}}$ and density
+  $\displaystyle t\in\mathbb{R}_+\mapsto\frac{a}{\sqrt{2\pi
+      t^3}}\mathrm{e}^{-\frac{a^2}{2t}}$.
+\end{corollary}
+
+\begin{itemize}
+\item The law of $T_a$ is called the \ul{Lévy} or \ul{Bachelier} law. It is in
+  fact an inverse $\chi^2$ law (Corollary~\ref{co:bmdens})!
+\item The r.v.\ $T_a=\inf\{t\in\mathbb{R}_+:B_t=a\}$ is indeed \ul{measurable}:
+  letting $C\in\mathcal{F}$ be an event of probability $1$ on which $B$ has
+  \ul{continuous paths}, we have
+  $C\cap\{T_a\leq t\}=C\cap\{\sup_{s\in[0,t]\cap\mathbb{Q}}B_s\geq a\}$, for
+  all $a\in\mathbb{R}$ and $t\in\mathbb{R}_+$. This also shows that $T_a$ is a
+  \ul{stopping time}, provided $C\in\mathcal{F}_t$ for all $t\in\mathbb{R}_+$.
+  This is in particular always the case when $\mathcal{F}_0$ contains all
+  $\mathbb{P}$-null sets of $\mathcal{F}$, i.e.\ when
+  ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ is \ul{complete}. We always
+  implicitly assume this when $T_a$ is used as a stopping time.
+\item
+%
+  The density of $T_a$ is unimodal (mode at $t=\frac{a^2}{3}$,
+  cf.~Figure~\ref{fi:Ta}), heavy-tailed ($\asymp t^{-1/2}$), with no mean. Not
+  surprisingly, the behavior of BM is very close to that of the simple random
+  walk, of which it is the time--space scaling limit, and it benefits from
+  the continuous symmetries of continuous scaling limits. The physics is the
+  same, but differential and integral calculus in the continuum is easier than
+  difference and combinatorial calculus in the discrete. The dependence on $a$
+  in the density of $T_a$ is linked to the scaling invariance of BM
+  (Corollary~\ref{co:spacetimeinv}), which indicates that $T_a$ and $a^2T_1$
+  have the same law:
+  \[
+    T_a=\inf\{t\in\mathbb{R}_+:B_t=a\}
+    =\inf\{t\in\mathbb{R}_+:\tfrac{1}{a}B_t=1\}
+    =a^2\inf\{t\in\mathbb{R}_+:\tfrac{1}{a}B_{a^2t}=1\}
+    \overset{\mathrm{loi}}{=}
+    a^2\inf\{t\in\mathbb{R}_+:B_t=1\}
+    =a^2T_1.
+  \]
+  %
+  The median and the mode of $T_a$ are proportional to $a^2$, and this is
+  related to the relation between time--space scales for BM: the standard
+  deviation of $B_t$ is $\sqrt{t}$, so that $\sqrt{t}=a$ gives $t=a^2$.
+\end{itemize}
+
+%
+
+\begin{figure}[htbp]
+  \centering
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  \includegraphics[width=.62\textwidth]{bmta}
+	\caption{\label{fi:Ta}Density of $T_a=\inf\{t\geq0:B_t=a\}$ and its mode at $\frac{a^2}{3}$. Illustration of Corollary~\ref{co:bmhit}.}
+\end{figure}
+
+\begin{proof}
+  Theorem~\ref{th:bmprop} gives $T_a<\infty$ a.s. For all $c,R>0$, the
+  continuous-time version of Doob's \ul{optional stopping theorem}\footnote{It
+    can be proved in the same way by approximating the stopping time by a
+    sequence of discrete stopping times on the dyadics.} (Th.~\ref{th:doobstopping})
+  for the \ul{martingale}
+  ${(\mathrm{e}^{cB_t-\frac{c^2}{2}t})}_{t\in\mathbb{R}_+}$ and the \ul{stopping
+    time} $T_a\wedge R$ gives
+  \[
+    \mathbb{E}(\mathrm{e}^{cB_{T_a\wedge R}-\frac{c^2}{2}(T_a\wedge R)})=1.
+  \]
+  Since
+  $\mathrm{e}^{cB_{T_a\wedge R}-\frac{c^2}{2}(T_a\wedge
+    R)}\leq\mathrm{e}^{ca}$, we obtain
+  $\mathbb{E}(\mathrm{e}^{cB_{T_a}-\frac{c^2}{2}T_a})=1$ by dominated
+  convergence, as $R\to\infty$.\\
+  Continuity of $B$ gives $B_{T_a}=a$ a.s., hence the Laplace transform, then
+  the density by inversion (hard).
+
+  Corollary~\ref{co:bmdens} proposes an alternative approach to the law of
+  $T_a$ based on the strong Markov property via the reflection principle,
+  instead of martingales via Doob's optional stopping theorem.
+\end{proof}
+
+\section{Long-time behavior, time inversion invariance}
+
+Just as for the Poisson process, independence and stationarity of the
+increments of BM naturally lead to a strong law of large numbers. However, the
+sandwich argument exploiting monotonicity of the Poisson process trajectories
+in the proof of Theorem~\ref{th:pps-lgn-tlc} does not apply to BM. The
+identity
+\[
+  \frac{B_t}{t}=
+  \frac{B_1-B_0+\cdots+B_{\lfloor t\rfloor}-B_{\lfloor t\rfloor-1}}{\lfloor t\rfloor}
+  \frac{\lfloor t\rfloor}{t}
+  +\frac{B_t-B_{\lfloor t\rfloor}}{t},
+\]
+in particular its last term, suggests that one should seek a uniform control
+of $B$ on a finite time interval.
+
+\begin{theorem}{Long-time behavior: strong law of large numbers for BM}{BMSLLN}
+  If ${(B_t)}_{t\in\mathbb{R}_+}$ is a BM on $\mathbb{R}$ started from $0$ then
+  $\displaystyle\lim_{t\to\infty}\frac{B_t}{t}=0$ a.s.\ and in $L^p$ for
+  every $p\in[1,\infty)$.
+\end{theorem}
+
+The central limit theorem boils down to the following direct observation:
+$\sqrt{t}\frac{B_t}{t}\sim\mathcal{N}(0,1)$!
+
+Almost sure convergence remains valid for an arbitrary $B_0$, and $L^p$
+convergence holds when $B_0\in L^p$.
+
+This is a particular instance of the \ul{strong law of large numbers for
+  martingales}: $\frac{M_t}{\langle M\rangle_t}\xrightarrow[]{\mathrm{a.s.}}0$.
+
+\MARG{Sketch!}
+
+\begin{proof}
+  Since $B_t\overset{\mathrm{d}}{=}\sqrt{t}B_1$ and $B_1\sim\mathcal{N}(0,1)$,
+  we have
+  $\mathbb{E}(|\frac{B_t}{t}|^p)=\frac{\mathbb{E}(|B_1|^p)}{t^{p/2}}=\frac{c_p}{t^{p/2}}$
+  for all $p>0$, hence $\frac{B_t}{t}\to0$ in $L^p$, thus in probability.
+  It remains to obtain almost sure convergence. For this, let us control the
+  speed of convergence in probability uniformly in time in a summable way. For
+  all reals $a,b$ such that $0<a<b$, we have
+  \[
+    \mathbb{E}\Bigl(\sup_{a\leq t\leq b}\Bigl(\frac{B_t}{t}\Bigr)^2\Bigr)
+    \leq \frac{1}{a^2}
+    \mathbb{E}\Bigl(\sup_{a\leq t\leq b} B_t^2\Bigr).
+  \]
+	By the continuous-time version of Doob's \ul{maximal inequality}\footnote{Alternatively, one can use Kolmogorov's maximal inequality for sums of independent r.v.'s after reducing to that setting by discretizing time, using continuity of the paths and the increment structure of BM.}
+  (Th.~\ref{th:doobmaxineq}) for the martingale ${(B_{a + t})}_{t>0}$
+  on $[0,b-a]$,
+  \[
+    \mathbb{E}\Bigl(\sup_{a\leq t\leq b}\Bigl(\frac{B_t}{t}\Bigr)^2\Bigr)
+    \leq\frac{1}{a^2}4\mathbb{E}(B_b^2)
+    =\frac{4b}{a^2},
+    \quad\text{hence}\quad
+    \mathbb{E}\Bigl(\sup_{2^n\leq t\leq 2^{n+1}}\Bigl(\frac{B_t}{t}\Bigr)^2\Bigr)
+    \leq
+    \frac{8}{2^n}.
+  \]
+  Markov's \ul{inequality} then gives, for every $\varepsilon>0$,
+  \[
+    \mathbb{P}\Bigl(\sup_{2^n \leq t\leq 2^{n+1}}\Bigl|\frac{B_t}{t}\Bigr|>\varepsilon\Bigr)
+    \leq
+    \frac{1}{\varepsilon^2}
+    \mathbb{E}\Bigl(\sup_{2^n \leq t\leq 2^{n+1}}\Bigl(\frac{B_t}{t}\Bigr)^2\Bigr)
+    \leq
+    \frac{8}{2^n \varepsilon^2},    
+    \quad\text{hence}\quad
+    \sum_{n=0}^{\infty}
+    \mathbb{P}\Bigl(\sup_{2^n \leq t\leq 2^{n+1}}\Bigl|\frac{B_t}{t}\Bigr|>\varepsilon\Bigr) < \infty.
+  \]
+  By the \ul{Borel\,--\,Cantelli lemma}, there exists
+  $A_\varepsilon\in\mathcal{F}$ such that $\mathbb{P}(A_\varepsilon)=1$, and
+  for every $\omega\in A_\varepsilon$, there exists $n_\omega$ such that for
+  all $n\geq n_\omega$,
+  $\sup_{2^n \leq t\leq 2^{n+1}} \bigl|\frac{B_t(\omega)}{t}\bigr|\leq
+  \varepsilon$, which implies that there exists $t_\omega$ such that for all
+  $t\geq t_\omega$, $|\frac{B_t(\omega)}{t}|\leq \varepsilon$. It remains to
+  consider the event $A=\bigcap_{r=1}^{\infty}A_{\frac{1}{r}}$, which
+  satisfies $\mathbb{P}(A)=1$, and on which
+  $\lim _{t \rightarrow \infty}\frac{B_t}{t}=0$.
+  %
+
+  An alternative proof based on the strong Markov property via the reflection
+  principle, rather than martingales via Doob's maximal inequality, is
+  available further on, page \pageref{sk:BMSLLNM}.
+\end{proof}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{corollary}{Time inversion invariance}{bmt}
+  If $B={(B_t)}_{t\in\mathbb{R}_+}$ is a BM on $\mathbb{R}$ started from $0$,
+  then $X={(tB_{1/t})}_{t\in\mathbb{R}_+}$, with $X_0=0$, is also a BM.
+\end{corollary}
+
+Since the zero set $Z:=\{t\geq0:B_t=0\}$ is unbounded by
+Theorem~\ref{th:bmprop}, time inversion invariance implies that $0$ is an
+accumulation point of $Z$; in particular
+$T^*_0:=\inf\{t>0:B_t=0\}=0$ a.s.
+
+\begin{proof}
+  The process $X$ is Gaussian, centered, and $\mathbb{E}(X_sX_t)=s\wedge t$
+  for all $s,t\geq0$. It remains to show that $X$ is continuous. By
+  definition, $X$ is continuous on $(0,\infty)$. Almost sure continuity at $0$
+  follows from the strong law of large numbers of Theorem~\ref{th:BMSLLN} since
+  $\lim_{t\to0^+}X_t =\lim_{t\to0^+}tB_{1/t}=\lim_{t\to+\infty}(B_t/t) =0$
+  a.s.
+\end{proof}
+
+The proof of Corollary~\ref{co:bmt} is reversible: if we can otherwise show
+that a.s.\ $t\mapsto tB_{1/t}$ is continuous at $t=0$, then this immediately
+yields as a corollary the strong law of large numbers of
+Theorem~\ref{th:BMSLLN}. Here again, it is clear that $tB_{1/t}\to0$ in $L^p$
+and hence in probability as $t\to0$, and the issue is to establish almost sure
+convergence.
+
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\section{Markov property, reflection principle, hitting times}
+\label{se:markovbm}
+
+If ${(B_t)}_{t\in\mathbb{R}_+}$ is a BM then it is immediate that for any
+fixed $T>0$, ${(B_{T+t}-B_T)}_{t\in\mathbb{R}_+}$ is a BM, started from $0$,
+and \ul{independent} of $\mathcal{F}_T$. This is the \ul{weak Markov
+  property}. It \ul{extends to stopping times} $T$:
+
+\begin{theorem}{Strong Markov property of BM}{strong:markov:bm}
+  Let $B={(B_t)}_{t\in\mathbb{R}_+}$ be a BM on $\mathbb{R}^d$ started from $0$,
+  for the filtration ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ on a probability
+  space $(\Omega,\mathcal{F},\mathbb{P})$. Let $T$ be a \ul{stopping time},
+  %
+  and let $\mathcal{F}_T=\{A\in\mathcal{F}:\forall t\in\mathbb{R}_+,A\cap\{T\leq
+  t\}\in\mathcal{F}_t\}$ denote its stopping $\sigma$-field.\\
+  Then, conditional on $\{T<\infty\}$,
+  ${(B_{T+t}-B_T)}_{t\in\mathbb{R}_+}$ is a \ul{BM} started from
+  $0$, \ul{independent} of $\mathcal{F}_T$, in particular of $B_T$.\\
+  %
+  %
+  %
+\end{theorem}
+
+Without completeness assumptions on the $\sigma$-fields, this should be
+understood as follows: the process ${(B_{T+t}-B_T)}_{t\geq0}$ is measurable up
+to a null set, and $B_T$ admits an $\mathcal{F}_T$-measurable version.
+
+%
+
+The statement and proof are similar to what was already done for the Poisson
+process (Theorem~\ref{th:strong:markov:pp}).\\
+The situation here is however less subtle because the paths are continuous,
+and not merely càdlàg.
+
+%
+
+\begin{skipable}
+  \begin{proof}\ %
+    First assume that $\mathbb{P}(T<\infty)=1$. Set
+    $B^*={(B_{T+t}-B_T)}_{t\in\mathbb{R}_+}$. For each $n\in\mathbb{N}$, define
+    \[
+      T_n=\sum_{k=0}^\infty\tfrac{k+1}{2^n}\mathbb{1}_{T\in\left[k/2^n,(k+1)/2^n\right)},
+    \]
+    not to be confused with the hitting time of $n$. We have $T\leq T_n$ and
+    $T_n$ takes values in the dyadic set
+    $D_n=\{k/2^n:k\in\mathbb{N}\}$. Moreover $T_n$ is a stopping time and
+    $T_n\searrow T$. Note in passing that since $B$ has a.s.\ continuous
+    paths, we have $B_{T+t}=\lim_{n\to\infty}B_{T_n+t}$ a.s.\ and thus
+    $B_{T+t}$ is indeed measurable. Let $A\in\mathcal{F}_T$, $m\geq0$, and
+    $0=t_0<\cdots<t_m<\infty$. By dominated convergence, for any bounded
+    continuous $\varphi:(\mathbb{R}^d)^m\to\mathbb{R}$, the a.s.\ continuity
+    of the paths of $B$ gives
+    \begin{align*}
+      \mathbb{E}(\mathbb{1}_A\varphi(B_{t_1}^*,\ldots,B_{t_m}^*))
+      &=\mathbb{E}(\mathbb{1}_A\varphi(B_{T+t_1}-B_T,\ldots,B_{T+t_m}-B_T))\\
+      &=\lim_{n\to\infty}\mathbb{E}(\mathbb{1}_A\varphi(B_{T_n+t_1}-B_{T_n},\ldots,B_{T_n+t_m}-B_{T_n})).
+    \end{align*}
+    Moreover, for every $n\geq1$, $A\in\mathcal{F}_T\subset\mathcal{F}_{T_n}$
+    since $T\leq T_n$. Using the weak Markov property,
+    \begin{align*}
+      \mathbb{E}(\mathbb{1}_A\varphi(B_{T_n+t_1}-B_{T_n},\ldots,B_{T_n+t_m}-B_{T_n}))
+      &=\sum_{r\in D_n}
+        \mathbb{E}(\mathbb{1}_{A\cap\{T_n=r\}}\varphi(B_{r+t_1}-B_r,\ldots,B_{r+t_m}-B_r))\\
+      &=\sum_{r\in D_n}
+        \mathbb{E}(\mathbb{1}_{A\cap\{T_n=r\}}\mathbb{E}(\varphi(B_{r+t_1}-B_r,\ldots,B_{r+t_m}-B_r)\mid\mathcal{F}_r))\\   
+      &=\sum_{r\in D_n}
+        \mathbb{P}(A\cap\{T_n=r\})\mathbb{E}(\varphi(B_{t_1},\ldots,B_{t_m}))\\
+      &=\mathbb{P}(A)\mathbb{E}(\varphi(B_{t_1},\ldots,B_{t_m})).
+    \end{align*}
+    This shows that $B^*$ is independent of $\mathcal{F}_T$. Taking $A=\Omega$
+    also shows that $B^*$ has the same finite-dimensional distributions as $B$;
+    hence it is a Gaussian process with the same covariance as $B$. Since
+    $B^*$ also inherits from $B$ the fact that it has a.s.\ continuous paths,
+    it is indeed a BM (the argument must be applied to each of the $d$
+    components of $B^*$). Finally, for $T$ possibly taking the value $\infty$,
+    the same argument works with $A$ replaced by $A\cap\{T<\infty\}$.
+
+    The $\mathcal{F}_T$-measurability of $B_T$ amounts to establishing that
+    $\{B_T\in C\}\cap\{T\leq t\}=\{B_{T\wedge t}\in C\}\cap\{T\leq
+    t\}\in\mathcal{F}_t$ for every Borel set $C$ in $\mathbb{R}^d$ and
+    $t\in\mathbb{R}_+$, which can be proved by approximating $T\wedge t$ by a
+    sequence of finite discrete stopping times taking values in $[0,t]$, and
+    using continuity of $B$.
+
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+\end{proof}
+
+\end{skipable}
+
+\begin{corollary}{Reflection principle}{bmreflec}
+  Let $B$ be a BM on $\mathbb{R}$ started from $0$. For every $t\geq0$,
+  $S_t=\sup_{s\in[0,t]}B_s$ satisfies the following properties:
+  \begin{enumerate}[(i)]
+  \item
+    $\mathbb{P}(T_a\leq t,B_t-a\leq -(a-b))=\mathbb{P}(T_a\leq t,B_t-a\geq
+    a-b)$ for all $a\geq0$ and $b\in(-\infty,a]$.
+  \item $\mathbb{P}(S_t\geq a,B_t\leq b)=\mathbb{P}(B_t\geq 2a-b)$ for all
+    $a\geq0$ and $b\in(-\infty,a]$.
+  \item $S_t$ and $|B_t|$ have the same law.
+  \end{enumerate}
+\end{corollary}
+
+\begin{itemize}
+\item Property (i) expresses the fact that on $\{T_a\leq t\}$, the probability
+  that $B_t$ is below the level $b=a-(a-b)$ equals the probability of being
+  above the level $2a-b=a+(a-b)$. We have $B_{T_a}=a$. By the strong Markov
+  property, the process after the stopping time $T_a$ is again a BM, started
+  from $a$, independent of $T_a$, which implies that the law of the paths
+  after $T_a$ is symmetric with respect to $a$ (reflection); see
+  Figure~\ref{fi:reflexion}. %
+\item Note that $S_t=\sup_{s\in[0,t]}B_s$ is measurable since, letting
+  $C\in\mathcal{F}$ be an event on which $B$ has \ul{continuous paths},
+  $C\cap\{S_t\geq x\}=C\cap\{\sup_{s\in[0,t]\cap\mathbb{Q}}B_s\geq x\}$ for all
+  $x\in\mathbb{R}$ and $t\in\mathbb{R}_+$. This also shows that $S_t$ is
+  moreover \ul{adapted} when $\mathcal{F}_0$ contains the $\mathbb{P}$-null
+  sets of $\mathcal{F}$, i.e.\ when ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ is
+  \ul{complete}.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.62\textwidth]{reflexion}
+  \caption{\label{fi:reflexion}Illustration of the reflection principle of
+    Corollary~\ref{co:bmreflec} with $t=1$, $a=1$, and $b=0.75$.}
+\end{figure}
+
+\MARG{$26\to 27$}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Let us show that (i) and (ii) are equivalent. Since $B$ has a.s.\
+    continuous paths started from $0$, we have
+    $\{T_a\leq t\}=\{S_t\geq a\}$ a.s.\footnote{By convention, $A\subset B$
+      a.s.\ when there exists $\Omega'\in\mathcal{A}$ such that
+      $\mathbb{P}(\Omega')=1$ and $A\cap\Omega'\subset B\cap\Omega'$.} On the
+    other hand, since $a-b\geq0$ and $a\geq0$, we have
+    \[
+      \{B_t\geq 2a-b\}%
+      =\{B_t-a\geq a-b\}\subset\{B_t-a\geq0\}\subset\{S_t\geq a\}.
+    \]
+    And since $b=a-(a-b)$, property (i) rewrites as (ii).
+  \item The idea is to reduce to the process
+    $B^*_t=B_{T_a+t}-B_{T_a}=B_{T_a+t}-a$, and to exploit the strong Markov
+    property. First, note that $T_a=\inf\{t\geq0:B_t=a\}<\infty$ a.s.\ thanks
+    to Theorem~\ref{th:bmprop}. Now we have
+    \[
+      \mathbb{P}(S_t\geq a,B_t\leq b)
+      =\mathbb{P}(T_a\leq t,B_t\leq b)
+      =\mathbb{P}(T_a\leq t,B^*_{t-T_a}\leq b-a),
+    \]    
+    where in the last step we used that
+    $B^*_{t-T_a}=B_{T_a+t-T_a}-B_{T_a}=B_t-a$, which makes sense on
+    $\{T_a\leq t\}$. By the \ul{strong Markov property}
+    (Theorem~\ref{th:strong:markov:bm}), $B^*$ is independent of $T_a$ and has
+    the same law as $B$. Since $B^*$ and $-B^*$ have the same law, it follows
+    that $(T_a,B^*)$ has the same law as $(T_a,-B^*)$. Hence
+    \begin{align*}
+      \mathbb{P}(T_a\leq t,B^*_{t-T_a}\leq b-a)
+      &=\mathbb{P}(T_a\leq t,-B^*_{t-T_a}\leq b-a)\\
+      &=\mathbb{P}(T_a\leq t,-(B_t-a)\leq b-a)\\      
+      &=\mathbb{P}(T_a\leq t,B_t\geq 2a-b)
+      =\mathbb{P}(B_t\geq 2a-b)
+    \end{align*}
+    where the last step follows from the argument in the proof of
+    \textrm{(i)}.
+    %
+    %
+  \item Property (ii) with $b=a$, the inequality $B_t\leq S_t$, and the fact
+    that $B_t$ and $-B_t$ have the same law yield
+    \begin{align*}
+      \mathbb{P}(S_t\geq a)
+      &=\mathbb{P}(S_t\geq a,B_t\leq a)
+        +\mathbb{P}(S_t\geq a,B_t\geq a)\\
+      &=\mathbb{P}(B_t\geq a)
+        +\mathbb{P}(B_t\geq a)\\
+      &=\mathbb{P}(B_t\geq a)
+        +\mathbb{P}(B_t\leq-a)
+      =\mathbb{P}(|B_t|\geq a).
+    \end{align*}
+  \end{enumerate} 
+\end{proof}
+
+The proof of Corollary~\ref{co:bmreflec} involves neither Gaussianity nor the
+covariance of BM. It does, however, use independence and stationarity of
+increments via the strong Markov property, and symmetry of their law. The
+reflection principle is therefore valid for a broad class of processes,
+including the simple random walk on $\mathbb{Z}$, the discrete analogue of
+BM. This is useful in particular for the Kolmogorov\,--\,Smirnov statistical
+test.
+
+\begin{corollary}{Densities}{bmdens}
+  Let ${(B_t)}_{t\in\mathbb{R}_+}$ be a BM on $\mathbb{R}$ started from $0$. Then:
+  \begin{enumerate}[(i)]
+  \item For every $t>0$, the law of the pair $(\sup_{s\in[0,t]}B_s,B_t)$ has
+    density
+    \(
+      (a,b)\in\mathbb{R}^2
+      \mapsto\frac{2(2a-b)}{\sqrt{2\pi
+          t^3}}\mathrm{e}^{-\frac{(2a-b)^2}{2t}}\mathbb{1}_{a\geq0,b\leq a}.
+    \)
+  \item For every $a\in\mathbb{R}$, $T_a=\inf\{t\geq0:B_t=a\}$ has the same law as
+    $\frac{a^2}{B_1^2}$ %
+    and has density
+    \(
+      t\in\mathbb{R}_+\mapsto\frac{|a|}{\sqrt{2\pi t^3}}\mathrm{e}^{-\frac{a^2}{2t}}\mathbb{1}_{t>0}.
+    \)
+  \end{enumerate}
+\end{corollary}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Direct consequence of Corollary~\ref{co:bmreflec}.
+  \item Thanks to Corollary~\ref{co:bmreflec},
+    %
+    %
+    %
+    \(
+    \mathbb{P}(T_a\leq t)
+    =\mathbb{P}(S_t\geq a)
+    =\mathbb{P}(|B_t|\geq a)
+    =\mathbb{P}(B_t^2\geq a^2)
+    =\mathbb{P}(tB_1^2\geq a^2)
+    =\mathbb{P}(a^2/B_1^2\leq t).
+    \)
+    %
+  \end{enumerate}
+\end{proof}
+
+Thus, up to a scaling, the Lévy or Bachelier distribution turns out to be an
+\ul{inverse $\chi^2$} distribution, a special case of an \ul{inverse gamma}
+distribution. In physics, it is known as the \ul{van der Waals} law or
+profile.
+When $a\neq0$, its distribution function is
+$\mathbb{P}(T_a\leq t)=2\bigl(1-\Phi(|a|/\sqrt t)\bigr)$ if $t>0$ and $0$ if
+$t\leq0$, where $\Phi$ is that of $\mathcal{N}(0,1)$.
+Corollary~\ref{co:bmhit} approaches the law of $T_a$ via \ul{stopped
+  martingales} rather than via the \ul{Markov property}.
+In the same spirit:
+
+\begin{skipable}\label{sk:BMSLLNM}
+  \begin{proof}[Proof of the SLLN for BM in Theorem \ref{th:BMSLLN} using the
+    \ul{Markov property}]
+    For every $n\in\mathbb{N}$, thanks to \ul{independence and stationarity of
+      increments} and the i.i.d.\ SLLN,
+    \[
+      \frac{B_n}{n}=\frac{B_1-B_0+\cdots+B_n-B_{n-1}}{n}\xrightarrow[n\to\infty]{\mathrm{a.s.}}0.
+    \]
+    To control oscillations between successive integers, consider
+    \[
+      M_n:=\sup_{t\in[0,1]}|B_{n+t}-B_n|.
+    \]
+    By stationarity or weak Markov, $M_n$ has the same law as
+    $M_0=\sup_{t\in[0,1]}|B_t|$. Moreover, by the \ul{reflection principle}
+    (Corollary \ref{co:bmreflec}), a consequence of the \ul{strong Markov
+      property}, $\mathbb{P}(S_1\geq x)=2\mathbb{P}(B_1\geq x)$ for every
+    $x\in\mathbb{R}_+$. Using that $B$ and $-B$ have the \ul{same law}, it
+    follows that for every $x\geq0$,
+    \[
+      \mathbb{P}(M_n\geq x)
+      =\mathbb{P}(M_0\geq x)
+      \leq\mathbb{P}(S_1\geq x)+\mathbb{P}\bigl(\inf_{t\in[0,1]}B_t\leq -x\bigr)
+      =\mathbb{P}(S_1\geq x)+\mathbb{P}(S_1\geq x)
+      =2\mathbb{P}(S_1\geq x)
+      =4\mathbb{P}(B_1\geq x).
+    \]
+    Hence the sub-Gaussian bound
+    $\mathbb{P}(M_n\geq x) \leq4\mathbb{P}(B_1\geq
+    x)\leq4\mathrm{e}^{-\frac{x^2}{2}}$, which gives, for
+    $x=\varepsilon n$, 
+    \[
+      \mathbb{P}\bigl(\frac{M_n}{n}>\varepsilon\bigr)\leq 4\mathrm{e}^{-\frac{\varepsilon^2n^2}{2}}.
+    \]
+    The Borel\,--\,Cantelli lemma then yields
+    $\frac{M_n}{n}\xrightarrow[n\to\infty]{\mathrm{a.s.}}0$. Finally, for any
+    $t\in[n,n+1]$,
+    \[
+      |B_t|\leq|B_n|+M_n
+      \quad\text{hence}\quad
+      \frac{|B_t|}{t}\leq\frac{|B_n|}{n}+\frac{M_n}{n}.
+    \]
+    Letting $t\to\infty$, and thus $n=\lfloor t\rfloor\to\infty$, it follows
+    that $\frac{B_t}{t}\xrightarrow[t\to\infty]{\mathrm{a.s.}}0$.
+\end{proof}
+\end{skipable}
+
+\section{Construction using Kolmogorov's continuity theorem, law of the iterated logarithm}
+\label{se:bmconstruct}
+
+The mathematical existence of BM is not obvious. Historically, Norbert
+Wiener seems to be the first to give a rigorous construction, around 1923, and
+for this reason BM is also called the \ul{Wiener process}. A natural and
+intuitive idea for constructing BM is to realize it as a scaling limit of a
+random walk with finite-variance increments, for instance Gaussian, by
+exploiting the \ul{CLT phenomenon}, as mentioned in Remark~\ref{rm:donsker}.
+This is very useful for obtaining a numerical approximation of trajectories by
+simulation. The construction proposed below is based on another natural idea:
+to view BM as a superposition of infinitely many centered orthogonal Gaussian
+r.v.'s, in short, as the \ul{limit of a random series}.
+
+\begin{remark}{Reduction to the time interval $[0,1]$}{}
+  Passing from a construction of BM on a finite time interval $I$ to one on
+  $\mathbb{R}_+$ is done naturally by \ul{juxtaposing} infinitely many
+  \ul{independent copies} of the construction on $I$. For
+  $I=[0,1]$, this gives
+  \[
+    B_t=\sum_{k=0}^{\lfloor t\rfloor-1}B^{(k)}_1+B^{(\lfloor
+      t\rfloor)}_{t-\lfloor t\rfloor}
+  \]
+  for every $t\in\mathbb{R}_+$, where ${(B^{(n)})}_{n\geq1}$ are \ul{independent
+    copies} of $B^{(0)}={(B^{(0)}_t)}_{t\in[0,1]}$.
+\end{remark}
+
+\begin{theoremd}{Pre-Brownian motion: Gaussian with the right covariance,
+    but not yet continuous}{premb}
+  Consider the following ingredients:
+  \begin{itemize}
+  \item The infinite-dimensional Hilbert space
+    $H=L^2([0,1],\mathrm{d}t)$ endowed with
+    $\langle f,g\rangle_H=\int_0^1f(t)g(t)\mathrm{d}t$, $f,g\in H$.
+  \item An orthonormal Hilbert basis ${(e_n)}_{n\in\mathbb{N}}$ of $H$.
+  \item A sequence ${(X_n)}_{n\in\mathbb{N}}$ of i.i.d.\
+    Gaussian r.v.'s defined on $(\Omega,\mathcal{A},\mathbb{P})$ with law
+    $\mathcal{N}(0,1)$.
+  \end{itemize}
+  Then the following properties hold:
+  \begin{enumerate}[(i)]
+  \item $\widetilde B_f=\sum_{n\in\mathbb{N}}X_n\langle f,e_n\rangle_H$ is a
+    random series that converges in
+    $L^2(\Omega,\mathcal{A},\mathbb{P})$, for every $f\in H$.
+  \item $\widetilde B_f\sim\mathcal{N}(0,\|f\|_H^2)$ for every $f\in H$,
+  and $f\in H\mapsto \widetilde B_f\in L^2(\Omega,\mathcal{A},\mathbb{P})$ is a \ul{linear isometry}.
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \item The \ul{pre-BM} ${(B_t)}_{t\in[0,1]}$ where
+    $B_t=\widetilde B_{\mathbb{1}_{[0,t]}}$ is \ul{Gaussian} with the same mean
+    and covariance as BM:
+    \[
+      \mathbb{E}(B_t)=0
+      \quad\text{and}\quad
+      \mathbb{E}(B_sB_t) %
+      =\langle\mathbb{1}_{[0,s]},\mathbb{1}_{[0,t]}\rangle_H=\int_0^{s\wedge t}\mathrm{d}u %
+      =s\wedge t,\quad\text{for all $s,t\in[0,1]$}.
+    \]
+  \end{enumerate}
+\end{theoremd}
+
+\begin{itemize}
+\item The pre-BM has no reason to be continuous; it is constructed as an
+  $L^2$ limit, not a uniform one.
+\item Natural examples of bases ${(e_n)}_{n\in\mathbb{N}}$: orthogonal Legendre
+  polynomials, Fourier basis (Wiener's construction), Haar basis (Lévy's
+  construction\footnote{It has the merit of providing almost sure continuity
+    via almost sure uniform convergence, related to a recursive property of
+    Brownian bridges. This ad hoc approach for BM makes it possible to dispense
+    with Kolmogorov's continuity theorem, whose scope goes beyond BM.}).
+\end{itemize}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item For every $f\in H$, the series
+    $\sum_{n=0}^\infty X_n\langle f,e_n\rangle_H$ converges in
+    $L^2(\Omega,\mathcal{A},\mathbb{P})$ since the Cauchy criterion holds:
+    \[
+      \mathbb{E}
+      \Bigl(\Bigl(\sum_{n=p}^{p+q}X_n\langle f,e_n\rangle_H\Bigr)^2\Bigr)
+      = \sum_{n=p}^{p+q}\langle f,e_n\rangle_H^2
+      \underset{p,q\to\infty}{\longrightarrow}0.
+    \]
+  \item Since the convergence in (i) holds in $L^2$, the first two moments
+    converge; in particular $\mathbb{E}(\widetilde B_f)=0$ and
+    $\mathbb{E}((\widetilde B_f)^2)=\sum_{n\in\mathbb{N}}\langle
+    f,e_n\rangle_H^2=\|f\|_H^2$ when $f\in H$. On the other hand, by
+    Lemma~\ref{le:gvec}, $\widetilde B_f$ is a Gaussian r.v.
+
+    Linearity of $f\mapsto\widetilde B_f$ follows from the fact that the
+    general term of the random series is linear in $f$. The isometric property
+    on $H$ comes from (ii). The formula is obtained by polarization, or
+    directly: for all $f,g\in H$,
+    \[
+      \mathbb{E}(\widetilde B_f\widetilde B_g)
+      =\sum_{n,m}\mathbb{E}(X_nX_m)\langle f,e_n\rangle_H\langle g,e_m\rangle_H
+      =\sum_{n}\langle f,e_n\rangle_H\langle g,e_n\rangle_H
+      =\langle\sum_{n}\langle f,e_n\rangle_He_n,\sum_{m}\langle g,e_m\rangle_He_m\rangle_H
+      =\langle f,g\rangle_H.
+    \]
+    Note that $f=\sum_n\langle f,e_n\rangle_H e_n$ and
+    $g=\sum_n\langle g,e_n\rangle_H e_n$ since ${(e_n)}_{n\in\mathbb{N}}$ is an
+    orthonormal Hilbert basis.
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \item For every $d\geq1$ and all $0\leq t_1\leq\cdots\leq t_d$, the random
+    vector $(B_{t_1},\ldots,B_{t_d})$ in $\mathbb{R}^d$ is the $L^2$ limit of a
+    sequence of Gaussian random vectors in $\mathbb{R}^d$, by construction of
+    its components. It is therefore Gaussian by
+    Lemma\footnote{One can avoid using the lemma except in the case $d=1$, by
+      considering the increments of $B$, which are Gaussian by the lemma, but
+      also independent as an $L^2$ limit of a sequence of $\mathbb{R}^d$-valued
+      random vectors with independent components.}~\ref{le:gvec}. It is
+    moreover centered with the same covariance matrix as for BM.
+  \end{enumerate}
+
+  \begin{lemma}{Gaussian convergence}{gvec}
+    If $X_n$ is a Gaussian vector in $\mathbb{R}^d$ with mean $m_n$ and
+    covariance matrix $K_n$, $X\in L^2$, and $X_n\to X$ in $L^2$, then
+    $X\sim\mathcal{N}(m,K)$ where $m_n\to m$ and $K_n\to K$, and $X_n\to X$ in
+    $L^p$ for every $p\geq1$.
+  \end{lemma}
+
+  One can assume only convergence in probability, but the proof is then more
+  subtle.
+
+  \begin{proof}[Proof of Lemma~\ref{le:gvec}]
+    Convergence in $L^2$ gives $m_n\to m$ and $K_n\to K$.
+    Next, for every $t\in\mathbb{R}^d$,
+    \[
+      \varphi_{X}(t)
+      =\lim_{n\to\infty}\varphi_{X_n}(t)%
+      %
+      =\lim_{n\to\infty}\mathrm{e}^{\mathrm{i}\langle t,m_n\rangle-\frac{1}{2}\langle
+        K_nt,t\rangle}
+      =\mathrm{e}^{\mathrm{i}\langle t,m\rangle-\frac{1}{2}\langle
+        Kt,t\rangle}
+      =\varphi_{\mathcal{N}(m,K)}(t)
+    \]
+    hence $X\sim\mathcal{N}(m,K)$. Finally, for any $q\geq1$, since
+    $\mathbb{E}(|X_n|^q)$ depends continuously on $m_n$ and $K_n$, it is bounded
+    in $n$. In particular, for every $p\geq1$, $|X_n|^p$ is bounded in $L^2$,
+    hence uniformly integrable, while $X_n\to X$ in $\mathbb{P}$, hence
+    $X_n\to X$ in $L^p$.
+  \end{proof}
+
+\end{proof}
+
+Regarding path regularity, we already know that continuity conflicts with
+independence of increments (Theorem~\ref{th:bmvar}). The theorem below states
+that this remains compatible when the increments are sufficiently integrable
+(the tail of their distribution is not too heavy).
+
+\begin{theorem}{Kolmogorov continuity (or tightness) criterion, or
+    Kolmogorov\,--\,Chentsov}{kolcon}
+  Let ${(X_t)}_{t\in\mathbb{R}_+}$ be a process defined on a probability space
+  $(\Omega,\mathcal{A},\mathbb{P})$ and taking values in a Banach space
+  $\mathbb{B}$ with norm $\left\|\cdot\right\|$, such that the following
+  \ul{increment tightness} property holds:
+  \[
+    \exists p\geq1, \varepsilon>0, c>0, \quad\forall s,t\geq0,\quad
+    \mathbb{E}(\|X_t-X_s\|^p)\leq c|t-s|^{1+\varepsilon}.
+  \]
+  Then there exists on the same probability space a \ul{continuous} process
+  ${(X^*_t)}_{t\in\mathbb{R}_+}$ with values in $\mathbb{B}$ such that:
+  \begin{enumerate}[(i)]
+  \item $X^*$ is a \ul{modification} of $X$: for every $t\geq0$,
+    $\mathbb{P}(X^*_t=X_t)=1$.
+  \item $X^*$ has \ul{$\gamma$-Hölder trajectories for every
+      $\gamma\in(0,\varepsilon/p)$ on every finite interval}: a.s., for every
+    $t>0$ and every $\gamma\in(0,\varepsilon/p)$, there exists an r.v.\
+    $C_\gamma$ such that for all $u,v\in[0,t]$,
+    $\|X_u^*-X_v^*\|\leq C_\gamma|u-v|^\gamma$.
+  \end{enumerate}
+\end{theorem}
+
+A formalization of the construction of Brownian motion is carried out in
+\cite{leanbm}.
+
+\begin{proof}
+  To lighten notation, we give the proof on the time interval
+  $[0,1]$; passing to $[0,T]$ for arbitrary $T>0$ does not change the argument.
+  We proceed by \ul{dyadic chaining}\footnote{Apparently invented by Andrei
+    Kolmogorov, and whose use contributed much later to Michel Talagrand's
+    success.}\footnote{The proof adapts to random fields taking values in a
+    Polish space and indexed by a separable metric space.}. First, let us show
+  that $X$ is Hölder on the \ul{dyadics}
+  $\mathcal{D}=\cup_{n\in\mathbb{N}}\mathcal{D}_n$ where
+  $\mathcal{D}_n=\{k/2^n:k\in\{0,\ldots,2^n\}\}\subset\mathcal{D}_{n+1}$. For
+  all $n\geq1$, $\varepsilon>0$, and $\gamma>0$, Markov's \ul{inequality} and
+  the \ul{tightness assumption} yield
+  \begin{align*}
+    \mathbb{P}\Bigl(
+    \max_{1\leq k\leq 2^n}
+    \|X_{\frac{k}{2^n}}-X_{\frac{k-1}{2^n}}\|
+    \geq 2^{-\gamma n}\Bigr)
+%
+%
+%
+     %
+       \leq\sum_{k=1}^{2^n}\mathbb{P}\Bigl(
+      \|X_{\frac{k}{2^n}}-X_{\frac{k-1}{2^n}}\|
+      \geq 2^{-\gamma n}\Bigr)%
+     &
+        \leq\sum_{k=1}^{2^n}
+        2^{\gamma p n}\mathbb{E}\Bigl(\|X_{\frac{k}{2^n}}-X_{\frac{k-1}{2^n}}\|^p\Bigr)\\
+     &\leq c2^n2^{-n(1+\varepsilon)+\gamma pn}=c2^{-n(\varepsilon-\gamma p)}.
+  \end{align*}
+  Now choose $\gamma\in(0,\varepsilon/p)$ so that
+  $\sum_{n=1}^\infty \mathbb{P}(\max_{1\leq k\leq 2^n}
+  \|X_{k2^{-n}}-X_{(k-1)2^{-n}}\| \geq 2^{-\gamma n}) <\infty$. The
+  \ul{Borel\,--\,Cantelli lemma} then provides an event
+  $A_\gamma\in\mathcal{A}$ such that $\mathbb{P}(A_\gamma)=1$ and for every
+  $\omega\in A_\gamma$, there exists $N_\omega$ such that for all
+  $n\geq N_\omega$,
+  \(\max_{1\leq k\leq 2^n}\|X_{k2^{-n}}-X_{(k-1)2^{-n}}\| \leq 2^{-\gamma n}.
+  \) Hence there exists an r.v.\footnote{For instance
+    $C_\gamma=\max(1,2^{\gamma n}\max_{1\leq n\leq N_\omega}\max_{1\leq
+      k\leq2^n}\|X_{k2^{-n}}-X_{(k-1)2^{-n}}\|)$, which is finite on $A$ and
+    depends on $\gamma$ and $\omega$.}\ $C_\gamma$ such that for all
+  $n\in\mathbb{N}$,
+  \[
+    C_\gamma<\infty\text{ a.s.\quad and\quad}
+    \max_{1\leq k\leq 2^n}\|X_{\frac{k}{2^n}}-X_{\frac{k-1}{2^n}}\|
+    \leq C_\gamma 2^{-\gamma n}.
+  \]
+  Finally, dependence on $\gamma$ in $A_\gamma$ can be removed by monotonicity
+  by considering $A:=\bigcap_{r=1}^\infty A_{\gamma_r}$ for some sequence
+  ${(\gamma_r)}$.
+
+  Let us show that on $A$, the trajectories of $X$ are a.s.\ $\gamma$-Hölder
+  on $\mathcal{D}$, for every $\gamma\in(0,\varepsilon/p)$. We already know
+  that this holds for successive points of each $\mathcal{D}_n$. To go
+  further, we use chaining. Let $s,t\in\mathcal{D}$ with $s<t$, and let
+  $n\in\mathbb{N}$ such that
+  $2^{-(n+1)}\leq |t-s|\leq 2^{-n}$, so that $|t-s|\asymp 2^{-n}$.
+  Approximate $s$ and $t$ by
+  \[
+    s_k:=\frac{\lfloor 2^ks\rfloor}{2^k}\in\mathcal{D}_k,
+    \quad
+    t_k:=\frac{\lceil 2^kt\rceil}{2^k}\in\mathcal{D}_k,
+    \quad k\geq n.
+  \]
+  We have $s_k\nearrow s$ and $t_k\searrow t$, and $s_k\leq s\leq t\leq t_k$
+  for all $k$. Make the following observations:
+  \begin{itemize}
+  \item Although $s_n$ and $t_n$ are not necessarily neighbors in
+    $\mathcal{D}_n$, we have
+    $t_n-s_n\leq t-s+2\times 2^{-n}\leq 3\times 2^{-n}$.\\
+    Consequently, on $A$, by telescoping sums and the triangle inequality,
+    $\|X_{t_n}-X_{s_n}\|\leq 3C\times 2^{-\gamma n}$.
+  \item For every $k$, $s_{k+1}-s_k\in\{0,2^{-(k+1)}\}$ and
+    $t_k-t_{k+1}\in\{0,2^{-(k+1)}\}$.\\
+    Since $\mathcal{D}_k\subset\mathcal{D}_{k+1}$, this means that $s_k$ and
+    $s_{k+1}$ are neighbors in $\mathcal{D}_{k+1}$, and similarly for $t_k$
+    and $t_{k+1}$.\\ Therefore, on $A$,
+    $\|X_{s_k}-X_{s_{k+1}}\|\leq C2^{-\gamma(k+1)}$ and
+    $\|X_{t_{k+1}}-X_{t_k}\|\leq C2^{-\gamma(k+1)}$.
+  \item Since $s,t\in\mathcal{D}$, the sequences ${(s_k)}_{k\geq n}$ and
+    ${(t_k)}_{k\geq n}$ are eventually constant, which allows the telescoping
+    decompositions $X_{s_n}-X_s=\sum_{k=n}^\infty(X_{s_k}-X_{s_{k+1}})$ and
+    $X_t-X_{t_n}=\sum_{k=n}^\infty(X_{t_{k+1}}-X_{t_k})$, where the sums are
+    \ul{finite}\footnote{If $s$ and $t$ are not in $\mathcal{D}$, this still
+      works with infinite sums provided $X$ is continuous at $s$ and $t$,
+      which is the goal!}.
+  \end{itemize}
+  Now the decomposition
+  \[
+    X_t-X_s = X_t-X_{t_n}+(X_{t_n}-X_{s_n})+(X_{s_n}-X_s)
+  \]
+  and the telescoping sums
+  $X_t-X_{t_n}=\sum_{k=n}^\infty(X_{t_{k+1}}-X_{t_k})$ and
+  $X_{s_n}-X_s=\sum_{k=n}^\infty(X_{s_k}-X_{s_{k+1}})$ yield, on $A$,
+  \[
+    \|X_t-X_s\|\leq 3C2^{-\gamma n}+2\sum_{k=n}^\infty C2^{-\gamma(k+1)}
+    \leq \bigl(3+2\frac{2^{-\gamma}}{1-2^{-\gamma}}\bigr)C2^{-\gamma n}
+    =C'2^{-\gamma n}
+    \leq 2^\gamma C'|t-s|^\gamma.
+  \]
+  %
+
+  Thus on the event $A$, the trajectories of $X$ are $\gamma$-Hölder on
+  $\mathcal{D}$ for every $\gamma\in(0,\varepsilon/p)$. In particular, on $A$,
+  the trajectories of $X$ are \ul{uniformly continuous} on $\mathcal{D}$.
+  Since $\mathcal{D}$ is \ul{dense} in $[0,1]$ and since $\mathbb{B}$ is a
+  \ul{complete metric space}, we can therefore consider the unique
+  \ul{continuous} function\footnote{Recall the following general topological
+    fact: if $S$ and $T$ are metric spaces, $D\subset S$ is dense in $S$, $T$
+    is complete, and $f:D\to T$ is uniformly continuous, then there exists a
+    unique continuous $\widetilde f:S\to T$ such that $\widetilde f=f$ on $D$.}
+  $t\in[0,1]\mapsto X^*_t(\omega)$ that coincides with $t\mapsto X_t(\omega)$
+  on $\mathcal{D}$, for $\omega\in A$. For $\omega\notin A$, set
+  $X_t^*(\omega)=0$ for all $t$. By continuity, this function is
+  $\gamma$-Hölder. With this construction, $X_t^*$ is measurable for every
+  $t\in[0,1]$ as a pointwise limit of measurable functions.
+
+  Let us show that $X^*$ is a \ul{modification} of $X$. By construction,
+  $X_t=X^*_t$ for all $t\in\mathcal{D}$, on $A$, hence a.s. Let $t\in[0,1]$.
+  Since $\mathcal{D}$ is dense in $[0,1]$, there exists a sequence
+  ${(t_n)}_{n\in\mathbb{N}}$ in $\mathcal{D}$ such that $t_n\to t$, which,
+  combined with the \ul{tightness assumption}, gives $X_{t_n}\to X_t$ in
+  %
+  $L^p$. By Markov's \ul{inequality} and the \ul{Borel\,--\,Cantelli lemma},
+  there exists a subsequence ${(t_{\varphi(n)})}_{n\in\mathbb{N}}$ such that
+  $X_{t_{\varphi(n)}}\to X_t$ a.s. But by continuity of $X^*$,
+  $X^*_{t_{\varphi(n)}}\to X_t^*$ a.s., and
+  $X_{t_{\varphi(n)}}=X^*_{t_{\varphi(n)}}$ a.s., hence $X^*_t=X_t$ a.s.
+\end{proof}
+
+\begin{corollary}{Existence of BM}{bm}
+  BM on $\mathbb{R}$ exists, and hence BM on $\mathbb{R}^d$ exists for every
+  $d\geq1$. Moreover, a.s.\ the trajectories of BM on $\mathbb{R}$ are, on
+  each finite time interval, Hölder of order $\gamma$ for every
+  $\gamma\in(0,1/2)$, but no more.
+\end{corollary}
+
+\begin{proof}
+  The case $d\geq1$ reduces to $d=1$. Let $B$ be the pre-BM of
+  Th.~\ref{th:premb} with $d=1$. For all $0\leq s<t$,
+  \[
+    \frac{B_t-B_s}{\sqrt{t-s}}\sim\mathcal{N}(0,1), \quad\text{and
+      hence}\footnote{We have
+      $c_n=\mathbb{E}(Z^{2n})=\frac{(2n)!}{2^nn!}$ where
+      $Z\sim\mathcal{N}(0,1)$, but this explicit formula for
+      $c_n$ is not used here.}\quad
+    \mathbb{E}((B_t-B_s)^{2n})=c_n(t-s)^n.
+  \]
+  The case $n=2$ allows one to use Theorem~\ref{th:kolcon}, with $p=4$,
+  $\varepsilon=1$, $\gamma<\frac{\varepsilon}{p}=\frac{1}{4}$, which yields a
+  \ul{continuous} modification $B^*$. Moreover $B^*$ is Gaussian and has the
+  same covariance as $B$, hence it is a \ul{BM on $\mathbb{R}$ started from
+    $0$}. Using $p=2n$ for arbitrary $n$, we obtain a continuous modification
+  with $\gamma$-Hölder regularity for any
+  $\gamma<\frac{n-1}{2n}\to\frac{1}{2}$. It remains to observe that two
+  continuous modifications are indistinguishable: if $\mathbb{P}(X_t=Y_t)=1$ for
+  all $t\in\mathbb{R}_+$ with $X$ and $Y$ continuous, then
+  $\mathbb{P}(X_t=Y_t:t\in\mathbb{R}_+)=\mathbb{P}(X_t=Y_t:t\in\mathbb{Q}_+)=1$.
+	This yields a BM that is $\gamma$-Hölder for every $\gamma<\frac{1}{2}$.
+  Finally, the LIL in Corollary~\ref{co:regbm} rules out the critical case
+  $\gamma=\frac{1}{2}$.
+\end{proof}
+
+\begin{theorem}{Law of the iterated logarithm (LIL)}{LLIBM}
+  If ${(B_t)}_{t\in\mathbb{R}_+}$ is a BM on $\mathbb{R}$ then, writing
+  $\log^2(t):=\log(\log(t))$, almost surely,
+  \[
+    \varliminf_{t\searrow0}\frac{B_t}{\sqrt{2t\log^2(1/t)}}=-1,\quad
+    \varlimsup_{t\searrow0}\frac{B_t}{\sqrt{2t\log^2(1/t)}}=1
+    \quad\text{and}\quad
+    \varliminf_{t\to\infty}\frac{B_t}{\sqrt{2t\log^2(t)}}=-1,\quad
+    \varlimsup_{t\to\infty}\frac{B_t}{\sqrt{2t\log^2(t)}}=1.
+  \]
+\end{theorem}
+
+The LIL for BM highlights the critical scaling between almost sure convergence
+(SLLN) and convergence in law (CLT) (Theorem~\ref{th:BMSLLN}). It is easy to
+guess from its analogue for sums of i.i.d.\ r.v.'s. LILs arise naturally when
+studying critical properties of stochastic processes (here, Hölder regularity
+of BM).
+
+\begin{skipable}
+
+\begin{proof} 
+  The second statement follows from the first by using \ul{time inversion
+    invariance} (Corollary~\ref{co:bmt}). Let us prove the first statement. We
+  may assume without loss of generality that $B_0=0$. Since $B$ and $-B$ have
+  the same law, it suffices to show that
+  $\mathbb{P}(\varlimsup_{t\searrow0}\frac{B_t}{h(t)}=1)=1$ where
+  $h(t)=\sqrt{2t\log(\log(1/t))}$ for $t<1/\mathrm{e}$. For all $\alpha>0$ and
+  $\beta>0$, Doob's \ul{maximal inequality} (continuous-time version of
+  Theorem~\ref{th:doobmaxineq}) applied to the martingale
+  ${(\exp(\alpha B_t-\frac{\alpha^2}{2}t))}_{t\in\mathbb{R}_+}$ gives, for
+  every $t\in\mathbb{R}_+$,
+  \[
+    \mathbb{P}\Bigl(\max_{s\in[0,t]}\Bigl(B_s-\frac{\alpha}{2}s\Bigr)>\beta\Bigr)
+    =\mathbb{P}\Bigl(\max_{s\in[0,t]}\mathrm{e}^{\alpha B_s-\frac{\alpha^2}{2}s}\geq\mathrm{e}^{\alpha\beta}\Bigr)
+    \leq\mathrm{e}^{-\alpha\beta}.
+  \]
+  For any $\theta,\delta\in(0,1)$ and $n\geq1$, this inequality with
+  $t=\theta^n$, $\alpha=\frac{(1+\delta)h(\theta^n)}{\theta^n}$ and
+  $\beta=\frac{h(\theta^n)}{2}$ yields
+  \[
+    \mathbb{P}\Bigl(
+    \max_{s\in[0,\theta^n]}
+    \Bigl(B_s-\frac{(1+\delta)h(\theta^n)}{2\theta^n}s\Bigr)
+    >\frac{h(\theta^n)}{2}\Bigr)
+    \leq\mathrm{e}^{-\alpha\beta}
+    =\Bigl(n\log\frac{1}{\theta}\Bigr)^{-(1+\delta)}=O_{n\to\infty}(n^{-(1+\delta)}).
+  \]
+  By the \ul{Borel\,--\,Cantelli lemma}, we get that a.s.\ there exists a
+  random $N$ such that for all $n\geq N$,
+  \[
+    \max_{s\in[0,\theta^n]}
+    \Bigl(B_s-\frac{(1+\delta)h(\theta^n)}{2\theta^n}s\Bigr)
+    \leq\frac{h(\theta^n)}{2}.
+  \]
+  This implies that for every $t\in[\theta^{n+1},\theta^n]$,
+  \(
+  B_t%
+  \leq \max_{s\in[0,\theta^n]}B_s%
+  \leq \frac{(2+\delta)h(\theta^n)}{2}
+  \leq \frac{(2+\delta)h(t)}{2\sqrt{\theta}}%
+  \)
+  hence
+  \[
+    \mathbb{P}\Bigl(
+    \varlimsup_{t\searrow0}\frac{B_t}{h(t)}
+    \leq\frac{2+\delta}{2\sqrt{\theta}}\Bigr)=1.
+  \]
+  Letting $\theta\to1$ and $\delta\to0$, we indeed obtain
+  $\mathbb{P}(\varlimsup_{t\searrow0}\frac{B_t}{h(t)}\leq1)=1$, and
+  $\mathbb{P}(\varliminf_{t\searrow0}\frac{B_t}{h(t)}\geq-1)=1$ since $B$ and
+  $-B$ have the same law. It remains to prove that
+  $\mathbb{P}\bigl(\varlimsup_{t\searrow0}\frac{B_t}{h(t)}\geq1\bigr)=1$. For
+  this, consider the events
+  $A_n=\bigl\{B_{\theta^n}-B_{\theta^{n+1}}\geq(1-\sqrt{\theta})h(\theta^n)\bigr\}$,
+  and note that if $\Phi$ is the distribution function of
+  $\mathcal{N}(0,1)$, then\footnote{Mills' bounds
+    $\frac{x}{x^2+1}\leq\frac{1-\Phi(x)}{\Phi'(x)}\leq\frac{1}{x}$ hold for all
+    $x>0$.}
+  $1-\Phi(x)\geq\frac{x}{x^2+1}\Phi'(x)\geq\frac{\Phi'(x)}{2x}$ for all
+  $x\geq1$. In particular, for $n$ large enough,
+  \[
+    \mathbb{P}(A_n)
+    %
+    =1-\Phi(r_n)
+    %
+    \geq\frac{1}{2r_n}\frac{\mathrm{e}^{-\frac{r_n^2}{2}}}{\sqrt{2\pi}}
+    =\frac{1}{2\sqrt{2\pi}r_n}\Bigl(n\log\frac{1}{\theta}\Bigr)^{-\frac{(1-\sqrt{\theta})^2}{1-\theta}}
+    \quad\text{where}\quad
+    r_n=\frac{(1-\sqrt{\theta})h(\theta^n)}{\theta^{n/2}\sqrt{1-\theta}},
+  \]
+  since
+  $r_n^2=\frac{2(1-\sqrt{\theta})^2}{1-\theta}\log(n\log\frac{1}{\theta})$. Now
+  $\frac{(1-\sqrt{\theta})^2}{1-\theta}<1$, hence
+  $\sum_{n\geq1}\mathbb{P}(A_n)=\infty$. Now, \ul{independence of increments}
+  of $B$ and the \ul{Borel\,--\,Cantelli lemma}\footnote{This proof therefore
+    uses both directions of the Borel\,--\,Cantelli lemma!} imply that a.s.,
+  for infinitely many $n$,
+  \[
+    B_{\theta^n}-B_{\theta^{n+1}}\geq(1-\sqrt{\theta})h(\theta^n).  
+  \]
+  Since $-B$ and $B$ have the same law, by the first part of the proof, a.s.\
+  there exists $N$ such that for all $n\geq N$,
+  \[
+    B_{\theta^{n+1}}
+    >-2h(\theta^{n+1})
+    \geq-c\sqrt{\theta}h(\theta^n)
+  \]
+  for some constant $c>0$ independent of $\theta$. Consequently, a.s., for
+  infinitely many $n$,
+  \[
+    B_{\theta^n}>(1-(c+1)\sqrt{\theta})h(\theta^n).
+  \]
+  This yields
+  $\mathbb{P}\bigl(\varlimsup_{t\searrow0}\frac{B_t}{h(t)} \geq
+  1-(c+1)\sqrt{\theta}\bigr)=1$.
+  It only remains to let $\theta\to0$.\\
+  %
+  %
+  %
+\end{proof}
+
+\end{skipable}
+
+\begin{corollary}{Hölder regularity of BM paths}{regbm}
+  If ${(B_t)}_{t\in\mathbb{R}_+}$ is a BM on $\mathbb{R}$ then for every
+  $s\geq0$, almost surely,
+  \[
+    \varliminf_{t\searrow0}
+    \frac{B_{s+t}-B_s}{\sqrt{2t\log(\log(1/t))}}=-1,
+    \quad\text{and}\quad
+    \varlimsup_{t\searrow0}
+    \frac{B_{s+t}-B_s}{\sqrt{2t\log(\log(1/t))}}=1.
+  \]
+  In particular, almost surely, the trajectory
+  $t\in\mathbb{R}_+\mapsto B_t$ of $B$ is not
+  $\frac{1}{2}$-Hölder\footnote{$f:I\to\mathbb{R}$ is $\gamma$-Hölder
+    continuous when there exists a constant $c>0$ such that for all
+    $s,t\in I$, $|f(t)-f(s)|\leq c|t-s|^\gamma$.} continuous on any finite
+  interval that is not reduced to a point, and in particular is nowhere
+  differentiable on $\mathbb{R}_+$.
+\end{corollary}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{proof}
+  %
+  Follows from Theorem~\ref{th:LLIBM} and from the fact that
+  ${(B_{s+t}-B_s)}_{t\in\mathbb{R}_+}$ and ${(B_t)}_{t\in\mathbb{R}_+}$ have the
+  same law.
+\end{proof}
+
+\begin{remark}{Approximate simulation of BM}{}
+  \begin{itemize}
+  \item Using a random sum (truncated random series):
+    $\sum_{k=0}^nZ_k\int_0^te_k(u)\mathrm{d}u$, $t\in[0,T]$,\\
+    where ${(Z_k)}_{0\leq k\leq n}$ are i.i.d.\ with law $\mathcal{N}(0,1)$ and
+    ${(\mathrm{e}_k)}_{0\leq k\leq n}$ are orthonormal in
+    $L^2([0,T],\mathrm{d}u)$, $T>0$.
+  \item Using $\sqrt{\frac{t}{n}}(Z_1,Z_1+Z_2,\ldots,Z_1+\cdots+Z_n)$,
+    $t\geq0$, which has the same law as $(B_{t_1},\ldots,B_{t_n})$ with
+    $t_i=\frac{i}{n}t$. %
+    %
+    %
+  \end{itemize}
+\end{remark}
+
+\section{Wiener measure and canonical Brownian motion}
+\label{se:cbm}
+
+\MARG{$27\to 28$}
+
+BMs are not unique, but they all have the same law when viewed as r.v.'s on a
+path space:
+
+\begin{theoremd}{Wiener measure, canonical space, canonical BM}{wiener}
+  Let $\mathrm{W}=\mathcal{C}(\mathbb{R}_+,\mathbb{R}^d)$, endowed with the
+  cylindrical $\sigma$-field $\mathcal{A}_W$ generated by the sets of the form
+  $\{f\in\mathrm{W}:f(t_1)\in A_1,\ldots,f(t_n)\in A_n\}$, $n\geq1$,
+  $A_1,\ldots,A_n\in\mathcal{B}_{\mathbb{R}^d}$, $0\leq t_1<\cdots<t_n$. Let
+  $\pi_t(w)=w_t$ for every $w\in\mathrm{W}$ and every $t\in\mathbb{R}_+$.
+  \begin{enumerate}[(i)]
+  \item There exists a unique probability measure $\mu$ on
+    $(\mathrm{W},\mathcal{A}_W)$, called the \ul{Wiener measure}, such that
+    for every $n\geq1$, all $0<t_1<\cdots<t_n$, and all
+    $A_1,\ldots,A_n\in\mathcal{B}_{\mathbb{R}^d}$, with $t_0=0$ and $x_0=0$,
+    \[
+      \mu(\{w:w_{t_1}\in A_1,\ldots,w_{t_n}\in A_n\})
+      =\int_{A_1\times\cdots\times A_n}
+      p_{t_1-t_0}(x_1-x_0)\cdots p_{t_n-t_{n-1}}(x_n-x_{n-1})
+      \mathrm{d}x_1\cdots\mathrm{d}x_n
+    \]
+    where $p$ is the \ul{heat kernel} defined for every $t>0$ and
+    $x\in\mathbb{R}^d$ by
+    \(
+      p_t(x)=\frac{\mathrm{e}^{-\frac{|x|^2}{2t}}}{(\sqrt{2\pi t})^d}.
+    \)
+  \item Under the law $\mu$ on $(W,\mathcal{A}_W)$, the coordinate (projection)
+    process $\pi={(\pi_t)}_{t\in\mathbb{R}_+}$ is a BM, called the \ul{canonical
+    BM}, while $(W,\mathcal{A}_W,\mu)$ is called the \ul{canonical space} or
+    \ul{Wiener space}.
+  \item For every BM $B={(B_t)}_{t\in\mathbb{R}_+}$ on $\mathbb{R}^d$ started from
+    $0$, and every bounded cylindrical $\Phi:\mathrm{W}\to\mathbb{R}$,
+    \[
+      \mathbb{E}(\Phi(B))=\int_\mathrm{W}\Phi(w)\mu(\mathrm{d}w)=\mathbb{E}(\Phi(\pi)).
+    \]
+  \end{enumerate}
+\end{theoremd}
+
+\begin{itemize}
+\item A cylindrical function $\Phi$ is a measurable function depending only on
+  finitely many times.
+\item One can show that the cylindrical $\sigma$-field $\mathcal{A}_W$
+  coincides with the Borel $\sigma$-field $\mathcal{B}_\mathrm{W}$ of the
+  topology of uniform convergence on compact subsets of $\mathbb{R}_+$, thanks
+  to the metric
+  \[
+    d(f,g)=\sum_n2^{-n}\min\Bigl(1,\sup_{t\in[0,n]}|f(t)-g(t)|\Bigr).
+  \]
+\item If $B={(B_t)}_{t\in\mathbb{R}_+}$ is a BM on $\mathbb{R}^d$, defined on
+  $(\Omega,\mathcal{A},\mathbb{P})$, then there exists
+  $\Omega'\in\mathcal{A}$ such that $\mathbb{P}(\Omega')=1$ and
+  $t\in\mathbb{R}_+\mapsto B_t(\omega)$ is continuous for every
+  $\omega\in\Omega'$, and the process $B$ restricted to
+  $(\Omega',\mathcal{A}'=\Omega'\cap\mathcal{A},\mathbb{P}\vert_{\mathcal{A}'})$
+  is an $(W,\mathcal{A}_W)$-valued r.v., whose law is the \ul{Wiener measure}.
+\item The Wiener measure is a Gaussian law on the infinite-dimensional space
+  $\mathcal{C}(\mathbb{R}_+,\mathbb{R}^d)\subset(\mathbb{R}^d)^{\mathbb{R}_+}$,
+  whose support is contained in the set of functions that are $\gamma$-Hölder
+  for every $\gamma\in(0,1/2)$ and no more.
+\item The canonical BM is useful for mathematical proofs.
+\end{itemize}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Specification of the finite-dimensional distributions on cylinders
+    characterizes the law (Kolmogorov extension theorem).
+  \item By construction!
+  \item Transfer theorem for a finite-dimensional marginal law of $B$, then (i).
+	  %
+  \end{enumerate}
+\end{proof}
+
+\section{Wiener integral}
+
+Any finite linear combination of increments of a BM is Gaussian. It is natural
+to view a BM as an infinite-dimensional Gaussian vector. In particular, one
+expects summable infinite linear combinations to be Gaussian as well. This
+intuition is realized mathematically by the \ul{Wiener integral} in
+Theorem~\ref{th:wieneri} below, which gives a meaning to the Gaussian r.v.
+\[
+  \int_0^\infty f(t)\mathrm{d}B_t
+  =\text{« $\langle f,B\rangle$ »}
+\]
+where the integrator ${(B_t)}_{t\in\mathbb{R}_+}$ is a BM on $\mathbb{R}$ and
+the integrand $f$ belongs to $L^2(\mathbb{R}_+,\mathrm{d}t)$. The first is
+Gaussian random and the second is deterministic and square-integrable. This is
+our first stochastic integral.
+
+\begin{theoremd}{Wiener integral}{wieneri}
+  Consider the following ingredients:
+  \begin{itemize}
+  \item A BM $B={(B_t)}_{t\in\mathbb{R}_+}$ on $\mathbb{R}$, started from $0$,
+    defined on $(\Omega,\mathcal{A},\mathbb{P})$.
+  \item The closure $G$ of the subspace of $L^2(\Omega,\mathcal{A},\mathbb{P})$
+    spanned by the r.v.'s $\{B_t:t\in\mathbb{R}_+\}$.
+  \item The Hilbert space $H=L^2(\mathbb{R}_+,\mathrm{d}t)$ endowed with inner
+    product $\langle f,g\rangle_H=\int_0^\infty f(t)g(t)\mathrm{d}t$.
+  \end{itemize}
+  Then there \ul{exists} a \ul{unique} \ul{continuous linear bijection}
+  $I:H\to G$ such that $I(f)=B_t-B_s$ when $f=\mathbb{1}_{[s,t]}$,
+  $0\leq s\leq t$. Moreover, this map satisfies:
+  \begin{enumerate}[(i)]
+  \item $I$ is an \ul{isometry}: for all $f,g\in H$, 
+    \(
+      \langle I(f),I(g)\rangle_G
+      =\mathbb{E}(I(f)I(g))
+      =\int_0^\infty f(t)g(t)\mathrm{d}t
+      =\langle f,g\rangle_H.
+    \)
+  \item $I(f)\sim\mathcal{N}(0,\|f\|_H^2)$ for every $f\in H$.
+    The r.v.\ $I(f)$ is called the \ul{Wiener integral} of $f$, denoted
+    $\int_0^\infty f(t)\mathrm{d}B_t$.
+  \end{enumerate}
+\end{theoremd}
+
+The increment properties of $B$ and Lemma~\ref{le:gvec} imply that for any
+$n\geq1$ and any $Z_1,\ldots,Z_n\in G$, the random vector
+$(Z_1,\ldots,Z_n)$ is Gaussian. This is summarized by saying that $G$ is a
+\ul{Gaussian space}.
+
+\begin{proof}
+  The subspace
+  \( S =\bigl\{f\in H: f=\sum_{i=0}^{n-1}a_i\mathbb{1}_{(t_i,t_{i+1}]},
+  0=t_0<t_1<\cdots<t_n,n\geq0,a_i\in\mathbb{R}\bigr\} \) of $H$ is dense.
+  If $f\in S$, then $f=\sum_{\mathrm{finite}}a_i\mathbb{1}_{(t_i,t_{i+1}]}$,
+  and we can define
+  \(
+    I(f)=\sum_{\mathrm{finite}}a_i(B_{t_{i+1}}-B_{t_i}).
+  \)
+  This definition does not depend on the chosen decomposition of $f$, and the
+  map $f\mapsto I(f)$ is linear.\\ Moreover, thanks to independence of
+  increments of the BM,
+  \[
+    \mathbb{E}(I(f)^2)%
+    =\sum_{i,j}\mathbb{E}(a_i(B_{t_{i+1}}-B_{t_i})a_j(B_{t_{j+1}}-B_{t_j}))%
+    =\sum_i\mathbb{E}(a_i^2(B_{t_{i+1}}-B_{t_i})^2)%
+    =\sum_ia_i^2(t_{i+1}-t_i)%
+    =\int_0^\infty|f(t)|^2\mathrm{d}t.
+  \]
+  Thus $I$ is an isometry on $S$, hence uniformly continuous. Since $S$ is
+  dense in $H$, $I$ admits a unique continuous extension to $H$. Alternatively,
+  for any $f\in H$ and any sequence ${(f_n)}_{n\in\mathbb{N}}$ in $S$ such that
+  $\|f_n-f\|_H\to0$,
+  \[
+    \|f_n-f_m\|_H=\|I(f_n)-I(f_m)\|_G
+    \underset{m,n\to\infty}{\longrightarrow}0,
+  \]
+  and since $G$ is complete, $I(f)=\lim_{n\to\infty}I(f_n)$ exists. This limit
+  does not depend on the chosen approximating sequence. Moreover we have
+  $\|f\|_H^2=\mathbb{E}(I(f)^2)$, and by polarization and linearity of $I$, for
+  all $f,g\in H$,
+  \[
+    \int_0^\infty f(t)g(t)\mathrm{d}t
+    =\frac{1}{4}\int_0^\infty((f+g)^2-(f-g)^2)(t)\mathrm{d}t
+    =\frac{1}{4}\mathbb{E}(I(f+g)^2-I(f-g)^2)
+    =\mathbb{E}(I(f)I(g)).
+  \]
+  The map $I$ defined in this way is unique. It is injective since it is an
+  isometry. It is also surjective since $F=I(H)$ is a closed subspace of $G$,
+  dense in $G$ (taking $f=\mathbb{1}_{(0,t]}$ gives $B_t\in F$). Centered
+  Gaussianity of elements of $G$, and hence of $I(f)$ for every $f\in H$, is
+  guaranteed by Lemma~\ref{le:gvec}.
+
+  %
+\end{proof}
+
+The set $\mathrm{L}^2(\Omega,\mathcal{A},\mathbb{P})\setminus G$ is huge: most
+square-integrable r.v.'s are not Gaussian!
+%
+
+\begin{corollary}{Properties of the Wiener integral}{winint}
+  \begin{enumerate}[(i)]
+  \item For all $n\geq1$ and $f_1,\ldots,f_n\in H$,
+    $(I(f_1),\ldots,I(f_n))\sim\mathcal{N}(0,{(\langle f_i,f_j\rangle)}_{1\leq
+      i,j\leq n})$.\\
+    In particular, if $F\subset H$, then $\{I(f):f\in F\}$ are
+    independent iff $f\perp g$ for all $f\neq g$ in $F$.\\
+    In particular, for all $f,g\in H$, $I(f)$ and $I(g)$ are
+    \ul{independent} iff
+    $\int_0^\infty f(t)g(t)\mathrm{d}t=0$.
+  \item For all $t\geq0$ and $f\in H$, we have
+    $\mathbb{E}\left(B_t\int_0^\infty
+      f(s)\mathrm{d}B_s\right)=\int_0^tf(s)\mathrm{d}s$.
+  \item For every $f\in H$, the process
+    $M^f={(I(f\mathbb{1}_{(0,t]}))}_{t\in\mathbb{R}_+}$ is a \ul{continuous
+      martingale} for the filtration of $B$.
+  \item If ${(h_n)}_{n\in\mathbb{N}}$ is an orthonormal Hilbert basis of $H$,
+    then ${(I(h_n))}_{n\in\mathbb{N}}$ is a sequence of i.i.d.\ r.v.'s with
+    law $\mathcal{N}(0,1)$, and for every $t\in\mathbb{R}_+$ we have the
+    following series expansion in $L^2(\Omega,\mathcal{A},\mathbb{P})$:
+    \[
+      B_t
+      =\sum_{n=0}^\infty\underbrace{\int_0^th_n(s)\mathrm{d}s}_{\substack{\text{deterministic}\\\text{quantity}}}
+      \underbrace{\Bigl(\int_0^\infty
+        h_n(s)\mathrm{d}B_s\Bigr)}_{\substack{I(h_n)\\\text{Gaussian}\\\text{r.v.}}}.
+    \]
+  \end{enumerate}
+\end{corollary}
+
+The Wiener integral produces \ul{continuous martingales} in bulk starting from
+BM!
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]%
+  \item By construction, the random vector $(I(f_1),\ldots,I(f_n))$ is
+    centered, Gaussian by linearity of $I$, and its covariance matrix is
+    $\mathbb{E}(I(f_i),I(f_j))=\langle f_i,f_j\rangle_H$ since $I$ is a linear
+    isometry.
+  \item Since $I$ is a linear isometry,
+    $\mathbb{E}\left(B_t\int_0^\infty f(s)\mathrm{d}B_s\right)
+    =\mathbb{E}(I(g)I(f)) =\int_0^\infty g(s)f(s)\mathrm{d}s
+    =\int_0^tf(s)\mathrm{d}s$, where $g=\mathbb{1}_{[0,t]}$.
+  \item Fix $f\in H$ and set $M_{s,t}:=I(f\mathbb{1}_{[s,t]})$,
+    $0\leq s\leq t$. By linearity of $I$, $M_{0,t}=M_{0,s}+M_{s,t}$. Now by
+    construction of $I$, $M_{0,s}$ is $\mathcal{F}_s$-measurable and $M_{s,t}$
+    is centered and independent of $\mathcal{F}_s$. Hence
+    $\mathbb{E}(M_{0,t}\mid\mathcal{F}_s)=M_{0,s}+\mathbb{E}(M_{s,t})=M_{0,s}$.
+
+    Let us now show that the martingale $M^f$ is continuous. Let $T>0$. With
+    the notation of the proof of Theorem~\ref{th:wieneri}, let
+    ${(f_n)}_{n\in\mathbb{N}}$ be a sequence in $S$ such that $f_n\to f$ in
+    $H$. Up to extracting a subsequence, we may assume that
+    $\|f_n-f\|\leq 2^{-n}$ for all $n$, which will be useful. Since $B$ is
+    continuous and $f_n$ is piecewise constant on finitely many intervals, it
+    follows that $M^{f_n}$ is continuous. Doob's maximal inequality for the
+    continuous martingale $M^{f_n}-M^{f_{n+1}}$ and the fact that $I$ is a
+    linear isometry give
+    \[
+      \mathbb{E}\bigl(\sup_{t\in[0,T]}(M^{f_n}_t-M^{f_{n+1}}_t)^2\bigr)
+        \leq4\mathbb{E}((M^{f_n}_T-M^{f_{n+1}}_T)^2)
+        =4\|(f_n-f_{n+1})\mathbb{1}_{[0,T]}\|_H^2 \leq4\|f_n-f_{n+1}\|_H^2.
+    \]
+    %
+    %
+    The Fubini\,--\,Tonelli theorem gives
+    $\mathbb{E}\sum_n\|M^{f_n}-M^{f_{n+1}}\|_\infty<\infty$, hence a.s.\
+    $\sum_n\|M^{f_n}-M^{f_{n+1}}\|_\infty<\infty$, hence a.s.\
+    ${(M^{f_n})}_{n\in\mathbb{N}}$ is Cauchy in the Banach space
+    $(\mathcal{C}([0,T],\mathbb{R}),\left\|\cdot\right\|_\infty)$, hence a.s.\
+    ${(M^{f_n})}_{n\in\mathbb{N}}$ converges uniformly on $[0,T]$. The limit
+    can only be $M$ by uniqueness of the limit for pointwise convergence.
+    Thus $M$ is continuous. The sequence ${(M^{f_n})}_{n\in\mathbb{N}}$ is
+    purely instrumental here, hence the freedom to extract subsequences.
+    Alternatively, one can use Markov's inequality and the
+    Borel\,--\,Cantelli lemma.
+
+    Note that if $\|f\|_\infty<\infty$ then, by the isometry,
+    $\mathbb{E}(\|M^f_t-M^f_s\|^2)=\int_s^tf^2(u)\mathrm{d}u\leq\|f\|_\infty^2(t-s)$,
+    which is the tightness hypothesis of Kolmogorov's continuity theorem
+    \ref{th:kolcon} with $p=2$ and the too extreme case $\varepsilon=0$.
+  \item The sequence ${(I(h_n))}_{n\in\mathbb{N}}$ is orthonormal in $G$ since
+    $I$ is a linear isometry, hence it is a sequence of i.i.d.\ r.v.'s with
+    law $\mathcal{N}(0,1)$ by (i). Moreover, for every $t\geq0$, decomposing
+    $f_t:=\mathbb{1}_{[0,t]}$ in the Hilbert basis ${(h_n)}_{n\in\mathbb{N}}$,
+    and by definition of $I$, we have
+    $B_t=I(f_t)=I(\sum_{n=0}^\infty\langle f_t,h_n\rangle_H h_n)
+    =\sum_{n=0}^\infty\langle f_t,h_n\rangle_H I(h_n)$ since $I$ is linear and
+    continuous. Now $\langle f_t,h_n\rangle_H=\int_0^th_n(s)\mathrm{d}s$.
+  \end{enumerate}
+\end{proof}
+
+The martingale $M=M^f$ is a centered continuous Gaussian process with
+covariance $\int_0^{s\wedge t}f(u)^2\mathrm{d}u$. It is therefore not a BM in
+general. The construction of $I$ allows one to show that
+$\langle M\rangle_t=\int_0^tf(u)^2\mathrm{d}\langle
+B\rangle_u=\int_0^tf(u)^2\mathrm{d}u$. Moreover, it turns out (Dambis\,--\,Dubins\,--\,Schwarz theorem) that $M$ has the same law as
+$W_{\langle M\rangle}$ where $W$ is a BM.
+
+\section{Towards Itô and Stratonovich integrals}\label{se:itointuit}
+
+Let ${(B_t)}_{t\in\mathbb{R}_+}$ be a BM on $\mathbb{R}$.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+Let us now examine what meaning to give to the stochastic integral
+\[
+  \displaystyle\int_0^tB_s\mathrm{d}B_s.
+\]
+This is not a Wiener integral since the integrand is random.\\ By using an
+approximation by step processes, and rearranging terms to produce a telescoping
+sum of known quantities (one expects a martingale, with Lemma~\ref{le:marpon}
+in mind),
+\begin{align*}
+  \sum_iB_{t_i}(B_{t_{i+1}}-B_{t_i})
+  &= \sum_i(B_{t_{i+1}}^2-B_{t_i}^2-B_{t_{i+1}}^2+B_{t_i}B_{t_{i+1}})\\
+  &= \sum_i(B_{t_{i+1}}^2-B_{t_i}^2-B_{t_{i+1}}(B_{t_{i+1}}-B_{t_i}))\\
+  &= \sum_i(B_{t_{i+1}}^2-B_{t_i}^2)
+    -\sum_iB_{t_i}(B_{t_{i+1}}-B_{t_i})-\sum_i(B_{t_{i+1}}-B_{t_i})^2,
+\end{align*}
+which yields, if passage to the limit in probability is legitimate,
+\[
+  \int_0^t B_s\mathrm{d}B_s
+  =B_t^2-\int_0^t B_s\mathrm{d}B_s-[B]_t,
+\]
+where $[B]_t$ is the \ul{quadratic variation} of $B$ on $[0,t]$
+(Theorem~\ref{th:bmvar}). Since $[B]_t=t$ (Theorem~\ref{th:bmvar}), we obtain
+\[
+  \int_0^t B_s\mathrm{d}B_s=\frac{B_t^2-t}{2}.
+\]
+The process ${(\frac{1}{2}(B_t^2-t))}_{t\in\mathbb{R}_+}$ is a \ul{centered
+  martingale}, and this is due to the fact that we took the value $B_{t_i}$ of
+the integrand at the left endpoint of the interval $[t_i,t_{i+1}]$ in the
+Riemann sum. This is the \ul{Itô} stochastic integral. More generally, this
+makes it possible to give a meaning to $\int_0^tH_s\mathrm{d}B_s$ where $H$ is
+an adapted square-integrable càdlàg process; the Wiener integral is then the
+special case where $H$ is deterministic.
+
+Let us examine the notion of \ul{Stratonovich} stochastic integral, which
+corresponds to taking the average value between the left and right endpoints
+on each interval. This gives
+\[
+  \sum_i\frac{B_{t_{i+1}}+B_{t_i}}{2}(B_{t_{i+1}}-B_{t_i})
+  =\frac{1}{2}\sum_i(B_{t_{i+1}}^2-B_{t_i}^2)=\frac{1}{2}B_t^2,
+\]
+hence, still assuming convergence in probability, and this time denoting by
+$\circ$ the Stratonovich stochastic integral to distinguish it from Itô's,
+\[
+  \int_0^t B_s\circ\mathrm{d}B_s = \frac{1}{2}B_t^2.
+\]
+This time the chain rule of differential calculus is respected, but the result
+is no longer a martingale\footnote{By symmetry, there is also an
+  « anticipative » stochastic integral via
+  $\sum_iB_{t_{i+1}}(B_{t_{i+1}}-B_{t_i})$, giving
+  $2(\text{Strato}_t-\frac{1}{2}\text{Itô}_t)=\frac{1}{2}(B_t^2+t)$.}.
+The rest belongs to a course in \ul{stochastic calculus}! An important goal is
+to give a rigorous meaning to the solution of \ul{stochastic differential
+  equations} (SDEs)
+$X_t=X_0+\int_0^t\sigma(X_s)\mathrm{d}B_s+\int_0^tb(X_s)\mathrm{d}s$.
+
+BM has the same physics as the simple random walk (recurrence/transience,
+martingale/Markov, etc.), and the continuous symmetries of continuous scaling
+limits (rotation invariance) that the walk does not have.
+
+\begin{papl}{}{}
+  \begin{itemize}
+  %
+  \item Brownian bridge and the Kolmogorov\,--\,Smirnov statistical test.
+  \item Donsker's invariance principle.
+  \item Recurrence and transience of BM.
+  \item The zero set of Brownian motion.
+  %
+  \item Kakutani representation of the solution of the Dirichlet problem via BM.
+  \item Cameron\,--\,Martin formula\\Application to the singularity of Wiener
+    measures, and to the law of the BM hitting time with drift.
+  \item Fractional Brownian motion, Hurst index, $p$-variation, regularity and
+    long memory.
+  \item Conformal invariance of BM, Schramm\,--\,Loewner evolution (SLE).
+  \item Wiener chaos decomposition, Malliavin calculus.
+  \item Gaussian measures on Hilbert and Banach spaces.
+  \item White noise, Gaussian free field.
+  \item Itô integral, Itô formula, Lévy characterization of BM.
+  \end{itemize}
+\end{papl}
+
+%
+%
+%
+%
+%

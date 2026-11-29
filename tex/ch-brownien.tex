@@ -1,0 +1,2243 @@
+\chapter{Mouvement brownien}
+\label{ch:mb}
+
+\MARG{$24\to25$}
+
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+
+%
+%
+%
+
+%
+%
+
+À propos de la loi normale ou gaussienne du théorème limite central, désignée
+sous le nom de loi des erreurs à l'époque : «\emph{Cette loi ne s'obtient pas
+  par des déductions rigoureuses ; plus d’une démonstration qu’on a voulu en
+  donner est grossière, entre autres celle qui s’appuie sur l’affirmation que
+  la probabilité des écarts est proportionnelle aux écarts. Tout le monde y
+  croit cependant, me disait un jour M. Lippmann, car les expérimentateurs
+  s’imaginent que c’est un théorème de mathématiques, et les mathématiciens
+  que c’est un fait expérimental.} » In \emph{Le calcul des Probabilités}
+(1896) p. 149, Henri Poincaré (1854--1912). C'était avant l'{\oe}uvre de Paul
+Lévy (1886--1971) notamment. Comme le dit le physicien Oriol
+Bohigas~i~Guardiola (1925--2021), de nos jours, nous savons que c'est à la
+fois un fait expérimental et un théorème de mathématiques ! Tout comme le
+théorème limite central, le mouvement brownien, grâce à de multiples
+contributions, est à la fois un phénomène physique et un phénomène
+mathématique, voir figures~\ref{fi:bm},~\ref{fi:bm-perrin-wikipedia}, et
+\ref{fi:bmtraj}. Ce chapitre aborde quelques aspects du mouvement brownien
+mathématique.
+
+\begin{figure}[htbp]\centering
+  \begin{tikzpicture}
+    \begin{scope}[blend group = soft light]
+      \path[circle, draw = black, fill = red!30!white] ( 90:3) circle (5);
+      \path[circle, draw = black, fill = green!30!white] (210:3) circle (5);
+      \path[circle, draw = black, fill = blue!30!white]  (330:3) circle (5);
+      \path[circle, draw = black, fill = blue!30!white]  (90:2) circle (3);
+    \end{scope}
+    \node at ( 90:4)    {Processus de Lévy};
+    \node at ( 90:6)    {Processus de Markov};
+    \node at ( 210:5)   {Martingales};
+    \node at ( 330:5)   {Processus gaussiens};
+    \node [font=\Large] {Mouvement brownien};
+  \end{tikzpicture}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+  \includegraphics[scale=.3]{bm1}
+  \includegraphics[scale=.3]{bm2}\\
+  \includegraphics[scale=.3]{bm3}
+  \includegraphics[scale=.3]{bm4}
+  \caption{\label{fi:bm}Premiers pas de quatre trajectoires approchées du
+    mouvement brownien plan issu de l'origine, avec une marche aléatoire à pas
+    gaussiens, simulée informatiquement avec un code semblable à
+    \texttt{X=[zeros(2,1),cumsum(randn(2,1000),2)];plot(X(1,:),X(2,:))}. La
+    fonction \texttt{plot} effectue automatiquement une interpolation linéaire
+    entre les points, coordonnées du vecteur passé en paramètre.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+  \includegraphics[scale=.5]{bm-perrin-wikipedia}
+  \caption{\label{fi:bm-perrin-wikipedia} Extrait du fameux livre
+    \cite{perrin} intitulé « Les Atomes » (1913) de
+    \href{https://en.wikipedia.org/wiki/Jean_Baptiste_Perrin}{Jean Perrin}
+    (1870\,--\,1942) : trois tracés de la trajectoire de grains de mastic de
+    rayon 0,53 µm, vus au microscope. Positions successives, toutes les 30
+    secondes, reliées par des segments linéaires (taille de maille de 3,1 µm).
+    Ces expériences, inspirées par les observations historiques de
+    \href{https://en.wikipedia.org/wiki/Robert_Brown_(botanist,_born_1773)}{Robert
+      Brown} (1773\,--\,1858), ont permis de tester l'hypothèse atomiste ou
+    moléculaire avancée par
+    \href{https://en.wikipedia.org/wiki/Ludwig_Boltzmann}{Ludwig Boltzmann}
+    (1844\,--\,1906),
+    \href{https://en.wikipedia.org/wiki/Albert_Einstein}{Albert Einstein}
+    (1879\,--\,1955),
+    \href{https://en.wikipedia.org/wiki/Marian_Smoluchowski}{Marian
+      Schmoluchovski} (1872\,--\,1917), entre autres. «~\emph{Ainsi, la
+      théorie moléculaire du mouvement brownien peut être regardée comme
+      expérimentalement établie, et, du même coup, il devient assez difficile
+      de nier la réalité objective des molécules.}~».
+    \href{https://en.wikipedia.org/wiki/Louis_Bachelier}{Louis Bachelier}
+    (1870\,--\,1946) a identifié indépendamment un phénomène physique analogue
+    dans l'évolution des actifs financiers.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+  \includegraphics[scale=.5]{bm}
+  \caption{\label{fi:bmtraj}Interprétation atomiste du mouvement brownien
+    physique : une particule de poussière dans un liquide est sujette à un
+    grand nombre de collisions avec les molécules du liquide, beaucoup plus
+    petites et désordonnées par la chaleur. Dans la réalité, le ratio des
+    diamètres est élevé, par exemple le rayon du grain de mastic observé par
+    Perrin est de 0.53 µm tandis qu'une molécule d'eau a un rayon d'environ
+    0.17 nm, ce qui donne un ratio d'environ 3000. De plus, dans la réalité,
+    la densité des molécules est élevée, la distance entre les molécules est
+    d'environ 0.31 nm pour l'eau. Dans cette interprétation atomiste, le
+    mouvement brownien physique est une sorte de marche aléatoire à temps
+    continu et à espace continu, à trajectoires faites d'une succession de
+    sauts à temps et positions aléatoires, vue à une échelle temps-espace qui
+    la rend proche du mouvement brownien mathématique, sa limite d'échelle
+    idéalisée. Les modèles sont des caricatures, les limites d'échelle des
+    caricatures de caricatures.}
+\end{figure}
+
+\begin{definition}{Mouvement brownien ou processus de Wiener}{bm}
+  Un mouvement brownien (MB) de $\mathbb{R}^d$ issu de $B_0$, défini sur un
+  espace de probabilité $(\Omega,\mathcal{F},\mathbb{P})$, est un \ul{processus
+    à temps continu} $B={(B_t)}_{t\in\mathbb{R}_+}$ à valeurs dans
+  $\mathbb{R}^d$, c'est-à-dire une application
+  $(t,\omega)\in\mathbb{R}_+\times\Omega\mapsto B_t(\omega)\in\mathbb{R}^d$ telle
+  que $\omega\mapsto B_t(\omega)$ est une variable aléatoire pour tout
+  $t\in\mathbb{R}_+$, vérifiant les propriétés suivantes :
+  \begin{enumerate}
+  \item \ul{ses trajectoires $t\mapsto B_t$ sont presque sûrement continues},
+    on dit que $B$ est un \ul{processus continu}.
+  \item \ul{ses accroissements sont indépendants, stationnaires, et
+      gaussiens}:
+    \begin{itemize}
+    \item $B_{t_1}-B_{t_0},\ldots,B_{t_n}-B_{t_{n-1}}$ sont indépendantes pour
+      tous $0=t_0<t_1<\cdots<t_n$, $n\geq0$.
+    \item $B_t-B_s\sim\mathcal{N}(0,(t-s)I_d)$ pour tous $0\leq s\leq t$.
+    \end{itemize}
+  \item $B_0$ et $B-B_0$ sont indépendantes : $B_0$ indépendante
+    de $(B_{t_1}-B_0,\ldots,B_{t_n}-B_0)$ pour tous $t_1,\ldots,t_n$, $n\geq1$.
+  \end{enumerate}
+\end{definition}
+
+\begin{itemize}
+\item La structure des accroissements est inspirée de celle du processus de Poisson.
+\item À ce stade, $B$ n'est pas conçu comme une v.a.\ à valeurs dans
+  $\mathcal{C}(\mathbb{R}_+,\mathbb{R}^d)$, cela viendra plus tard.
+\item $B-B_0$ est une sorte de vecteur gaussien sur
+  $(\mathbb{R}^d)^{\mathbb{R}_+}$ (dimension infinie !)
+\item Il n'y a pas de condition de gaussianité sur $B_0$, en particulier $B_t=B_0+B_t-B_0$
+  peut ne pas être gaussienne !
+\item La stationnarité signifie que la loi de l'accroissement ne dépend que de l'écart temporel.
+\item Pour tous $t>0$, $d\geq1$, la densité de $\mathcal{N}(0,tI_d)$ sur
+  $\mathbb{R}^d$ est
+  $x\in\mathbb{R}^d\mapsto p_t(x)
+  =\frac{\mathrm{e}^{-\frac{|x|^2}{2t}}}{(\sqrt{2\pi t})^d}$, où
+  $|x|^2=x_1^2+\cdots+x_d^2$, et
+  \[
+    p_{t+s}(x)
+    =(p_t*p_s)(x)
+    =\int_{\mathbb{R}^d}p_t(x-z)p_s(z)\mathrm{d}z,\quad s,t>0.
+  \]
+  Le théorème~\ref{th:chaleur} donne
+  $\partial_t\mathbb{E}(f(B_t)\mid
+  B_0=x)=\partial_t(p_t*f)(x)=\frac{1}{2}\Delta(p_t*f)(x)$, pour toute
+  fonction $f:\mathbb{R}^d\to\mathbb{R}$ borélienne bornée et pour tout $t>0$.
+  Il s'agit de l'\ul{équation de la chaleur}.
+\end{itemize}
+
+\begin{remark}{MB comme limite d'échelle temps-espace : principe d'invariance
+    de Donsker}{donsker}
+  Si $X_1,X_2,\ldots$ sont i.i.d.\ centrées de variance $0<\sigma^2<\infty$, alors pour
+  tous $0=t_0<t_1<\cdots<t_k$, $k\geq1$, par le TLC,
+  \[
+    \bigl(S^{(n)}_{t_1},\ldots,S^{(n)}_{t_k}\bigr)
+    \xrightarrow[n\to\infty]{\mathrm{loi}}
+    \mathrm{Loi}((B_{t_1},\ldots,B_{t_k}))
+    \quad\text{où}\quad
+    S^{(n)}_t=\frac{X_1+\cdots+X_{\lfloor nt\rfloor}+(nt-\lfloor nt\rfloor)X_{\lfloor nt\rfloor+1}}{\sqrt{n\sigma^2}}
+  \]
+  où $B$ est un MB sur $\mathbb{R}$ issu de $0$. Ceci exprime la convergence
+  d'une marche aléatoire renormalisée en temps et en espace vers un MB au sens
+  des lois marginales de dimension finie:
+  \[
+    {\bigl(S^{(n)}_t\bigr)}_{t\in\mathbb{R}_+} 
+    \xrightarrow[n\to\infty]{}
+    {(B_t)}_{t\in\mathbb{R}_+}.
+  \]
+  Avec un argument de tension, cela peut être renforcé en une convergence des
+  lois sur les trajectoires, en concevant ces processus comme des v.a.\ sur
+  $\mathcal{C}(\mathbb{R}_+,\mathbb{R})$ muni de la tribu cylindrique, qui
+  coïncide avec la tribu borélienne de la topologie de la convergence uniforme
+  sur les compacts. Ce \ul{phénomène limite central sur les trajectoires},
+  appelé \ul{principe d'invariance de Donsker}, exprime le fait que le MB est
+  un objet limite gaussien universel, du moment que les accroissements de la
+  marche aléatoire sont centrés et de variance finie. En revanche, lorsque les
+  accroissements de la marche aléatoire ont une variance infinie, on parle de
+  \ul{vol de Lévy}, la normalisation et la classe d'universalité ne sont plus
+  les mêmes, et sous certaines hypothèses, le théorème limite est le \ul{TLC
+    stable de Lévy}, et la limite d'échelle est un processus de Lévy.
+  %
+  La modélisation aléatoire « bain thermique » des particules du liquide
+  remplace avantageusement la modélisation déterministe par un grand nombre
+  (Avogadro) de sphères dures satisfaisant aux équations de Newton.
+\end{remark}
+
+\begin{tcblisting}{listing only, minted style = emacs, minted language =
+    python}
+  # Code Python simulant des trajectoires de marches aléatoires à incréments iid gaussiens  
+  import numpy as np ; import matplotlib.pyplot as plt
+  for i in range(1,11):
+      plt.plot(np.cumsum(np.random.randn(1,1000)[0]),'k-',linewidth=1)
+  plt.axis('off') ; plt.show()
+\end{tcblisting}
+
+\begin{tcblisting}{listing only, minted style = emacs, minted language = julia}
+  # Code Julia simulant des trajectoires de marches aléatoires à incréments iid gaussiens
+  using Plots # using Pkg ; Pkg.add("Plots") 
+  for i=1:10
+    plot!(cumsum(randn(1000,1),dims = 1),lw=1,legend=false,grid=false,axes=([],false))
+  end
+  gui() # le graphique obtenu est celui figurant sur la couverture de ces notes !
+\end{tcblisting}
+
+\begin{itemize}
+\item\emph{Lois fini-dimensionnelles.} Un processus de $\mathbb{R}^d$
+  \ul{continu} ${(X_t)}_{t\geq0}$ issu de $x\in\mathbb{R}^d$ est un MB ssi
+  pour tout $n\geq1$, tous $0<t_1<\cdots<t_n$, et tous
+  $A_i\in\mathcal{B}_{\mathbb{R}^d}$, $1\leq i\leq n$, on a
+  \[
+    \mathbb{P}(X_{t_1}\in A_1,\ldots,X_{t_n}\in A_n)
+    =\int_{A_1\times\cdots\times A_n}
+    p_{t_1}(x_1-x)p_{t_2-t_1}(x_2-x_1)\cdots p_{t_n-t_{n-1}}(x_n-x_{n-1})
+    \mathrm{d}x_1\cdots\mathrm{d}x_n.
+  \]
+\item\emph{Réduction au cas centré.} $B={(B_t)}_{t\in\mathbb{R}_+}$ est un MB
+  ssi $B-B_0$ est un MB issu de $0$ indépendant de $B_0$.
+\item\emph{Réduction au cas unidimensionnel.} Si ${(X_t)}_{t\geq0}$ est
+  $d$-dimensionnel et $X_t=(X_t^1,\ldots,X_t^d)$ sont les coordonnées dans
+  $\mathbb{R}^d$, alors $X$ est un MB issu de $0$ ssi les deux propriétés
+  suivantes ont lieu :
+  \begin{enumerate}[(i)]
+  \item ${(X_t^i)}_{t\geq0}$ est un MB sur $\mathbb{R}$ issu de $0$, pour tout
+    $1\leq i\leq d$.
+  \item ${(X_t^1)}_{t\geq0},\ldots,{(X_t^d)}_{t\geq0}$ sont des processus
+    \ul{indépendants}.
+  \end{enumerate}
+  Lorsque $X_0$ n'est pas déterministe, les coordonnées de $X$ peuvent être
+  corrélées.
+\end{itemize}
+
+\begin{definition}{Processus gaussiens}{gauss}
+  Un processus $X={(X_t)}_{t\in\mathbb{R}_+}$ sur $\mathbb{R}$ est un
+  \ul{processus gaussien} lorsque toutes ses lois fini-dimensionnelles sont
+  gaussiennes : le vecteur aléatoire $(X_{t_1},\ldots,X_{t_n})$ est
+  \ul{gaussien} pour tout $n\geq1$ et tous $0\leq t_1<\cdots<t_n$. Cela
+  revient à dire qu'à la fois $X_0$ et les accroissements de $X$ sont
+  gaussiens au sens où le vecteur aléatoire
+  $(X_{t_0},X_{t_1}-X_{t_0},\ldots,X_{t_n}-X_{t_{n-1}})$ est gaussien pour
+  tout $n\geq1$ et tous $0=t_0<t_1<\cdots<t_n$.
+\end{definition}
+
+Un MB est gaussien lorsque sa condition initiale est gaussienne et
+indépendante de ses incréments.
+
+\begin{remark}{Processus de Lévy}{levy}
+  Si $B$ est un MB, alors pour tous $n\geq1$ et $0=t_0<\cdots<t_n$, les
+  accroissements $B_{t_1}-B_{t_0},\ldots,B_{t_n}-B_{t_{n-1}}$ sont
+  indépendants, et stationnaires au sens où leur loi ne dépend que des
+  différences $t_1-t_0,\ldots,t_n-t_{n-1}$ entre les temps successifs. Aussi
+  le MB est à \ul{accroissements indépendants et stationnaires}, et ces
+  processus sont appelés \ul{processus de Lévy}, sous-classe des \ul{processus
+    de Markov}. Le \ul{processus de Poisson} du chapitre~\ref{ch:berpoi} est
+  aussi un processus de Lévy, pour lequel les accroissements sont de loi de
+  Poisson, et les trajectoires constantes par morceaux, continues à droite
+  avec limites à gauche.
+\end{remark}
+
+\section{Caractérisations, martingales, invariance d'échelle}
+
+\begin{theorem}{Caractérisation du MB par gaussianité et covariance}{bmcov}
+  Soit $X={(X_t)}_{t\in\mathbb{R}_+}$ un processus sur $\mathbb{R}$, issu de
+  $0$, \ul{continu}.\\
+  Alors $X$ est un MB ssi $X$ est \ul{gaussien}, \ul{centré}, de
+  \ul{covariance} donnée par $\mathbb{E}(X_tX_s)=s\wedge t$ pour tous
+  $s,t\in\mathbb{R}_+$.
+\end{theorem}
+
+\begin{proof}\ %
+  Soit ${(X_t)}_{t\geq0}$ un MB issu de $0$. Nous savons déjà qu'il est
+  gaussien centré. De plus, pour tous $n\geq1$ et $0=t_0<t_1<\cdots<t_n$, les
+  v.a.\ $X_{t_1}-X_{t_0},X_{t_2}-X_{t_1},\ldots,X_{t_n}-X_{t_{n-1}}$ sont
+  gaussiennes, centrées, indépendantes, de variance
+  $t_1-t_0,\ldots,t_n-t_{n-1}$, donc le vecteur aléatoire
+  $(X_{t_1}-X_{t_0},X_{t_2}-X_{t_1},\ldots,X_{t_n}-X_{t_{n-1}})$ est gaussien centré,
+  donc le vecteur aléatoire $(X_{t_1},\ldots,X_{t_n})$ l'est aussi (image
+  linéaire). De plus, pour tous $0\leq s\leq t$,
+  \[
+    \mathbb{E}(X_sX_t)=\mathbb{E}(X_s(X_t-X_s))+\mathbb{E}(X_s^2)=0+s=s=s\wedge
+    t.
+  \]
+  Réciproquement, si ${(X_t)}_{t\in\mathbb{R}_+}$ est gaussien, centré, avec
+  $\mathbb{E}(X_sX_t)=s\wedge t$ pour tous $s,t\geq0$, alors pour tous
+  $n\geq1$ et $0=t_0<t_1<\cdots<t_n$, le vecteur aléatoire
+  $(X_{t_1}-X_{t_0},X_{t_2}-X_{t_1},\ldots,X_{t_n}-X_{t_{n-1}})$ est gaussien,
+  centré, de covariance
+  \[
+    K_{i,j}=
+    \mathbb{E}((X_{t_{i+1}}-X_{t_i})(X_{t_{j+1}}-X_{t_j}))
+    =t_{i+1}\wedge t_{j+1}+t_{i}\wedge t_{j}
+    -t_{i+1}\wedge t_j-t_{i}\wedge t_{j+1}
+    =t_{i+1}+t_i-t_{i+1}\wedge t_j-t_i=(t_{i+1}-t_i)\mathbb{1}_{i=j}
+  \]
+  lorsque $i\leq j$, elle est donc diagonale, égale à
+  $\mathrm{diag}(t_1-t_0,t_2-t_1,\ldots,t_n-t_{n-1})$, ce qui implique
+  l'indépendance des accroissements
+  $X_{t_1}-X_{t_0},X_{t_2}-X_{t_1},\ldots,X_{t_n}-X_{t_{n-1}}$, leur gaussianité, et
+  stationnarité, donc ${(X_t)}_{t\in\mathbb{R}_+}$ est un MB.
+\end{proof}
+
+\begin{corollary}{Invariance par rééchelonnement (scaling)
+    espace-temps}{spacetimeinv}
+  Si $B={(B_t)}_{t\in\mathbb{R}_+}$ est un MB sur $\mathbb{R}$, issu de $0$,
+  alors ${\Bigl(\frac{1}{\sqrt{c}}B_{ct}\Bigr)}_{t\geq0}$ l'est aussi, pour
+  tout réel $c>0$.
+\end{corollary}
+
+\begin{proof}
+  Le processus ${\Bigl(\frac{1}{\sqrt{c}}B_{ct}\Bigr)}_{t\geq0}$ est continu,
+  gaussien, avec la covariance du MB.
+  Lien « $\Delta t=(\Delta x)^2$ ».
+\end{proof}
+
+\begin{theorem}{Caractérisation martingale Fourier/Laplace du MB}{bmfourierlaplace}
+  Soit ${(X_t)}_{t\in\mathbb{R}_+}$ un processus sur $\mathbb{R}^d$, issu de
+  $0$, \ul{continu}, et sa filtration naturelle ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$,
+  $\mathcal{F}_t=\sigma(X_s:s\in[0,t])$.\\ Alors les propriétés suivantes
+  sont équivalentes :
+  \begin{enumerate}[(i)]
+  \item $X$ est un MB.
+  \item $X_t-X_s$ est indépendante de $\mathcal{F}_s$ et
+    $X_t-X_s\sim\mathcal{N}(0,(t-s)I_d)$, pour tous $0\leq s<t$.
+  \item
+    $\mathbb{E}(\mathrm{e}^{\mathrm{i}\lambda\cdot(X_t-X_s)}\mid\mathcal{F}_s)
+    =\exp\bigl(-\frac{|\lambda|^2(t-s)}{2}\bigr)$ pour tous $0\leq s<t$ et
+    $\lambda\in\mathbb{R}^d$.
+  \item
+    ${(M_t^\lambda)}_{t\in\mathbb{R}_+}={(\mathrm{e}^{\mathrm{i}\lambda\cdot
+        X_t+\frac{|\lambda|^2t}{2}})}_{t\in\mathbb{R}_+}$ est une
+    \ul{martingale} pour ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$, pour tout
+    $\lambda\in\mathbb{R}^d$.
+    %
+  \item
+    ${(N_t^\lambda)}_{t\in\mathbb{R}_+}={(\mathrm{e}^{\lambda\cdot
+        X_t-\frac{|\lambda|^2t}{2}})}_{t\in\mathbb{R}_+}$ est une
+    \ul{martingale} pour ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$, pour tout
+    $\lambda\in\mathbb{R}^d$. %
+  \end{enumerate}
+\end{theorem}
+
+\begin{itemize}
+\item La notion de martingale s'adapte au temps continu : si
+  ${(M_t)}_{t\in\mathbb{R}_+}$ est un processus sur
+  $(\Omega,\mathcal{F},\mathbb{P})$, et ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$
+  une famille croissante de sous-tribus de $\mathcal{F}$ (filtration à temps
+  continu), alors $M$ est une martingale lorsque $M_t$ est
+  $\mathcal{F}_t$-mesurable (adaptation), $M_t\in L^1$ (intégrabilité), et
+  $\mathbb{E}(M_t\mid\mathcal{F}_s)=M_s$, pour tous $t\geq s\geq0$.
+\item La notion de martingale s'adapte également immédiatement aux processus à
+  valeurs complexes.
+\end{itemize}
+
+\begin{proof}
+  L'implication \textrm{(i)}$\Rightarrow$\textrm{(ii)} est immédiate.
+  L'équivalence \textrm{(ii)}$\Leftrightarrow$\textrm{(iii)}
+  %
+  %
+  %
+  utilise le fait suivant: une v.a.\ $X$ est indépendante d'une tribu
+  $\mathcal{F}$ ssi $\mathbb{E}(f(X)\mid\mathcal{F})$ est une v.a.\ constante
+  pour une famille de fonctions test $f$ qui caractérise la loi (exemple :
+  transformées de Fourier ou de Laplace conditionnelles). En effet, dans ce
+  cas $\mathbb{E}(f(X)\mid\mathcal{F})=\mathbb{E}(f(X))$, et pour toute
+  v.a.~$\mathcal{F}$-mesurable bornée $Z$, nous avons
+  $\mathbb{E}(Zf(X))=\mathbb{E}(Z\mathbb{E}(f(X)\mid\mathcal{F}))=\mathbb{E}(Z)\mathbb{E}(f(X))$,
+  valable pour toute $f$ mesurable bornée par classe monotone.
+
+  L'implication \textrm{(iii)}$\Rightarrow$\textrm{(i)}
+  s'obtient en utilisant la propriété d'emboîtement des espérances
+  conditionnelles pour obtenir la loi du vecteur des accroissements.
+  
+  %
+  %
+  %
+  %
+  %
+  L'équivalence \textrm{(iii)}$\Leftrightarrow$\textrm{(iv)} se vérifie
+  immédiatement.
+
+  La propriété \textrm{(v)} n'est que la version Laplace de \textrm{(iv)}
+  (Fourier). %
+\end{proof}
+
+\begin{definition}{MB par rapport à une filtration}{bmfiltr}
+  Soit $(\Omega,\mathcal{F},{(\mathcal{F}_t)}_{t\in\mathbb{R}_+},\mathbb{P})$
+  un espace de probabilité filtré. Un processus \ul{continu} ${(X_t)}_{t\in\mathbb{R}_+}$
+  sur $\mathbb{R}^d$ issu de $0$ est un \ul{MB} pour
+  ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ si $X$ est adapté et vérifie l'une et
+  donc toutes les propriétés (ii), (iii), (iv), (v) du théorème~\ref{th:bmfourierlaplace}
+  (sa preuve de leur équivalence vaut pour toute filtration à laquelle $X$ est
+  adapté).
+\end{definition}
+
+\begin{itemize}
+\item Si ${(X_t)}_{t\in\mathbb{R}_+}$ est un MB pour
+  ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$, alors $X$ est un MB issu de $0$ au
+  sens de la définition~\ref{df:bm}, et réciproquement pour la filtration
+  naturelle.
+\item Être un MB est une affaire de loi des trajectoires : penser à un vecteur
+  gaussien de dimension infinie. Il est établi par la suite que si $B$ est un
+  MB issu de $0$ alors le processus défini par $X_0=0$ et $X_t=tB_{1/t}$ pour
+  tout $t>0$ est un MB, pour sa filtration naturelle, mais pas pour celle de
+  $B$.
+\end{itemize}
+  
+\begin{theorem}{Propriétés de martingale}{bmdm}
+  Soit $B={(B_t)}_{t\in\mathbb{R}_+}$ un MB sur $\mathbb{R}^d$ pour
+  ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$
+  et $B_t=(B_t^1,\ldots,B_t^d)$ ses coordonnées.
+  Pour tous $1\leq j,k\leq d$,
+  \begin{enumerate}[(i)]
+  \item ${(B_t^j)}_{t\in\mathbb{R}_+}$ est une martingale pour
+    ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$.
+  \item ${(B_t^jB_t^k-\mathbb{1}_{j=k}t)}_{t\in\mathbb{R}_+}$ est une martingale pour
+    ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$, c'est-à-dire
+    $\langle B^j,B^k\rangle=t\mathbb{1}_{j=k}$.
+  \end{enumerate}
+\end{theorem}
+
+Un fameux théorème de Paul Lévy, abordé en général dans un cours de calcul
+stochastique de M2, affirme que ces propriétés caractérisent le MB dans une
+classe assez large de processus continus.
+
+\begin{proof}
+  Les mesurabilités et intégrabilités sont claires. 
+  Pour tous $1\leq j\leq d$,
+  $0\leq s\leq t$,
+  \[
+    \mathbb{E}(B_t^j-B_s^j\mid\mathcal{F}_s)=\mathbb{E}(B^j_t-B^j_s)=0
+    \quad\text{donc}\quad
+    \mathbb{E}(B^j_t\mid\mathcal{F}_s)
+    =\mathbb{E}(B^j_t-B^j_s+B^j_s\mid\mathcal{F}_s)
+    =B^j_s.
+  \]
+  Concernant (ii), le cas $j=k$ est familier : en omettant la coordonnée, il
+  vient, pour tout $0\leq s\leq t$,
+  \[
+    \mathbb{E}(B_t^2-t\mid\mathcal{F}_s)=\mathbb{E}((B_t-B_s)^2+2B_sB_t-B_s^2\mid\mathcal{F}_s)-t=\mathbb{E}((B_t-B_s)^2)+2B_s^2-B_s^2-t=(t-s)+B_s^2-t=B_s^2-s.
+  \]
+  Plus généralement, pour tous $1\leq j,k\leq d$ et tous $0\leq s\leq t$, en
+  utilisant en plus l'indépendance des composantes,
+  \[
+    \mathbb{E}((B_t^j-B_s^j)(B_t^k-B_s^k)\mid\mathcal{F}_s)
+    =\mathbb{E}((B_t^j-B_s^j)(B_t^k-B_s^k))
+    =(t-s)\mathbb{1}_{j=k}
+  \]
+  d'où 
+  \[
+    \mathbb{E}(B_t^jB_t^k-t\mathbb{1}_{j=k}\mid\mathcal{F}_s)
+    =\mathbb{E}((B_t^j-B_s^j)(B_t^k-B_s^k)+B_t^jB_s^k+B_s^jB_t^k-B_s^jB_s^k-t\mathbb{1}_{j=k}\mid\mathcal{F}_s)
+    =B_s^jB^k_s-s\mathbb{1}_{j=k}.
+    %
+  \]
+\end{proof}
+
+L'objet mathématique MB existe-t-il vraiment ? Une construction explicite est
+donnée dans la section~\ref{se:bmconstruct}.
+%
+%
+
+\section{Variation des trajectoires et variation quadratique}
+
+Pour la régularité des trajectoires, la propriété de continuité s'oppose à
+celle d'accroissements indépendants.
+
+\begin{theorem}{Variation et variation quadratique du MB}{bmvar}  
+  Soit $B={(B_t)}_{t\in\mathbb{R}_+}$ un MB sur $\mathbb{R}$ issu de $0$,
+  $[u,v]$ un intervalle réel, $0\leq u<v$, et $\delta$ une partition ou
+  subdivision de $[u,v]$, $\delta:u=t_0<\cdots<t_n=v$, $n\geq1$. Considérons
+  les quantités suivantes :
+  \[
+    r_1(\delta)=\sum_{i=0}^{n-1}|B_{t_{i+1}}-B_{t_i}|
+    \quad\text{et}\quad
+    r_2(\delta)=\sum_{i=0}^{n-1}|B_{t_{i+1}}-B_{t_i}|^2.
+  \]
+  Alors les propriétés suivantes ont lieu~:
+  \begin{enumerate}[(i)]
+  \item $\lim_{|\delta|\to0}r_2(\delta)=v-u$ dans $L^2$ et donc en
+    $\mathbb{P}$, où $|\delta|=\sup_{0\leq i\leq n-1}(t_{i+1}-t_i)$.\\
+    Ainsi la \ul{variation quadratique} de $B$ sur un intervalle fini est
+    donnée par la longueur de l'intervalle.
+  \item $\sup_{\delta\in\mathcal{P}}r_1(\delta)=+\infty$ p.s., où
+    $\mathcal{P}$ est l'ensemble des partitions ou subdivisions de $[u,v]$.\\
+    Ainsi les trajectoires de $B$ ont une \ul{variation infinie} sur tout
+    intervalle, p.s.
+  \end{enumerate}
+\end{theorem}
+
+\begin{itemize}
+\item La propriété (i) révèle l'irrégularité des trajectoires du MB. En
+  effet, pour $f:[u,v]\mapsto\mathbb{R}$ de régularité $\mathcal{C}^1$, par
+  l'inégalité des accroissements finis,
+  $r_2(\delta)\leq\|f'\|_\infty^2|\delta|\sum_{i=0}^{n-1}(t_{i+1}-t_i)=\|f'\|_\infty
+  ^2|\delta|(v-u)\to0$ si $|\delta|\to0$.
+  %
+  Cette analyse est raffinable au-delà de la classe $\mathcal{C}^1$ en
+  utilisant les notions de $p$-variation et de régularité Hölder.
+\item La propriété (ii) pose problème pour définir l'intégrale stochastique de
+  Stieltjes $\int_a^b\varphi_t\mathrm{d}B_t(\omega)$ d'une fonction $\varphi$
+  continue par rapport à la trajectoire $t\mapsto B_t(\omega)$ avec les sommes
+  de Riemann. Cependant, comme l'ont remarqué Döblin et Itô, la propriété (i)
+  est la clé d'une définition $L^2$ ou en $\mathbb{P}$ de cette intégrale
+  stochastique, abordée dans un cours de calcul stochastique, et qui permet de
+  résoudre des EDS (EDO stochastiques).
+\end{itemize}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Si $Z\sim\mathcal{N}(0,1)$ alors
+    $\sqrt{t}Z\sim\mathcal{N}(0,t)$ et
+    $\mathbb{E}((\sqrt{t}Z)^4)=3t^2$.
+    Les \ul{propriétés des accroissements} du MB donnent
+    \begin{align*}
+      \mathbb{E}((r_2(\delta))^2)
+      &=\mathbb{E}\bigl(\bigl(\sum_i|B_{t_{i+1}}-B_{t_i}|^2\bigr)^2\bigr)\\
+      &=\sum_i\mathbb{E}(|B_{t_{i+1}}-B_{t_i}|^4)
+        +2\sum_{i<j}\mathbb{E}(|B_{t_{i+1}}-B_{t_i}|^2|B_{t_{j+1}}-B_{t_j}|^2)\\
+      &=3\sum_i(t_{i+1}-t_i)^2+2\sum_{i<j}(t_{i+1}-t_i)(t_{j+1}-t_j)\\
+      &=2\sum_i(t_{i+1}-t_i)^2+\bigl(\sum_i(t_{i+1}-t_i)\bigr)^2
+      =2\sum_i(t_{i+1}-t_i)^2+(v-u)^2.
+    \end{align*}
+    De plus $\mathbb{E}(r_2(\delta))=\sum_i(t_{i+1}-t_i)=v-u$. Donc
+    \[
+      \mathbb{E}((r_2(\delta)-(v-u))^2)
+      =2\sum_i(t_{i+1}-t_i)^2
+      \leq2\max_i(t_{i+1}-t_i)(v-u)
+      \underset{|\delta|\to0}{\longrightarrow}0.
+    \]
+  \item La première propriété implique l'existence d'une suite 
+    ${(\delta^k)}_k$ de subdivisions de $[u,v]$ telle que
+    \[
+      \lim_{k\to\infty}|\delta^k|=0
+      \quad\text{et}\quad
+      \lim_{k\to\infty}r_2(\delta^k)
+      =\lim_{k\to\infty}\sum_i|B_{t^k_{i+1}}-B_{t^k_i}|^2
+      =v-u\quad\text{p.s.}
+    \]
+    et donc, presque sûrement,
+    \[
+    \sup_\delta r_1(\delta)
+    \geq
+    r_1(\delta^k)
+    =\sum_i|B_{t^k_{i+1}}-B_{t^k_i}|
+    \geq
+    \frac{\sum_i|B_{t^k_{i+1}}-B_{t^k_i}|^2}{\max_i|B_{t^k_{i+1}}-B_{t^k_i}|}
+    \underset{k\to\infty}{\longrightarrow}+\infty,
+    \]
+    où on a utilisé le fait que $\max_i|B_{t^k_{i+1}}-B_{t^k_i}|\to0$ p.s.\
+    quand $k\to\infty$, car $|\delta^k|\to0$ et p.s.\ les trajectoires de $B$
+    sont \ul{continues} donc uniformément continues sur tout \ul{intervalle
+      compact} comme $[u,v]$ (th.~de Heine).
+  \end{enumerate}
+\end{proof}
+
+\begin{itemize}
+\item La preuve de la propriété (i) reste valable au-delà du cadre gaussien,
+  pourvu que les accroissements soient indépendants, stationnaires, centrés,
+  de variance linéaire, et tels que $\mathbb{E}(|X_{t+h}-X_t|^4)=O(h^{1+a})$, $a>0$.
+\item La preuve de la propriété (ii) révèle une propriété plus forte : de
+  toute suite de subdivisions $(\delta^k)$ de $[u,v]$ telle que
+  $|\delta^k|\to0$, on peut extraire une sous-suite qui fait diverger presque
+  sûrement $r_1$ vers $+\infty$.
+\end{itemize}
+  
+\MARG{$25\to26$}
+
+\section{Loi du zéro-un de Blumenthal et ses conséquences, loi de \texorpdfstring{Bachelier\,--\,Lévy}{Bachelier--Lévy}}
+
+%
+%
+%
+%
+
+\begin{theorem}{Propriétés des trajectoires du MB}{bmprop}
+  Soit $B={(B_t)}_{t\in\mathbb{R}_+}$ un MB sur $\mathbb{R}$ issu de $0$, et
+  $\mathcal{F}_t=\sigma(B_s:s\in[0,t])$. Alors:
+  \begin{enumerate}[(i)]
+  \item Loi du zéro-un de Blumenthal: $\mathbb{P}(A)\in\{0,1\}$ pour tout
+    $A\in\mathcal{F}_{0^+}$, où $\mathcal{F}_{0^+}=\cap_{t>0}\mathcal{F}_t$.
+  \item Presque sûrement, $\inf_{s\in[0,\varepsilon]}B_s<0$ et
+    $\sup_{s\in[0,\varepsilon]}B_s>0$ pour tout $\varepsilon>0$.
+  \item Presque sûrement\footnote{Ceci n'implique pas que presque sûrement
+      $\lim_{t\to\infty}|B_t|=+\infty$.},
+    $\inf_{t\geq0}B_t=\varliminf_{t\to\infty}B_t=-\infty$ et
+    $\sup_{t\geq0}B_t=\varlimsup_{t\to\infty}B_t=+\infty$.
+  \item Presque sûrement\footnote{En revanche, si $a\neq0$, alors $T_a$ n'est
+      pas borné, comme peut le montrer un argument de martingale arrêtée
+      (exemple~\ref{xp:arredoob}).}, $\{t\geq0:B_t=a\}$ est non-borné, d'où
+    $T_a=\inf\{t\geq0:B_t=a\}<+\infty$, pour tout $a\in\mathbb{R}$.
+  \item Presque sûrement, la fonction $t\in\mathbb{R}_+\mapsto B_t$ n'est monotone
+    sur aucun intervalle non singleton.
+\end{enumerate}
+\end{theorem}
+
+\MARG{Dessin !}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item L'idée est de montrer que $\mathcal{F}_{0^+}$ est \ul{indépendante
+      d'elle-même}. Pour tout $A\in\mathcal{F}_{0^+}$, tout $k\geq1$, toute
+    $f:\mathbb{R}^k\to\mathbb{R}$ continue bornée, et tous $0<t_1<\cdots<t_k$,
+    les continuités de $f$ et de $B$ donnent, par convergence dominée,
+    \[
+      \mathbb{E}(\mathbb{1}_Af(B_{t_1},\ldots,B_{t_k}))
+      =\lim_{\varepsilon\to0^+}\mathbb{E}(\mathbb{1}_Af(B_{t_1}-B_\varepsilon,\ldots,B_{t_k}-B_\varepsilon)).
+    \]
+    Or lorsque $0<\varepsilon<t_1$, les v.a.\
+    $B_{t_1}-B_\varepsilon,\ldots,B_{t_k}-B_\varepsilon$ sont indépendantes de
+    $\mathcal{F}_\varepsilon$
+    %
+    et donc %
+    de $\mathcal{F}_{0^+}$. D'où %
+    \[
+      \mathbb{E}(\mathbb{1}_Af(B_{t_1},\ldots,B_{t_k}))
+      =\lim_{\varepsilon\to0^+}\mathbb{P}(A)\mathbb{E}(f(B_{t_1}-B_\varepsilon,\ldots,B_{t_k}-B_\varepsilon))
+      =\mathbb{P}(A)\mathbb{E}(f(B_{t_1},\ldots,B_{t_k})).
+    \]
+    Ainsi $\mathcal{F}_{0^+}$ est indépendante de\footnote{Si $X,Y,Z$ sont des
+      v.a.\ avec $X$ indépendante de $Y$ et de $Z$, alors $X$ n'est pas
+      forcément indépendante de $(Y,Z)$. Il n'est donc pas suffisant de
+      démontrer que $A$ est indépendant de $\sigma(B_t)$ pour tout $t>0$,
+      c'est la raison pour laquelle nous considérons des événements
+      multi-temps.} $\sigma(B_{t_1},\ldots,B_{t_k})$ pour tous $k\geq1$ et
+    $0<t_1<\cdots<t_k$, et donc indépendante de la tribu $\sigma(B_t:t>0)$ par
+    classes monotones\footnote{Soit $\mathrm{H}$ l'ensemble des v.a.\ $Y$
+      bornées telles que
+      $\mathbb{E}(Y\mathbf{1}_A)=\mathbb{E}(Y)\mathbb{P}(A)$. C'est un espace
+      vectoriel, contenant les constantes, stable par convergence monotone.
+      Soit $\mathrm{K}$ l'ensemble des v.a.\ bornées de la forme
+      $f(B_{t_1},\ldots,B_{t_k})$ pour un $k\geq1$ et des $0<t_1<\cdots<t_k$
+      arbitraires. Cet ensemble est stable par multiplication. Nous avons déjà
+      démontré que $\mathrm{K}\subset\mathrm{H}$, donc par le \ul{théorème des
+        classes monotones fonctionnel}, $\mathrm{H}$ contient toutes les v.a.\
+      bornées mesurables pour la tribu engendrée par $\mathrm{K}$, qui n'est
+      rien d'autre que $\sigma(B_t:t>0)$. Cet argument n'est plus valable si
+      $\mathrm{K}$ est remplacé par l'ensemble des v.a.\ bornées de la forme
+      $f(B_t)$ pour un $t>0$ arbitraire, car cet ensemble n'est pas stable par
+      produit.}. Or $\sigma(B_t,t>0)=\sigma(B_t,t\geq0)$ car $B_0=0$, et
+    $\mathcal{F}_{0^+}\subset\sigma(B_t,t\geq0)$.
+  \item Pour la propriété en sup, il suffit de montrer que $\mathbb{P}(A)=1$
+    où $A=\bigcap_n\bigl\{\sup_{s\in[0,1/n]}B_s>0\bigr\}$. Observons que
+    $A\in\bigcap_n\mathcal{F}_{1/n}=\bigcap_{t>0}\mathcal{F}_t=\mathcal{F}_{0^+}$.
+    D'autre part,
+    \[
+      \mathbb{P}\Bigl(\sup_{s\in[0,1/n]}B_s>0\Bigr)\underset{n\to\infty}{\searrow}\mathbb{P}(A)
+      \quad\text{tandis que}\quad
+      \mathbb{P}\Big(\sup_{s\in[0,1/n]}B_s>0\Bigr)
+      \geq\mathbb{P}(B_{1/n}>0)=\frac{1}{2},
+    \]
+    donc $\mathbb{P}(A)\geq1/2$, d'où $\mathbb{P}(A)=1$ par (i). La propriété
+    en $\inf$ s'obtient en utilisant $-B$ au lieu de $B$.
+  \item Le (ii) donne
+    $\mathbb{P}\bigl(\sup_{s\in[0,1]}B_s>\varepsilon\bigr)\underset{\varepsilon\to0}{\nearrow}\mathbb{P}\bigl(\sup_{s\in[0,1]}B_s>0\bigr)=1$.
+    Par invariance par rééchelonnement (cor.~\ref{co:spacetimeinv}),
+    \[
+      \mathbb{P}\Bigl(\sup_{s\in[0,1]}B_s>\varepsilon\Bigr)
+      =\mathbb{P}\Bigl(\sup_{s\in[0,\varepsilon^{-2}]}\varepsilon^{-1}B_{\varepsilon^2 s}>1\Bigr)
+      =\mathbb{P}\Bigl(\sup_{s\in[0,\varepsilon^{-2}]}B_s>1\Bigr)
+      \underset{\varepsilon\to0}{\nearrow}
+      \mathbb{P}\Bigl(\sup_{s\geq0}B_s>1\Bigr).
+    \]
+    Donc $\mathbb{P}\bigl(\sup_{s\geq0}B_s>1\bigr)=1$. À nouveau par
+    rééchelonnement, pour tout $R>0$, et en remplaçant $B$ par $-B$,
+    \[
+      \mathbb{P}\Bigl(\sup_{s\geq0}B_s>R\Bigr)=1
+      \quad\text{et}\quad
+      \mathbb{P}\Bigl(\inf_{s\geq0}B_s<-R\Bigr)=1.
+    \]
+    En considérant l'intersection dénombrable monotone
+    $\cap_{R\in\mathbb{N}}$, il vient que $\sup_{s\geq0}B_s=+\infty$ et
+    $\inf_{s\geq0}B_s=-\infty$ p.s. Enfin,
+    $\sup_{s\geq0}B_s=\varlimsup_{s\to\infty}B_s$ et
+    $\inf_{s\geq0}B_s=\varliminf_{s\to\infty}B_s$ p.s.\ car $B$ est p.s.\ à
+    trajectoires continues sur $[0,+\infty)$.
+
+    %
+    %
+    %
+  \item Découle de (iii), de la continuité p.s.\ des trajectoires de $B$, et
+    du théorème des valeurs intermédiaires.
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \item En combinant la propriété (ii) sur les sup et inf et la structure des
+    accroissements, il vient que presque sûrement, pour tout
+    $t\in\mathbb{Q}\cap\mathbb{R}_+$ et tout $\varepsilon>0$,
+    $\inf_{s\in[t,t+\varepsilon]}B_s<B_t$ et
+    $\sup_{s\in[t,t+\varepsilon]}B_s>B_t$, d'où le résultat.
+  \end{enumerate}
+\end{proof}
+
+\begin{corollary}{Loi du temps d'atteinte via transformée de Laplace}{bmhit}
+  Si ${(B_t)}_{t\in\mathbb{R}_+}$ est un MB sur $\mathbb{R}$ issu de $0$,
+  alors pour tout $a>0$, le temps d'atteinte $T_a=\inf\{t\geq0:B_t=a\}$ a pour
+  transformée de Laplace
+  $\lambda\geq0\mapsto\mathbb{E}(\mathrm{e}^{-\lambda
+    T_a})=\mathrm{e}^{-a\sqrt{2\lambda}}$ et pour densité
+  $\displaystyle t\in\mathbb{R}_+\mapsto\frac{a}{\sqrt{2\pi
+      t^3}}\mathrm{e}^{-\frac{a^2}{2t}}$.
+\end{corollary}
+
+\begin{itemize}
+\item La loi de $T_a$ est appelée \ul{loi de Lévy} ou \ul{de Bachelier}. Il
+  s'agit en réalité d'une loi inverse $\chi^2$ (corollaire~\ref{co:bmdens}) !
+\item La v.a.\ $T_a=\inf\{t\in\mathbb{R}_+:B_t=a\}$ est \ul{mesurable} lorsque
+  $\mathcal{F}_0$ contient tous les négligeables de $\mathcal{F}$,
+  c'est-à-dire lorsque ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ est une
+  \ul{filtration complète}, et nous faisons toujours implicitement cette
+  hypothèse lorsque $T_a$ est utilisé. En effet,
+  $C\cap\{T_a\leq t\}=C\cap\{\sup_{s\in[0,t]\cap\mathbb{Q}}B_s\geq a\}$, pour
+  tous $a,t\in\mathbb{R}_+$, où $C\in\mathcal{F}$ est un événement p.s.\ sur
+  lequel $B$ a des \ul{trajectoires continues}. Ceci montre également que
+  $T_a$ est un \ul{temps d'arrêt}.
+\item
+%
+  La loi de $T_a$ a une densité unimodale (mode en $t=\frac{a^2}{3}$,
+  cf.~figure~\ref{fi:Ta}), et une queue lourde ($\asymp t^{-1/2}$), d'espérance
+  infinie.
+  %
+  %
+  %
+  %
+  Sans surprise, le comportement du MB ressemble énormément à celui
+  de la marche aléatoire simple, dont il est la limite d'échelle temps-espace,
+  et bénéficie des symétries continues des limites d'échelle continues. La
+  physique est la même, mais le calcul différentiel et intégral du continu est
+  plus aisé que le calcul aux différences et combinatoire du discret. La
+  dépendance en $a$ de la densité de la loi de $T_a$ est liée à l'invariance
+  par rééchelonnement du MB (corollaire~\ref{co:spacetimeinv}), qui indique
+  que $T_a$ et $a^2T_1$ ont même loi :
+  \[
+    T_a=\inf\{t\in\mathbb{R}_+:B_t=a\}
+    =\inf\{t\in\mathbb{R}_+:\tfrac{1}{a}B_t=1\}
+    =a^2\inf\{t\in\mathbb{R}_+:\tfrac{1}{a}B_{a^2t}=1\}
+    \overset{\mathrm{loi}}{=}
+    a^2\inf\{t\in\mathbb{R}_+:B_t=1\}
+    =a^2T_1.
+  \]
+  %
+  La médiane et le mode de $T_a$ sont proportionnels à $a^2$, et cela est
+  relié à la relation entre échelles temps-espace du MB : l'écart-type de
+  $B_t$ est $\sqrt{t}$, de sorte que $\sqrt{t}=a$ donne $t=a^2$.
+\end{itemize}
+
+%
+
+\begin{figure}[htbp]
+  \centering
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  %
+  \includegraphics[width=.62\textwidth]{bmta}
+	\caption{\label{fi:Ta}Densité de $T_a=\inf\{t\geq0:B_t=a\}$ et son mode en $\frac{a^2}{3}$. Illustration du corollaire~\ref{co:bmhit}.}
+\end{figure}
+
+\begin{proof}
+  Le théorème~\ref{th:bmprop} donne $T_a<\infty$ p.s. Pour tous $c,R>0$, la
+  version à temps continu du \ul{théorème d'arrêt de Doob}\footnote{Peut se
+    démontrer de la même manière en approchant le temps d'arrêt par une suite
+    de temps d'arrêt discrets sur les dyadiques.} (th.~\ref{th:doobstopping})
+  pour la \ul{martingale}
+  ${(\mathrm{e}^{cB_t-\frac{c^2}{2}t})}_{t\in\mathbb{R}_+}$ et le \ul{temps
+    d'arrêt} $T_a\wedge R$ donne
+  \[
+    \mathbb{E}(\mathrm{e}^{cB_{T_a\wedge R}-\frac{c^2}{2}(T_a\wedge R)})=1.
+  \]
+  Or comme
+  $\mathrm{e}^{cB_{T_a\wedge R}-\frac{c^2}{2}(T_a\wedge
+    R)}\leq\mathrm{e}^{ca}$, nous obtenons
+  $\mathbb{E}(\mathrm{e}^{cB_{T_a}-\frac{c^2}{2}T_a})=1$ par convergence
+  dominée, quand $R\to\infty$.\\
+  La continuité de $B$ donne $B_{T_a}=a$ p.s.\ d'où la transformée de Laplace,
+  puis la densité par inversion (difficile).
+
+  Le corollaire~\ref{co:bmdens} propose une approche alternative à la loi de
+  $T_a$ basée sur la propriété de Markov forte via le principe de réflexion,
+  au lieu des martingales via le théorème d'arrêt de Doob.
+\end{proof}
+  
+\section{Comportement en temps long, invariance par inversion du temps}
+
+Tout comme pour le processus de Poisson, l'indépendance et la stationnarité
+des incréments du MB mènent naturellement à une loi forte des grands nombres.
+Cependant, l'argument sandwich exploitant la monotonie des trajectoires du
+processus de Poisson dans la preuve du théorème~\ref{th:pps-lgn-tlc} n'est pas
+valable pour le MB. La formule
+\[
+  \frac{B_t}{t}=
+  \frac{B_1-B_0+\cdots+B_{\lfloor t\rfloor}-B_{\lfloor t\rfloor-1}}{\lfloor t\rfloor}
+  \frac{\lfloor t\rfloor}{t}
+  +\frac{B_t-B_{\lfloor t\rfloor}}{t},
+\]
+notamment son dernier terme, suggère de chercher à contrôler uniformément $B$ sur un intervalle de temps fini.
+
+\begin{theorem}{Comportement en temps long : loi forte des grands nombres pour le MB}{MBSLLN}
+  Si ${(B_t)}_{t\in\mathbb{R}_+}$ est un MB sur $\mathbb{R}$ issu de $0$ alors
+  $\displaystyle\lim_{t\to\infty}\frac{B_t}{t}=0$ p.s.\ et dans $L^p$ pour
+  tout $p\in[1,\infty)$.
+\end{theorem}
+
+Le théorème limite central se résume à l'observation directe suivante :
+$\sqrt{t}\frac{B_t}{t}\sim\mathcal{N}(0,1)$ !
+
+La convergence p.s.\ reste valide pour un $B_0$ arbitraire, et la convergence
+$L^p$ lorsque $B_0\in L^p$.
+
+Il s'agit d'une instance de la \ul{LGN forte des
+  martingales locales continues} :
+$\frac{M_t}{\langle M\rangle_t}\xrightarrow[]{\mathrm{p.s.}}0$ sur
+$\{\langle M\rangle_\infty=\infty\}$.
+
+\MARG{Dessin !}
+
+\begin{proof}
+  Comme $B_t\overset{\mathrm{d}}{=}\sqrt{t}B_1$ et $B_1\sim\mathcal{N}(0,1)$,
+  nous avons
+  $\mathbb{E}(|\frac{B_t}{t}|^p)=\frac{\mathbb{E}(|B_1|^p)}{t^{p/2}}=\frac{c_p}{t^{p/2}}$
+  pour tout $p>0$, d'où $\frac{B_t}{t}\to0$ dans $L^p$, donc en probabilité.
+  Reste à obtenir la convergence p.s. Pour cela, contrôlons la vitesse de la
+  convergence en probabilité uniformément en temps de manière sommable. Pour
+  tous réels $a,b$ tels que $0<a<b$, nous avons
+  \[
+    \mathbb{E}\Bigl(\sup_{a\leq t\leq b}\Bigl(\frac{B_t}{t}\Bigr)^2\Bigr)
+    \leq \frac{1}{a^2}
+    \mathbb{E}\Bigl(\sup_{a\leq t\leq b} B_t^2\Bigr).
+  \]
+	Par la version à temps continu de l'\ul{inégalité maximale de Doob}\footnote{Alternativement, il est possible d'utiliser l'inégalité maximale de Kolmogorov pour les sommes de v.a.~indépendantes après s'y être ramené en discrétisant le temps, grâce à la continuité des trajectoires et à la structure des accroissements du MB.}
+  (th.~\ref{th:doobmaxineq}) pour la martingale ${(B_{a + t})}_{t>0}$
+  sur $[0,b-a]$,
+  \[
+    \mathbb{E}\Bigl(\sup_{a\leq t\leq b}\Bigl(\frac{B_t}{t}\Bigr)^2\Bigr)
+    \leq\frac{1}{a^2}4\mathbb{E}(B_b^2)
+    =\frac{4b}{a^2},
+    \quad\text{d'où}\quad
+    \mathbb{E}\Bigl(\sup_{2^n\leq t\leq 2^{n+1}}\Bigl(\frac{B_t}{t}\Bigr)^2\Bigr)
+    \leq
+    \frac{8}{2^n}.
+  \]
+  L'\ul{inégalité de Markov} donne alors, pour tout $\varepsilon>0$,
+  \[
+    \mathbb{P}\Bigl(\sup_{2^n \leq t\leq 2^{n+1}}\Bigl|\frac{B_t}{t}\Bigr|>\varepsilon\Bigr)
+    \leq
+    \frac{1}{\varepsilon^2}
+    \mathbb{E}\Bigl(\sup_{2^n \leq t\leq 2^{n+1}}\Bigl(\frac{B_t}{t}\Bigr)^2\Bigr)
+    \leq
+    \frac{8}{2^n \varepsilon^2},    
+    \quad\text{d'où}\quad
+    \sum_{n=0}^{\infty}
+    \mathbb{P}\Bigl(\sup_{2^n \leq t\leq 2^{n+1}}\Bigl|\frac{B_t}{t}\Bigr|>\varepsilon\Bigr) < \infty.
+  \]
+  Par le \ul{lemme de Borel\,--\,Cantelli}, il existe
+  $A_\varepsilon\in\mathcal{F}$ tel que $\mathbb{P}(A_\varepsilon)=1$, et pour
+  tout $\omega\in A_\varepsilon$, il existe $n_\omega$ tel que pour tout
+  $n\geq n_\omega$,
+  $\sup_{2^n \leq t\leq 2^{n+1}} \bigl|\frac{B_t(\omega)}{t}\bigr|\leq
+  \varepsilon$, ce qui implique qu'il existe $t_\omega$ tel que pour tout
+  $t\geq t_\omega$, $|\frac{B_t(\omega)}{t}|\leq \varepsilon$. Il reste à
+  considérer l'événement $A=\bigcap_{r=1}^{\infty}A_{\frac{1}{r}}$, qui
+  vérifie $\mathbb{P}(A)=1$, et sur lequel
+  $\lim _{t \rightarrow \infty}\frac{B_t}{t}=0$.
+  %
+
+  Une preuve alternative basée sur la propriété de Markov forte via le
+  principe de réflexion, au lieu des martingales via l'inégalité maximale de
+  Doob, est disponible plus loin, page \pageref{sk:MBSLLNM}.
+\end{proof}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{corollary}{Invariance par inversion du temps}{bmt}
+  Si $B={(B_t)}_{t\in\mathbb{R}_+}$ est un MB sur $\mathbb{R}$ issu de $0$,
+  alors $X={(tB_{1/t})}_{t\in\mathbb{R}_+}$, avec $X_0=0$, est aussi un MB.
+\end{corollary}
+
+Comme l'ensemble des zéros $Z:=\{t\geq0:B_t=0\}$ est non-borné par le
+théorème~\ref{th:bmprop}, l'invariance par inversion du temps donne que $0$
+est point d'accumulation de $Z$, en particulier $T^*_0:=\inf\{t>0:B_t=0\}=0$
+p.s.
+
+\begin{proof}
+  Le processus $X$ est gaussien, centré, et $\mathbb{E}(X_sX_t)=s\wedge t$
+  pour tous $s,t\geq0$. Il reste à démontrer que $X$ est continu. Par
+  définition, $X$ est continu sur $(0,\infty)$. La continuité p.s.\ en $0$
+  découle de la loi forte des grands nombres du théorème~\ref{th:MBSLLN} car
+  $\lim_{t\to0^+}X_t =\lim_{t\to0^+}tB_{1/t}=\lim_{t\to+\infty}(B_t/t) =0$
+  p.s.
+\end{proof}
+
+La preuve du corollaire~\ref{co:bmt} est réversible : si nous savons démontrer
+autrement que p.s.\ $t\mapsto tB_{1/t}$ est continue en $t=0$, alors cela
+donne immédiatement en corollaire la loi forte des grands nombres du
+théorème~\ref{th:MBSLLN}. Ici aussi, il est clair que $tB_{1/t}\to0$ dans
+$L^p$ et donc en probabilité quand $t\to0$, et le problème est d'établir la
+convergence p.s.
+
+%
+%
+%
+%
+%
+%
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\section{Propriété de Markov, principe de réflexion, temps d'atteinte}
+\label{se:markovbm}
+
+Si ${(B_t)}_{t\in\mathbb{R}_+}$ est un MB alors il est immédiat que pour tout
+$T>0$ fixé, ${(B_{T+t}-B_T)}_{t\in\mathbb{R}_+}$ est un MB, issu de $0$, et
+\ul{indépendant} de $\mathcal{F}_T$. Il s'agit de la \ul{propriété de Markov
+  faible}. Elle s'\ul{étend aux temps d'arrêt} $T$~:
+
+\begin{theorem}{Propriété de Markov forte du MB}{strong:markov:bm}
+  Soit $B={(B_t)}_{t\in\mathbb{R}_+}$ un MB sur $\mathbb{R}^d$ issu de $0$,
+  pour la filtration ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ sur un espace de
+  probabilité $(\Omega,\mathcal{F},\mathbb{P})$. Soit $T$ un \ul{temps
+    d'arrêt}, tel que $\mathbb{P}(T<\infty)>0$, et
+  $\mathcal{F}_T=\{A\in\mathcal{F}:\forall t\in\mathbb{R}_+,A\cap\{T\leq
+  t\}\in\mathcal{F}_t\}$ sa tribu d'arrêt.\\
+  Alors, sachant $\{T<\infty\}$, ${(B_{T+t}-B_T)}_{t\in\mathbb{R}_+}$ est un
+  \ul{MB} issu de
+  $0$, \ul{indépendant} de $\mathcal{F}_T$, en particulier de $B_T$.\\
+  %
+  %
+  %
+\end{theorem}
+
+Sans hypothèse de complétude des tribus, il faut comprendre que le processus
+${(B_{T+t}-B_T)}_{t\geq0}$ est mesurable à un négligeable près, et que $B_T$
+admet une version $\mathcal{F}_T$-mesurable.
+
+%
+
+L'énoncé et la preuve sont semblables à ce qui a déjà été fait pour le
+processus de Poisson (théorème~\ref{th:strong:markov:pp}).\\
+La situation ici est cependant moins subtile car les trajectoires sont
+continues, et non plus seulement càdlàg.
+
+%
+%
+%
+
+
+%
+
+\begin{skipable}
+  \begin{proof}\ %
+    Supposons d'abord que $\mathbb{P}(T<\infty)=1$. Posons
+    $B^*={(B_{T+t}-B_T)}_{t\in\mathbb{R}_+}$. Pour tout $n\in\mathbb{N}$,
+    soit
+    \[
+      T_n=\sum_{k=0}^\infty\tfrac{k+1}{2^n}\mathbb{1}_{T\in\left[k/2^n,(k+1)/2^n\right)},
+    \]
+    à ne pas confondre avec le temps d'atteinte de $n$. Nous avons $T\leq T_n$
+    et $T_n$ prend ses valeurs dans l'ensemble dyadique
+    $D_n=\{k/2^n:k\in\mathbb{N}\}$. De plus $T_n$ est un temps d'arrêt, et
+    $T_n\searrow T$. Notons au passage que comme $B$ a p.s.\ des trajectoires
+    continues, nous avons $B_{T+t}=\lim_{n\to\infty}B_{T_n+t}$ p.s.\ et donc
+    $B_{T+t}$ est bien mesurable. Soit $A\in\mathcal{F}_T$, $m\geq0$, et
+    $0=t_0<\cdots<t_m<\infty$. Par convergence dominée, pour toute
+    $\varphi:(\mathbb{R}^d)^m\to\mathbb{R}$ continue et bornée, la continuité
+    p.s.\ des trajectoires de $B$ donne
+    \begin{align*}
+      \mathbb{E}(\mathbb{1}_A\varphi(B_{t_1}^*,\ldots,B_{t_m}^*))
+      &=\mathbb{E}(\mathbb{1}_A\varphi(B_{T+t_1}-B_T,\ldots,B_{T+t_m}-B_T))\\
+      &=\lim_{n\to\infty}\mathbb{E}(\mathbb{1}_A\varphi(B_{T_n+t_1}-B_{T_n},\ldots,B_{T_n+t_m}-B_{T_n})).
+    \end{align*}
+    De plus, pour tout $n\geq1$, $A\in\mathcal{F}_T\subset\mathcal{F}_{T_n}$
+    car $T\leq T_n$. En utilisant la propriété de Markov faible,
+    \begin{align*}
+      \mathbb{E}(\mathbb{1}_A\varphi(B_{T_n+t_1}-B_{T_n},\ldots,B_{T_n+t_m}-B_{T_n}))
+      &=\sum_{r\in D_n}
+        \mathbb{E}(\mathbb{1}_{A\cap\{T_n=r\}}\varphi(B_{r+t_1}-B_r,\ldots,B_{r+t_m}-B_r))\\
+      &=\sum_{r\in D_n}
+        \mathbb{E}(\mathbb{1}_{A\cap\{T_n=r\}}\mathbb{E}(\varphi(B_{r+t_1}-B_r,\ldots,B_{r+t_m}-B_r)\mid\mathcal{F}_r))\\   
+      &=\sum_{r\in D_n}
+        \mathbb{P}(A\cap\{T_n=r\})\mathbb{E}(\varphi(B_{t_1},\ldots,B_{t_m}))\\
+      &=\mathbb{P}(A)\mathbb{E}(\varphi(B_{t_1},\ldots,B_{t_m})).
+    \end{align*}
+    Ceci démontre que $B^*$ est indépendant de $\mathcal{F}_T$. En prenant
+    $A=\Omega$, ceci démontre également que $B^*$ a les mêmes lois
+    fini-dimensionnelles que $B$, c'est donc un processus gaussien de même
+    covariance que $B$. Comme $B^*$ hérite par ailleurs de $B$ le fait d'avoir
+    p.s.\ des trajectoires continues, il s'agit bien d'un MB (l'argument doit
+    être utilisé pour chacune des $d$ composantes de $B^*$). Enfin, pour $T$
+    pouvant prendre la valeur $\infty$, le même argument fonctionne avec $A$
+    remplacé par $A\cap\{T<\infty\}$.
+
+    La $\mathcal{F}_T$-mesurabilité de $B_T$ revient à établir que
+    $\{B_T\in C\}\cap\{T\leq t\}=\{B_{T\wedge t}\in C\}\cap\{T\leq
+    t\}\in\mathcal{F}_t$ pour tout borélien $C$ de $\mathbb{R}^d$ et
+    $t\in\mathbb{R}_+$, ce qui peut s'établir en utilisant une approximation
+    de $T\wedge t$ par une suite de temps d'arrêt discrets finis à valeurs
+    dans $[0,t]$, et la continuité de $B$.
+    
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+\end{proof}
+
+\end{skipable}
+
+\begin{corollary}{Principe de réflexion}{bmreflec}
+  Soit $B$ un MB sur $\mathbb{R}$ issu de $0$. Pour tout $t\geq0$,
+  $S_t=\sup_{s\in[0,t]}B_s$ vérifie les propriétés suivantes~:
+  \begin{enumerate}[(i)]
+  \item
+    $\mathbb{P}(T_a\leq t,B_t-a\leq -(a-b))=\mathbb{P}(T_a\leq t,B_t-a\geq
+    a-b)$ pour tous $a\geq0$ et $b\in(-\infty,a]$.
+  \item $\mathbb{P}(S_t\geq a,B_t\leq b)=\mathbb{P}(B_t\geq 2a-b)$ pour tous
+    $a\geq0$ et $b\in(-\infty,a]$.
+  \item $S_t$ et $|B_t|$ ont même loi.
+  \end{enumerate}
+\end{corollary}
+
+\begin{itemize}
+\item La propriété (i) exprime le fait que sur $\{T_a\leq t\}$, la probabilité
+  que $B_t$ soit en dessous du niveau $b=a-(a-b)$ est égale à celle d'être
+  au-dessus du niveau $2a-b=a+(a-b)$. Nous avons $B_{T_a}=a$. Par la propriété
+  de Markov forte, le processus après le temps d'arrêt $T_a$ est encore un MB,
+  issu de $a$, indépendant de $T_a$, ce qui entraîne que la loi des
+  trajectoires après $T_a$ est symétrique par rapport à $a$ (réflexion), voir
+  figure~\ref{fi:reflexion}. %
+\item Notons que $S_t=\sup_{s\in[0,t]}B_s$ est mesurable car $\mathcal{F}_0$
+  contient les négligeables de $\mathcal{F}$, c'est-à-dire quand
+  ${(\mathcal{F}_t)}_{t\in\mathbb{R}_+}$ est une \ul{filtration complète}. En
+  effet, en notant $C\in\mathcal{F}$ un événement sur lequel $B$ a des
+  \ul{trajectoires continues},
+  $C\cap\{S_t\geq x\}=C\cap\{\sup_{s\in[0,t]\cap\mathbb{Q}}B_s\geq x\}$ pour
+  tous $x\in\mathbb{R}$ et $t\in\mathbb{R}_+$. Ceci montre aussi que $S_t$ est
+  \ul{adapté}.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.62\textwidth]{reflexion}
+  \caption{\label{fi:reflexion}Illustration du principe de réflexion du
+    corollaire~\ref{co:bmreflec} avec $t=1$, $a=1$, et $b=0.75$.}
+\end{figure}
+
+\MARG{$26\to 27$}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Montrons que (i) et (ii) sont équivalents. Comme $B$ a p.s.\ des
+    trajectoires continues issues de $0$, nous avons
+    $\{T_a\leq t\}=\{S_t\geq a\}$ p.s.\footnote{Par convention, $A\subset B$
+      p.s.\ lorsqu'il existe $\Omega'\in\mathcal{A}$ tel que
+      $\mathbb{P}(\Omega')=1$ et $A\cap\Omega'\subset B\cap\Omega'$.} D'autre
+    part, comme $a-b\geq0$ et $a\geq0$, nous avons
+    \[
+      \{B_t\geq 2a-b\}%
+      =\{B_t-a\geq a-b\}\subset\{B_t-a\geq0\}\subset\{S_t\geq a\}.
+    \]
+    Et comme $b=a-(a-b)$, la propriété (i) se réécrit en (ii).
+  \item L'idée est de se ramener au processus
+    $B^*_t=B_{T_a+t}-B_{T_a}=B_{T_a+t}-a$, et d'exploiter la propriété de
+    Markov forte. Avant tout, notons que $T_a=\inf\{t\geq0:B_t=a\}<\infty$ p.s.\
+    grâce au théorème~\ref{th:bmprop}. À présent, nous avons
+    \[
+      \mathbb{P}(S_t\geq a,B_t\leq b)
+      =\mathbb{P}(T_a\leq t,B_t\leq b)
+      =\mathbb{P}(T_a\leq t,B^*_{t-T_a}\leq b-a),
+    \]    
+    où on a utilisé dans la dernière étape le fait que
+    $B^*_{t-T_a}=B_{T_a+t-T_a}-B_{T_a}=B_t-a$, ce qui fait sens sur
+    $\{T_a\leq t\}$. Par la \ul{propriété de Markov forte}
+    (théorème~\ref{th:strong:markov:bm}), $B^*$ est indépendant de $T_a$ et a
+    la même loi que $B$. Comme $B^*$ et $-B^*$ ont même loi, il vient que
+    $(T_a,B^*)$ a la même loi que $(T_a,-B^*)$. Aussi
+    \begin{align*}
+      \mathbb{P}(T_a\leq t,B^*_{t-T_a}\leq b-a)
+      &=\mathbb{P}(T_a\leq t,-B^*_{t-T_a}\leq b-a)\\
+      &=\mathbb{P}(T_a\leq t,-(B_t-a)\leq b-a)\\      
+      &=\mathbb{P}(T_a\leq t,B_t\geq 2a-b)
+      =\mathbb{P}(B_t\geq 2a-b)
+    \end{align*}
+    où la dernière étape s'obtient grâce à l'argument de la preuve de la propriété \textrm{(i)}.
+    %
+    %
+  \item La propriété (ii) avec $b=a$, l'inégalité $B_t\leq S_t$, et le fait
+    que $B_t$ et $-B_t$ ont même loi, donnent, pour $t>0$,
+    \begin{align*}
+      \mathbb{P}(S_t\geq a)
+      &=\mathbb{P}(S_t\geq a,B_t\leq a)
+        +\mathbb{P}(S_t\geq a,B_t\geq a)\\
+      &=\mathbb{P}(B_t\geq a)
+        +\mathbb{P}(B_t\geq a)\\
+      &=\mathbb{P}(B_t\geq a)
+        +\mathbb{P}(B_t\leq-a)
+      =\mathbb{P}(|B_t|\geq a).
+    \end{align*}
+  \end{enumerate} 
+\end{proof}
+
+La preuve du corollaire~\ref{co:bmreflec} ne fait intervenir ni la gaussianité
+ni la covariance du MB. En revanche, elle fait intervenir l'indépendance et la
+stationnarité des accroissements via la propriété de Markov forte, et la
+symétrie de leur loi. Le principe de réflexion est ainsi valable pour une
+large classe de processus, incluant la marche aléatoire simple sur
+$\mathbb{Z}$, analogue discret du MB, en tenant compte des atomes:
+$\mathbb{P}(\max_{0\leq k\leq n}S_k\geq a)=\mathbb{P}(S_n\geq
+a)+\mathbb{P}(S_n>a)$, pour tout entier $a\geq1$. Cela est utile notamment
+pour le test statistique de Kolmogorov\,--\,Smirnov.
+
+\begin{corollary}{Densités}{bmdens}
+  Soit ${(B_t)}_{t\in\mathbb{R}_+}$ un MB sur $\mathbb{R}$ issu de $0$. Alors:
+  \begin{enumerate}[(i)]
+  \item Pour tout $t>0$, la loi du couple $(\sup_{s\in[0,t]}B_s,B_t)$ a pour
+    densité
+    \(
+      (a,b)\in\mathbb{R}^2
+      \mapsto\frac{2(2a-b)}{\sqrt{2\pi
+          t^3}}\mathrm{e}^{-\frac{(2a-b)^2}{2t}}\mathbb{1}_{a\geq0,b\leq a}.
+    \)
+  \item Pour tout $a\in\mathbb{R}$, $T_a=\inf\{t\geq0:B_t=a\}$ et
+    $\frac{a^2}{B_1^2}$ %
+    ont même loi, et densité
+    $t\in\mathbb{R}_+\mapsto\frac{|a|}{\sqrt{2\pi
+        t^3}}\mathrm{e}^{-\frac{a^2}{2t}}\mathbb{1}_{t>0}$ si $a\neq0$.
+  \end{enumerate}
+\end{corollary}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Conséquence directe du corollaire~\ref{co:bmreflec}.
+  \item Grâce au corollaire~\ref{co:bmreflec},
+    $ \mathbb{P}(T_a\leq t) =\mathbb{P}(S_t\geq a) =\mathbb{P}(|B_t|\geq a)
+    =\mathbb{P}(B_t^2\geq a^2) =\mathbb{P}(tB_1^2\geq a^2)
+    =\mathbb{P}(a^2/B_1^2\leq t)$ si $a\geq0$, tandis que le cas $a<0$ s'y
+    ramène car $B$ et $-B$ ont même loi. En particulier $T_0$ a la loi de $0/B_1^2\sim\delta_0$.
+  \end{enumerate}
+\end{proof}
+
+Ainsi, à dilatation près, la loi de Lévy ou de Bachelier se trouve être
+finalement une loi \ul{inverse $\chi^2$}, cas spécial de loi \ul{inverse
+  gamma}. En physique, elle est également un \ul{profil de van der Waals}.
+Lorsque $a\neq0$, sa fonction de répartition est
+$\mathbb{P}(T_a\leq t)=2\bigl(1-\Phi(|a|/\sqrt t)\bigr)$ si $t>0$ et $0$ si
+$t\leq0$, où $\Phi$ est celle de $\mathcal{N}(0,1)$. Le
+corollaire~\ref{co:bmhit} aborde la loi de $T_a$ via des \ul{martingales
+  arrêtées} au lieu de la \ul{propriété de Markov}. Dans le même esprit:
+
+\begin{skipable}\label{sk:MBSLLNM}
+  \begin{proof}[Preuve de la LGN pour MB du théorème \ref{th:MBSLLN} en
+    utilisant la \ul{propriété de Markov}]
+    Pour tout $n\in\mathbb{N}$, grâce à l'\ul{indépendance et la
+      stationnarité des accroissements} et la LGN i.i.d.,
+    \[
+      \frac{B_n}{n}=\frac{B_1-B_0+\cdots+B_n-B_{n-1}}{n}\xrightarrow[n\to\infty]{\mathrm{p.s.}}0.
+    \]
+    Pour contrôler l'oscillation entre entiers successifs, nous considérons
+    \[
+      M_n:=\sup_{t\in[0,1]}|B_{n+t}-B_n|.
+    \]
+    Par stationnarité ou Markov faible, $M_n$ a même loi que
+    $M_0=\sup_{t\in[0,1]}|B_t|$. De plus, par le \ul{principe de réflexion}
+    (corollaire \ref{co:bmreflec}), conséquence de la \ul{propriété de Markov
+      forte}, $\mathbb{P}(S_1\geq x)=2\mathbb{P}(B_1\geq x)$ pour tout
+    $x\in\mathbb{R}_+$. En utilisant le fait que $B$ et $-B$ ont \ul{même
+      loi}, il vient donc, pour tout $x\geq0$, que
+    \[
+      \mathbb{P}(M_n\geq x)
+      =\mathbb{P}(M_0\geq x)
+      \leq\mathbb{P}(S_1\geq x)+\mathbb{P}\bigl(\inf_{t\in[0,1]}B_t\leq -x\bigr)
+      =\mathbb{P}(S_1\geq x)+\mathbb{P}(S_1\geq x)
+      =2\mathbb{P}(S_1\geq x)
+      =4\mathbb{P}(B_1\geq x).
+    \]
+    D'où la borne sous-gaussienne
+    $\mathbb{P}(M_n\geq x) \leq4\mathbb{P}(B_1\geq
+    x)\leq4\mathrm{e}^{-\frac{x^2}{2}}$, qui donne, pour
+    $x=\varepsilon n$, 
+    \[
+      \mathbb{P}\bigl(\frac{M_n}{n}>\varepsilon\bigr)\leq 4\mathrm{e}^{-\frac{\varepsilon^2n^2}{2}}.
+    \]
+    Le lemme de Borel\,--\,Cantelli donne alors
+    $\frac{M_n}{n}\xrightarrow[n\to\infty]{\mathrm{p.s.}}0$. Enfin, pour tout
+    $t\in[n,n+1]$,
+    \[
+      |B_t|\leq|B_n|+M_n
+      \quad\text{d'où}\quad
+      \frac{|B_t|}{t}\leq\frac{|B_n|}{n}+\frac{M_n}{n}.
+    \]
+    En faisant $t\to\infty$, et donc $n=\lfloor t\rfloor\to\infty$, il vient
+    que $\frac{B_t}{t}\xrightarrow[t\to\infty]{\mathrm{p.s.}}0$.
+\end{proof}
+\end{skipable}
+
+\section{Construction avec le théorème de continuité de Kolmogorov, loi du logarithme itéré}
+\label{se:bmconstruct}
+
+L'existence mathématique du MB n'est pas évidente. Historiquement, Norbert
+Wiener semble être le premier à donner une construction rigoureuse, vers 1923,
+et pour cette raison, le MB est également appelé \ul{processus de Wiener}. Une
+idée naturelle et intuitive pour construire le MB est de le réaliser comme une
+limite d'échelle d'une marche aléatoire à accroissements de variance finie,
+par exemple gaussiens, en exploitant le \ul{phénomène TLC}, comme évoqué dans
+la remarque~\ref{rm:donsker}. Ceci est très utile pour obtenir par simulation
+une approximation numérique des trajectoires. La construction du MB proposée
+ci-dessous est basée sur une autre idée naturelle : le concevoir comme une
+superposition d'une infinité de v.a.\ gaussiennes centrées orthogonales, bref
+la \ul{limite d'une série aléatoire}.
+
+\begin{remark}{Réduction à l'intervalle de temps $[0,1]$}{}
+  Le passage d'une construction du MB sur l'intervalle de temps fini $I$ à
+  celle sur $\mathbb{R}_+$ se fait naturellement en \ul{juxtaposant} à
+  l'infini des \ul{copies indépendantes} de la construction sur $I$. Pour
+  $I=[0,1]$, cela donne
+  \[
+    B_t=\sum_{k=0}^{\lfloor t\rfloor-1}B^{(k)}_1+B^{(\lfloor
+      t\rfloor)}_{t-\lfloor t\rfloor}
+  \]
+  pour tout $t\in\mathbb{R}_+$, où ${(B^{(n)})}_{n\geq1}$ sont des \ul{copies
+    indépendantes} de $B^{(0)}={(B^{(0)}_t)}_{t\in[0,1]}$.
+\end{remark}
+
+\begin{theoremd}{Pré-mouvement brownien, gaussien avec la bonne covariance,
+    mais pas encore continu}{premb}
+  Considérons les ingrédients suivants :
+  \begin{itemize}
+  \item L'espace de Hilbert de dimension infinie
+    $H=L^2([0,1],\mathrm{d}t)$ muni de
+    $\langle f,g\rangle_H=\int_0^1f(t)g(t)\mathrm{d}t$, $f,g\in H$.
+  \item Une base hilbertienne orthonormée ${(e_n)}_{n\in\mathbb{N}}$ de $H$.
+  \item Une suite ${(X_n)}_{n\in\mathbb{N}}$ de v.a.\ i.i.d.\
+    gaussiennes définies sur $(\Omega,\mathcal{A},\mathbb{P})$ de loi
+    $\mathcal{N}(0,1)$.
+  \end{itemize}
+  Alors les propriétés suivantes ont lieu :
+  \begin{enumerate}[(i)]
+  \item $\widetilde B_f=\sum_{n\in\mathbb{N}}X_n\langle f,e_n\rangle_H$ est
+    une série aléatoire qui converge dans
+    $L^2(\Omega,\mathcal{A},\mathbb{P})$, pour tout $f\in H$.
+  \item $\widetilde B_f\sim\mathcal{N}(0,\|f\|_H^2)$ pour tout $f\in H$,
+  et $f\in H\mapsto \widetilde B_f\in L^2(\Omega,\mathcal{A},\mathbb{P})$ est une \ul{isométrie linéaire}.
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \item Le \ul{pré-MB} ${(B_t)}_{t\in[0,1]}$ où
+    $B_t=\widetilde B_{\mathbb{1}_{[0,t]}}$ est \ul{gaussien} de même moyenne
+    et covariance que le MB:
+    \[
+      \mathbb{E}(B_t)=0
+      \quad\text{et}\quad
+      \mathbb{E}(B_sB_t) %
+      =\langle\mathbb{1}_{[0,s]},\mathbb{1}_{[0,t]}\rangle_H=\int_0^{s\wedge t}\mathrm{d}u %
+      =s\wedge t,\quad\text{pour tous $s,t\in[0,1]$}.
+    \]
+  \end{enumerate}
+\end{theoremd}
+
+\begin{itemize}
+\item Le pré-MB n'a pas de raison d'être continu, il est construit comme une
+  limite $L^2$, et non pas uniforme.
+\item Exemples de suites ${(e_n)}_{n\in\mathbb{N}}$ naturelles : polynômes
+  orthogonaux de Legendre, base de Fourier (construction de Wiener), base de
+  Haar (construction de Lévy\footnote{A le mérite de fournir la continuité
+    p.s.\ via une convergence uniforme p.s., en rapport avec une propriété
+    récursive sur les ponts browniens. Cette approche ad hoc pour le MB permet
+    de faire l'économie du théorème de continuité de Kolmogorov, dont la
+    portée dépasse le MB.}).
+\end{itemize}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Pour tout $f\in H$, la série
+    $\sum_{n=0}^\infty X_n\langle f,e_n\rangle_H$ converge dans
+    $L^2(\Omega,\mathcal{A},\mathbb{P})$ car le critère de Cauchy est vérifié
+    :
+    \[
+      \mathbb{E}
+      \Bigl(\Bigl(\sum_{n=p}^{p+q}X_n\langle f,e_n\rangle_H\Bigr)^2\Bigr)
+      = \sum_{n=p}^{p+q}\langle f,e_n\rangle_H^2
+      \underset{p,q\to\infty}{\longrightarrow}0.
+    \]
+  \item Comme la convergence dans (i) a lieu dans $L^2$, les deux premiers
+    moments convergent, en particulier $\mathbb{E}(\widetilde B_f)=0$ et
+    $\mathbb{E}((\widetilde B_f)^2)=\sum_{n\in\mathbb{N}}\langle
+    f,e_n\rangle_H^2=\|f\|_H^2$ quand $f\in H$. D'autre part, par le
+    lemme~\ref{le:gvec}, $\widetilde B_f$ est une v.a.\ gaussienne.
+
+    La linéarité de $f\mapsto\widetilde B_f$ découle du fait que le terme
+    général de la série aléatoire est linéaire en $f$. Le caractère
+    isométrique sur $H$ provient de (ii). La formule s'obtient par
+    polarisation, ou directement : pour tous $f,g\in H$,
+    \[
+      \mathbb{E}(\widetilde B_f\widetilde B_g)
+      =\sum_{n,m}\mathbb{E}(X_nX_m)\langle f,e_n\rangle_H\langle g,e_m\rangle_H
+      =\sum_{n}\langle f,e_n\rangle_H\langle g,e_n\rangle_H
+      =\langle\sum_{n}\langle f,e_n\rangle_He_n,\sum_{m}\langle g,e_m\rangle_He_m\rangle_H
+      =\langle f,g\rangle_H.
+    \]
+    Notons que $f=\sum_n\langle f,e_n\rangle_H e_n$ et
+    $g=\sum_n\langle g,e_n\rangle_H e_n$ car ${(e_n)}_{n\in\mathbb{N}}$ est une
+    base hilbertienne orthonormée.
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+    %
+  \item Pour tout $d\geq1$ et tous $0\leq t_1\leq\cdots\leq t_d$, le vecteur
+    aléatoire $(B_{t_1},\ldots,B_{t_d})$ de $\mathbb{R}^d$ est la limite dans
+    $L^2$ d'une suite de vecteurs aléatoires gaussiens de $\mathbb{R}^d$, par
+    construction de ses composantes. Il est donc gaussien par le
+    lemme~\ref{le:gvec}.
+    %
+    %
+    %
+    %
+    %
+    Il est par ailleurs centré avec la même matrice de covariance que pour le
+    MB.
+  \end{enumerate}
+    
+  \begin{lemma}{Convergence gaussienne}{gvec}
+    Si $X_n$ est un vecteur gaussien de $\mathbb{R}^d$ de moyenne $m_n$ et de
+    matrice de covariance $K_n$, $X\in L^2$, et $X_n\to X$ dans $L^2$, alors
+    $X\sim\mathcal{N}(m,K)$ où $m_n\to m$ et $K_n\to K$, et $X_n\to X$ dans
+    $L^p$ pour tout $p\geq1$.
+  \end{lemma}
+
+  Il est possible de ne supposer qu'une convergence en probabilité, mais la preuve est alors plus subtile.
+  
+  \begin{proof}[Preuve du lemme~\ref{le:gvec}]
+    La convergence dans $L^2$ donne $m_n\to m$ et $K_n\to K$.
+    Ensuite, pour tout $t\in\mathbb{R}^d$,
+    \[
+      \varphi_{X}(t)
+      =\lim_{n\to\infty}\varphi_{X_n}(t)%
+      %
+      =\lim_{n\to\infty}\mathrm{e}^{\mathrm{i}\langle t,m_n\rangle-\frac{1}{2}\langle
+        K_nt,t\rangle}
+      =\mathrm{e}^{\mathrm{i}\langle t,m\rangle-\frac{1}{2}\langle
+        Kt,t\rangle}
+      =\varphi_{\mathcal{N}(m,K)}(t)
+    \]
+    d'où $X\sim\mathcal{N}(m,K)$. Enfin, pour tout $q\geq1$, comme
+    $\mathbb{E}(|X_n|^q)$ est continue en $m_n$ et $K_n$, elle est bornée en
+    $n$. En particulier, pour tout $p\geq1$, $|X_n|^p$ est bornée dans $L^2$,
+    donc u.i., tandis que $X_n\to X$ en $\mathbb{P}$, d'où $X_n\to X$ dans
+    $L^p$.
+  \end{proof}
+
+\end{proof}
+
+Concernant la régularité des trajectoires, nous savons déjà que la propriété
+de continuité s'oppose à celle d'indépendance des accroissements
+(théorème~\ref{th:bmvar}). Le théorème ci-dessous affirme que cela reste
+compatible lorsque les accroissements sont suffisamment intégrables (la queue
+de leur distribution n'est pas trop lourde).
+
+\begin{theorem}{Critère de continuité ou de tension de Kolmogorov ou
+    Kolmogorov\,--\,Chentsov}{kolcon}
+  Soit ${(X_t)}_{t\in\mathbb{R}_+}$ un processus défini sur un espace de
+  probabilité $(\Omega,\mathcal{A},\mathbb{P})$ et prenant ses valeurs dans un
+  espace de Banach $\mathbb{B}$ de norme $\left\|\cdot\right\|$, et tel que la
+  propriété suivante de \ul{tension des accroissements} a lieu :
+  \[
+    \exists p\geq1, \varepsilon>0, c>0, \quad\forall s,t\geq0,\quad
+    \mathbb{E}(\|X_t-X_s\|^p)\leq c|t-s|^{1+\varepsilon}.
+  \]
+  Alors il existe sur le même espace de probabilité un processus \ul{continu}
+  ${(X^*_t)}_{t\in\mathbb{R}_+}$ à valeurs dans $\mathbb{B}$ tel que:
+  \begin{enumerate}[(i)]
+  \item $X^*$ est une \ul{modification} de $X$ : pour tout $t\geq0$,
+    $\mathbb{P}(X^*_t=X_t)=1$.
+  \item $X^*$ est à \ul{trajectoires $\gamma$-Hölder pour tout
+      $\gamma\in(0,\varepsilon/p)$ sur tout intervalle fini} : p.s., pour tout
+    $t>0$, pour tout $\gamma\in(0,\varepsilon/p)$, il existe une v.a.\
+    $C_\gamma$, telle que pour tous $u,v\in[0,t]$,
+    $\|X_u^*-X_v^*\|\leq C_\gamma|u-v|^\gamma$.
+  \end{enumerate}
+\end{theorem}
+
+Une formalisation de la construction du mouvement brownien est menée dans
+\cite{leanbm}.
+
+\begin{proof}
+  Pour alléger les notations, donnons la preuve sur l'intervalle de temps
+  $[0,1]$, le passage à $[0,T]$ pour $T>0$ arbitraire ne change rien au
+  raisonnement. Nous procédons par \ul{chaînage dyadique}\footnote{Inventé
+    semble-t-il par Andrei Kolmogorov, et dont l'usage a contribué au succès
+    de Michel Talagrand bien plus tard.}\footnote{La preuve s'adapte à des
+    champs aléatoires à valeurs dans un espace polonais et indexés par un
+    espace métrique séparable.}. Montrons d'abord que $X$ est Hölder sur les
+  \ul{dyadiques} $\mathcal{D}=\cup_{n\in\mathbb{N}}\mathcal{D}_n$ où
+  $\mathcal{D}_n=\{k/2^n:k\in\{0,\ldots,2^n\}\}\subset\mathcal{D}_{n+1}$. Pour
+  tous $n\geq1$, $\varepsilon>0$, et $\gamma>0$, l'\ul{inégalité de Markov} et
+  l'\ul{hypothèse de tension} donnent
+  \begin{align*}
+    \mathbb{P}\Bigl(
+    \max_{1\leq k\leq 2^n}
+    \|X_{\frac{k}{2^n}}-X_{\frac{k-1}{2^n}}\|
+    \geq 2^{-\gamma n}\Bigr)
+%
+%
+%
+     %
+       \leq\sum_{k=1}^{2^n}\mathbb{P}\Bigl(
+      \|X_{\frac{k}{2^n}}-X_{\frac{k-1}{2^n}}\|
+      \geq 2^{-\gamma n}\Bigr)%
+     &
+        \leq\sum_{k=1}^{2^n}
+        2^{\gamma p n}\mathbb{E}\Bigl(\|X_{\frac{k}{2^n}}-X_{\frac{k-1}{2^n}}\|^p\Bigr)\\
+     &\leq c2^n2^{-n(1+\varepsilon)+\gamma pn}=c2^{-n(\varepsilon-\gamma p)}.
+  \end{align*}
+  Choisissons à présent $\gamma\in(0,\varepsilon/p)$, de sorte que
+  $\sum_{n=1}^\infty \mathbb{P}(\max_{1\leq k\leq 2^n}
+  \|X_{k2^{-n}}-X_{(k-1)2^{-n}}\| \geq 2^{-\gamma n}) <\infty$. Le \ul{lemme
+    de Borel\,--\,Cantelli} fournit alors un événement
+  $A_\gamma\in\mathcal{A}$ tel que $\mathbb{P}(A_\gamma)=1$ et pour tout
+  $\omega\in A_\gamma$, il existe $N_\omega$ tel que pour tout
+  $n\geq N_\omega$,
+  \(\max_{1\leq k\leq 2^n}\|X_{k2^{-n}}-X_{(k-1)2^{-n}}\| \leq 2^{-\gamma n}.
+  \) Donc il existe une v.a.\footnote{Par exemple
+    $C_\gamma=\max(1,\max_{0\leq n\leq N_\omega}(2^{\gamma n}\max_{1\leq
+      k\leq2^n}\|X_{k2^{-n}}-X_{(k-1)2^{-n}}\|))$, qui est bien finie sur $A_\gamma$,
+    et dépend de $\gamma$ et $\omega$.}\ $C_\gamma$ telle que pour tout
+  $n\in\mathbb{N}$,
+  \[
+    C_\gamma<\infty\text{ p.s.\quad et\quad}
+    \max_{1\leq k\leq 2^n}\|X_{\frac{k}{2^n}}-X_{\frac{k-1}{2^n}}\|
+    \leq C_\gamma 2^{-\gamma n}.
+  \]
+  Enfin, la dépendance en $\gamma$ de $A_\gamma$ peut être levée par monotonie
+  en considérant $A:=\bigcap_{r=1}^\infty A_{\gamma_r}$ avec
+  $\gamma_r\nearrow\varepsilon/p$.
+
+  Démontrons que sur $A$, les trajectoires de $X$ sont p.s.\ $\gamma$-Hölder
+  sur $\mathcal{D}$, pour tout $\gamma\in(0,\varepsilon/p)$. Nous savons déjà
+  que c'est le cas pour les éléments successifs de chaque $\mathcal{D}_n$.
+  Pour aller au-delà, nous procédons par chaînage. Soient donc
+  $s,t\in\mathcal{D}$, $s<t$, et $n\in\mathbb{N}$ tel que
+  $2^{-(n+1)}\leq |t-s|\leq 2^{-n}$, de sorte que $|t-s|\asymp 2^{-n}$.
+  Approchons $s$ et $t$ avec
+  \[
+    s_k:=\frac{\lfloor 2^ks\rfloor}{2^k}\in\mathcal{D}_k,
+    \quad
+    t_k:=\frac{\lceil 2^kt\rceil}{2^k}\in\mathcal{D}_k,
+    \quad k\geq n.
+  \]
+  Nous avons $s_k\nearrow s$ et $t_k\searrow t$, et $s_k\leq s\leq t\leq t_k$
+  pour tout $k$. Faisons à présent les observations suivantes:
+  \begin{itemize}
+  \item Bien que $s_n$ et $t_n$ ne soient pas forcément voisins dans
+    $\mathcal{D}_n$, nous avons
+    $t_n-s_n\leq t-s+2\times 2^{-n}\leq 3\times 2^{-n}$.\\
+    Par conséquent, sur $A$, par sommation télescopique et inégalité
+    triangulaire, $\|X_{t_n}-X_{s_n}\|\leq 3C_\gamma\times 2^{-\gamma n}$.
+  \item Pour tout $k$, $s_{k+1}-s_k\in\{0,2^{-(k+1)}\}$ et
+    $t_k-t_{k+1}\in\{0,2^{-(k+1)}\}$.\\
+    Comme $\mathcal{D}_k\subset\mathcal{D}_{k+1}$, cela signifie que $s_k$ et
+    $s_{k+1}$ sont voisins dans $\mathcal{D}_{k+1}$, de même pour $t_k$ et
+    $t_{k+1}$.\\Par conséquent, sur $A$,
+    $\|X_{s_k}-X_{s_{k+1}}\|\leq C_\gamma2^{-\gamma(k+1)}$ et
+    $\|X_{t_{k+1}}-X_{t_k}\|\leq C_\gamma2^{-\gamma(k+1)}$.
+  \item Comme $s,t\in\mathcal{D}$, les suites ${(s_k)}_{k\geq n}$ et
+    ${(t_k)}_{k\geq n}$ sont stationnaires, ce qui permet les décompositions
+    télescopiques $X_{s_n}-X_s=\sum_{k=n}^\infty(X_{s_k}-X_{s_{k+1}})$ et
+    $X_t-X_{t_n}=\sum_{k=n}^\infty(X_{t_{k+1}}-X_{t_k})$ où les sommes sont
+    \ul{finies}\footnote{Si $s$ et $t$ ne sont pas dans $\mathcal{D}$, cela
+      fonctionne encore avec des sommes infinies à condition que
+      $X$ soit continu en $s$ et $t$, or c'est le but !}.
+  \end{itemize}
+  À présent, la décomposition
+  \[
+    X_t-X_s = X_t-X_{t_n}+(X_{t_n}-X_{s_n})+(X_{s_n}-X_s)
+  \]
+  et les sommations télescopiques
+  $X_t-X_{t_n}=\sum_{k=n}^\infty(X_{t_{k+1}}-X_{t_k})$ et
+  $X_{s_n}-X_s=\sum_{k=n}^\infty(X_{s_k}-X_{s_{k+1}})$ donnent, sur $A$,
+  \[
+    \|X_t-X_s\|\leq 3C_\gamma2^{-\gamma n}+2\sum_{k=n}^\infty C_\gamma2^{-\gamma(k+1)}
+    \leq \bigl(3+2\frac{2^{-\gamma}}{1-2^{-\gamma}}\bigr)C_\gamma2^{-\gamma n}
+    =C'2^{-\gamma n}
+    \leq 2^\gamma C'|t-s|^\gamma.
+  \]
+  %
+  
+  Donc sur l'événement $A$, les trajectoires de $X$ sont $\gamma$-Hölder sur
+  $\mathcal{D}$ pour tout $\gamma\in(0,\varepsilon/p)$. En particulier, sur
+  $A$, les trajectoires de $X$ sont \ul{uniformément continues} sur
+  $\mathcal{D}$. Comme $\mathcal{D}$ est \ul{dense} dans $[0,1]$ et comme
+  $\mathbb{B}$ est un \ul{espace métrique complet}, nous pouvons donc
+  considérer l'unique fonction \ul{continue}\footnote{Rappelons la propriété
+    topologique générale suivante : si $S$ et $T$ sont des espaces métriques,
+    $D\subset S$ est dense dans $S$, $T$ est complet, et $f:D\to T$ est
+    uniformément continue, alors il existe une unique $\widetilde f:S\to T$
+    continue telle que $\widetilde f=f$ sur $D$.}
+  $t\in[0,1]\mapsto X^*_t(\omega)$ qui coïncide avec $t\mapsto X_t(\omega)$
+  sur $\mathcal{D}$, $\omega\in A$. Pour $\omega\notin A$, on pose
+  $X_t^*(\omega)=0$ pour tout $t$. Par continuité, cette fonction est
+  $\gamma$-Hölder. Avec cette construction, $X_t^*$ est mesurable pour tout
+  $t\in[0,1]$ comme limite ponctuelle de fonctions mesurables.
+
+  Montrons que $X^*$ est une \ul{modification} de $X$. Par construction,
+  $X_t=X^*_t$ pour tout $t\in\mathcal{D}$, sur $A$ donc p.s. Soit $t\in[0,1]$.
+  Comme $\mathcal{D}$ est dense dans $[0,1]$, il existe
+  ${(t_n)}_{n\in\mathbb{N}}$ dans $\mathcal{D}$ t.q.~$t_n\to t$, ce qui,
+  combiné à l'\ul{hypothèse de tension}, donne $X_{t_n}\to X_t$ dans
+  %
+  $L^p$. Par l'\ul{inégalité de Markov} et le \ul{lemme de
+    Borel\,--\,Cantelli}, il existe donc une sous-suite
+  ${(t_{\varphi(n)})}_{n\in\mathbb{N}}$ t.q.~$X_{t_{\varphi(n)}}\to X_t$ p.s.
+  Or par continuité de $X^*$, $X^*_{t_{\varphi(n)}}\to X_t^*$ p.s., et
+  $X_{t_{\varphi(n)}}=X^*_{t_{\varphi(n)}}$ p.s., d'où $X^*_t=X_t$ p.s.
+\end{proof}
+
+\begin{corollary}{Existence du MB}{bm}
+  Le MB sur $\mathbb{R}$ existe, et donc le MB sur $\mathbb{R}^d$ existe pour
+  tout $d\geq1$. De plus, p.s.\ les trajectoires du MB sur $\mathbb{R}$ sont,
+  sur chaque intervalle de temps fini, Hölder d'ordre $\gamma$ pour tout
+  $\gamma\in(0,1/2)$, pas plus.
+\end{corollary}
+
+\begin{proof}
+  Le cas $d\geq1$ se ramène au cas $d=1$. Soit $B$ le pré-MB du
+  th.~\ref{th:premb} avec $d=1$. Pour tous $0\leq s<t$,
+  \[
+    \frac{B_t-B_s}{\sqrt{t-s}}\sim\mathcal{N}(0,1), \quad\text{et
+      donc}\footnote{Nous avons
+      $c_n=\mathbb{E}(Z^{2n})=\frac{(2n)!}{2^nn!}$ où
+      $Z\sim\mathcal{N}(0,1)$ mais cette formule explicite pour
+      $c_n$ n'est pas utilisée ici.}\quad
+    \mathbb{E}((B_t-B_s)^{2n})=c_n(t-s)^n.
+  \]
+  Le cas $n=2$ permet d'utiliser le théorème~\ref{th:kolcon}, avec $p=4$,
+  $\varepsilon=1$, $\gamma<\frac{\varepsilon}{p}=\frac{1}{4}$, ce qui donne
+  une modification \ul{continue} $B^*$. De plus $B^*$ est gaussien et de même
+  covariance que $B$, c'est donc un \ul{MB sur $\mathbb{R}$ issu de $0$}. En
+  utilisant $p=2n$ avec $n$ arbitraire, nous obtenons une modification
+  continue de régularité $\gamma$-Hölder, pour tout
+  $\gamma<\frac{n-1}{2n}\to\frac{1}{2}$. Il reste à observer que deux
+  modifications continues sont indistinguables : si $\mathbb{P}(X_t=Y_t)=1$ pour
+  tout $t\in\mathbb{R}_+$ avec $X$ et $Y$ continus alors
+  $\mathbb{P}(X_t=Y_t:t\in\mathbb{R}_+)=\mathbb{P}(X_t=Y_t:t\in\mathbb{Q}_+)=1$.
+	Ceci permet d'obtenir un MB $\gamma$-Hölder pour tout $\gamma<\frac{1}{2}$. Enfin la
+  LLI du corollaire~\ref{co:regbm} permet d'exclure le cas critique
+  $\gamma=\frac{1}{2}$.
+\end{proof}
+
+\begin{theorem}{Loi du logarithme itéré (LLI)}{LLIMB}
+  Si ${(B_t)}_{t\in\mathbb{R}_+}$ est un MB sur $\mathbb{R}$ alors, en notant
+  $\log^2(t):=\log(\log(t))$, presque sûrement,
+  \[
+    \varliminf_{t\searrow0}\frac{B_t-B_0}{\sqrt{2t\log^2(1/t)}}=-1,\quad
+    \varlimsup_{t\searrow0}\frac{B_t-B_0}{\sqrt{2t\log^2(1/t)}}=1
+    \quad\text{et}\quad
+    \varliminf_{t\to\infty}\frac{B_t}{\sqrt{2t\log^2(t)}}=-1,\quad
+    \varlimsup_{t\to\infty}\frac{B_t}{\sqrt{2t\log^2(t)}}=1.
+  \]
+\end{theorem}
+
+La LLI pour le MB met en lumière le rééchelonnement critique entre convergence
+p.s.\ (LGN) et en loi (TLC) (théorème~\ref{th:MBSLLN}). Elle est facile à
+deviner à partir de son analogue pour les sommes de v.a.\ i.i.d. Les LLI
+interviennent naturellement lors de l'étude de propriétés critiques de
+processus stochastiques (ici la régularité Hölder du MB).
+
+\begin{skipable}
+
+\begin{proof} 
+  La seconde propriété découle de la première en utilisant l'\ul{invariance
+    par inversion du temps} (corollaire~\ref{co:bmt}). Démontrons la première
+  propriété. On peut supposer sans perte de généralité que $B_0=0$. Comme $B$
+  et $-B$ ont même loi, il suffit d'établir que
+  $\mathbb{P}(\varlimsup_{t\searrow0}\frac{B_t}{h(t)}=1)=1$ où
+  $h(t)=\sqrt{2t\log(\log(1/t))}$ pour $t<1/\mathrm{e}$. Pour tous $\alpha>0$
+  et $\beta>0$, l'\ul{inégalité maximale de Doob} (version continue du
+  théorème~\ref{th:doobmaxineq}) utilisée pour la martingale
+  ${(\exp(\alpha B_t-\frac{\alpha^2}{2}t))}_{t\in\mathbb{R}_+}$ donne, pour
+  tout $t\in\mathbb{R}_+$,
+  \[
+    \mathbb{P}\Bigl(\max_{s\in[0,t]}\Bigl(B_s-\frac{\alpha}{2}s\Bigr)>\beta\Bigr)
+    =\mathbb{P}\Bigl(\max_{s\in[0,t]}\mathrm{e}^{\alpha B_s-\frac{\alpha^2}{2}s}\geq\mathrm{e}^{\alpha\beta}\Bigr)
+    \leq\mathrm{e}^{-\alpha\beta}.
+  \]
+  Pour tous $\theta,\delta\in(0,1)$ et $n$ tel que $\theta^n<\mathrm{e}^{-1}$,
+  cette inégalité avec $t=\theta^n$,
+  $\alpha=\frac{(1+\delta)h(\theta^n)}{\theta^n}$ et
+  $\beta=\frac{h(\theta^n)}{2}$ donne
+  \[
+    \mathbb{P}\Bigl(
+    \max_{s\in[0,\theta^n]}
+    \Bigl(B_s-\frac{(1+\delta)h(\theta^n)}{2\theta^n}s\Bigr)
+    >\frac{h(\theta^n)}{2}\Bigr)
+    \leq\mathrm{e}^{-\alpha\beta}
+    =\Bigl(n\log\frac{1}{\theta}\Bigr)^{-(1+\delta)}=O_{n\to\infty}(n^{-(1+\delta)}).
+  \]
+  Par le \ul{lemme de Borel\,--\,Cantelli}, on obtient que p.s.\ il existe $N$
+  aléatoire tel que pour tout $n\geq N$,
+  \[
+    \max_{s\in[0,\theta^n]}
+    \Bigl(B_s-\frac{(1+\delta)h(\theta^n)}{2\theta^n}s\Bigr)
+    \leq\frac{h(\theta^n)}{2}.
+  \]
+  Ceci implique que pour tout $t\in[\theta^{n+1},\theta^n]$,
+  \(
+  B_t%
+  \leq \max_{s\in[0,\theta^n]}B_s%
+  \leq \frac{(2+\delta)h(\theta^n)}{2}
+  \leq \frac{(2+\delta)h(t)}{2\sqrt{\theta}}%
+  \)
+  d'où
+  %
+  \[
+    \mathbb{P}\Bigl(
+    \varlimsup_{t\searrow0}\frac{B_t}{h(t)}
+    \leq\frac{2+\delta}{2\sqrt{\theta}}\Bigr)=1.
+  \]
+  En faisant $\theta\to1$ et $\delta\to0$, on obtient bien que
+  $\mathbb{P}(\varlimsup_{t\searrow0}\frac{B_t}{h(t)}\leq1)=1$, et
+  $\mathbb{P}(\varliminf_{t\searrow0}\frac{B_t}{h(t)}\geq-1)=1$ puisque $B$ et
+  $-B$ ont même loi. Il ne reste plus qu'à établir que
+  $\mathbb{P}\bigl(\varlimsup_{t\searrow0}\frac{B_t}{h(t)}\geq1\bigr)=1$. Pour
+  cela, considérons l'événement
+  $A_n=\bigl\{B_{\theta^n}-B_{\theta^{n+1}}\geq(1-\sqrt{\theta})h(\theta^n)\bigr\}$,
+  et observons que si $\Phi$ est la fonction de répartition de
+  $\mathcal{N}(0,1)$, alors\footnote{L'encadrement de Mills
+    $\frac{x}{x^2+1}\leq\frac{1-\Phi(x)}{\Phi'(x)}\leq\frac{1}{x}$ est valable
+    pour tout $x>0$.}
+  $1-\Phi(x)\geq\frac{x}{x^2+1}\Phi'(x)\geq\frac{\Phi'(x)}{2x}$ pour tout
+  $x\geq1$. En particulier, cela donne, pour $n$ assez grand,
+  \[
+    \mathbb{P}(A_n)
+    %
+    =1-\Phi(r_n)
+    %
+    \geq\frac{1}{2r_n}\frac{\mathrm{e}^{-\frac{r_n^2}{2}}}{\sqrt{2\pi}}
+    =\frac{1}{2\sqrt{2\pi}r_n}\Bigl(n\log\frac{1}{\theta}\Bigr)^{-\frac{(1-\sqrt{\theta})^2}{1-\theta}}
+    \quad\text{où}\quad
+    r_n=\frac{(1-\sqrt{\theta})h(\theta^n)}{\theta^{n/2}\sqrt{1-\theta}},
+  \]
+  car
+  $r_n^2=\frac{2(1-\sqrt{\theta})^2}{1-\theta}\log(n\log\frac{1}{\theta})$. Or
+  $\frac{(1-\sqrt{\theta})^2}{1-\theta}<1$, donc
+  $\sum_{n\geq1}\mathbb{P}(A_n)=\infty$. À présent, l'\ul{indépendance des
+    accroissements} de $B$ et le \ul{lemme de
+    Borel\,--\,Cantelli}\footnote{Cette preuve utilise donc les deux sens du
+    lemme de Borel\,--\,Cantelli !} donnent que p.s., pour une infinité de
+  valeurs de $n$,
+  \[
+    B_{\theta^n}-B_{\theta^{n+1}}\geq(1-\sqrt{\theta})h(\theta^n).  
+  \]
+  Comme $-B$ et $B$ ont même loi, par la première partie de la preuve,
+  p.s.\ il existe $N$ t.q.\ pour tout $n\geq N$,
+  \[
+    B_{\theta^{n+1}}
+    >-2h(\theta^{n+1})
+    \geq-c\sqrt{\theta}h(\theta^n)
+  \]
+  pour une constante $c>0$ ne dépendant pas de $\theta$. Par conséquent, p.s.,
+  pour une infinité de valeurs de $n$,
+  \[
+    B_{\theta^n}>(1-(c+1)\sqrt{\theta})h(\theta^n).
+  \]
+  Cela donne
+  $\mathbb{P}\bigl(\varlimsup_{t\searrow0}\frac{B_t}{h(t)} \geq
+  1-(c+1)\sqrt{\theta}\bigr)=1$.
+  Il ne reste plus qu'à faire $\theta\to0$.\\
+  %
+  %
+  %
+\end{proof}
+
+\end{skipable}
+
+\begin{corollary}{Régularité Hölder des trajectoires du MB}{regbm}
+  Si ${(B_t)}_{t\in\mathbb{R}_+}$ est un MB sur $\mathbb{R}$ alors
+  pour tout $s\geq0$, presque sûrement,
+  \[
+    \varliminf_{t\searrow0}
+    \frac{B_{s+t}-B_s}{\sqrt{2t\log(\log(1/t))}}=-1,
+    \quad\text{et}\quad
+    \varlimsup_{t\searrow0}
+    \frac{B_{s+t}-B_s}{\sqrt{2t\log(\log(1/t))}}=1.
+  \]
+  En particulier, presque sûrement, la trajectoire
+  $t\in\mathbb{R}_+\mapsto B_t$ de $B$ n'est
+  $\frac{1}{2}$-Hölder\footnote{$f:I\to\mathbb{R}$ est $\gamma$-Hölder
+    continue quand il existe une constante $c>0$ telle que pour tous
+    $s,t\in I$, $|f(t)-f(s)|\leq c|t-s|^\gamma$.} continue sur aucun
+  intervalle fini non réduit à un point.
+\end{corollary}
+
+%
+%
+%
+La régularité précise des trajectoires du MB a été découverte par Raymond
+Paley, Norbert Wiener, et Antoni Zygmund vers 1933, et redémontrée par Aryeh
+Dvoretsky, Paul Erd\H{o}s, et Shizuo Kakutani vers 1961, cf.~par exemple
+\cite{MR3930614} et \cite{zbMATH05707091}. Ce genre de précision laissait de
+marbre un physicien comme George Uhlenbeck, cf.~citation page
+\pageref{qt:OU}. Mais Ludwig Boltzmann avait déjà pressenti au siècle
+précédent que les chemins des particules de gaz étaient à la fois continus et
+dérivables nulle part, comme la fonction de Karl Weierstrass, mathématicien de
+son siècle, cf.~\cite{zbMATH05049785}. L'élucidation du lien entre théorie
+cinétique des gaz et MB fait partie des mathématiques vivantes actuelles.
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\begin{proof}
+  %
+  Découle du théorème~\ref{th:LLIMB} et du fait que
+  ${(B_{s+t}-B_s)}_{t\in\mathbb{R}_+}$ et ${(B_t-B_0)}_{t\in\mathbb{R}_+}$ ont
+  même loi.
+\end{proof}
+
+\begin{remark}{Simulation approchée du MB}{}
+  \begin{itemize}
+  \item Avec une somme aléatoire (série aléatoire tronquée) :
+    $\sum_{k=0}^nZ_k\int_0^te_k(u)\mathrm{d}u$, $t\in[0,T]$,\\
+    où ${(Z_k)}_{0\leq k\leq n}$ sont i.i.d.\ de loi $\mathcal{N}(0,1)$ et
+    ${(\mathrm{e}_k)}_{0\leq k\leq n}$ orthonormés dans
+    $L^2([0,T],\mathrm{d}u)$, $T>0$.
+  \item Avec $\sqrt{\frac{t}{n}}(Z_1,Z_1+Z_2,\ldots,Z_1+\cdots+Z_n)$,
+    $t\geq0$, qui a la même loi que $(B_{t_1},\ldots,B_{t_n})$ avec
+    $t_i=\frac{i}{n}t$. %
+    %
+    %
+    %
+  \end{itemize}
+\end{remark}
+
+\section{Mesure de Wiener et mouvement brownien canonique}
+\label{se:cbm}
+
+\MARG{$27\to 28$}
+
+Les MB issus de $0$ ne sont pas uniques, mais ont même loi, vus comme des v.a.\ sur
+un espace de trajectoires :
+
+\begin{theoremd}{Mesure de Wiener, espace canonique, MB canonique}{wiener}
+  Soit $\mathrm{W}=\mathcal{C}(\mathbb{R}_+,\mathbb{R}^d)$, muni de la tribu
+  cylindrique $\mathcal{A}_W$ engendrée par les parties de la forme
+  $\{f\in\mathrm{W}:f(t_1)\in A_1,\ldots,f(t_n)\in A_n\}$, $n\geq1$,
+  $A_1,\ldots,A_n\in\mathcal{B}_{\mathbb{R}^d}$, $0\leq t_1<\cdots<t_n$. Soit
+  $\pi_t(w)=w_t$ pour tout $w\in\mathrm{W}$ et tout $t\in\mathbb{R}_+$.
+  \begin{enumerate}[(i)]
+  \item Il existe une unique loi de probabilité $\mu$ sur
+    $(\mathrm{W},\mathcal{A}_W)$, appelée \ul{mesure de Wiener}, telle que
+    pour tout $n\geq1$, tous $0<t_1<\cdots<t_n$, tous
+    $A_1,\ldots,A_n\in\mathcal{B}_{\mathbb{R}^d}$, avec $t_0=0$ et $x_0=0$,
+    \[
+      \mu(\{w:w_{t_1}\in A_1,\ldots,w_{t_n}\in A_n\})
+      =\int_{A_1\times\cdots\times A_n}
+      p_{t_1-t_0}(x_1-x_0)\cdots p_{t_n-t_{n-1}}(x_n-x_{n-1})
+      \mathrm{d}x_1\cdots\mathrm{d}x_n
+    \]
+    où $p$ est le \ul{noyau de la chaleur} défini pour tout $t>0$ et
+    $x\in\mathbb{R}^d$ par
+    \(
+      p_t(x)=\frac{\mathrm{e}^{-\frac{|x|^2}{2t}}}{(\sqrt{2\pi t})^d}.
+    \)
+  \item Sous $\mu$ sur $(W,\mathcal{A}_W)$, le processus des coordonnées ou
+    projections $\pi={(\pi_t)}_{t\in\mathbb{R}_+}$ est un MB, appelé \ul{MB
+      canonique ou processus de Wiener}, tandis que $(W,\mathcal{A}_W,\mu)$
+    est appelé \ul{espace canonique ou de Wiener}.
+  \item Pour tout MB $B={(B_t)}_{t\in\mathbb{R}_+}$ sur $\mathbb{R}^d$ issu de
+    $0$, et toute $\Phi:\mathrm{W}\to\mathbb{R}$ cylindrique et bornée,
+    \[
+      \mathbb{E}(\Phi(B))=\int_\mathrm{W}\Phi(w)\mu(\mathrm{d}w)=\mathbb{E}(\Phi(\pi)).
+    \]
+  \end{enumerate}
+\end{theoremd}
+
+\begin{itemize}
+\item Une fonction cylindrique $\Phi$ est une fonction mesurable ne dépendant
+  que d'un nombre fini de temps.
+\item Il est possible d'établir que la tribu cylindrique $\mathcal{A}_W$
+  coïncide avec la tribu borélienne $\mathcal{B}_\mathrm{W}$ de la topologie
+  de la convergence uniforme sur les compacts de $\mathbb{R}_+$, grâce à la
+  métrique
+  \[
+    d(f,g)=\sum_n2^{-n}\min\Bigl(1,\sup_{t\in[0,n]}|f(t)-g(t)|\Bigr).
+  \]
+\item La mesure de Wiener est une loi gaussienne sur l'espace de dimension
+  infinie
+  $\mathcal{C}(\mathbb{R}_+,\mathbb{R}^d)\subset(\mathbb{R}^d)^{\mathbb{R}_+}$.
+  Elle donne une probabilité $1$ à l'ensemble des fonctions $\gamma$-Hölder
+  sur les intervalles finis, pour tout $\gamma\in(0,1/2)$, pas plus.
+\item Le MB canonique est utile pour les démonstrations mathématiques.
+\end{itemize}
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]
+  \item Soit $B={(B_t)}_{t\in\mathbb{R}_+}$ un MB sur $\mathbb{R}^d$, issu de
+    $0$, défini sur $(\Omega,\mathcal{A},\mathbb{P})$, dont l'existence est
+    garantie par le corollaire \ref{co:bm}. Alors il existe
+    $\Omega'\in\mathcal{A}$ tel que $\mathbb{P}(\Omega')=1$ et
+    $t\in\mathbb{R}_+\mapsto B_t(\omega)$ est continue pour tout
+    $\omega\in\Omega'$, et le processus $B$ restreint à
+    $(\Omega',\mathcal{A}'=\Omega'\cap\mathcal{A},\mathbb{P}\vert_{\mathcal{A}'})$
+    est une v.a.\ à valeurs dans $(W,\mathcal{A}_W)$, dont la loi est la
+    mesure de Wiener. L'unicité vient du fait que toute loi de probabilité sur
+    la tribu cylindrique est caractérisée par la donnée de ses lois marginales
+    sur les cylindres (théorème d'extension de Kolmogorov).
+  \item Par construction !
+  \item Théorème du transfert pour une loi marginale fini-dimensionnelle de $B$ puis (i).
+	  %
+  \end{enumerate}
+\end{proof}
+
+\section{Intégrale de Wiener}
+
+Toute combinaison linéaire finie des accroissements d'un MB est gaussienne. Or
+il est naturel de considérer un MB comme un vecteur gaussien de dimension
+infinie. On s'attend en particulier à ce que les combinaisons linéaires
+infinies sommables soient aussi gaussiennes. Cette intuition est réalisée
+mathématiquement par l'\ul{intégrale de Wiener} du théorème~\ref{th:wieneri}
+ci-dessous, qui donne un sens à la v.a.\ gaussienne
+\[
+  \int_0^\infty f(t)\mathrm{d}B_t
+  =\text{« $\langle f,B\rangle$ »}
+\]
+où l'intégrateur ${(B_t)}_{t\in\mathbb{R}_+}$ est un MB sur $\mathbb{R}$ et
+l'intégrande $f$ est dans $L^2(\mathbb{R}_+,\mathrm{d}t)$. Le premier est
+aléatoire gaussien et le second est déterministe de carré intégrable. C'est
+notre première intégrale stochastique.
+
+\begin{theoremd}{Intégrale de Wiener}{wieneri}
+  Considérons les ingrédients suivants:
+  \begin{itemize}
+  \item Un MB $B={(B_t)}_{t\in\mathbb{R}_+}$ sur $\mathbb{R}$, issu de $0$,
+    défini sur $(\Omega,\mathcal{A},\mathbb{P})$.
+  \item L'adhérence $G$ du sous-espace de $L^2(\Omega,\mathcal{A},\mathbb{P})$
+    engendré par les v.a.\ $\{B_t:t\in\mathbb{R}_+\}$.
+  \item L'espace de Hilbert $H=L^2(\mathbb{R}_+,\mathrm{d}t)$ muni du produit
+    scalaire $\langle f,g\rangle_H=\int_0^\infty f(t)g(t)\mathrm{d}t$.
+  \end{itemize}
+  Alors il \ul{existe} une \ul{unique} \ul{bijection linéaire continue}
+  $I:H\to G$ telle que $I(f)=B_t-B_s$ lorsque $f=\mathbb{1}_{[s,t]}$,
+  $0\leq s\leq t$. De plus, cette application vérifie les propriétés suivantes
+  :
+  \begin{enumerate}[(i)]
+  \item $I$ est une \ul{isométrie} : pour tous $f,g\in H$, 
+    \(
+      \langle I(f),I(g)\rangle_G
+      =\mathbb{E}(I(f)I(g))
+      =\int_0^\infty f(t)g(t)\mathrm{d}t
+      =\langle f,g\rangle_H.
+    \)
+  \item $I(f)\sim\mathcal{N}(0,\|f\|_H^2)$ pour tout $f\in H$.
+    La v.a.~$I(f)$ est appelée \ul{intégrale de Wiener} de $f$, notée
+    $\int_0^\infty f(t)\mathrm{d}B_t$.
+  \end{enumerate}
+\end{theoremd}
+
+Les propriétés des incréments de $B$ et le lemme~\ref{le:gvec} font que pour
+tout $n\geq1$ et tous $Z_1,\ldots,Z_n\in G$, le vecteur aléatoire
+$(Z_1,\ldots,Z_n)$ est gaussien. Cela est résumé en disant que $G$ est un
+\ul{espace gaussien}.
+
+\begin{proof}
+  Le sous-espace
+  \( S =\bigl\{f\in H: f=\sum_{i=0}^{n-1}a_i\mathbb{1}_{(t_i,t_{i+1}]},
+  0=t_0<t_1<\cdots<t_n,n\geq0,a_i\in\mathbb{R}\bigr\} \) de $H$ est dense.
+  Si $f\in S$, alors $f=\sum_{\mathrm{finie}}a_i\mathbb{1}_{(t_i,t_{i+1}]}$,
+  et nous pouvons définir
+  \(
+    I(f)=\sum_{\mathrm{finie}}a_i(B_{t_{i+1}}-B_{t_i}).
+  \)
+  Cette définition ne dépend pas de la décomposition choisie pour $f$, et
+  l'application $f\mapsto I(f)$ est linéaire.\\De plus, grâce aux propriétés
+  d'indépendance et covariance des accroissements du MB,
+  \[
+    \mathbb{E}(I(f)^2)%
+    =\sum_{i,j}\mathbb{E}(a_i(B_{t_{i+1}}-B_{t_i})a_j(B_{t_{j+1}}-B_{t_j}))%
+    =\sum_i\mathbb{E}(a_i^2(B_{t_{i+1}}-B_{t_i})^2)%
+    =\sum_ia_i^2(t_{i+1}-t_i)%
+    =\int_0^\infty|f(t)|^2\mathrm{d}t.
+  \]
+  Ainsi $I$ est une isométrie sur $S$, donc uniformément continue. Comme $S$
+  est dense dans $H$, $I$ admet un unique prolongement continu sur $H$.
+  Alternativement, pour tout $f\in H$ et toute ${(f_n)}_{n\in\mathbb{N}}$ dans
+  $S$ t.q.\ $\|f_n-f\|_H\to0$,
+  \[
+    \|f_n-f_m\|_H=\|I(f_n)-I(f_m)\|_G
+    \underset{m,n\to\infty}{\longrightarrow}0,
+  \]
+  et comme $G$ est complet, $I(f)=\lim_{n\to\infty}I(f_n)$ existe. Cette
+  limite ne dépend pas de la suite choisie pour approcher $f$. De plus nous
+  avons $\|f\|_H^2=\mathbb{E}(I(f)^2)$, et, par polarisation et linéarité de
+  $I$, pour tous $f,g\in H$,
+  \[
+    \int_0^\infty f(t)g(t)\mathrm{d}t
+    =\frac{1}{4}\int_0^\infty((f+g)^2-(f-g)^2)(t)\mathrm{d}t
+    =\frac{1}{4}\mathbb{E}(I(f+g)^2-I(f-g)^2)
+    =\mathbb{E}(I(f)I(g)).
+  \]
+  L'application $I$ ainsi définie est unique. Elle est injective car c'est une
+  isométrie. Elle est également surjective car $F=I(H)$ est un sous-espace
+  fermé de $G$, dense dans $G$ (prendre $f=\mathbb{1}_{(0,t]}$ donne
+  $B_t\in F$). Le caractère gaussien centré des éléments de $G$, et donc de
+  $I(f)$ pour tout $f\in H$, est garanti par le lemme~\ref{le:gvec}.
+
+  %
+\end{proof}
+
+L'ensemble $\mathrm{L}^2(\Omega,\mathcal{A},\mathbb{P})\setminus G$ est
+énorme, la plupart des v.a.\ de carré intégrable ne sont pas gaussiennes !
+%
+%
+
+\begin{corollary}{Propriétés de l'intégrale de Wiener}{winint}
+  \begin{enumerate}[(i)]
+  \item Pour tous $n\geq1$ et $f_1,\ldots,f_n\in H$,
+    $(I(f_1),\ldots,I(f_n))\sim\mathcal{N}(0,{(\langle f_i,f_j\rangle)}_{1\leq
+      i,j\leq n})$.\\
+    En particulier, si $F\subset H$, alors $\{I(f):f\in F\}$ sont
+    indépendantes ssi $f\perp g$ pour tous $f\neq g$ dans $F$.\\
+    En particulier, pour tous $f,g\in H$, $I(f)$ et $I(g)$ sont
+    \ul{indépendantes} ssi
+    $\int_0^\infty f(t)g(t)\mathrm{d}t=0$.
+  \item Pour tous $t\geq0$ et $f\in H$, nous avons
+    $\mathbb{E}\left(B_t\int_0^\infty
+      f(s)\mathrm{d}B_s\right)=\int_0^tf(s)\mathrm{d}s$.
+  \item Pour tout $f\in H$,
+    $M^f={(I(f\mathbb{1}_{(0,t]}))}_{t\in\mathbb{R}_+}$ est une
+    \ul{martingale} %
+    qui admet une \ul{modification continue}.
+  \item Si ${(h_n)}_{n\in\mathbb{N}}$ est une base hilbertienne
+    orthonormée de $H$, alors ${(I(h_n))}_{n\in\mathbb{N}}$ est une
+    suite de v.a.\ i.i.d.\ $\mathcal{N}(0,1)$
+    et pour tout $t\in\mathbb{R}_+$, nous avons le développement en
+    série suivant dans $L^2(\Omega,\mathcal{A},\mathbb{P})$:
+    \[
+      B_t
+      =\sum_{n=0}^\infty\underbrace{\int_0^th_n(s)\mathrm{d}s}_{\substack{\text{quantité}\\\text{déterministe}}}
+      \underbrace{\Bigl(\int_0^\infty
+        h_n(s)\mathrm{d}B_s\Bigr)}_{\substack{I(h_n)\\\text{v.a.\
+            gaussienne}}}.
+    \]
+  \end{enumerate}
+\end{corollary}
+
+L'intégrale de Wiener produit des \ul{martingales continues} en masse à
+partir du MB!
+
+\begin{proof}\ %
+  \begin{enumerate}[(i)]%
+  \item Par construction le vecteur aléatoire $(I(f_1),\ldots,I(f_n))$ est
+    centré, gaussien par linéarité de $I$, et sa matrice de covariance est
+    donnée par $\mathbb{E}(I(f_i)I(f_j))=\langle f_i,f_j\rangle_H$ car $I$
+    est une isométrie linéaire.
+  \item Comme $I$ est une isométrie linéaire,
+    $\mathbb{E}\left(B_t\int_0^\infty f(s)\mathrm{d}B_s\right)
+    =\mathbb{E}(I(g)I(f)) =\int_0^\infty g(s)f(s)\mathrm{d}s
+    =\int_0^tf(s)\mathrm{d}s$, où $g=\mathbb{1}_{[0,t]}$.
+  \item Fixons $f\in H$ et posons $M_{s,t}:=I(f\mathbb{1}_{[s,t]})$,
+    $0\leq s\leq t$. Par linéarité de $I$, $M_{0,t}=M_{0,s}+M_{s,t}$. Or
+    par construction de $I$, $M_{0,s}$ est $\mathcal{F}_s$-mesurable et
+    $M_{s,t}$ est centrée et indépendante de $\mathcal{F}_s$. Donc
+    $\mathbb{E}(M_{0,t}\mid\mathcal{F}_s)=M_{0,s}+\mathbb{E}(M_{s,t})=M_{0,s}$.
+
+    Montrons à présent que la martingale $M^f$ est continue. Soit $T>0$. Avec
+    les notations de la preuve du théorème \ref{th:wieneri}, soit
+    ${(f_n)}_{n\in\mathbb{N}}$ une suite dans $S$ telle que $f_n\to f$ dans
+    $H$. Quitte à extraire une sous-suite, nous pouvons supposer que
+    $\|f_n-f\|\leq 2^{-n}$ pour tout $n$, ce qui va nous être utile. Comme $B$
+    est continu et $f_n$ est constante par morceaux sur un nombre fini
+    d'intervalles, il vient que $M^{f_n}$ est continue. L'inégalité maximale
+    de Doob pour la martingale continue $M^{f_n}-M^{f_{n+1}}$ et le fait que
+    $I$ est une isométrie linéaire donnent
+    \[
+      \mathbb{E}\bigl(\sup_{t\in[0,T]}(M^{f_n}_t-M^{f_{n+1}}_t)^2\bigr)
+        \leq4\mathbb{E}((M^{f_n}_T-M^{f_{n+1}}_T)^2)
+        =4\|(f_n-f_{n+1})\mathbb{1}_{[0,T]}\|_H^2 \leq4\|f_n-f_{n+1}\|_H^2.
+    \]
+    %
+    %
+    Le théorème de Fubini\,--\,Tonelli donne
+    $\mathbb{E}\sum_n\|M^{f_n}-M^{f_{n+1}}\|_\infty<\infty$, donc p.s.\
+    $\sum_n\|M^{f_n}-M^{f_{n+1}}\|_\infty<\infty$, donc p.s.\
+    ${(M^{f_n})}_{n\in\mathbb{N}}$ est de Cauchy dans l'espace de Banach
+    $(\mathcal{C}([0,T],\mathbb{R}),\left\|\cdot\right\|_\infty)$, donc p.s.\
+    ${(M^{f_n})}_{n\in\mathbb{N}}$ converge uniformément sur $[0,T]$. La
+    limite continue obtenue est une modification de $M$, par unicité de la
+    limite en probabilité en chaque temps fixé. La suite
+    ${(M^{f_n})}_{n\in\mathbb{N}}$ est purement instrumentale ici, d'où la
+    liberté d'extraction de sous-suite. Alternativement, il est possible de
+    faire appel à l'inégalité de Markov et au lemme de Borel\,--\,Cantelli.
+    
+    Notons que si $\|f\|_\infty<\infty$ alors par isométrie
+    $\mathbb{E}(\|M^f_t-M^f_s\|^2)=\int_s^tf^2(u)\mathrm{d}u\leq\|f\|_\infty^2(t-s)$,
+    ce qui est l'hypothèse de tension du théorème \ref{th:kolcon} de
+    continuité de Kolmogorov avec $p=2$ et le cas trop extrême
+    $\varepsilon=0$.
+  \item La suite ${(I(h_n))}_{n\in\mathbb{N}}$ est orthonormée dans $G$ car
+    $I$ est une isométrie linéaire, c'est donc une suite de v.a.\ i.i.d.\ de
+    loi $\mathcal{N}(0,1)$ par (i). De plus, pour tout $t\geq0$, en
+    décomposant $f_t:=\mathbb{1}_{[0,t]}$ dans la base hilbertienne
+    ${(h_n)}_{n\in\mathbb{N}}$, et par définition de $I$, nous avons
+    $B_t=I(f_t)=I(\sum_{n=0}^\infty\langle f_t,h_n\rangle_H h_n)
+    =\sum_{n=0}^\infty\langle f_t,h_n\rangle_H I(h_n)$ car $I$ est linéaire et
+    continue. Or $\langle f_t,h_n\rangle_H=\int_0^th_n(s)\mathrm{d}s$.
+  \end{enumerate}
+\end{proof}
+
+La martingale $M=M^f$ est un processus continu gaussien centré de covariance
+$\int_0^{s\wedge t}f(u)^2\mathrm{d}u$. Ce n'est donc pas un MB en général. La
+construction de $I$ permet d'établir que
+$\langle M\rangle_t=\int_0^tf(u)^2\mathrm{d}\langle
+B\rangle_u=\int_0^tf(u)^2\mathrm{d}u$. De plus, il s'avère (théorème de
+Dambis\,--\,Dubins\,--\,Schwarz) que $M$ a la même loi que
+$W_{\langle M\rangle}$ où $W$ est un MB.
+
+\section{Vers les intégrales d'Itô et de Stratonovich}\label{se:itointuit}
+
+Soit ${(B_t)}_{t\in\mathbb{R}_+}$ un MB sur $\mathbb{R}$ issu de $0$.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+Examinons à présent le sens à donner à l'intégrale stochastique
+\[
+  \displaystyle\int_0^tB_s\mathrm{d}B_s.
+\]
+Ce n'est pas une intégrale de Wiener car l'intégrande est aléatoire.\\En
+utilisant une approximation par des processus étagés, il vient, en
+réarrangeant les termes pour produire une sommation télescopique de sommes
+connues (on s'attend à une martingale, avec lemme~\ref{le:marpon} en tête),
+\begin{align*}
+  \sum_iB_{t_i}(B_{t_{i+1}}-B_{t_i})
+  &= \sum_i(B_{t_{i+1}}^2-B_{t_i}^2-B_{t_{i+1}}^2+B_{t_i}B_{t_{i+1}})\\
+  &= \sum_i(B_{t_{i+1}}^2-B_{t_i}^2-B_{t_{i+1}}(B_{t_{i+1}}-B_{t_i}))\\
+  &= \sum_i(B_{t_{i+1}}^2-B_{t_i}^2)
+    -\sum_iB_{t_i}(B_{t_{i+1}}-B_{t_i})-\sum_i(B_{t_{i+1}}-B_{t_i})^2,
+\end{align*}
+ce qui donne, si le passage à la limite en probabilité est licite,
+\[
+  \int_0^t B_s\mathrm{d}B_s
+  =B_t^2-\int_0^t B_s\mathrm{d}B_s-[B]_t,
+\]
+où $[B]_t$ est la \ul{variation quadratique} de $B$ sur $[0,t]$
+(théorème~\ref{th:bmvar}). Comme $[B]_t=t$ (théorème~\ref{th:bmvar}), il vient
+\[
+  \int_0^t B_s\mathrm{d}B_s=\frac{B_t^2-t}{2}.
+\]
+Le processus ${(\frac{1}{2}(B_t^2-t))}_{t\in\mathbb{R}_+}$ est une
+\ul{martingale centrée}, et cela est dû au fait qu'on a considéré la valeur
+$B_{t_i}$ de l'intégrande à l'extrémité gauche de l'intervalle $[t_i,t_{i+1}]$
+dans la somme de Riemann. Il s'agit de l'intégrale stochastique d'\ul{Itô}.
+Plus généralement, cela permet de donner un sens à $\int_0^tH_s\mathrm{d}B_s$
+où $H$ est un processus de carré intégrable adapté et càdlàg, l'intégrale de
+Wiener étant alors le cas particulier où $H$ est déterministe.
+
+Examinons la notion d'intégrale stochastique de \ul{Stratonovich}, qui
+correspond à considérer la valeur moyenne entre les extrémités gauche et
+droite sur chaque intervalle. Cela donne
+\[
+  \sum_i\frac{B_{t_{i+1}}+B_{t_i}}{2}(B_{t_{i+1}}-B_{t_i})
+  =\frac{1}{2}\sum_i(B_{t_{i+1}}^2-B_{t_i}^2)=\frac{1}{2}B_t^2,
+\]
+d'où, toujours en supposant que la convergence a lieu en probabilité, et cette
+fois-ci en notant $\circ$ l'intégrale stochastique de Stratonovich pour la
+distinguer de celle d'Itô,
+\[
+  \int_0^t B_s\circ\mathrm{d}B_s = \frac{1}{2}B_t^2.
+\]
+Cette fois-ci, la règle de la chaîne du calcul différentiel est respectée,
+mais le résultat n'est plus une martingale\footnote{Par symétrie, il y a aussi
+  une intégrale stochastique « anticipative » via
+  $\sum_iB_{t_{i+1}}(B_{t_{i+1}}-B_{t_i})$, donnant
+  $2(\text{Strato}_t-\frac{1}{2}\text{Itô}_t)=\frac{1}{2}(B_t^2+t)$.}.
+La suite se trouve dans un cours de \ul{calcul stochastique} ! Un objectif
+important est de donner un sens rigoureux à la solution d'\ul{équations
+  différentielles stochastiques} (EDS = EDO stochastiques)
+$X_t=X_0+\int_0^t\sigma(X_s)\mathrm{d}B_s+\int_0^tb(X_s)\mathrm{d}s$.
+
+Le MB a la même physique que la marche aléatoire simple (récurrence/transience,
+martingale/Markov, etc.), et les symétries continues des limites d'échelles
+continues (invariance par rotation) que n'a pas la marche.
+
+\begin{papl}{}{}
+  \begin{itemize}
+  %
+  \item Pont brownien et test statistique de Kolmogorov\,--\,Smirnov.
+  \item Principe d'invariance de Donsker.
+  \item Récurrence et transience du MB.
+  \item Ensemble des zéros du mouvement brownien.
+  %
+  \item Représentation de Kakutani de la solution du problème de Dirichlet au
+    moyen du MB.
+  \item Formule de Cameron\,--\,Martin\\Application à la singularité des
+    mesures de Wiener, et à la loi du temps d'atteinte du MB avec dérive.
+  \item Brownien fractionnaire, indice de Hurst, p-variation, régularité et
+    mémoire longue.
+  \item Invariance conforme du MB, évolution de Schramm\,--\,Loewner (SLE).
+  \item Décomposition en chaos de Wiener, calcul de Malliavin.
+  \item Mesures gaussiennes sur les espaces de Hilbert et de Banach.
+  \item Bruit blanc, champ libre gaussien.
+  \item Intégrale d'Itô, formule d'Itô, caractérisation de Lévy du MB.
+  \end{itemize}
+\end{papl}
+
+%
+%
+%
+%
+%
