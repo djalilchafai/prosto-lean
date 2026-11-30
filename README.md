@@ -96,8 +96,6 @@ ensuite été relu par un relecteur distinct de son auteur.
 - **Propriété de Markov forte du mouvement brownien** : sans filtration
   complétée, B_T peut ne pas être mesurable. On formalise cette limite
   (`actual_Brownian_raw_strong_Markov_boundary`) plutôt que l'énoncé littéral.
-- **Énoncés faux pris à la lettre** (89) : pour chacun, on formalise un
-  contre-exemple, puis un énoncé corrigé, explicitement étiqueté comme tel.
 - **Deux passages ambigus**, tranchés par une interprétation documentée, et
   quelques éléments purement éditoriaux.
 
@@ -124,6 +122,11 @@ lake env lean scripts/CheckAxioms.lean # audit des axiomes
 | `tex/` | Sources LaTeX du cours et des sujets (version courante, v2) |
 | `tex/v1/` | Sources figées (v1), auxquelles renvoient les numéros de ligne cités dans le Lean |
 | `tex/v1-to-v2-linemap.json` | Correspondance des numéros de ligne v1 → v2 |
+
+La formalisation a aussi servi de relecture : les énoncés de la v1 qu'elle a
+révélés faux pris à la lettre ont été corrigés dans la v2. Le Lean, écrit sur
+la v1, conserve pour chacun un contre-exemple à la lettre de la v1 et l'énoncé
+corrigé, étiqueté comme tel.
 
 Les sources LaTeX sont publiées sans leurs commentaires `%`, mais les numéros
 de ligne n'ont pas bougé : les renvois du Lean restent exacts. Les figures ne
