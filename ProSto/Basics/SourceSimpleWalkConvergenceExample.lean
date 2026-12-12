@@ -67,7 +67,7 @@ theorem source_simple_walk_fixed_site_decay (x y : ℤ) :
   have hc : 0<c := mul_pos (ENNReal.toReal_pos hl.ne' (qfin _ _ _)) (ENNReal.toReal_pos hm.ne' (qfin _ _ _))
   have bridge (a b : ℕ) (u v w : ℤ) : q a u v * q b v w ≤ q (a+b) u w := by
     rw [q,countableKernelPower_add]
-    exact ENNReal.le_tsum (f:=fun z => q a u z * q b z w) v
+    exact le_tsum (f:=fun z => q a u z * q b z w) v
   have ht : Tendsto (fun n : ℕ => l+n+m) atTop atTop :=
     tendsto_atTop_atTop.mpr fun N => ⟨N,fun n hn => by omega⟩
   have hd : Tendsto (fun n => (q (l+n+m) 0 0).toReal / c) atTop (𝓝 0) := by

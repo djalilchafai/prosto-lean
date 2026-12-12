@@ -125,7 +125,7 @@ theorem partiel2526_lintegral_Ioc_div_one_add {c a : ℝ} (hc : 0 ≤ c) (ha : 0
     ∫⁻ x in Ioc 0 a, ENNReal.ofReal (c / (1 + x)) = ENNReal.ofReal (c * Real.log (1 + a)) := by
   have hcont : ContinuousOn (fun x : ℝ => c / (1 + x)) (Icc 0 a) := by
     refine ContinuousOn.div continuousOn_const (continuousOn_const.add continuousOn_id) ?_
-    intro x hx; have := hx.1; linarith
+    intro x hx; have := hx.1; exact (by linarith : (0:ℝ) < 1 + x).ne'
   have hint : IntegrableOn (fun x : ℝ => c / (1 + x)) (Ioc 0 a) :=
     (hcont.integrableOn_Icc).mono_set Ioc_subset_Icc_self
   rw [← ofReal_integral_eq_lintegral_ofReal hint]
@@ -299,8 +299,8 @@ theorem source_partiel2526_doblog_q2_chain (hsub : Submartingale X 𝓕 μ) (hpo
         simp only [K, Set.indicator, mem_Ioc]
         have := mem_Ioi.1 hx
         by_cases h : 1 + x ≤ S ω
-        · rw [if_pos h, if_pos ⟨this, by linarith⟩]
-        · rw [if_neg h, if_neg (fun h' => h (by linarith [h'.2]))]
+        · rw [ite_eq_left h, ite_eq_left ⟨this, by linarith⟩]
+        · rw [ite_eq_right h, ite_eq_right (fun h' => h (by linarith [h'.2]))]
       rw [setLIntegral_congr_fun measurableSet_Ioi hK', lintegral_indicator measurableSet_Ioc,
         Measure.restrict_restrict measurableSet_Ioc]
       by_cases h1 : 1 ≤ S ω

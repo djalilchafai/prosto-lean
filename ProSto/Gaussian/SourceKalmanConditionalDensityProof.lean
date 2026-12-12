@@ -8,6 +8,12 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ProSto.Gaussian
 
+private theorem measurable_gaussianPDF_comp {α : Type*} [MeasurableSpace α] {a : α → ℝ}
+    {w : α → ℝ≥0} {b : α → ℝ} (ha : Measurable a) (hw : Measurable w) (hb : Measurable b) :
+    Measurable (fun p => gaussianPDF (a p) (w p) (b p)) := by
+  have h := measurable_uncurry_gaussianPDF.comp (ha.prodMk (hw.prodMk hb))
+  exact h
+
 /-- Completing the square with the three true Gaussian density constants.
 The denominator is the marginal density of the new measurement. -/
 theorem kalman_gaussian_pdf_bayes_identity (m y x : ℝ) (v u : ℝ≥0) (hv : 0<v) (hu : 0<u) :
@@ -54,13 +60,13 @@ theorem kalman_conditional_iff_joint_density
     (condDistrib X T P =ᵐ[P.map T] fun t => gaussianReal (m t) v) ↔
     P.map (fun ω => (T ω,X ω)) = ((P.map T).prod volume).withDensity (fun p => gaussianPDF (m p.1) v p.2) := by
   let f (t : H) (x : ℝ) := gaussianPDF (m t) v x
-  have mf : Measurable (Function.uncurry f) := measurable_uncurry_gaussianPDF.comp
-    ((hm.comp measurable_fst).prodMk (measurable_const.prodMk measurable_snd))
+  have mf : Measurable (Function.uncurry f) := measurable_gaussianPDF_comp
+    (hm.comp measurable_fst) measurable_const measurable_snd
   let K := (Kernel.const H (volume : Measure ℝ)).withDensity f
   have hk (t : H) : K t = gaussianReal (m t) v := by
     rw [gaussianReal_of_var_ne_zero _ hv]
     exact Kernel.withDensity_apply _ mf t
-  haveI : IsMarkovKernel K := ⟨fun t => hk t ▸ inferInstance⟩
+  have : IsMarkovKernel K := ⟨fun t => hk t ▸ inferInstance⟩
   have hj : P.map T ⊗ₘ K = ((P.map T).prod volume).withDensity (fun p => gaussianPDF (m p.1) v p.2) := by
     rw [show P.map T ⊗ₘ K = _ from Measure.compProd_withDensity (κ := Kernel.const H (volume : Measure ℝ)) mf,
       Measure.compProd_const]
@@ -87,9 +93,9 @@ theorem kalman_actual_density_factors
   have hpx := (kalman_conditional_iff_joint_density P T X m v hv.ne' hT hX hm).mp hprior
   have hxy := (kalman_conditional_iff_joint_density P (fun ω => (T ω,X ω)) Y Prod.snd u hu.ne' (hT.prodMk hX) hY measurable_snd).mp hlik
   have m1 : Measurable (fun p : H × ℝ => gaussianPDF (m p.1) v p.2) :=
-    measurable_uncurry_gaussianPDF.comp ((hm.comp measurable_fst).prodMk (measurable_const.prodMk measurable_snd))
+    measurable_gaussianPDF_comp (hm.comp measurable_fst) measurable_const measurable_snd
   have m2 : Measurable (fun p : (H × ℝ) × ℝ => gaussianPDF p.1.2 u p.2) :=
-    measurable_uncurry_gaussianPDF.comp ((measurable_snd.comp measurable_fst).prodMk (measurable_const.prodMk measurable_snd))
+    measurable_gaussianPDF_comp (measurable_snd.comp measurable_fst) measurable_const measurable_snd
   refine ⟨hpx,?_,?_⟩
   · rw [hxy,hpx,prod_withDensity_left m1]
     exact (withDensity_mul _ (show Measurable (fun z : (H × ℝ) × ℝ => gaussianPDF (m z.1.1) v z.1.2) from m1.comp measurable_fst) m2).symm
@@ -167,12 +173,12 @@ theorem kalman_posterior_by_density
   let f (z : (H × ℝ) × ℝ) := pX z.1*LH z
   let post (z : (H × ℝ) × ℝ) := gaussianPDF (pm z.1) r z.2
   have mpm : Measurable pm := (hm.comp measurable_fst).add (measurable_const.mul (measurable_snd.sub (hm.comp measurable_fst)))
-  have mX : Measurable pX := measurable_uncurry_gaussianPDF.comp ((hm.comp measurable_fst).prodMk (measurable_const.prodMk measurable_snd))
-  have mY : Measurable pY := measurable_uncurry_gaussianPDF.comp ((hm.comp measurable_fst).prodMk (measurable_const.prodMk measurable_snd))
-  have mlh : Measurable LH := measurable_uncurry_gaussianPDF.comp ((measurable_snd.comp measurable_fst).prodMk (measurable_const.prodMk measurable_snd))
+  have mX : Measurable pX := measurable_gaussianPDF_comp (hm.comp measurable_fst) measurable_const measurable_snd
+  have mY : Measurable pY := measurable_gaussianPDF_comp (hm.comp measurable_fst) measurable_const measurable_snd
+  have mlh : Measurable LH := measurable_gaussianPDF_comp (measurable_snd.comp measurable_fst) measurable_const measurable_snd
   have mf : Measurable f := (mX.comp measurable_fst).mul mlh
-  have mpost : Measurable post := measurable_uncurry_gaussianPDF.comp ((mpm.comp measurable_fst).prodMk (measurable_const.prodMk measurable_snd))
-  haveI : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff hT.aemeasurable).mpr inferInstance
+  have mpost : Measurable post := measurable_gaussianPDF_comp (mpm.comp measurable_fst) measurable_const measurable_snd
+  have : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff hT.aemeasurable).mpr inferInstance
   obtain ⟨_,hj,hYLaw⟩ := kalman_actual_density_factors P T X Y m v u hv hu hT hX hY hm hprior hlik
   let swap := fun z : (H × ℝ) × ℝ => ((z.1.1,z.2),z.1.2)
   have hswap : Measurable swap := ((measurable_fst.comp measurable_fst).prodMk measurable_snd).prodMk (measurable_snd.comp measurable_fst)
@@ -278,10 +284,10 @@ theorem kalman_dominated_history_joint_densities
   have hq1 : Measurable (fun p : H × ℝ => q p.1) := hq.comp measurable_fst
   have hqp : Measurable (fun p : (H × ℝ) × ℝ => q p.1.1) := hq1.comp measurable_fst
   have hg (w : ℝ≥0) : Measurable (fun p : H × ℝ => gaussianPDF (m p.1) w p.2) :=
-    measurable_uncurry_gaussianPDF.comp ((hm.comp measurable_fst).prodMk (measurable_const.prodMk measurable_snd))
+    measurable_gaussianPDF_comp (hm.comp measurable_fst) measurable_const measurable_snd
   have hgp : Measurable (fun p : (H × ℝ) × ℝ => gaussianPDF (m p.1.1) v p.1.2 * gaussianPDF p.1.2 u p.2) :=
-    ((hg v).comp measurable_fst).mul (measurable_uncurry_gaussianPDF.comp
-      ((measurable_snd.comp measurable_fst).prodMk (measurable_const.prodMk measurable_snd)))
+    ((hg v).comp measurable_fst).mul (measurable_gaussianPDF_comp
+      (measurable_snd.comp measurable_fst) measurable_const measurable_snd)
   constructor
   · rw [h1,prod_withDensity_left hq]
     exact (withDensity_mul _ hq1 (hg v)).symm

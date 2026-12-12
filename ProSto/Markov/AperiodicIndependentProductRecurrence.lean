@@ -29,7 +29,7 @@ theorem coupling_sourceChain_hits_point_ae (S : SourceMarkovProcess Ω E)
     ∀ᵐ ω ∂S.measure, ∃ n, S.trajectory ω n=z := by
   refine sourceMarkov_ae_of_canonical_all_starts S z (fun η => ∃ n, η n=z) ?_
   intro a
-  letI := (canonicalSourceLawFrom S.transition S.transition_row_sum a).probability
+  let := (canonicalSourceLawFrom S.transition S.transition_row_sum a).probability
   have hz := (sourceStateRecurrent_iff_actual_return S.transition S.transition_row_sum z).mpr (hrec z)
   have hp := sourceStateRecurrent_reachable_hits_back S.transition S.transition_row_sum hz (hirr z a)
   have hh : ∀ᵐ η ∂(canonicalSourceLawFrom S.transition S.transition_row_sum a).measure,
@@ -86,7 +86,7 @@ theorem coupling_stoppingTime_survival_tendsto_zero
     exact lt_of_le_of_lt (show (n : WithTop ℕ)≤(m : WithTop ℕ) from by exact_mod_cast hnm) hω
   have he : (⋂ n : ℕ, A n)={ω | T ω=⊤} := by
     ext ω
-    simp only [Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq]
     constructor
     · intro h
       cases ht : T ω with

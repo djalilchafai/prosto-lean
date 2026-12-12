@@ -181,7 +181,7 @@ theorem IsFrenchSourceBrownian.strongLaw_of_kolmogorov_grids
       congr 1
       rw [one_div_pow]
       ring
-    refine (ENNReal.tsum_le_tsum (fun n =>
+    refine (tsum_le_tsum (fun n =>
       (hB.strongLaw_kolmogorov_grid_bound h0 n ε hε).trans_eq (hg n))).trans_lt ?_
     rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric_two]
     finiteness

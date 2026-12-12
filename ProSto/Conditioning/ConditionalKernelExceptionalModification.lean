@@ -223,7 +223,7 @@ theorem modifiedRationalHalfLineCDF_rn_integral
     have hlt : jointRationalHalfLineDensity ρ r y < ⊤ :=
       lt_of_le_of_lt ((exists_jointRationalHalfLineDensity ρ r).2.1 y)
         ENNReal.one_lt_top
-    rw [modifiedRationalHalfLineCDF, if_pos hy]
+    rw [modifiedRationalHalfLineCDF, ite_eq_left hy]
     change ENNReal.ofReal ((jointRationalHalfLineDensity ρ r y).toReal) = _
     exact ENNReal.ofReal_toReal hlt.ne
   calc
@@ -249,6 +249,6 @@ theorem modifiedConditionalDistributionFunction_eq_iInf
   unfold modifiedConditionalDistributionFunction
   change ProbabilityTheory.IsMeasurableRatCDF.stieltjesFunctionAux
       (modifiedRationalHalfLineCDF ρ z₀) y t = _
-  rw [ProbabilityTheory.IsMeasurableRatCDF.stieltjesFunctionAux_def']
+  rw [ProbabilityTheory.IsMeasurableRatCDF.stieltjesFunctionAux_def]
 
 end ProSto.Conditioning

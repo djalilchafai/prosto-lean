@@ -16,14 +16,14 @@ theorem periodicSupported_atom_zero (C : Set E) (ν : Measure E) (hs : ν Cᶜ=0
 
 theorem periodicLift_singleton_mem (C : Set E) (ν : Measure C) (y : C) :
     Measure.map (Subtype.val : C → E) ν {y.val}=ν {y} := by
-  rw [Measure.map_apply measurable_subtype_coe (measurableSet_singleton y.val)]
+  rw [Measure.map_apply measurable_subtypeVal (measurableSet_singleton y.val)]
   congr 1
   ext x
   simp [Subtype.ext_iff]
 
 theorem periodicLift_singleton_not_mem (C : Set E) (ν : Measure C) (y : E) (hy : y∉C) :
     Measure.map (Subtype.val : C → E) ν {y}=0 := by
-  rw [Measure.map_apply measurable_subtype_coe (measurableSet_singleton y)]
+  rw [Measure.map_apply measurable_subtypeVal (measurableSet_singleton y)]
   have hh : (Subtype.val : C → E) ⁻¹' {y}=∅ := by
     ext x
     simp only [Set.mem_preimage,Set.mem_singleton_iff,Set.mem_empty_iff_false,iff_false]
@@ -53,7 +53,7 @@ theorem periodicRestrictedLaw_lift (A : E → E → ℝ≥0∞) (C : Set E)
     exact hx (by simp [periodicSupported_atom_zero C ν hs x hn])
   · rw [periodicLift_singleton_not_mem C _ y hy]
     symm
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro x
     by_cases hx : x∈C
     · simp [sourceKernel_power_zero_outside A C hclosed x hx n y hy]

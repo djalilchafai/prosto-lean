@@ -76,9 +76,9 @@ theorem sourceNullConditioning_probability_and_integrable (C : Set ℝ)
     (hC : 0 < sourceUnitIntervalLebesgueLaw C) :
     IsProbabilityMeasure (cond sourceUnitIntervalLebesgueLaw C) ∧
     Integrable sourceNullConditioningTest (cond sourceUnitIntervalLebesgueLaw C) := by
-  letI := sourceUnitIntervalLebesgueLaw_isProbability
+  let := sourceUnitIntervalLebesgueLaw_isProbability
   have hp := cond_isProbabilityMeasure (μ := sourceUnitIntervalLebesgueLaw) (ne_of_gt hC)
-  letI := hp
+  let := hp
   refine ⟨hp, ?_⟩
   exact (integrable_const (1 : ℝ)).indicator
     (show MeasurableSet sourcePositiveSide from measurableSet_Ioi)

@@ -44,7 +44,7 @@ theorem sourceCtmc_recurrent_initial_infinite_visits (C : SourceMarkovProcess Ω
     · have hv := sourceStateRecurrent_infiniteVisits_ae C.transition C.transition_row_sum x (hrec x hp)
       have hz : (C.measure.restrict {ω | C.trajectory ω 0=x}).map C.trajectory
           (pathInfiniteVisitsSet x)ᶜ=0 := by
-        rw [sourceCtmc_initial_restricted_path_law, Measure.smul_apply]
+        rw [sourceCtmc_initial_restricted_path_law, smul_apply]
         have hv0 : (canonicalSourceLawFrom C.transition C.transition_row_sum x).measure
             (pathInfiniteVisitsSet x)ᶜ=0 := ae_iff.mp hv
         rw [hv0, smul_zero]

@@ -19,7 +19,7 @@ theorem sourceNormalizedFiniteVolumeLaw_apply {X : Type*}
     [MeasurableSpace X] [Nonempty X] (μ : FiniteMeasure X) (hμ : μ ≠ 0)
     (A : Set X) :
     sourceNormalizedFiniteVolumeLaw μ A = μ.mass⁻¹ * μ A := by
-  exact μ.normalize_eq_of_nonzero hμ A
+  exact μ.normalize_eq_of_ne_zero hμ A
 
 theorem sourceNormalizedFiniteVolumeLaw_totalMass {X : Type*}
     [MeasurableSpace X] [Nonempty X] (μ : FiniteMeasure X) :

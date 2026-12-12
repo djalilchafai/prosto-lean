@@ -22,7 +22,7 @@ theorem iidRealLILTwoPointLaw_measurable :
     unfold iidRealLILTwoPointLaw
     split_ifs <;> rfl
   rw [he]
-  simp only [Measure.add_apply, Measure.smul_apply, Measure.dirac_apply' _ hs, smul_eq_mul]
+  simp only [add_apply, smul_apply, Measure.dirac_apply' _ hs, smul_eq_mul]
   apply Measurable.ite
   · exact measurableSet_eq_fun (by fun_prop) measurable_const
   · exact measurable_const

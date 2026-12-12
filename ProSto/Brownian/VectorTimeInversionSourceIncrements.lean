@@ -37,11 +37,11 @@ theorem IsEnglishSourceBrownian.timeInversion_increment_law
   have hl (i : Fin d) : HasLaw (fun ω => sourceVectorTimeInversion B t ω i-sourceVectorTimeInversion B s ω i)
       (gaussianReal 0 (t-s)) P := by
     have hh := (hB.timeInversion_coordinate_preBrownian h0 i).hasLaw_sub t s
-    have hv : nndist (t : ℝ) (s : ℝ) = t-s := by
+    have hv : nnDist (t : ℝ) (s : ℝ) = t-s := by
       apply NNReal.eq
-      rw [coe_nndist,Real.dist_eq,NNReal.coe_sub hst,abs_of_nonneg (sub_nonneg.mpr (show (s:ℝ) ≤ t from hst))]
+      rw [coe_nnDist,Real.dist_eq,NNReal.coe_sub hst,abs_of_nonneg (sub_nonneg.mpr (show (s:ℝ) ≤ t from hst))]
     change HasLaw (fun ω => sourceVectorTimeInversion B t ω i-sourceVectorTimeInversion B s ω i)
-      (gaussianReal 0 (nndist (t : ℝ) (s : ℝ))) P at hh
+      (gaussianReal 0 (nnDist (t : ℝ) (s : ℝ))) P at hh
     rw [hv] at hh
     exact hh
   have hG := (hB.timeInversion_isGaussianProcess h0).hasGaussianLaw_fun_sub (s := t) (t := s)

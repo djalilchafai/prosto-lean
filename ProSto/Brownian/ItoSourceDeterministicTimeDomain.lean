@@ -29,7 +29,7 @@ def sourceItoDeterministicTimeFunction (h : ℝ≥0 → ℝ) (T : ℝ≥0) (r : 
 lemma sourceItoDeterministicTimeFunction_memLp (h : ℝ≥0 → ℝ) (hc : IsCadlag h) (T : ℝ≥0) :
     MemLp (sourceItoDeterministicTimeFunction h T) 2 sourceWienerTimeMeasure := by
   change MemLp ((Ioc (0 : ℝ) T).indicator (fun r => h (Real.toNNReal r))) 2 sourceWienerTimeMeasure
-  rw [memLp_indicator_iff_restrict measurableSet_Ioc,itoSourceWienerTime_restrict]
+  rw [memLp_indicator_iff_restrict measurableSet_Ioc.nullMeasurableSet,itoSourceWienerTime_restrict]
   exact itoSourceDeterministic_time_memLp h hc T
 
 def sourceItoDeterministicTimeVector (h : ℝ≥0 → ℝ) (hc : IsCadlag h) (T : ℝ≥0) : SourceWienerHilbert :=
@@ -50,7 +50,7 @@ lemma sourceItoDeterministicTimeVector_edist (h k : ℝ≥0 → ℝ) (hc : IsCad
       (Ioc (0 : ℝ) T).indicator (fun r => h (Real.toNNReal r)-k (Real.toNNReal r)) := by
     funext r
     by_cases hr : r∈Ioc (0 : ℝ) T <;> simp [sourceItoDeterministicTimeFunction,hr]
-  rw [he,eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Ioc,itoSourceWienerTime_restrict]
+  rw [he,eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Ioc.nullMeasurableSet,itoSourceWienerTime_restrict]
 
 def sourceItoDeterministicProcess {Ω : Type*} (h : ℝ≥0 → ℝ) (t : ℝ≥0) (_ : Ω) : ℝ := h t
 

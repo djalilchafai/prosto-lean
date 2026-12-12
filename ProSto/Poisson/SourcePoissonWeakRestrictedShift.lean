@@ -20,7 +20,7 @@ theorem sourcePoisson_weak_restricted_shift
   have hi := (Indep_iff _ _ P).mp
     (sourcePoisson_iid_shifted_independent_naturalPast P E hE rate hr hlaw hind s)
   ext D hD
-  rw [Measure.map_apply hf hD, Measure.restrict_apply (hD.preimage hf), Measure.smul_apply]
+  rw [Measure.map_apply hf hD, Measure.restrict_apply (hD.preimage hf), smul_apply]
   have hpre : MeasurableSet[MeasurableSpace.comap (sourcePoissonIidShift E s) inferInstance]
       ((sourcePoissonIidShift E s) ⁻¹' D) :=
     MeasurableSpace.measurableSet_comap.mpr ⟨D, hD, rfl⟩

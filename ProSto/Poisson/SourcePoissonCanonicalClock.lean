@@ -51,7 +51,13 @@ theorem measurable_sourcePoissonResidual_fixed (m : ℕ) (s : ℝ) :
 
 theorem measurable_sourcePoissonResidualAt (s : ℝ≥0) : Measurable (sourcePoissonResidualAt s) := by
   have h : Measurable (fun p : (ℕ → ℝ) × ℕ => sourcePoissonResidual p.1 p.2 s) :=
-    measurable_from_prod_countable_left (fun m => measurable_sourcePoissonResidual_fixed m s)
+    measurable_from_prod_countable_left
+      (f := fun p : (ℕ → ℝ) × ℕ => sourcePoissonResidual p.1 p.2 s)
+      (fun m => measurable_sourcePoissonResidual_fixed m s)
+  have h2 : sourcePoissonResidualAt s =
+      (fun p : (ℕ → ℝ) × ℕ => sourcePoissonResidual p.1 p.2 s) ∘
+        (fun w => (w, sourcePoissonCount w s)) := rfl
+  rw [h2]
   exact h.comp (measurable_id.prodMk (measurable_sourcePoissonCount s))
 
 /-- The observed residual sequence is the exact finite-vector shift used by

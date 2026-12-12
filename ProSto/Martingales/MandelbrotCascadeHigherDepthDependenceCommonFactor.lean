@@ -39,7 +39,7 @@ theorem mandelbrotCascade_commonFactor_nonindependent
     ring
   have hCsq : Integrable (fun ω => (C ω)^2) P :=
     hsind.integrable_left_of_integrable_op (fun x y : ℝ => x*y) 1 (by norm_num)
-      (fun x y => by simp [enorm_mul]) hi (hmC.pow_const 2).aestronglyMeasurable
+      (fun x y => by simp [eNorm_mul]) hi (hmC.pow_const 2).aestronglyMeasurable
       (hmX.mul hmY).aestronglyMeasurable hxyNZ
   have hC2 : MemLp C 2 P := (memLp_two_iff_integrable_sq hmC.aestronglyMeasurable).mpr hCsq
   have hmeansX : (∫ ω,C ω*X ω ∂P)=(∫ ω,C ω ∂P) := by

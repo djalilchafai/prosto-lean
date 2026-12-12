@@ -79,15 +79,15 @@ theorem rademacherSourceLaw_gaussian_moments (σ : ℝ) :
 theorem rademacherSourceLaw_not_gaussian (σ : ℝ) (hσ : σ ≠ 0) :
     ¬ IsGaussian (rademacherSourceLaw σ) := by
   intro hg
-  letI := hg
+  let := hg
   have he := (IsGaussian.hasGaussianLaw_id (μ := rademacherSourceLaw σ)).map_eq_gaussianReal
   simp only [Measure.map_id,id_eq,rademacherSourceLaw_mean,rademacherSourceLaw_variance] at he
   have hv : (σ^2).toNNReal ≠ 0 := by
     exact ne_of_gt (Real.toNNReal_pos.mpr (sq_pos_of_ne_zero hσ))
-  letI := nullSingletonClass_gaussianReal (μ := 0) hv
+  let := nullSingletonClass_gaussianReal (μ := 0) hv
   have hatom := congrArg (fun μ : Measure ℝ => μ {σ}) he
   have hneg : -σ ≠ σ := by intro h; apply hσ; linarith
-  norm_num [rademacherSourceLaw,Measure.smul_apply,smul_eq_mul,
+  norm_num [rademacherSourceLaw,smul_apply,smul_eq_mul,
     Measure.dirac_apply,Set.mem_singleton_iff,hneg] at hatom
 
 end ProSto.Gaussian

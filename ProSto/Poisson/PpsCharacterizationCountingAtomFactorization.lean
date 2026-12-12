@@ -62,7 +62,7 @@ theorem pps_counting_increment_atoms_factor
       have h := congrArg (fun μ : Measure (ℝ≥0 → ℕ) => μ D)
         (sourcePoisson_weak_restricted_shift P E hE rate hr hlaw hind s A hAt)
       rw [Measure.map_apply hf hD, Measure.restrict_apply (hD.preimage hf),
-        Measure.smul_apply, heLast, hmass] at h
+        smul_apply, heLast, hmass] at h
       exact h
     have hwhole : {ω | ∀ i : Fin (n+1), X i ω = counts i} =
         {ω | X (Fin.last n) ω = counts (Fin.last n)} ∩ A := by

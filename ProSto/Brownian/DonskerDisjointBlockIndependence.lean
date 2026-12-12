@@ -31,10 +31,10 @@ theorem donsker_disjoint_sums_independent {Ω J : Type*} [MeasurableSpace Ω] [F
     iIndepFun (fun j ω => ∑ i ∈ s j, X i ω) P := by
   classical
   let ν := P.map (X 0)
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     (Measure.isProbabilityMeasure_map_iff (hm 0).aemeasurable).mpr inferInstance
   let μ := fun j => Measure.infinitePi (fun _ : s j => ν)
-  haveI : ∀ j, IsProbabilityMeasure (μ j) := fun j => by dsimp [μ]; infer_instance
+  have : ∀ j, IsProbabilityMeasure (μ j) := fun j => by dsimp [μ]; infer_instance
   have hl (n : ℕ) : HasLaw (X n) ν P := ⟨(hm n).aemeasurable, (heq n).map_eq⟩
   have hinj : Function.Injective (fun u : (j : J) × s j => u.2.val) := by
     rintro ⟨i,a⟩ ⟨j,b⟩ hab

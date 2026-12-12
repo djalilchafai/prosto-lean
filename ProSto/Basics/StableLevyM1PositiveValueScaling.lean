@@ -17,7 +17,7 @@ theorem stableLevyM1ValueScale_left_value (c : ℝ) (x : StableLevyJ1Path) (t : 
   · subst t
     rw [stableLevyM1LeftValue_zero,stableLevyM1LeftValue_zero]
     rfl
-  · haveI : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,lt_of_le_of_ne bot_le (fun he => ht he.symm)⟩
+  · have : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,lt_of_le_of_ne bot_le (fun he => ht he.symm)⟩
     exact leftLim_eq_of_tendsto ((x.cadlag.tendsto_nhdsLT_leftLim t).const_mul c)
 
 def stableLevyM1GraphValueScale (c : ℝ) (hc : 0 < c) (x : StableLevyJ1Path)

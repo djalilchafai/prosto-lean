@@ -31,9 +31,9 @@ theorem iidRealLIL_array_excursion_tail_control {Ω : Type*} [MeasurableSpace Ω
       Tendsto (fun n => iidRealLILArrayExcursion Q G B hB hm n z / Real.sqrt (n : ℝ)) atTop (𝓝 0) ∧
       Tendsto (fun n => (iidRealLILArrayExcursionSquare Q G B hB hm n z).toReal / (n : ℝ)) atTop (𝓝 0) := by
   let G := iidRealLILIntervalMixture ν (iidRealLILCommonMagnitudeMean ν)
-  letI : IsProbabilityMeasure G := (iidRealLILIntervalMixture_centered_construction ν hL2 hc hv).2.1
+  let : IsProbabilityMeasure G := (iidRealLILIntervalMixture_centered_construction ν hL2 hc hv).2.1
   let P := iidRealLILAuxiliaryProduct Q G
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   let Z := fun n z => (iidRealLILArrayExcursionSquare Q G B hB hm n z).toReal
   have hE (n : ℕ) : (∫⁻ z, iidRealLILArrayExcursionSquare Q G B hB hm n z ∂P.completion) < ∞ := by
     have hh := (iidRealLILArrayFreshPath_pair_hasLaw Q G B hB hm n).lintegral_comp

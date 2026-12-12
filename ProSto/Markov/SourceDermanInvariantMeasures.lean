@@ -26,7 +26,7 @@ theorem derman_transition_and_irreducibility (p : ℕ → ℝ) (hp : ∀ n, p n 
     cases x with
     | zero => simp [K,sourceDermanKernel]
     | succ n =>
-      simp [K,sourceDermanKernel,ENNReal.tsum_add,←ENNReal.ofReal_add (hp n).1.le (sub_nonneg.mpr (hp n).2.le)]
+      simp [K,sourceDermanKernel,tsum_add,←ENNReal.ofReal_add (hp n).1.le (sub_nonneg.mpr (hp n).2.le)]
   · apply naturalResetUpward_irreducible
     · intro x
       cases x with
@@ -58,7 +58,7 @@ private theorem derman_singleton_balances (p : ℕ → ℝ) (μ : Measure ℕ)
     simp_rw [two,ite_mul,zero_mul] at hs
     simpa only [tsum_ite_eq] using hs
   · have hz := (h 0).symm
-    rw [tsum_eq_zero_add' ENNReal.summable] at hz
+    rw [tsum_eq_zero_add' CompleteLattice.summable] at hz
     simpa [sourceDermanKernel] using hz
 
 /-- The archived balance at state one also identifies the sole incoming edge. -/

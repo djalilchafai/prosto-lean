@@ -90,7 +90,7 @@ theorem q8_charFun_tendsto (h : Setting P ℱ M a V) (s u : ℝ) :
         simp only [Y, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]; rfl)
     rw [← integral_sub i1 i2]
     refine (norm_integral_le_integral_norm _).trans (le_of_eq ?_)
-    congr 1; funext ω
+    refine integral_congr_ae (ae_of_all _ fun ω => ?_)
     have e : cexp (((s * (M n ω / a n) + u * normBracket P ℱ M a n ω : ℝ)) * I) -
         Y ω * cexp ((s * M n ω / a n : ℝ) * I) =
         (cexp ((u * normBracket P ℱ M a n ω : ℝ) * I) - cexp ((u * V ω : ℝ) * I)) *
@@ -98,6 +98,7 @@ theorem q8_charFun_tendsto (h : Setting P ℱ M a V) (s u : ℝ) :
       simp only [Y]
       rw [sub_mul, ← Complex.exp_add, ← Complex.exp_add]
       push_cast; ring_nf
+    dsimp only
     rw [e, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
   have := hdiff.add h7
   simp only [sub_add_cancel, zero_add] at this
@@ -271,9 +272,10 @@ theorem q9_self_normalized (h : Setting P ℱ M a V) (hVpos : ∀ᵐ ω ∂P, 0 
       continuousAt_fst.div (Real.continuous_sqrt.continuousAt.comp continuousAt_snd)
         (Real.sqrt_pos.mpr hq).ne'
     refine hg.congr ?_
-    filter_upwards [(isOpen_lt continuous_const continuous_snd).mem_nhds hq] with p hp
+    filter_upwards [(isOpen_lt continuous_const continuous_snd).mem_nhds
+      (show q ∈ {p : ℝ × ℝ | (0 : ℝ) < p.2} from hq)] with p hp
     simp only [f] at hp ⊢
-    rw [if_pos hp]
+    rw [ite_eq_left hp]
   have hpos' : ∀ᵐ p ∂μ', 0 < p.1 := by
     have h1 : ∀ᵐ v ∂(P.map V), 0 < v :=
       (ae_map_iff hVm.aemeasurable (measurableSet_lt measurable_const measurable_id)).mpr hVpos
@@ -288,7 +290,7 @@ theorem q9_self_normalized (h : Setting P ℱ M a V) (hVpos : ∀ᵐ ω ∂P, 0 
     (fun p => (Real.sqrt p.1 * p.2, p.1)) hQ8 f hf hc
   have hfL : (f ∘ fun p : ℝ × ℝ => (Real.sqrt p.1 * p.2, p.1)) =ᵐ[μ'] Prod.snd := by
     filter_upwards [hpos'] with p hp
-    simp only [Function.comp_apply, f, if_pos hp]
+    simp only [Function.comp_apply, f, ite_eq_left hp]
     field_simp [(Real.sqrt_pos.mpr hp).ne']
   have hlaw : μ'.map (f ∘ fun p : ℝ × ℝ => (Real.sqrt p.1 * p.2, p.1)) =
       (gaussianReal 0 1).map id := by
@@ -316,7 +318,7 @@ theorem q9_self_normalized (h : Setting P ℱ M a V) (hVpos : ∀ᵐ ω ∂P, 0 
   push Not at hcon
   have ha := h.a_pos n hn
   have hne : normBracket P ℱ M a n ω ≠ 0 := hcon.ne'
-  rw [if_neg hne, if_pos hcon] at hω
+  rw [ite_eq_right hne, ite_eq_left hcon] at hω
   have hb : 0 < bracket P ℱ M n ω := by
     have := hcon; simp only [normBracket] at this
     exact (div_pos_iff_of_pos_right (by positivity)).mp this

@@ -36,8 +36,8 @@ theorem sourceCtmc_actual_holding_exit_conditional (S : SourceMarkovProcess Ω E
         (sourceCtmcDiscreteExitMeasure S.transition x))
       (sourceMarkovConditionedMeasure S
         (fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n) x) := by
-  letI := S.probability
-  letI := isProbabilityMeasure_expMeasure (hr x)
+  let := S.probability
+  let := isProbabilityMeasure_expMeasure (hr x)
   let T : Ω → WithTop ℕ := fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n
   let μ := sourceMarkovConditionedMeasure S T x
   let L := (canonicalSourceLawFrom S.transition S.transition_row_sum x).measure

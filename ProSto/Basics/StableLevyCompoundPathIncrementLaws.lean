@@ -16,8 +16,8 @@ theorem stableLevyCompoundPath_increment_vector_hasLaw (μ : Measure ℝ) [IsPro
       stableLevyCompoundPath ω (u j.succ)-stableLevyCompoundPath ω (u j.castSucc))
       (Measure.pi (fun j : Fin k => stableLevyCompoundPoissonLaw μ
         (Real.toNNReal (rate*((u j.succ : ℝ)-(u j.castSucc : ℝ)))))) (stableLevyCompoundPathInput μ rate) := by
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   let Q := stableLevyCompoundPathInput μ rate
   let Y : Fin k → StableLevyCompoundPathSample → ℝ := fun j ω =>
     stableLevyCompoundPath ω (u j.succ)-stableLevyCompoundPath ω (u j.castSucc)
@@ -38,8 +38,8 @@ theorem stableLevyCompoundPath_increments_independent (μ : Measure ℝ) [IsProb
     (rate : ℝ) (hr : 0 < rate) {k : ℕ} (u : Fin (k+1) → ℝ≥0) (hu : Monotone u) :
     iIndepFun (fun j : Fin k => fun ω : StableLevyCompoundPathSample =>
       stableLevyCompoundPath ω (u j.succ)-stableLevyCompoundPath ω (u j.castSucc)) (stableLevyCompoundPathInput μ rate) := by
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   let ν := fun j : Fin k => stableLevyCompoundPoissonLaw μ
     (Real.toNNReal (rate*((u j.succ : ℝ)-(u j.castSucc : ℝ))))
   let Q := stableLevyCompoundPathInput μ rate

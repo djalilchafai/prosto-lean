@@ -125,7 +125,7 @@ theorem sourceSphere3NarrowIndex_spec (n : ℕ) :
         (sourceSphere3LatitudeBandMass n).toReal / ((n : ℝ) + 1) :=
   Classical.choose_spec (sourceSphere3NarrowIndex_exists n)
 
-def sourceSphere3LongitudeWeightedBandAt (n : ℕ) :
+noncomputable def sourceSphere3LongitudeWeightedBandAt (n : ℕ) :
     Set (Metric.sphere (0 : SourceSphere3) 1) :=
   (sourceSphere3LatitudeBandAt n ∩ sourceSphere3PositiveHalf) ∪
     (sourceSphere3LatitudeBandAt (sourceSphere3NarrowIndex n) ∩
@@ -239,7 +239,7 @@ private theorem sourceSphere3LatitudeBandAt_nonpos_measure_eq_positive (n : ℕ)
   have hmeasZ : MeasurableSet Z := by
     have hcoord : Continuous (fun x : Metric.sphere (0 : SourceSphere3) 1 => x.1.ofLp 0) :=
       (continuous_apply 0).comp
-        ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtype_val)
+        ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtypeVal)
     exact (sourceSphere3LatitudeBand_isOpen _).measurableSet.inter
       (isClosed_eq hcoord continuous_const).measurableSet
   have hzero : sourceSphere3Measure Z = 0 :=
@@ -271,7 +271,7 @@ private theorem sourceSphere3LongitudeWeightedBandAt_conditional_ratio (n : ℕ)
   have hmeasB : MeasurableSet B := by
     have hcoord : Continuous (fun x : Metric.sphere (0 : SourceSphere3) 1 => x.1.ofLp 0) :=
       (continuous_apply 0).comp
-        ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtype_val)
+        ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtypeVal)
     exact (sourceSphere3LatitudeBand_isOpen _).measurableSet.inter
       (isClosed_le hcoord continuous_const).measurableSet
   have hnum : sourceSphere3LongitudeWeightedBandAt n ∩ sourceSphere3PositiveHalf = A := by

@@ -99,7 +99,7 @@ theorem source_exam2425_reinforcement_linear_martingale (x0 : Bool) :
   let ind : Ω → ℝ := fun ω => if (U (n + 1) ω : ℝ) ≤ M n ω then 1 else 0
   have hind_int : Integrable ind P := by
     have hs : MeasurableSet {ω | (U (n + 1) ω : ℝ) ≤ M n ω} :=
-      measurableSet_le (measurable_subtype_coe.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
+      measurableSet_le (measurable_subtypeVal.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
     have : ind = {ω | (U (n + 1) ω : ℝ) ≤ M n ω}.indicator (fun _ => 1) := by
       funext ω; simp [ind, Set.indicator_apply]
     rw [this]; exact (integrable_const 1).indicator hs
@@ -142,9 +142,10 @@ theorem source_exam2425_reinforcement_linear_convergence (x0 : Bool) :
           eLpNorm_mono (reinfLinM_measurable U hU x0 n).aestronglyMeasurable fun ω => by
             rw [Real.norm_of_nonneg (reinfLinM_mem x0 _ n).1, norm_one]; exact (reinfLinM_mem x0 _ n).2
       _ = 1 := by rw [eLpNorm_const _ one_ne_zero (NeZero.ne P)]; simp
-  have hconv := hmart.submartingale.ae_tendsto_limitProcess hbdd
+  have hconv := hmart.submartingale.ae_tendsto_limitProcess
+    ((iSup_le hbdd).trans_lt ENNReal.one_lt_top)
   have hMinf : StronglyMeasurable Minf :=
-    (Filtration.stronglyMeasurable_limitProcess (ℱ := reinfFiltration U hU)).mono
+    (Filtration.stronglyMeasurable_limitProcess (𝓕 := reinfFiltration U hU)).mono
       (iSup_le fun n => (reinfFiltration U hU).le n)
   have hae : ∀ᵐ ω ∂P, Tendsto (fun n => M n ω) atTop (𝓝 (Minf ω)) ∧ Minf ω ∈ Icc (0 : ℝ) 1 := by
     filter_upwards [hconv] with ω hω
@@ -162,7 +163,7 @@ theorem source_exam2425_reinforcement_linear_convergence (x0 : Bool) :
       rw [Set.indicator_of_notMem]; · rfl
       simp only [mem_ofPred_eq, not_le]
       have h := reinfLinM_mem x0 (fun k => U k ω) n
-      rw [← NNReal.coe_lt_coe, coe_nnnorm, Real.norm_of_nonneg h.1]
+      rw [← NNReal.coe_lt_coe, coe_nnNorm, Real.norm_of_nonneg h.1]
       push_cast; linarith [h.2]
     rw [this, eLpNorm_zero]; exact bot_le
   exact tendsto_Lp_finite_of_tendsto_ae hp hp'
@@ -198,7 +199,7 @@ theorem reinf_linear_step_prob (x0 : Bool) (n j : ℕ) :
   have hA : MeasurableSet A := (reinfFiltration U hU).le n _ hAF
   set B := {ω | (U (n + 1) ω : ℝ) ≤ reinfLinM x0 (fun k => U k ω) n}
   have hB : MeasurableSet B :=
-    measurableSet_le (measurable_subtype_coe.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
+    measurableSet_le (measurable_subtypeVal.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
   have h1 : P.real (A ∩ B) = P.real A * ((1 + j) / (n + 2)) := by
     have hm := reinf_measure_inter_le P U hU hind hlaw n _ (reinfLinM_adapted U hU x0 n)
       (fun ω => reinfLinM_mem x0 _ n) A hAF
@@ -232,7 +233,7 @@ theorem reinf_linear_count_law (x0 : Bool) (n j : ℕ) :
     set A := fun i => {ω | reinfSα (reinfPath reinfLin x0 (fun k => U k ω)) n = i}
     set B := {ω | (U (n + 1) ω : ℝ) ≤ reinfLinM x0 (fun k => U k ω) n}
     have hB : MeasurableSet B :=
-      measurableSet_le (measurable_subtype_coe.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
+      measurableSet_le (measurable_subtypeVal.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
     have hA (i : ℕ) : MeasurableSet (A i) :=
       (reinfSα_adapted reinfLin reinfLin_measurable x0 U hU n).mono
         ((reinfFiltration U hU).le n) le_rfl (measurableSet_singleton i)
@@ -260,13 +261,13 @@ theorem reinf_linear_count_law (x0 : Bool) (n j : ℕ) :
         from rfl, (hstep (i + 1)).2, ih i, ih (i + 1)]
       push_cast
       by_cases h1 : i + 1 ≤ n
-      · rw [if_pos (by omega), if_pos h1, if_pos (by omega)]
+      · rw [ite_eq_left (by omega), ite_eq_left h1, ite_eq_left (by omega)]
         field_simp; ring
       · by_cases h2 : i = n
         · subst h2
-          rw [if_pos le_rfl, if_neg h1, if_pos le_rfl]
+          rw [ite_eq_left le_rfl, ite_eq_right h1, ite_eq_left le_rfl]
           field_simp; ring
-        · rw [if_neg (by omega), if_neg h1, if_neg (by omega)]
+        · rw [ite_eq_right (by omega), ite_eq_right h1, ite_eq_right (by omega)]
           ring
 
 include hU hind hlaw in
@@ -280,8 +281,8 @@ theorem source_exam2425_reinforcement_linear_grid_law (x0 : Bool) (n : ℕ) :
       {ω | reinfSα (reinfPath reinfLin x0 (fun k => U k ω)) n = k} := by
     ext ω
     simp only [mem_ofPred_eq, reinfLinM]
-    rw [div_left_inj' (by positivity), add_right_inj, Nat.cast_inj]
-  rw [this, reinf_linear_count_law P U hU hind hlaw x0 n k, if_pos hk]
+    rw [div_left_inj₀ (by positivity), add_right_inj, Nat.cast_inj]
+  rw [this, reinf_linear_count_law P U hU hind hlaw x0 n k, ite_eq_left hk]
 
 include hU hind hlaw in
 theorem reinf_linear_count_lt (x0 : Bool) (n m : ℕ) (hm : m ≤ n + 1) :
@@ -292,11 +293,14 @@ theorem reinf_linear_count_lt (x0 : Bool) (n m : ℕ) (hm : m ≤ n + 1) :
   have hmeas (k : ℕ) : MeasurableSet {ω | reinfSα (reinfPath reinfLin x0 (fun k => U k ω)) n = k} :=
     (reinfSα_adapted reinfLin reinfLin_measurable x0 U hU n).mono
       ((reinfFiltration U hU).le n) le_rfl (measurableSet_singleton k)
-  rw [he, measureReal_biUnion_finset (fun i _ j _ hij => Set.disjoint_left.mpr fun ω h1 h2 =>
-    hij (h1.symm.trans h2)) (fun k _ => hmeas k)]
+  have hdisj : Set.PairwiseDisjoint (↑(Finset.range m))
+      (fun k : ℕ => {ω | reinfSα (reinfPath reinfLin x0 (fun k => U k ω)) n = k}) :=
+    fun i _ j _ hij => Set.disjoint_left.mpr fun ω (h1 : _ = i) (h2 : _ = j) =>
+      hij (h1.symm.trans h2)
+  rw [he, measureReal_biUnion_finset hdisj (fun k _ => hmeas k)]
   rw [Finset.sum_congr rfl fun k hk => by
     rw [reinf_linear_count_law P U hU hind hlaw x0 n k,
-      if_pos (by have := Finset.mem_range.mp hk; omega)]]
+      ite_eq_left (by have := Finset.mem_range.mp hk; omega)]]
   simp [div_eq_mul_inv]
 
 include hU hind hlaw in
@@ -426,7 +430,7 @@ theorem source_exam2425_reinforcement_linear_limit_law (x0 : Bool) :
       simp only [mem_preimage, mem_Iic, mem_univ, eq_iff_iff, iff_true]
       exact le_trans hω.2 ht1
   refine ⟨hMm.aemeasurable, ?_⟩
-  haveI : IsFiniteMeasure (volume.restrict (Icc (0 : ℝ) 1)) := by
+  have : IsFiniteMeasure (volume.restrict (Icc (0 : ℝ) 1)) := by
     rw [isFiniteMeasure_restrict]; simp
   refine Measure.ext_of_Iic _ _ fun t => ?_
   rw [Measure.map_apply hMm measurableSet_Iic, ← ofReal_measureReal, hcdf,
@@ -453,7 +457,7 @@ theorem source_exam2425_reinforcement_linear_solution_step_corrected (x0 : Bool)
   let ind : Ω → ℝ := fun ω => if (U (n + 1) ω : ℝ) ≤ M n ω then 1 else 0
   have hind_int : Integrable ind P := by
     have hs : MeasurableSet {ω | (U (n + 1) ω : ℝ) ≤ M n ω} :=
-      measurableSet_le (measurable_subtype_coe.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
+      measurableSet_le (measurable_subtypeVal.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
     have : ind = {ω | (U (n + 1) ω : ℝ) ≤ M n ω}.indicator (fun _ => 1) := by
       funext ω; simp [ind, Set.indicator_apply]
     rw [this]; exact (integrable_const 1).indicator hs
@@ -491,7 +495,7 @@ theorem source_exam2425_reinforcement_linear_solution_step_literal_counterexampl
   have hmean (n : ℕ) : ∫ ω, (if (U (n + 1) ω : ℝ) ≤ reinfLinM x0 (fun k => U k ω) n then (1 : ℝ) else 0) ∂P
       = 1 / 2 := by
     have hs : MeasurableSet {ω | (U (n + 1) ω : ℝ) ≤ reinfLinM x0 (fun k => U k ω) n} :=
-      measurableSet_le (measurable_subtype_coe.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
+      measurableSet_le (measurable_subtypeVal.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
     have e : (fun ω => if (U (n + 1) ω : ℝ) ≤ reinfLinM x0 (fun k => U k ω) n then (1 : ℝ) else 0) =
         {ω | (U (n + 1) ω : ℝ) ≤ reinfLinM x0 (fun k => U k ω) n}.indicator (fun _ => 1) := by
       funext ω; simp [Set.indicator_apply]

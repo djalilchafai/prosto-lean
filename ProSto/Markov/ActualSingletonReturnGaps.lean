@@ -125,11 +125,10 @@ theorem singletonReturnGap_stopped_factorization
   have hh := hind B A hB hA
   have he : (singletonReturnGap x k) ⁻¹' C =ᵐ[(canonicalSourceLawFrom K hK x).measure] B := by
     filter_upwards [singletonReturnGap_eq_fresh_ae K hK x hrec k] with ω hω
-    apply propext
     change singletonReturnGap x k ω ∈ C ↔ singletonReturnGap x 0 (shift ω) ∈ C
     change singletonReturnGap x k ω = singletonReturnGap x 0 (shift ω) at hω
     rw [hω]
-  rw [measure_congr (he.inter (Filter.Eventually.of_forall fun _ => rfl)), measure_congr he]
+  rw [measure_congr (he.inter Filter.EventuallyEqSet.rfl), measure_congr he]
   exact hh
 
 /-- Mutual independence is derived by ordering a finite collection of gaps
@@ -138,7 +137,7 @@ theorem singletonReturnGap_iIndepFun
     (K : E → E → ℝ≥0∞) (hK : ∀ z, ∑' y, K z y = 1) (x : E)
     (hrec : sourceStateRecurrent K hK x) :
     iIndepFun (singletonReturnGap x) (canonicalSourceLawFrom K hK x).measure := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   rw [iIndepFun_iff_measure_inter_preimage_eq_mul]
   intro s
   induction s using Finset.induction_on_max with

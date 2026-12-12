@@ -170,8 +170,8 @@ private theorem setSign_pairing_eq_two_mul_mass_diff {α : Type*}
     simpa [sA, sAc, htotal] using h
   have hmass : countableSetMass μ A - countableSetMass ν A = sA := by
     dsimp [countableSetMass, sA, d]
-    exact (Summable.tsum_sub (hμ.summable.subtype A)
-      (hν.summable.subtype A)).symm
+    exact (Summable.tsum_sub (hμ.summable.subtype (· ∈ A))
+      (hν.summable.subtype (· ∈ A))).symm
   have hpairMass : countablePairing μ (setSignFunction A) -
       countablePairing ν (setSignFunction A) = sA - sAc := by
     calc
@@ -277,7 +277,7 @@ private theorem countableSetMass_sub_eq_tsum_sub {α : Type*}
     (μ ν : α → ℝ) (hμ : Summable μ) (hν : Summable ν) (A : Set α) :
     countableSetMass μ A - countableSetMass ν A =
       ∑' x : A, (μ x - ν x) := by
-  exact (Summable.tsum_sub (hμ.subtype A) (hν.subtype A)).symm
+  exact (Summable.tsum_sub (hμ.subtype (· ∈ A)) (hν.subtype (· ∈ A))).symm
 
 /-- On a countable state type, the source's set-supremum TV equals the
 half-`ℓ¹` formula for summable mass functions with the same total mass one.

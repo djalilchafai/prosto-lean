@@ -31,7 +31,7 @@ theorem uniformIntegrable_exists_real_valleePoussin_potential
         ∀ x : ℝ, R ≤ |x| → |x| ≤ c * ψ x) := by
   let X : ℕ → Ω → ℝ≥0 := fun n ω => ‖M n ω‖₊
   have hXmeas (n : ℕ) : Measurable (X n) := by
-    exact (hMmeas n).nnnorm
+    exact (hMmeas n).nnNorm
   have hTail : ProSto.Basics.UIValleePoussinConstruction.TailCriterion μ X :=
     mathlibUniformIntegrable_norm_has_source_tailCriterion hUI hMmeas
   let τ : ℕ → ℝ≥0 :=

@@ -81,12 +81,10 @@ theorem positiveEdge_history_next_factorization (S : SourceMarkovProcess Ω E)
   by_cases hc : (a (Fin.last n)).val.2=b.val.1
   · have heA : A =ᵐ[S.measure] {ω | ω∈A ∧ S.trajectory ω (n+1)=(a (Fin.last n)).val.2} := by
       filter_upwards [hg] with ω hω
-      apply propext
       exact ⟨fun ha => ⟨ha, hlast ω hω ha⟩, fun h => h.1⟩
     have heB : {ω | ω∈A ∧ positiveEdgeTrajectory S default ω (n+1)=b} =ᵐ[S.measure]
         {ω | ω∈A ∧ S.trajectory ω (n+1)=(a (Fin.last n)).val.2 ∧ S.trajectory ω ((n+1)+1)=b.val.2} := by
       filter_upwards [hg] with ω hω
-      apply propext
       constructor
       · rintro ⟨ha, hb⟩
         have hh := congrArg Subtype.val hb
@@ -103,7 +101,6 @@ theorem positiveEdge_history_next_factorization (S : SourceMarkovProcess Ω E)
     rfl
   · have heB : {ω | ω∈A ∧ positiveEdgeTrajectory S default ω (n+1)=b} =ᵐ[S.measure] ∅ := by
       filter_upwards [hg] with ω hω
-      apply propext
       constructor
       · rintro ⟨ha, hb⟩
         have hh := congrArg (fun e : PositiveEdge S.transition => e.val.1) hb
@@ -122,7 +119,6 @@ theorem positiveEdge_initial_atom (S : SourceMarkovProcess Ω E) (default : Posi
   have he : {ω | positiveEdgeTrajectory S default ω 0=b} =ᵐ[S.measure]
       {ω | S.trajectory ω 0=b.val.1 ∧ S.trajectory ω 1=b.val.2} := by
     filter_upwards [positiveEdgeTrajectory_eq_actual_ae S default] with ω hω
-    apply propext
     constructor
     · intro hb
       have hh := congrArg Subtype.val hb
@@ -150,7 +146,7 @@ def sourceMarkov_positiveEdgeProcess (S : SourceMarkovProcess Ω E) (default : P
   initial_atom := positiveEdge_initial_atom S default
   markov_conditional := by
     intro n a b hpos
-    letI := S.probability
+    let := S.probability
     rw [positiveEdge_history_next_factorization S default n a b,
       ENNReal.mul_div_cancel_right hpos (measure_ne_top _ _)]
 

@@ -23,7 +23,7 @@ theorem stableDomain_original_polygonal_series_process_fdd {Ω ι : Type*}
       atTop (fun z : StableLevySeriesProcessSample => toLp 2 (fun j : I =>
         stableLevySeriesProcess α p (v j.val) z))
       (fun _ => P) (stableLevySeriesProcessInput α p) := by
-  haveI := stableLevySeriesProcessInput_probability α p h.alpha_pos h.balance_nonneg h.balance_le_one
+  have := stableLevySeriesProcessInput_probability α p h.alpha_pos h.balance_nonneg h.balance_le_one
   let a := stableDomainIntegerNormalization μ
   let Y := fun n ω => toLp 2 (fun j : I => stableLevyOriginalPolygonalWalk X μ a n (v j.val) ω)
   let S := fun n ω => toLp 2 (fun j : I => stableLevyOriginalWalk X μ a n (v j.val) ω)

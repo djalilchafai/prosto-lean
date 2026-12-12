@@ -47,7 +47,7 @@ theorem null_augmentation_right_germ {Ω : Type*} [mΩ : MeasurableSpace Ω]
         F.mono (hqN _ (by omega)) _ (hD _)
     refine ⟨G.rightCont.le t A hA,R,hR,?_⟩
     filter_upwards [ae_all_iff.mpr he] with ω hh
-    change (ω ∈ A) = (∀ᶠ n : ℕ in atTop, ω ∈ D n)
+    change (ω ∈ A) ↔ (∀ᶠ n : ℕ in atTop, ω ∈ D n)
     simp only [← hh, eventually_const]
   · rintro A ⟨ha,D,hD,he⟩
     change MeasurableSet[G.rightCont t] A

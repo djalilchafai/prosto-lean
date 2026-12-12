@@ -23,7 +23,7 @@ theorem gvec_moment_sup_of_norm_bound (A : ℕ → Ω → ℝ) (hA : ∀ n,Measu
     apply lintegral_congr
     intro ω
     rw [← Real.norm_eq_abs,← ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hq.le,
-      ofReal_norm,enorm_eq_nnnorm]
+      ofReal_norm,eNorm_eq_nnNorm]
   apply lt_of_le_of_lt (iSup_le (fun n => ?_)) (ENNReal.rpow_lt_top_of_nonneg hq.le hBt.ne)
   rw [he]
   exact ENNReal.rpow_le_rpow (hB n) hq.le
@@ -45,7 +45,7 @@ theorem gvec_norm_powers_UI {d : ℕ}
     simpa only [A,eLpNorm_norm _ (hF n).aestronglyMeasurable] using hB n
   have hm := gvec_moment_sup_of_norm_bound A hA (2*p) (by positivity) B hBt hb
   have hui := (ProSto.Martingales.lpSource_subcritical_power_UI A hA (2*p) p hp (by linarith) hm).2.2.2
-  simpa only [A,nnnorm_norm] using hui
+  simpa only [A,nnNorm_norm] using hui
 
 /-- The complete source Lp upgrade, for every finite real p≥1. -/
 theorem gvec_Lp_convergence {d : ℕ}
@@ -73,7 +73,7 @@ theorem gvec_Lp_convergence {d : ℕ}
   have hm := gvec_moment_sup_of_norm_bound A hA (2*p) (by positivity) D hDt hb
   have hUI := (ProSto.Martingales.lpSource_subcritical_power_UI A hA (2*p) p hp (by linarith) hm).2.2.2
   have hPow (n : ℕ) : Measurable (fun ω => ‖A n ω‖₊^p) :=
-    (NNReal.continuous_rpow_const hp0.le).measurable.comp (hA n).nnnorm
+    (NNReal.continuous_rpow_const hp0.le).measurable.comp (hA n).nnNorm
   have hUAC := (ProSto.Basics.uniformAbsoluteContinuity_iff_source_tails P _ hPow).mpr hUI
   have hprob := tendstoInMeasure_of_tendsto_eLpNorm (by norm_num : (2:ℝ≥0∞)≠0) hconv
   have hprobA : ∀ ε : ℝ,0<ε → Tendsto (fun n => P {ω | ε≤|A n ω-(0:ℝ)|}) atTop (𝓝 0) := by

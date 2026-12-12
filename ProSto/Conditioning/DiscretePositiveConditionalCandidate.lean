@@ -21,8 +21,8 @@ theorem discretePositiveConditionalCandidate_measurable
     {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω)
     (B : ℕ → Set Ω) (X : Ω → ℝ≥0∞) :
     Measurable[MeasurableSpace.generateFrom (Set.range B)] (discretePositiveConditionalCandidate μ B X) := by
-  apply Measurable.ennreal_tsum
-  intro n
+  refine @Measurable.tsum _ _ _ (MeasurableSpace.generateFrom (Set.range B)) _ _ _ _ _ _ _ _ _ _ _ _
+    (fun n => ?_)
   exact measurable_const.mul (measurable_const.indicator
     (MeasurableSpace.measurableSet_generateFrom (show B n ∈ Set.range B from ⟨n,rfl⟩)))
 

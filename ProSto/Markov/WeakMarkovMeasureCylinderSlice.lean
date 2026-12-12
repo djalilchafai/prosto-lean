@@ -184,13 +184,13 @@ private theorem survivingSlice_measure_eq_sum
     L.pathMeasure {ω | beforeReturnTime T n ω ∧ ω n = z} =
       ∑' h : SurvivingHistorySlice x z n, L.finiteCylinderLaw.cylinderMass n h.val := by
   classical
-  letI : Countable (Fin (n + 1) → E) := inferInstance
-  letI : Countable (SurvivingHistorySlice x z n) :=
+  let : Countable (Fin (n + 1) → E) := inferInstance
+  let : Countable (SurvivingHistorySlice x z n) :=
     Subtype.val_injective.countable
   have hSetAE : {ω | beforeReturnTime T n ω ∧ ω n = z} =ᵐ[L.pathMeasure]
       Set.iUnion (fun h : SurvivingHistorySlice x z n => pathHistoryCylinder n h.val) := by
     filter_upwards [hFirst] with ω hω
-    exact propext (survivingSlice_eq_iUnion_cylinders x z T n ω hω)
+    exact survivingSlice_eq_iUnion_cylinders x z T n ω hω
   rw [measure_congr hSetAE]
   have hDisj : Pairwise (Function.onFun Disjoint fun h : SurvivingHistorySlice x z n =>
       pathHistoryCylinder n h.val) := by
@@ -230,14 +230,14 @@ theorem weakMarkovBeforeReturnStep_of_pathMeasureRepresentation
       L.finiteCylinderLaw.kernel := by
   classical
   intro n z y
-  letI : Countable (Fin (n + 1) → E) := inferInstance
-  letI : Countable (SurvivingHistorySlice x z n) :=
+  let : Countable (Fin (n + 1) → E) := inferInstance
+  let : Countable (SurvivingHistorySlice x z n) :=
     Subtype.val_injective.countable
   have hJointAE : {ω | beforeReturnTime T n ω ∧ ω n = z ∧ ω (n + 1) = y}
       =ᵐ[L.pathMeasure] Set.iUnion (fun h : SurvivingHistorySlice x z n =>
         pathHistoryCylinder (n + 1) (appendFiniteHistory n h.val y)) := by
     filter_upwards [hFirst] with ω hω
-    exact propext (survivingJointSlice_eq_iUnion_cylinders x z y T n ω hω)
+    exact survivingJointSlice_eq_iUnion_cylinders x z y T n ω hω
   have hBaseMass := survivingSlice_measure_eq_sum L x z T hFirst n
   rw [measure_congr hJointAE]
   have hDisj : Pairwise (Function.onFun Disjoint fun h : SurvivingHistorySlice x z n =>

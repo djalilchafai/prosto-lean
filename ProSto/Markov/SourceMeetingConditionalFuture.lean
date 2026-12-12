@@ -45,7 +45,7 @@ private lemma historyFutureLaw (S : SourceMarkovProcess Ω E) (k t : ℕ) :
     (sourceMarkov_unnormalized_stopped_image S T ht z H hH)
   rw [eH] at factor
   have ms := measurable_generalPathRandomTimeShift S.trajectory (sourceMarkovProcess_coordinate_measurable S) T ht z
-  rw [Measure.map_apply ms mc, Measure.restrict_apply (ms mc), Measure.smul_apply,smul_eq_mul] at factor
+  rw [Measure.map_apply ms mc, Measure.restrict_apply (ms mc), smul_apply,smul_eq_mul] at factor
   rw [Measure.map_apply (mp.prodMk my) (measurableSet_singleton _),
     ← singleton_prod_singleton, Measure.compProd_apply_prod (measurableSet_singleton a)
       (measurableSet_singleton y), lintegral_singleton,Measure.map_apply mp (measurableSet_singleton a)]

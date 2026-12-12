@@ -35,10 +35,10 @@ theorem stableLevyJ1AddLinearDrift_space_error (c d : ℝ) (x y : StableLevyJ1Pa
   change edist (c*((σ t : StableLevyJ1Time) : ℝ)+x.val (σ t)) (d*(t : ℝ)+y.val t) ≤ _
   have hh : edist (c*((σ t : StableLevyJ1Time) : ℝ)+x.val (σ t)) (d*(t : ℝ)+y.val t) ≤
       edist (c*((σ t : StableLevyJ1Time) : ℝ)) (d*(t : ℝ))+edist (x.val (σ t)) (y.val t) := by
-    simp only [edist_eq_enorm_sub]
+    simp only [eDist_eq_eNorm_sub]
     rw [show c*((σ t : StableLevyJ1Time) : ℝ)+x.val (σ t)-(d*(t : ℝ)+y.val t) =
       (c*((σ t : StableLevyJ1Time) : ℝ)-d*(t : ℝ))+(x.val (σ t)-y.val t) by ring]
-    exact enorm_add_le _ _
+    exact eNorm_add_le _ _
   have htime : ENNReal.ofReal |d| * edist (σ t) t ≤ ENNReal.ofReal |d| * stableLevyJ1TimeError σ := by
     gcongr
     exact le_iSup (fun t => edist (σ t) t) t

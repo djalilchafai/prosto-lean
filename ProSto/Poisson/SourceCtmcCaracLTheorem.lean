@@ -52,7 +52,7 @@ theorem source_carac_L_ii_conditioning (C : SourceCtmcOriginalConstruction Ω E)
   refine ⟨rfl, ⟨?_⟩, ?_⟩
   · change ((C.chain.measure (sourceGenEndpointEvent C n x))⁻¹ •
       C.chain.measure.restrict (sourceGenEndpointEvent C n x)) univ = 1
-    rw [Measure.smul_apply, Measure.restrict_apply_univ, smul_eq_mul,
+    rw [smul_apply, Measure.restrict_apply_univ, smul_eq_mul,
       ENNReal.inv_mul_cancel hpos hfin]
   · have h : ∀ᵐ ω ∂C.chain.measure.restrict (sourceGenEndpointEvent C n x),
         ω ∈ sourceGenEndpointEvent C n x := ae_restrict_mem₀ hnull

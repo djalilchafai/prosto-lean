@@ -30,7 +30,7 @@ theorem canonical_recurrent_positiveHit_infiniteVisits_source
   have hForward := sourceStateRecurrent_reachable_hits_back K hK hyRec hLeadsBack
   have hyAe := sourceStateRecurrent_infiniteVisits_ae K hK y hyRec
   rw [ae_iff] at hyAe
-  letI := (canonicalSourceLawFrom K hK y).probability
+  let := (canonicalSourceLawFrom K hK y).probability
   have hyProb : (canonicalSourceLawFrom K hK y).measure (pathInfiniteVisitsSet y)=1 :=
     (prob_compl_eq_zero_iff (pathInfiniteVisitsSet_measurable y)).mp hyAe
   rw [(canonical_markovGH_source_theorem K hK).1 x y, hForward, hyProb, mul_one]

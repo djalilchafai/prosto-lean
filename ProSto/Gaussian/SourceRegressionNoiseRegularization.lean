@@ -133,12 +133,13 @@ theorem source_regression_noise_law_recovery {p q : ℕ} (μ ν : Measure (E p �
     exact tendsto_const_nhds.prodMk_nhds (by simpa using ht)
   have h := (conv μ).tendsto
   have h' := (conv ν).tendsto
-  have he : (fun n => (⟨(μ.prod N).map (T n),inferInstance⟩ : ProbabilityMeasure (E p × E q))) =
-      (fun n => (⟨(ν.prod N).map (T n),inferInstance⟩ : ProbabilityMeasure (E p × E q))) :=
+  have he : (fun n => ((μ.prod N).map (T n)).toProbabilityMeasure) =
+      (fun n => ((ν.prod N).map (T n)).toProbabilityMeasure) :=
     funext fun n => Subtype.ext (heq n)
   rw [he] at h
-  have hu : (⟨(μ.prod N).map Prod.fst,inferInstance⟩ : ProbabilityMeasure (E p × E q)) =
-      ⟨(ν.prod N).map Prod.fst,inferInstance⟩ := tendsto_nhds_unique (X := ProbabilityMeasure (E p × E q)) h h'
+  have hu : ((μ.prod N).map Prod.fst).toProbabilityMeasure =
+      ((ν.prod N).map Prod.fst).toProbabilityMeasure :=
+    tendsto_nhds_unique (X := ProbabilityMeasure (E p × E q)) h h'
   simpa [N] using congrArg (fun a : ProbabilityMeasure (E p × E q) => (a : Measure (E p × E q))) hu
 
 /-- A conditional-kernel identity follows from its regularized joint-law

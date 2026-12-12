@@ -22,7 +22,7 @@ theorem stableDomain_original_space_series_process_fdd {Ω ι : Type*} [Measurab
       atTop (fun z : StableLevySeriesProcessSample => toLp 2 (fun j : I =>
         stableLevySeriesProcess α p (v j.val) z))
       (fun _ => P) (stableLevySeriesProcessInput α p) := by
-  haveI := stableLevySeriesProcessInput_probability α p h.alpha_pos h.balance_nonneg h.balance_le_one
+  have := stableLevySeriesProcessInput_probability α p h.alpha_pos h.balance_nonneg h.balance_le_one
   have horig := stableLevy_original_walk_arbitrary_fdd P X hm μ hi hl h (stableDomainIntegerNormalization μ)
     (stableDomain_normalization_from_tails μ h) v I
   have hraw := stableLevySeriesProcess_finite_observation_law α p h.alpha_pos h.alpha_lt_two
@@ -33,11 +33,11 @@ theorem stableDomain_original_space_series_process_fdd {Ω ι : Type*} [Measurab
     ⟨(PiLp.continuous_toLp 2 (fun _ : I => ℝ)).measurable.aemeasurable,rfl⟩
   have hlimit := hφ.fun_comp hraw
   refine ⟨horig.forall_aemeasurable,hlimit.aemeasurable,?_⟩
-  have he : (⟨(stableLevySeriesProcessInput α p).map
-      (fun z : StableLevySeriesProcessSample => toLp 2 (fun j : I => stableLevySeriesProcess α p (v j.val) z)),inferInstance⟩ : ProbabilityMeasure (EuclideanSpace ℝ I)) =
-      ⟨(stableLevyFiniteObservationLaw α p h.alpha_pos h.alpha_lt_two h.balance_nonneg h.balance_le_one v I).map (toLp 2),inferInstance⟩ :=
-    Subtype.ext hlimit.map_eq
-  rw [he]
+  have he : (stableLevySeriesProcessInput α p).map
+      (fun z : StableLevySeriesProcessSample => toLp 2 (fun j : I => stableLevySeriesProcess α p (v j.val) z)) =
+      (stableLevyFiniteObservationLaw α p h.alpha_pos h.alpha_lt_two h.balance_nonneg h.balance_le_one v I).map (toLp 2) :=
+    hlimit.map_eq
+  simp only [he]
   exact horig.tendsto
 
 end ProSto.Basics

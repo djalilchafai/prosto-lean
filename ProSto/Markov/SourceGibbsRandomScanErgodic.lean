@@ -22,7 +22,7 @@ theorem gibbs_random_scan_metropolis_convergence (μ : Measure (Fin d → F)) [I
   classical
   intro R m
   obtain ⟨prob,row,db⟩ := gibbs_corrected_resampling_kernel μ pos q sum
-  letI (x : Fin d → F) : IsProbabilityMeasure (gibbsRandomScanRow μ q x) := prob x
+  let (x : Fin d → F) : IsProbabilityMeasure (gibbsRandomScanRow μ q x) := prob x
   have mpos x : 0 < m x := ENNReal.toReal_pos (pos x).ne' (measure_ne_top _ _)
   have nn x y : 0 ≤ R x y := measureReal_nonneg
   have norm x : ∑' y, R x y = 1 := (sourceProbabilityMass_hasSum (gibbsRandomScanRow μ q x)).tsum_eq
@@ -34,7 +34,7 @@ theorem gibbs_random_scan_metropolis_convergence (μ : Measure (Fin d → F)) [I
     have mem := (data.1 y).mpr same
     have ce : 0 < gibbsConditionalCoordinate μ i x {y i} := by
       rw [data.2.2.2.2];exact ENNReal.mul_pos (ENNReal.inv_pos.mpr (measure_ne_top _ _)).ne' (pos _).ne'
-    have h := ENNReal.le_tsum (f:=fun l => q l * (gibbsCoordinateFiber l x).indicator
+    have h := le_tsum (f:=fun l => q l * (gibbsCoordinateFiber l x).indicator
       (fun v => gibbsConditionalCoordinate μ l x {v l}) y) i
     rw [←row,indicator_of_mem mem] at h
     exact ENNReal.toReal_pos ((ENNReal.mul_pos (qp i).ne' ce.ne').trans_le h).ne' (measure_ne_top _ _)

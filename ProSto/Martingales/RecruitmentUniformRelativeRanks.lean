@@ -22,8 +22,15 @@ theorem recruitment_actual_code_on_permutation {Ω : Type*} {N : ℕ}
   intro j _
   rw [← hσ _, ← hσ _, recruitment_absolute_rank_comparison Z ω hinj]
 
+private instance recruitment_uniformOfFinset_univ_probability (n : ℕ) :
+    IsProbabilityMeasure (Measure.uniformOfFinset (Finset.univ : Finset (Fin (n+1)))) := by
+  constructor
+  rw [Measure.uniformOfFinset_apply]
+  simp
+  refine ENNReal.div_self ?_ ?_ <;> simp
+
 def recruitmentRankProduct (N : ℕ) : Measure (∀ i : Fin N, Fin (i.val+1)) :=
-  Measure.pi (fun i => (PMF.uniformOfFintype (Fin (i.val+1))).toMeasure)
+  Measure.pi (fun i => Measure.uniformOfFinset (Finset.univ : Finset (Fin (i.val+1))))
 
 instance recruitmentRankProduct_probability (N : ℕ) : IsProbabilityMeasure (recruitmentRankProduct N) :=
   inferInstanceAs (IsProbabilityMeasure (Measure.pi _))
@@ -33,7 +40,7 @@ theorem recruitmentRankProduct_singleton {N : ℕ} (a : ∀ i : Fin N, Fin (i.va
   classical
   change Measure.pi _ {a} = _
   rw [Measure.pi_singleton]
-  simp only [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), PMF.uniformOfFintype_apply]
+  simp only [Measure.uniformOfFinset_apply_singleton_of_mem (Finset.mem_univ _), Finset.card_univ]
   rw [← ENNReal.prod_inv_distrib (fun i _ j _ _ => Or.inr (by simp))]
   congr 1
   have hc := recruitment_rank_code_card N
@@ -55,7 +62,6 @@ theorem recruitment_relative_rank_joint_law
   have he : (fun ω i => recruitmentRelativeRank Z i ω) ⁻¹' {recruitmentPermutationCode σ}
       =ᵐ[P] recruitmentPermutationEvent Z σ := by
     filter_upwards [recruitment_iid_no_ties_ae P μ Z hZ hl hi] with ω hω
-    apply propext
     change ((fun i => recruitmentRelativeRank Z i ω)=recruitmentPermutationCode σ) ↔ _
     constructor
     · intro ha
@@ -73,9 +79,9 @@ theorem recruitment_relative_rank_marginal_law
     (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (Z : Fin N → Ω → ℝ) (hZ : ∀ i, Measurable (Z i))
     (hl : ∀ i, HasLaw (Z i) μ P) (hi : iIndepFun Z P) (i : Fin N) :
-    HasLaw (recruitmentRelativeRank Z i) (PMF.uniformOfFintype (Fin (i.val+1))).toMeasure P := by
+    HasLaw (recruitmentRelativeRank Z i) (Measure.uniformOfFinset (Finset.univ : Finset (Fin (i.val+1)))) P := by
   exact (measurePreserving_eval (fun j : Fin N =>
-    (PMF.uniformOfFintype (Fin (j.val+1))).toMeasure) i).comp_hasLaw
+    Measure.uniformOfFinset (Finset.univ : Finset (Fin (j.val+1)))) i).comp_hasLaw
       (recruitment_relative_rank_joint_law P μ Z hZ hl hi)
 
 theorem recruitment_relative_rank_independent

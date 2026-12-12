@@ -50,23 +50,15 @@ theorem constructCmPathLaw_firstReturnSuffix_cylinder_mass
     {ω : ℕ → E | ProSto.Poisson.nonExplosionPathPrefixE t ω = a.val ∧
       constructCmPathSuffixSegment t m ω = b}
   let indexType := histories
-  letI : Countable indexType := Subtype.val_injective.countable
+  let : Countable indexType := Subtype.val_injective.countable
   have hFiber := firstReturnFiber_ae_eq_historyCylinderUnion μ
     (fun n ω => ω n) x T hFirst t
   have hJoint : {ω | T ω = some t ∧
       constructCmPathSuffixSegment t m ω = b} =ᵐ[μ]
       ⋃ a : indexType, jointCylinder a := by
     filter_upwards [hFiber] with ω hω
-    change (T ω = some t) = (ω ∈ ⋃ a : histories,
-      {ω | ∀ i : Fin (t + 1), ω i.val = a.val i}) at hω
     have hiff : (T ω = some t) ↔
-        ω ∈ ⋃ a : histories, {ω | ∀ i : Fin (t + 1), ω i.val = a.val i} := by
-      constructor
-      · intro hT
-        exact hω ▸ hT
-      · intro hUnion
-        exact hω.symm ▸ hUnion
-    apply propext
+        ω ∈ ⋃ a : histories, {ω | ∀ i : Fin (t + 1), ω i.val = a.val i} := hω
     constructor
     · rintro ⟨hT, hSuffix⟩
       have hUnion := hiff.mp hT
@@ -95,6 +87,9 @@ theorem constructCmPathLaw_firstReturnSuffix_cylinder_mass
     funext i
     exact (congrFun hω₁.1 i).symm.trans (congrFun hω₂.1 i)
   have hMeas (a : indexType) : MeasurableSet (jointCylinder a) := by
+    change MeasurableSet
+      ({ω : ℕ → E | ProSto.Poisson.nonExplosionPathPrefixE t ω = a.val} ∩
+        {ω : ℕ → E | constructCmPathSuffixSegment t m ω = b})
     apply MeasurableSet.inter
     · change MeasurableSet
         ((ProSto.Poisson.nonExplosionPathPrefixE t) ⁻¹' {a.val})
@@ -104,7 +99,7 @@ theorem constructCmPathLaw_firstReturnSuffix_cylinder_mass
         ((constructCmPathSuffixSegment t m) ⁻¹' {b})
       have hMeasSuffix : Measurable
           (constructCmPathSuffixSegment (E := E) t m) := by
-        apply measurable_pi_lambda
+        apply Measurable.of_eval
         intro j
         exact measurable_pi_apply (t + j.val)
       exact (measurableSet_singleton b).preimage hMeasSuffix

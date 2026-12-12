@@ -154,7 +154,7 @@ theorem snell_stopped_process_is_martingale
   have hEmeas (n : ℕ) : MeasurableSet[ℱ n] {ω | n + 1 ≤ T ω} := by
     have hcompl : {ω | n + 1 ≤ T ω} = {ω | T ω ≤ n}ᶜ := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_compl_iff]
+      simp only [mem_ofPred_eq, Set.mem_compl_iff]
       omega
     rw [hcompl]
     exact (hTstopNat n).compl

@@ -21,7 +21,7 @@ namespace ProSto.Conditioning
       (hX.mul_of_top_left hY).abs ≤ᵐ[P]
       fun ω => sourceSignedConditionalCandidate P B hB (fun ω => |X ω|) hX.abs ω *
         (sourceConditionalEssentialNorm (mΩ := mΩ) P B hB Y hY.aestronglyMeasurable ω).toReal := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let U := sourceIntegrableOfReal P (fun ω => |X ω|) hX.abs
   let V := sourceEssentialNormInput P Y hY.aestronglyMeasurable
   let F := fun ω => |X ω*Y ω|
@@ -37,7 +37,7 @@ namespace ProSto.Conditioning
     change U ω*V ω = _
     rw [hu,hv,hf]
     change ENNReal.ofReal |X ω| * ‖Y ω‖ₑ = ENNReal.ofReal |X ω*Y ω|
-    simp only [Real.enorm_eq_ofReal_abs,← ENNReal.ofReal_mul (abs_nonneg _),← abs_mul]
+    simp only [Real.eNorm_eq_ofReal_abs,← ENNReal.ofReal_mul (abs_nonneg _),← abs_mul]
   have heCE := (sourcePositiveCandidate_congr_ae P B hB _ _ (hmU.mul hmV)
     (sourceIntegrableOfReal_measurable P F hF) heProd).trans
     (sourcePositiveOfIntegrable_ae_eq_ofReal_signed P B hB F hF
@@ -65,7 +65,7 @@ namespace ProSto.Conditioning
       (hX.mul_of_top_left hY) ω|) ≤ᵐ[P]
       fun ω => sourceSignedConditionalCandidate P B hB (fun ω => |X ω|) hX.abs ω *
         (sourceConditionalEssentialNorm (mΩ := mΩ) P B hB Y hY.aestronglyMeasurable ω).toReal := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourceSignedCandidate_abs_le P B hB _ (hX.mul_of_top_left hY)).trans
     (sourceSignedCandidate_holder_one_top P B hB X Y hX hY)
 

@@ -31,7 +31,7 @@ noncomputable section
       exact Finset.min'_le V _ (Finset.mem_image.mpr ⟨k,Finset.mem_range.mpr hk,rfl⟩)
     have hiBound : f i ≤ s j := by
       have hh := hLeast (j+1) (by dsimp [M]; omega)
-      simpa only [f,continuousLocal_safeStoppingFamily,if_pos hj] using hh
+      simpa only [f,continuousLocal_safeStoppingFamily,ite_eq_left hj] using hh
     have hAll (k : ℕ) : f i ≤ f k := by
       by_cases hk : k<M
       · exact hLeast k hk
@@ -44,20 +44,20 @@ noncomputable section
         · exact hiBound.trans hvl.le
         · exact le_top
     exact ⟨i,le_antisymm (le_iInf hAll) (iInf_le f i)⟩
-  · push_neg at ha
+  · push Not at ha
     refine ⟨0,?_⟩
     apply le_antisymm
     · apply le_iInf
       intro k
       cases k with
       | zero => exact le_rfl
-      | succ k => change r ≤ if s k < τ then s k else ⊤; rw [if_neg (not_lt.mpr (ha k))]; exact le_top
+      | succ k => change r ≤ if s k < τ then s k else ⊤; rw [ite_eq_right (not_lt.mpr (ha k))]; exact le_top
     · exact iInf_le _ 0
 
  theorem continuousLocal_safeStoppingFamily_lt (s : ℕ → WithTop ℝ≥0) (τ r : WithTop ℝ≥0)
     (ha : ∃ j, s j < τ) : (⨅ k, continuousLocal_safeStoppingFamily s τ r k)<τ := by
   obtain ⟨j,hj⟩ := ha
-  exact lt_of_le_of_lt (iInf_le_of_le (j+1) (by rw [continuousLocal_safeStoppingFamily,if_pos hj])) hj
+  exact lt_of_le_of_lt (iInf_le_of_le (j+1) (by rw [continuousLocal_safeStoppingFamily,ite_eq_left hj])) hj
 
 end
 end ProSto.Martingales

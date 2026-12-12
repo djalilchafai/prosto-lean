@@ -16,7 +16,7 @@ theorem donsker_iid_shift_sum_identDistrib {Ω : Type*} [MeasurableSpace Ω]
     IdentDistrib (fun ω => ∑ k ∈ Finset.range m, X (a+k) ω)
       (fun ω => ∑ k ∈ Finset.range m, X k ω) P P := by
   let ν := P.map (X 0)
-  letI : IsProbabilityMeasure ν :=
+  let : IsProbabilityMeasure ν :=
     (Measure.isProbabilityMeasure_map_iff (hm 0).aemeasurable).mpr inferInstance
   have hl (n : ℕ) : HasLaw (X n) ν P := ⟨(hm n).aemeasurable, (heq n).map_eq⟩
   have hwhole := hi.hasLaw_infinitePi hl

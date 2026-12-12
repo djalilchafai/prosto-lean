@@ -24,7 +24,7 @@ theorem sourceKernelLeads_trans (K : E → E → ℝ≥0∞) {x y z : E}
   refine ⟨n+m,by omega,?_⟩
   rw [greenCountableKernelPower_add]
   change 0 < ∑' w,countableKernelPower K n x w*countableKernelPower K m w z
-  exact (pos_iff_ne_zero.mpr (mul_ne_zero (ne_of_gt hxy) (ne_of_gt hyz))).trans_le (ENNReal.le_tsum (f:=fun w =>
+  exact (pos_iff_ne_zero.mpr (mul_ne_zero (ne_of_gt hxy) (ne_of_gt hyz))).trans_le (le_tsum (f:=fun w =>
     countableKernelPower K n x w*countableKernelPower K m w z) y)
 
 theorem sourceKernelCommunicates_refl (K : E → E → ℝ≥0∞) (x : E) :

@@ -21,7 +21,7 @@ noncomputable section
   · exact measure_mono_null inter_subset_left hx
   · have he : ({x} : Set ℝ) ∩ {y | μ {y}=0} = ∅ := by
       ext y
-      simp only [mem_inter_iff,mem_singleton_iff,mem_setOf_eq,mem_empty_iff_false,iff_false,not_and]
+      simp only [mem_inter_iff,mem_singleton_iff,mem_ofPred_eq,mem_empty_iff_false,iff_false,not_and]
       intro hy
       simpa only [hy] using hx
     rw [he,measure_empty]
@@ -38,7 +38,7 @@ noncomputable section
   simp only [η,Kernel.comap_apply]
   congr 1
   ext x
-  simp only [mem_preimage,mem_setOf_eq,mem_singleton_iff]
+  simp only [mem_preimage,mem_ofPred_eq,mem_singleton_iff]
   exact eq_comm
 
  theorem continuousLocal_diffuseKernel_apply_measurable {Ω : Type*} [MeasurableSpace Ω]

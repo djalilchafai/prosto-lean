@@ -53,7 +53,7 @@ private theorem independent_increments_on_monotone_grid
       ∫ ω, B s ω * B t ω ∂P = min (s : ℝ) (t : ℝ)) :
     iIndepFun (fun (i : Fin n) ω =>
       B (time i.succ) ω - B (time i.castSucc) ω) P := by
-  letI : IsProbabilityMeasure P := hGaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hGaussian.isProbabilityMeasure
   let dB : Fin n → Ω → ℝ := fun i ω =>
     B (time i.succ) ω - B (time i.castSucc) ω
   have hValues := valueVector_hasGaussianLaw_of_process time B hGaussian
@@ -140,7 +140,7 @@ theorem hasIndependentStationaryIncrements_of_gaussian_min_second_moment
       ∫ ω, B s ω * B t ω ∂P = min (s : ℝ) (t : ℝ)) :
     HasIndepIncrements B P ∧
     ∀ t, HasLaw (B t) (gaussianReal 0 t) P := by
-  letI : IsProbabilityMeasure P := hGaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hGaussian.isProbabilityMeasure
   have hIncrements : HasIndepIncrements B P := by
     intro n time hMonotone
     exact independent_increments_on_monotone_grid time B hMonotone

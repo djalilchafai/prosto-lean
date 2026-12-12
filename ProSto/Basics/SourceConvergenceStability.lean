@@ -73,7 +73,7 @@ theorem source_convergence_finite_linear {ι : Type*} (s : Finset ι) (c : ι �
     have qR : q.toReal=p := ENNReal.toReal_ofReal hp0.le
     have norm_eq (f g : Ω → ℝ) (hmf : Measurable f) (hmg : Measurable g) :
         eLpNorm (f-g) q P = (∫⁻ ω, (‖f ω-g ω‖₊:ℝ≥0∞)^p ∂P)^(1/p) := by
-      rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simpa [q] using hp0) ENNReal.ofReal_ne_top (hmf.sub hmg).aestronglyMeasurable,qR]
+      rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa [q] using hp0) ENNReal.ofReal_ne_top (hmf.sub hmg).aestronglyMeasurable,qR]
       rfl
     have conv (i : ι) (hi : i∈s) : Tendsto (fun n => eLpNorm (X i n-Y i) q P) atTop (𝓝 0) := by
       simpa only [SourceMeanOrderConverges,norm_eq _ _ (hm i _) (hy i)] using h i hi

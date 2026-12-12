@@ -104,14 +104,14 @@ theorem pointwise_convergence_implies_countableTV_tendsto
       (∑' x : (Aᶜ : Set α), d x) ≤
           ∑' x : (Aᶜ : Set α), (μn n x + μ x) :=
         Summable.tsum_le_tsum (fun x => hd_le x)
-          (hd_summable.subtype (Aᶜ : Set α))
-          (((hμn n).summable.subtype (Aᶜ : Set α)).add
-            (hμ.summable.subtype (Aᶜ : Set α)))
+          (hd_summable.subtype (· ∈ (Aᶜ : Set α)))
+          (((hμn n).summable.subtype (· ∈ (Aᶜ : Set α))).add
+            (hμ.summable.subtype (· ∈ (Aᶜ : Set α))))
       _ = (∑' x : (Aᶜ : Set α), μn n x) +
           (∑' x : (Aᶜ : Set α), μ x) := by
             convert Summable.tsum_add
-              ((hμn n).summable.subtype (Aᶜ : Set α))
-              (hμ.summable.subtype (Aᶜ : Set α)) using 1 <;> rfl
+              ((hμn n).summable.subtype (· ∈ (Aᶜ : Set α)))
+              (hμ.summable.subtype (· ∈ (Aᶜ : Set α))) using 1 <;> rfl
   have htailn_decomp := (hμn n).summable.sum_add_tsum_compl (s := A)
   rw [(hμn n).tsum_eq] at htailn_decomp
   have htailμ_decomp := hμ.summable.sum_add_tsum_compl (s := A)

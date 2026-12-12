@@ -34,7 +34,7 @@ theorem canonical_recurrent_incomingGreen_source
     rw [hfactor, hdiag, ENNReal.top_mul (ne_of_gt hy)]
   refine ⟨hs, ?_⟩
   unfold kernelGreenPotential
-  rw [tsum_eq_zero_add' ENNReal.summable]
+  rw [tsum_eq_zero_add' CompleteLattice.summable]
   change countableKernelPower K 0 y x + kernelGreenPotentialStar K y x = ∞
   rw [hs, add_top]
 

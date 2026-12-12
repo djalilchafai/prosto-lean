@@ -96,7 +96,7 @@ def sourceBracketNormalized (M B : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) : ℝ
 theorem source_bracket_small_event (B : ℕ → Ω → ℝ) (σ : ℕ → ℝ)
     (n : ℕ) : {ω | B n ω ≤ 0} ⊆ {ω | 1/2 ≤ dist (B n ω / (σ n)^2) 1} := by
   intro ω hω
-  simp only [Set.mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   have h : B n ω / (σ n)^2 ≤ 0 := div_nonpos_of_nonpos_of_nonneg hω (sq_nonneg _)
   rw [Real.dist_eq]
   exact le_abs.mpr (Or.inr (by linarith))
@@ -121,8 +121,8 @@ theorem sourceSigmaOverSqrt_eq (σ : ℕ → ℝ) (hs : ∀ n, 0 < σ n) (B : �
   have hσ2 : 0 < (σ n)^2 := pow_pos (hs n) 2
   simp only [sourceSigmaOverSqrt]
   by_cases h : 0 < B n ω
-  · rw [if_pos h, if_pos (div_pos h hσ2), Real.sqrt_div h.le, Real.sqrt_sq (hs n).le, inv_div]
-  · rw [if_neg h, if_neg]
+  · rw [ite_eq_left h, ite_eq_left (div_pos h hσ2), Real.sqrt_div h.le, Real.sqrt_sq (hs n).le, inv_div]
+  · rw [ite_eq_right h, ite_eq_right]
     intro h'
     exact h ((div_pos_iff_of_pos_right hσ2).mp h')
 
@@ -137,7 +137,7 @@ theorem source_sigmaOverSqrt_tendsto (P : Measure Ω) [IsProbabilityMeasure P]
       Real.continuous_sqrt.continuousAt.inv₀ (by simp)
     apply hc.congr
     filter_upwards [lt_mem_nhds (show (0:ℝ) < 1 by norm_num)] with v hv
-    simp [g, if_pos hv]
+    simp [g, ite_eq_left hv]
   have h := ProSto.Basics.source_tendstoInMeasure_comp_continuousAt
     (fun n ω => B n ω / (σ n)^2) 1 g hg hV
   have he : sourceSigmaOverSqrt σ B = fun n ω => g (B n ω / (σ n)^2) := by
@@ -157,11 +157,11 @@ theorem sourceSelfNormalized_eq (M B : ℕ → Ω → ℝ) (σ : ℕ → ℝ) (h
     sourceSelfNormalized M B n ω = M n ω / σ n * sourceSigmaOverSqrt σ B n ω := by
   simp only [sourceSelfNormalized, sourceSigmaOverSqrt]
   by_cases h : 0 < B n ω
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     have h1 := (hs n).ne'
     have h2 := (Real.sqrt_pos.mpr h).ne'
     field_simp
-  · rw [if_neg h, if_neg h, mul_zero]
+  · rw [ite_eq_right h, ite_eq_right h, mul_zero]
 
 /-- Line 2718 (and 2719–2728): by Slutsky's lemma, under (i), `M_n/σ_n → N(0,1)` in
 law if and only if the self-normalised `M_n/√⟨M⟩_n · 1{⟨M⟩_n>0} → N(0,1)` in law
@@ -196,7 +196,7 @@ theorem source_selfnormalized_iff (P : Measure Ω) [IsProbabilityMeasure P]
       have hg : ContinuousAt (fun v : ℝ => if 0 < v then Real.sqrt v else 0) 1 := by
         apply Real.continuous_sqrt.continuousAt.congr
         filter_upwards [lt_mem_nhds (show (0:ℝ) < 1 by norm_num)] with v hv
-        simp [if_pos hv]
+        simp [ite_eq_left hv]
       have h := ProSto.Basics.source_tendstoInMeasure_comp_continuousAt
         (fun n ω => B n ω / (σ n)^2) 1 _ hg hV
       simpa using h
@@ -215,9 +215,9 @@ theorem source_selfnormalized_iff (P : Measure Ω) [IsProbabilityMeasure P]
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
       (source_bracket_zero_prob P B σ hV).2 (fun _ => bot_le) (fun n => measure_mono ?_)
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     by_contra hpos
-    push_neg at hpos
+    push Not at hpos
     apply absurd hω
     rw [not_le]
     have hσ2 : 0 < (σ n)^2 := pow_pos (hs n) 2
@@ -228,8 +228,8 @@ theorem source_selfnormalized_iff (P : Measure Ω) [IsProbabilityMeasure P]
     have h2 := (Real.sqrt_pos.mpr hpos).ne'
     have hz : M n ω / σ n - sourceSelfNormalized M B n ω *
         (if 0 < B n ω / (σ n)^2 then Real.sqrt (B n ω / (σ n)^2) else 0) = 0 := by
-      rw [if_pos hv, hsq]
-      simp only [sourceSelfNormalized, if_pos hpos]
+      rw [ite_eq_left hv, hsq]
+      simp only [sourceSelfNormalized, ite_eq_left hpos]
       field_simp
       ring
     simp only [Pi.sub_apply, Pi.zero_apply, Real.dist_eq, T]
@@ -264,7 +264,7 @@ theorem source_bracket_tendsto_infty_prob (P : Measure Ω) [IsProbabilityMeasure
   filter_upwards [hσ.eventually_ge_atTop (2*|C|+1)] with n hn
   apply measure_mono
   intro ω hω
-  simp only [Set.mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   have hσpos : 0 < σ n := by linarith [abs_nonneg C]
   have hσ2 : 0 < (σ n)^2 := pow_pos hσpos 2
   have hσ2' : 2 * C ≤ (σ n)^2 := by nlinarith [le_abs_self C, abs_nonneg C]
@@ -294,9 +294,9 @@ theorem source_bracket_normalized_weak_law (P : Measure Ω) [IsProbabilityMeasur
     filter_upwards [hσ.eventually_gt_atTop (2/ε)] with n hn
     apply measure_mono
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     apply absurd hω
     rw [not_le]
     have hσpos : 0 < σ n := (div_pos two_pos hε).trans hn
@@ -317,13 +317,13 @@ theorem source_bracket_normalized_weak_law (P : Measure Ω) [IsProbabilityMeasur
     funext n ω
     simp only [sourceSelfNormalized, sourceBracketNormalized, Q, sourceSigmaOverSqrt]
     by_cases hb : 0 < B n ω
-    · rw [if_pos hb, if_pos hb, if_pos hb]
+    · rw [ite_eq_left hb, ite_eq_left hb, ite_eq_left hb]
       have h1 := (hs n).ne'
       have h2 := (Real.sqrt_pos.mpr hb).ne'
       have h3 : Real.sqrt (B n ω) * Real.sqrt (B n ω) = B n ω := Real.mul_self_sqrt hb.le
       field_simp
       rw [Real.sq_sqrt hb.le]
-    · simp [if_neg hb]
+    · simp [ite_eq_right hb]
   rw [e1] at h
   exact ProSto.Basics.source_tendstoInMeasure_of_law_ae_const _ _ 0
     (Eventually.of_forall fun ω => by simp) h

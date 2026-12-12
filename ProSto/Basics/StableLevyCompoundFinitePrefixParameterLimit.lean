@@ -17,10 +17,10 @@ theorem stableLevyCompoundFinitePrefixParameters_distribution (k : ℕ) (T : ℝ
     TendstoInDistribution (fun _ => stableLevyCompoundFinitePrefixParameters k T) atTop
       (stableLevyCompoundFinitePrefixParameters k T)
       (fun n => stableLevyCompoundPathInput (μ n) (r n)) (stableLevyCompoundPathInput ν s) := by
-  haveI (n : ℕ) := stableLevyCompoundPathInput_probability (μ n) (r n) (hr n)
-  haveI := stableLevyCompoundPathInput_probability ν s hs
-  haveI (n : ℕ) := stableLevyCompoundFinitePrefixInput_probability (μ n) (r n) (hr n) k
-  haveI := stableLevyCompoundFinitePrefixInput_probability ν s hs k
+  have (n : ℕ) := stableLevyCompoundPathInput_probability (μ n) (r n) (hr n)
+  have := stableLevyCompoundPathInput_probability ν s hs
+  have (n : ℕ) := stableLevyCompoundFinitePrefixInput_probability (μ n) (r n) (hr n) k
+  have := stableLevyCompoundFinitePrefixInput_probability ν s hs k
   have hh := (stableLevyCompoundFinitePrefixInput_distribution k μ ν r hr s hs hμ hrlim).continuous_comp
     (stableLevyCompoundPrefixParameterMap_continuous k T)
   have he (M : ProbabilityMeasure ℝ) (q : ℝ) (hq : 0 < q) :

@@ -22,7 +22,9 @@ theorem stableLevyM1FiniteGraphCurveValue_continuous {ι : Type*} [Fintype ι]
     (u : ℕ → ℝ≥0) (c : ℝ) (r : ι → StableLevyJ1Time) (z : ι → ℝ) :
     Continuous (stableLevyM1FiniteGraphCurveValue u c r z) := by
   unfold stableLevyM1FiniteGraphCurveValue
-  fun_prop (disch := exact stableLevyM1GraphClockRamp_continuous u _)
+  have h := fun i => stableLevyM1GraphClockRamp_continuous u (stableLevyM1UnitNNReal (r i))
+  exact continuous_const.add (continuous_finsetSum _ fun i _ =>
+    continuous_const.mul (continuous_subtypeVal.comp (h i)))
 
 theorem stableLevyM1GraphClockRamp_fiber_identity (u : ℕ → ℝ≥0)
     (hu0 : ∀ j,0 < u j) (hu1 : ∀ j,u j ≤ 1) (r s : StableLevyJ1Time)

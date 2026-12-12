@@ -25,7 +25,7 @@ theorem sourceEuclideanReference_independence_iff_conditionalDensity_eq_marginal
           sourceDominatedReferenceConditionalRowDensity μ f x y =
             sourceDominatedReferenceGenericFirstMarginal ν f x := by
   have hs := ProSto.Basics.sourceEuclideanBorelPiSystem_spec p
-  letI : Countable (ProSto.Basics.sourceEuclideanBorelPiSystem p) := hs.1.to_subtype
+  let : Countable (ProSto.Basics.sourceEuclideanBorelPiSystem p) := hs.1.to_subtype
   exact sourceDominatedReferenceGeneric_independence_iff_conditionalDensity_eq_marginal_ae
     μ ν f hf 0 (ProSto.Basics.sourceEuclideanBorelPiSystem p) hs.2.1 hs.2.2
 

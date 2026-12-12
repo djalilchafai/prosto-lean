@@ -31,7 +31,7 @@ theorem measurable_nat_of_measurable_fibers
   rintro _ ⟨s, hs, rfl⟩
   have hpre : f ⁻¹' s = ⋃ n ∈ s, {ω | f ω = n} := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_ofPred_eq]
     constructor
     · intro h
       exact ⟨f ω, h, rfl⟩

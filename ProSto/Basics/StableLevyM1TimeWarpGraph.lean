@@ -33,7 +33,7 @@ theorem stableLevyM1TimeWarp_left_value (x : StableLevyJ1Path) (σ : StableLevyJ
     rw [stableLevyM1LeftValue_zero,hσ,stableLevyM1LeftValue_zero]
     change x.val (σ 0) = x.val 0
     rw [hσ]
-  · haveI : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,lt_of_le_of_ne bot_le (fun he => ht he.symm)⟩
+  · have : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,lt_of_le_of_ne bot_le (fun he => ht he.symm)⟩
     exact leftLim_eq_of_tendsto ((x.cadlag.tendsto_nhdsLT_leftLim (σ t)).comp (stableLevyM1TimeChange_tendsto_left σ t))
 
 def stableLevyM1GraphTimeWarp (x : StableLevyJ1Path) (σ : StableLevyJ1TimeChange)

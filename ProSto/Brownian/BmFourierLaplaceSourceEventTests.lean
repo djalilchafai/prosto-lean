@@ -28,7 +28,7 @@ theorem source_law_independent_of_restricted_images
       ∀ A : Set Ω, MeasurableSet[m] A → (P.restrict A).map D=P A • ν) :
     letI : MeasurableSpace Ω := mΩ
     HasLaw D ν P ∧ Indep (MeasurableSpace.comap D inferInstance) m P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hl : P.map D=ν := by
     simpa only [Measure.restrict_univ, measure_univ, one_smul] using hraw Set.univ MeasurableSet.univ
   refine ⟨⟨hD.aemeasurable, hl⟩, ?_⟩
@@ -36,7 +36,7 @@ theorem source_law_independent_of_restricted_images
   intro U A hU hA
   obtain ⟨S,hS,rfl⟩ := MeasurableSpace.measurableSet_comap.mp hU
   have h := congrArg (fun μ : Measure V => μ S) (hraw A hA)
-  rw [Measure.map_apply hD hS, Measure.restrict_apply (hS.preimage hD), Measure.smul_apply] at h
+  rw [Measure.map_apply hD hS, Measure.restrict_apply (hS.preimage hD), smul_apply] at h
   rw [← Measure.map_apply hD hS, hl]
   simpa only [smul_eq_mul, Set.inter_comm, mul_comm] using h
 

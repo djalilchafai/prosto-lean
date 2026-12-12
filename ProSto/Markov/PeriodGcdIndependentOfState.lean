@@ -21,7 +21,7 @@ private theorem countableKernelPower_add_lower_bound
     countableKernelPower K m x y * countableKernelPower K n y z ≤
       countableKernelPower K (m + n) x z := by
   rw [countableKernelPower_add]
-  exact ENNReal.le_tsum (f := fun w => countableKernelPower K m x w *
+  exact le_tsum (f := fun w => countableKernelPower K m x w *
     countableKernelPower K n w z) y
 
 private theorem realKernelPower_compose_positive

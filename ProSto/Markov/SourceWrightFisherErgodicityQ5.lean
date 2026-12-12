@@ -65,7 +65,7 @@ theorem wrightFisherMeanExtinction_le (x : Fin (N+1)) :
   have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr (NeZero.pos N)
   have hW : ∀ z ∉ wrightFisherBoundary N, 1 + (∑' y, wrightFisherKernel N z y * g y) ≤ g z := by
     intro z hz
-    rw [show g z = c from if_neg hz]
+    rw [show g z = c from ite_eq_right hz]
     have hb : 1 ≤ c * wrightFisherKernel N z 0 := by
       calc (1 : ℝ≥0∞) = c * ENNReal.ofReal ((1 / (N : ℝ)) ^ N) := by
             rw [ENNReal.ofReal_pow (by positivity), ENNReal.ofReal_div_of_pos hNpos]
@@ -83,7 +83,7 @@ theorem wrightFisherMeanExtinction_le (x : Fin (N+1)) :
           gcongr
           by_cases hy : y = 0
           · subst hy; simp [g]
-          · simp only [g, hy, if_false, zero_add]; split_ifs <;> simp
+          · simp only [g, hy, ite_false, zero_add]; split_ifs <;> simp
       _ = c := by rw [ENNReal.tsum_mul_right, wrightFisherKernel_row_sum, one_mul]
   have h := foster_sourceFirstHitMean_le (wrightFisherKernel N) wrightFisherKernel_row_sum
     (wrightFisherBoundary N) g hW x
@@ -186,7 +186,7 @@ theorem sourceMarkov_constantRows_iid (S : SourceMarkovProcess Ω E) (β : Measu
       Measure.infinitePi (constantRowMarginals (S.measure.map (fun ω => S.trajectory ω 0)) β) ∧
     iIndepFun (fun n ω => S.trajectory ω n) S.measure ∧
     (∀ n, 1 ≤ n → S.measure.map (fun ω => S.trajectory ω n) = β) := by
-  letI := S.probability
+  let := S.probability
   set ν := S.measure.map (fun ω => S.trajectory ω 0)
   have hX0 := sourceMarkovProcess_coordinate_measurable S 0
   have hpath : S.measure.map S.trajectory = Measure.infinitePi (constantRowMarginals ν β) := by
@@ -206,26 +206,26 @@ theorem sourceMarkov_constantRows_iid (S : SourceMarkovProcess Ω E) (β : Measu
     let t : ℕ → Set E := fun i => if h : i < n+1 then {q ⟨i, h⟩} else univ
     have hset : constructCmPrefixAtom n q = Set.pi (Finset.range (n+1) : Set ℕ) t := by
       ext ω
-      simp only [constructCmPrefixAtom, mem_setOf_eq, Set.mem_pi, Finset.coe_range, mem_Iio, t]
+      simp only [constructCmPrefixAtom, mem_ofPred_eq, Set.mem_pi, Finset.coe_range, mem_Iio, t]
       constructor
-      · intro h i hi; rw [dif_pos hi]; exact h ⟨i, hi⟩
-      · intro h j; have := h j.val j.isLt; rw [dif_pos j.isLt] at this; exact this
+      · intro h i hi; rw [dite_eq_left hi]; exact h ⟨i, hi⟩
+      · intro h j; have := h j.val j.isLt; rw [dite_eq_left j.isLt] at this; exact this
     rw [hset, Measure.infinitePi_pi (μ := constantRowMarginals ν β) (fun i _ => by
       simp only [t]; split_ifs <;> simp)]
     rw [← Fin.prod_univ_eq_prod_range (fun i => constantRowMarginals ν β i (t i)), Fin.prod_univ_succ]
     congr 1
-    · simp only [t, constantRowMarginals, Fin.val_zero, if_true, ν]
-      rw [dif_pos (Nat.succ_pos n), Measure.map_apply hX0 (measurableSet_singleton _), ← S.initial_atom]
+    · simp only [t, constantRowMarginals, Fin.val_zero, ite_true, ν]
+      rw [dite_eq_left (Nat.succ_pos n), Measure.map_apply hX0 (measurableSet_singleton _), ← S.initial_atom]
       rfl
     · apply Finset.prod_congr rfl
       intro i _
-      simp only [t, constantRowMarginals, Fin.val_succ, Nat.add_one_ne_zero, if_false]
-      rw [dif_pos (by omega), hK]
+      simp only [t, constantRowMarginals, Fin.val_succ, Nat.add_one_ne_zero, ite_false]
+      rw [dite_eq_left (by omega), hK]
   have hmarg (n : ℕ) : S.measure.map (fun ω => S.trajectory ω n) = constantRowMarginals ν β n := by
     have : (fun ω => S.trajectory ω n) = (fun f : ℕ → E => f n) ∘ S.trajectory := rfl
     rw [this, ← Measure.map_map (measurable_pi_apply n) S.measurable_trajectory, hpath,
       Measure.infinitePi_map_eval]
-  refine ⟨hpath, ?_, fun n hn => by rw [hmarg, constantRowMarginals, if_neg (by omega)]⟩
+  refine ⟨hpath, ?_, fun n hn => by rw [hmarg, constantRowMarginals, ite_eq_right (by omega)]⟩
   rw [iIndepFun_iff_map_fun_eq_infinitePi_map₀ S.measurable_trajectory.aemeasurable]
   simp_rw [hmarg]
   exact hpath
@@ -440,7 +440,7 @@ theorem source_wrightFisherMutation_ergodic (pAB pBA : unitInterval)
     finite_irreducible_positiveRecurrent K (wrightFisherMutationKernel_row_sum pAB pBA) hirrE 0
   let μ : Measure (Fin (N+1)) := ∑ x, π x • Measure.dirac x
   have hμs (y : Fin (N+1)) : μ {y} = π y := by
-    simp only [μ, Measure.coe_finset_sum, Finset.sum_apply, Measure.smul_apply, smul_eq_mul,
+    simp only [μ, FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul,
       Measure.dirac_apply' _ (measurableSet_singleton y), Set.indicator_apply, Set.mem_singleton_iff,
       Pi.one_apply, mul_ite, mul_one, mul_zero]
     rw [Finset.sum_ite_eq']; simp

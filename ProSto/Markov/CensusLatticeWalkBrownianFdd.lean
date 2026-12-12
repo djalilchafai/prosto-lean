@@ -100,17 +100,17 @@ theorem census_block_charFun_tendsto {Ω : Type*} [MeasurableSpace Ω]
     rw [charFun_apply_real, charFun_apply_real,
       integral_map (hb.div_const _).aemeasurable (by fun_prop),
       integral_map (hb.div_const _).aemeasurable (by fun_prop)]
-    congr 1
-    funext ω
-    congr 2
-    rw [Real.sqrt_mul (Nat.cast_nonneg n)]
-    by_cases hn : Real.sqrt (n : ℝ) = 0
-    · simp [hn]
-    · rw [← Complex.ofReal_mul, ← Complex.ofReal_mul]
-      congr 1
-      have hσ' : Real.sqrt v ≠ 0 := hσ.ne'
-      change _ = Real.sqrt v * (_ / (_ * Real.sqrt v))
-      field_simp
+    refine integral_congr_ae (Filter.Eventually.of_forall fun ω => ?_)
+    have hr : (1 : ℝ) * (donskerBlockSum Y n s t ω / Real.sqrt n) =
+        Real.sqrt v * (donskerBlockSum Y n s t ω / Real.sqrt (n * v)) := by
+      rw [Real.sqrt_mul (Nat.cast_nonneg n)]
+      by_cases hn : Real.sqrt (n : ℝ) = 0
+      · simp [hn]
+      · have hσ' : Real.sqrt v ≠ 0 := hσ.ne'
+        field_simp
+    change cexp (((1 : ℝ) : ℂ) * ((donskerBlockSum Y n s t ω / Real.sqrt n : ℝ) : ℂ) * I) =
+      cexp (((Real.sqrt v : ℝ) : ℂ) * ((donskerBlockSum Y n s t ω / Real.sqrt (n * v) : ℝ) : ℂ) * I)
+    rw [← Complex.ofReal_mul, ← Complex.ofReal_mul, hr]
   · congr 1
     have hs : (Real.sqrt v : ℂ) ^ 2 = (v : ℂ) := by
       rw [← Complex.ofReal_pow, Real.sq_sqrt hv.le]
@@ -307,11 +307,11 @@ theorem census_lattice_walk_increment_fdd {Ω Ω' : Type*} [MeasurableSpace Ω]
         (by fun_prop : Measurable fun w : ℝ≥0 → ℝ => a (j, i) * (w (u j.succ) - w (u j.castSucc))))
   have hHm (i : Fin d) : AEMeasurable (H i) Q :=
     Finset.aemeasurable_fun_sum _ fun j _ => ((hBm _ _).sub (hBm _ _)).const_mul _
-  have hnd (j : Fin k) : ((nndist (u j.succ).1 (u j.castSucc).1 : ℝ≥0) : ℝ) = (Δ j : ℝ) := by
+  have hnd (j : Fin k) : ((nnDist (u j.succ).1 (u j.castSucc).1 : ℝ≥0) : ℝ) = (Δ j : ℝ) := by
     simp only [NNReal.val_eq_coe]
     have hst : u j.castSucc ≤ u j.succ := hu.monotone (show j.castSucc ≤ j.succ from Fin.castSucc_lt_succ.le)
     have hR : (u j.castSucc : ℝ) ≤ (u j.succ : ℝ) := hst
-    rw [coe_nndist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hR)]
+    rw [coe_nnDist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hR)]
     simp only [Δ, NNReal.coe_sub hst]
   have hH (i : Fin d) : charFun (Q.map (H i)) 1 =
       ∏ j, cexp (-((a (j, i) ^ 2 * (Δ j : ℝ) : ℝ) : ℂ) / 2) := by
@@ -428,7 +428,7 @@ theorem census_lattice_walk_brownian_fdd {Ω Ω' ι : Type*} [MeasurableSpace Ω
   have hu : StrictMono u := fun i j hij => e.strictMono hij
   have hu0 : u 0 = 0 := by
     have hh := hu.monotone (Fin.zero_le (e.symm ⟨0, Finset.mem_insert_self _ _⟩))
-    simpa only [u, e.apply_symm_apply, zero_le, le_zero_iff] using hh
+    simpa only [u, e.apply_symm_apply, zero_le, nonpos_iff_eq_zero] using hh
   have ht (l : ι) : t l ∈ S := Finset.mem_insert_of_mem
     (Finset.mem_image.mpr ⟨l, Finset.mem_univ l, rfl⟩)
   let r : ι → Fin (k+1) := fun l => e.symm ⟨t l, ht l⟩

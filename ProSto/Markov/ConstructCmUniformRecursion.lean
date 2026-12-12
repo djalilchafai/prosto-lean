@@ -68,7 +68,7 @@ theorem measurable_constructCmTransitionSamplerJoint
       {u : ↑unitInterval | constructCmTransitionSampler P hP x u = y} := by
     have hmeas : Measurable (constructCmTransitionSampler P hP x) := by
       exact (measurable_inverseCdfSamplerFromMass (P x) (hP x)).comp
-        measurable_subtype_coe
+        measurable_subtypeVal
     exact (measurableSet_singleton y).preimage hmeas
   have hpreimage :
       {z : ℕ × ↑unitInterval | constructCmTransitionSampler P hP z.1 z.2 = y} =
@@ -99,7 +99,7 @@ theorem measurable_constructCmState
   induction n with
   | zero =>
       exact (measurable_inverseCdfSamplerFromMass ν hν).comp
-        (measurable_subtype_coe.comp (measurable_pi_apply 0))
+        (measurable_subtypeVal.comp (measurable_pi_apply 0))
   | succ n ih =>
       change Measurable ((fun z : ℕ × ↑unitInterval =>
         constructCmTransitionSampler P hP z.1 z.2) ∘
@@ -124,7 +124,7 @@ theorem constructCmState_zero_map_law
   let initialSampler : ↑unitInterval → ℕ := fun u =>
     inverseCdfSamplerFromMass ν hν u.val
   have hsampler : Measurable initialSampler := by
-    exact (measurable_inverseCdfSamplerFromMass ν hν).comp measurable_subtype_coe
+    exact (measurable_inverseCdfSamplerFromMass ν hν).comp measurable_subtypeVal
   have hcoordMeas : Measurable (uniformCoordinate 0) := by
     change Measurable (fun ω : UniformSequence => ω 0)
     exact measurable_pi_apply 0
@@ -177,7 +177,7 @@ theorem measurable_constructCmStateFromPrefix
   induction n with
   | zero =>
       exact (measurable_inverseCdfSamplerFromMass ν hν).comp
-        (measurable_subtype_coe.comp (measurable_pi_apply
+        (measurable_subtypeVal.comp (measurable_pi_apply
           (⟨0, by omega⟩ : Fin 1)))
   | succ n ih =>
       let restrictPrefix : (Fin (n + 2) → ↑unitInterval) →
@@ -357,7 +357,7 @@ theorem constructCmState_joint_transition_atom
     exact measurable_pi_apply (n + 1)
   have hgMeas : Measurable gₓ := by
     exact (measurable_inverseCdfSamplerFromMass (P x) (hP x)).comp
-      measurable_subtype_coe
+      measurable_subtypeVal
   have hFiber : MeasurableSet {u : ↑unitInterval | gₓ u = y} :=
     (measurableSet_singleton y).preimage hgMeas
   have hEvent : {ω | X ω = x ∧ constructCmState ν hν P hP ω (n + 1) = y} =
@@ -385,7 +385,7 @@ theorem constructCmState_joint_transition_atom
           constructCmTransitionSampler_map_law P hP x]
       _ = P x y := by
         rw [transitionRowMeasure, Measure.sum_apply _ (measurableSet_singleton y)]
-        simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+        simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
         rw [tsum_eq_single y]
         · simp
         · intro z hzy
@@ -423,7 +423,7 @@ theorem constructCmHistory_joint_transition_atom
     exact measurable_pi_apply (n + 1)
   have hgMeas : Measurable gₓ := by
     exact (measurable_inverseCdfSamplerFromMass (P x) (hP x)).comp
-      measurable_subtype_coe
+      measurable_subtypeVal
   have hFiber : MeasurableSet {u : ↑unitInterval | gₓ u = y} :=
     (measurableSet_singleton y).preimage hgMeas
   have hEvent : {ω | H ω = a ∧ constructCmState ν hν P hP ω (n + 1) = y} =
@@ -454,7 +454,7 @@ theorem constructCmHistory_joint_transition_atom
           constructCmTransitionSampler_map_law P hP x]
       _ = P x y := by
         rw [transitionRowMeasure, Measure.sum_apply _ (measurableSet_singleton y)]
-        simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+        simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
         rw [tsum_eq_single y]
         · simp
         · intro z hzy

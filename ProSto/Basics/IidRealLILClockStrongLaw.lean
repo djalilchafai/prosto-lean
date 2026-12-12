@@ -53,9 +53,9 @@ theorem iidRealLIL_clock_strong_law {Ω : Type*} [MeasurableSpace Ω]
       Tendsto (fun n => iidRealLILArrayTimes Q G B n z) atTop (𝓝 ∞) ∧
       (⨆ n, iidRealLILArrayTimes Q G B n z) = ∞ := by
   let G := iidRealLILIntervalMixture ν (iidRealLILCommonMagnitudeMean ν)
-  letI : IsProbabilityMeasure G := (iidRealLILIntervalMixture_centered_construction ν hL2 hc hv).2.1
+  let : IsProbabilityMeasure G := (iidRealLILIntervalMixture_centered_construction ν hL2 hc hv).2.1
   let P := iidRealLILAuxiliaryProduct Q G
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   let Z : ℕ → NullMeasurableSpace (Ω × (ℕ → ℝ≥0 × ℝ≥0)) P → ℝ :=
     fun n z => (iidRealLILArrayStep Q G B n z).2
   have hZi := iidRealLIL_array_clocks_iid Q G B hB hm

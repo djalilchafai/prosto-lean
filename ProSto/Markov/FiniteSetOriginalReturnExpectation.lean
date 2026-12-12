@@ -60,7 +60,7 @@ theorem canonicalMeanReturnTime_le_traceMeanReturn
   calc
     _≤∑' k : ℕ,M*(canonicalSourceLawFrom K hK root).measure
         {ω | beforeReturnTime (actualFiniteSetTraceFirstReturn F root) k ω} :=
-      ENNReal.tsum_le_tsum (fun k => actualFiniteSetExcursion_expectation_le K hK F hmean root M hM k)
+      tsum_le_tsum (fun k => actualFiniteSetExcursion_expectation_le K hK F hmean root M hM k)
     _=M*(∑' k : ℕ,(canonicalSourceLawFrom K hK root).measure
         {ω | beforeReturnTime (actualFiniteSetTraceFirstReturn F root) k ω}) := ENNReal.tsum_mul_left
     _=M*actualFiniteSetTraceMeanReturn K hK F root := by

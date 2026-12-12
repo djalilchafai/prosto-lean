@@ -70,7 +70,7 @@ theorem exam2526_shuffle_col_sum (h : Perm (Fin (n + 2))) :
       rw [Finset.sum_eq_single ((exam2526Cyc u)⁻¹ * h)]
       · simp
       · intro g _ hg
-        rw [if_neg]
+        rw [ite_eq_right]
         intro he; apply hg; rw [← he]; group
       · simp
     simp [hu]
@@ -122,7 +122,7 @@ theorem exam2526_pair_generate :
   have hσc : σ.IsCycle := isCycle_finRotate.inv
   have hσs : σ.support = Finset.univ := by rw [hσ, Perm.support_inv, support_finRotate]
   have hσ1 : σ 1 = 0 := by
-    rw [hσ, Perm.inv_eq_iff_eq, finRotate_succ_apply]; simp
+    rw [hσ, Perm.inv_eq_iff_eq]; exact finRotate_apply_zero.symm
   have hcl := Equiv.Perm.closure_cycle_adjacent_swap hσc hσs 1
   rw [hσ1] at hcl
   rw [exam2526_cyc_one, exam2526_cyc_last, Set.pair_comm, ← hσ]
@@ -339,16 +339,16 @@ theorem cyl_U (k : ℕ) (υ : Fin k → Fin (n + 2)) :
   let sets : ℕ → Set (Fin (n + 2)) := fun j => if h : j < k then {υ ⟨j, h⟩} else Set.univ
   have hset : {ω | ∀ j : Fin k, M.U j ω = υ j} = ⋂ j ∈ Finset.range k, M.U j ⁻¹' sets j := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_range, Set.mem_preimage, sets]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_range, Set.mem_preimage, sets]
     constructor
-    · intro h j hj; rw [dif_pos hj]; exact h ⟨j, hj⟩
-    · intro h j; have := h j.val j.isLt; rw [dif_pos j.isLt] at this; exact this
+    · intro h j hj; rw [dite_eq_left hj]; exact h ⟨j, hj⟩
+    · intro h j; have := h j.val j.isLt; rw [dite_eq_left j.isLt] at this; exact this
   rw [hset, M.indU.measure_inter_preimage_eq_mul (Finset.range k)
     (fun j _ => MeasurableSet.of_discrete)]
   rw [Finset.prod_congr rfl (g := fun _ => ((n + 2 : ℕ) : ℝ≥0∞)⁻¹)]
   · simp
   · intro j hj
-    simp only [sets, dif_pos (Finset.mem_range.mp hj)]
+    simp only [sets, dite_eq_left (Finset.mem_range.mp hj)]
     exact M.unifU j _
 
 theorem atom (k : ℕ) (p : Perm (Fin (n + 2)) × (Fin k → Fin (n + 2))) :
@@ -362,7 +362,7 @@ theorem atom (k : ℕ) (p : Perm (Fin (n + 2)) × (Fin k → Fin (n + 2))) :
       (fun ω j => M.U j ω) ⁻¹' {s | ∀ j : Fin k, s j = υ j} := by
     ext ω
     simp only [pre, Set.mem_preimage, Set.mem_singleton_iff, Prod.mk.injEq, Set.mem_inter_iff,
-      Set.mem_setOf_eq, funext_iff]
+      Set.mem_ofPred_eq, funext_iff]
   rw [hset, M.ind0.measure_inter_preimage_eq_mul _ _ MeasurableSet.of_discrete hC]
   change _ * M.P {ω | ∀ j : Fin k, M.U j ω = υ j} = _
   rw [M.cyl_U]
@@ -372,9 +372,9 @@ theorem atom_succ (k : ℕ) (p : Perm (Fin (n + 2)) × (Fin k → Fin (n + 2))) 
       M.P (M.pre k ⁻¹' {p}) * ((n + 2 : ℕ) : ℝ≥0∞)⁻¹ := by
   have hset : M.pre k ⁻¹' {p} ∩ {ω | M.U k ω = u} = M.pre (k + 1) ⁻¹' {(p.1, Fin.snoc p.2 u)} := by
     ext ω
-    simp only [pre, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq,
+    simp only [pre, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq,
       Prod.ext_iff, funext_iff, Fin.forall_fin_succ', Fin.snoc_castSucc, Fin.snoc_last]
-    simp only [Fin.coe_castSucc, Fin.val_last]
+    simp only [Fin.val_castSucc, Fin.val_last]
     tauto
   rw [hset, M.atom, M.atom, pow_succ, mul_assoc]
 
@@ -417,7 +417,7 @@ theorem filteredMarkov :
           Finset.univ.filter (fun u : Fin (n + 2) => exam2526Cyc u * y = z)} := by
       rw [← hA']
       ext ω
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Finset.mem_filter, Finset.mem_univ,
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Finset.mem_filter, Finset.mem_univ,
         true_and, X]
       constructor
       · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨⟨h1, h2⟩, by rw [← h2]; exact h3⟩

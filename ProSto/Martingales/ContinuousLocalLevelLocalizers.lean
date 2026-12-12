@@ -25,7 +25,7 @@ lemma continuousLocal_levelTime_stopping
     IsStoppingTime F (continuousLocal_levelTime M n) := by
   exact brownianLevelHittingTime_isStoppingTime P F hcomplete _
     (fun t => by
-      letI : MeasurableSpace Ω := F t
+      let : MeasurableSpace Ω := F t
       exact (hM.1 t).measurable.abs)
     (Eventually.of_forall (fun ω => (hc ω).abs)) _
 

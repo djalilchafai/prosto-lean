@@ -133,7 +133,7 @@ theorem exam2526_filtered_marginal_of_initial (h : Exam2526FilteredMarkov ρ ℱ
     rw [hc, measure_compl (h.measurableSet_eq 0 x) (measure_ne_top _ _), h0, measure_univ,
       tsub_self]
   filter_upwards [hae] with ω hω
-  change (X 0 ω = x ∧ X n ω = y) = (X n ω = y)
+  change (X 0 ω = x ∧ X n ω = y) ↔ (X n ω = y)
   simp [hω]
 
 end filtered
@@ -221,7 +221,7 @@ theorem exam2526_invariant_pos (hirr : SourceCycleIrreducible P) (hμ : Invarian
   refine invariantENNWeight_pos_of_irreducible P μ hμ ?_ hirr.2 y
   by_contra hne
   simp only [not_exists, not_lt] at hne
-  have : ∑' y, μ y = 0 := ENNReal.tsum_eq_zero.mpr (fun z => le_antisymm (hne z) bot_le)
+  have : ∑' y, μ y = 0 := tsum_eq_zero_iff.mpr (fun z => le_antisymm (hne z) bot_le)
   rw [hμsum] at this; exact one_ne_zero this
 
 /-- Question 5(b) (lines 317–322) and its solution (lines 660–671): if `T` is a TFS
@@ -351,7 +351,7 @@ theorem source_exam2526_tv_separation_steps (hrow : ∀ z, ∑' y, P z y = 1)
     _ ≤ 1 * s := by
         refine mul_le_mul_of_nonneg_right ?_ hs0
         rw [← hqs.tsum_eq]
-        exact Summable.tsum_subtype_le q _ hq0 hqs.summable
+        exact Summable.tsum_subtype_le q {y | p y < q y} hq0 hqs.summable
     _ = s := one_mul s
 
 /-- Question 5(d) (lines 326–328) and its solution (lines 680–686):
@@ -409,14 +409,14 @@ theorem source_exam2526_tv_steps {α : Type*} (ν₁ ν₂ : α → ℝ) (h₁ :
   have hd : Summable (fun x => ν₁ x - ν₂ x) := hs₁.summable.sub hs₂.summable
   have hd' : Summable (fun x => ν₂ x - ν₁ x) := hs₂.summable.sub hs₁.summable
   have hz : ∑' x, (ν₁ x - ν₂ x) = 0 := by rw [(hs₁.sub hs₂).tsum_eq]; ring
-  have hsplit := (hd.subtype A).tsum_add_tsum_compl (hd.subtype Aᶜ)
+  have hsplit := (hd.subtype (· ∈ A)).tsum_add_tsum_compl (hd.subtype (· ∈ Aᶜ))
   have hneg : ∀ B : Set α, ∑' y : B, (ν₂ y - ν₁ y) = -∑' y : B, (ν₁ y - ν₂ y) := by
     intro B; rw [← tsum_neg]; exact tsum_congr (fun y => by ring)
   have h1 : ∑' y : A, (ν₁ y - ν₂ y) = ∑' y : ↥Aᶜ, (ν₂ y - ν₁ y) := by
     rw [hneg]; try simp only [Function.comp_def] at hsplit
     linarith
   have habs : Summable (fun x => |ν₁ x - ν₂ x|) := hd.abs
-  have hsplit2 := (habs.subtype A).tsum_add_tsum_compl (habs.subtype Aᶜ)
+  have hsplit2 := (habs.subtype (· ∈ A)).tsum_add_tsum_compl (habs.subtype (· ∈ Aᶜ))
   try simp only [Function.comp_def] at hsplit2
   have hA : ∑' y : A, |ν₁ y - ν₂ y| = ∑' y : A, (ν₂ y - ν₁ y) :=
     tsum_congr (fun y => by rw [abs_sub_comm, abs_of_pos (sub_pos.mpr ((hmem y).1 y.2))])
@@ -480,7 +480,7 @@ theorem source_exam2526_sourceMarkov_filteredMarkov (S : SourceMarkovProcess Ω'
         (measurableSet_singleton y).preimage (sourceMarkovProcess_coordinate_measurable S n)
       have hAm : MeasurableSet A := (sourceMarkovProcessFiltration S).le n _ hA
       unfold sourceMarkovStateConditionedMeasure at hw
-      simp only [Measure.smul_apply, smul_eq_mul] at hw
+      simp only [smul_apply, smul_eq_mul] at hw
       rw [Measure.restrict_apply (by
           exact ((measurableSet_singleton z).preimage
             (sourceMarkovProcess_coordinate_measurable S (n + 1))).inter hAm),

@@ -96,7 +96,7 @@ theorem doobSource_norm_eq_moment_root
     (f : Ω → ℝ) (hf : AEStronglyMeasurable f μ) (hPos : 0 ≤ᵐ[μ] f)
     (p : ℝ) (hp : 0 < p) :
     eLpNorm f (ENNReal.ofReal p) μ = (∫⁻ ω, ENNReal.ofReal (f ω ^ p) ∂μ) ^ (1 / p) := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr hp).ne'
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr hp).ne'
     ENNReal.ofReal_ne_top hf, ENNReal.toReal_ofReal hp.le]
   congr 1
   apply lintegral_congr_ae
@@ -138,9 +138,9 @@ theorem doobSource_infinite_norm_bounds
       (((hX.stronglyAdapted n).mono (ℱ.le n)).measurable)
   have hNorm : eLpNorm (doobSourceSupremum X) (ENNReal.ofReal p) μ =
       (∫⁻ ω, doobSourceSupremum X ω ^ p ∂μ) ^ (1 / p) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne'
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr hp0).ne'
       ENNReal.ofReal_ne_top hMeas.aestronglyMeasurable, ENNReal.toReal_ofReal hp0.le]
-    simp only [enorm_eq_self]
+    simp only [eNorm_eq_self]
   have hSupRoot : (⨆ n, ∫⁻ ω, ENNReal.ofReal (X n ω ^ p) ∂μ) ^ (1 / p) =
       ⨆ n, eLpNorm (X n) (ENNReal.ofReal p) μ := by
     calc

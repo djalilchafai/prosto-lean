@@ -19,7 +19,7 @@ theorem poissonBus_archived_duration_as_jump_counterexample :
     IsProbabilityMeasure (sourcePoissonWaitLaw 1) ∧
     (∀ᵐ w ∂sourcePoissonWaitLaw 1, poissonBusResidualSequence 0 w 1 < sourcePoissonArrival w 2) ∧
     (sourcePoissonWaitLaw 1) {w | poissonBusResidualSequence 0 w 1=sourcePoissonArrival w 2}=0 := by
-  letI := sourcePoissonWaitLaw_isProbability 1 (by norm_num)
+  let := sourcePoissonWaitLaw_isProbability 1 (by norm_num)
   have hstrict : ∀ᵐ w ∂sourcePoissonWaitLaw 1,
       poissonBusResidualSequence 0 w 1 < sourcePoissonArrival w 2 := by
     filter_upwards [sourcePoissonWaitLaw_good_ae 1 (by norm_num)] with w hw

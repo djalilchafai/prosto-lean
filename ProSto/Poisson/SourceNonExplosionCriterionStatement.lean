@@ -131,7 +131,7 @@ theorem source_ctmc_trajectory_piecewise_constant (C : SourceMarkovProcess Ω S)
         ∀ n (t : ℝ≥0), T n ≤ t → (t : ℝ) < T (n+1) →
           sourceCtmcState Z A t ω ≠ sourceCtmcState Z A (T (n+1)).toNNReal ω) := by
   classical
-  letI := C.probability
+  let := C.probability
   have hpos := sourceCtmc_waits_positive_ae C.measure (fun k ω => C.trajectory ω k) A rate hr hlaw
   refine ⟨?_, ?_⟩
   · filter_upwards [hpos] with ω hω
@@ -156,7 +156,7 @@ theorem source_ctmc_state_at_jump_ae_eq (C : SourceMarkovProcess Ω S)
       =ᵐ[C.measure] {ω | C.trajectory ω n = z} := by
   filter_upwards [(source_ctmc_trajectory_piecewise_constant C A rate hr hlaw).1] with ω hω
   have h := hω.2.2.2.1 n
-  change (sourceCtmcState _ A _ ω = z) = (C.trajectory ω n = z)
+  change (sourceCtmcState _ A _ ω = z) ↔ (C.trajectory ω n = z)
   rw [h]
 
 /-- ch-poisson.tex 1477–1482. For every `z` with `ℙ(X_{T_n}=z)>0`, the
@@ -175,7 +175,7 @@ theorem source_ctmc_jump_conditional_laws (C : SourceMarkovProcess Ω S)
         C.transition z y := by
   intro Z T Ez hE
   classical
-  letI := C.probability
+  let := C.probability
   have hZ (k : ℕ) : Measurable (Z k) := (measurable_pi_apply k).comp C.measurable_trajectory
   let Fz : Set Ω := {ω | C.trajectory ω n = z}
   have hFm : MeasurableSet Fz := (measurableSet_singleton z).preimage (hZ n)
@@ -213,13 +213,13 @@ theorem source_ctmc_jump_conditional_laws (C : SourceMarkovProcess Ω S)
         =ᵐ[C.measure] {ω | C.trajectory ω (n+1) = y} :=
       source_ctmc_state_at_jump_ae_eq C A rate hr hlaw (n+1) y
     unfold ProbabilityTheory.cond
-    rw [Measure.smul_apply, Measure.restrict_apply' hFm, smul_eq_mul]
+    rw [smul_apply, Measure.restrict_apply' hFm, smul_eq_mul]
     have hI : {ω | sourceCtmcState Z A (T (n+1) ω).toNNReal ω = y} ∩ Fz
         =ᵐ[C.measure] {ω | C.trajectory ω n = z ∧ C.trajectory ω (n+1) = y} := by
       filter_upwards [hEy] with ω hω
-      change (sourceCtmcState Z A (T (n+1) ω).toNNReal ω = y ∧ C.trajectory ω n = z) = _
+      change (sourceCtmcState Z A (T (n+1) ω).toNNReal ω = y ∧ C.trajectory ω n = z) ↔ _
       rw [hω]
-      exact propext and_comm
+      exact and_comm
     rw [measure_congr hI, sourceMarkovProcess_adjacent_joint, mul_comm, mul_assoc,
       ENNReal.mul_inv_cancel hFne (measure_ne_top _ _), mul_one]
 
@@ -290,13 +290,13 @@ theorem source_nonexplosion_recurrent_or_bounded_or_finite (C : SourceMarkovProc
           (t : ℝ) < sourcePoissonArrival (fun k => sourceCtmcWait Z A k ω) (n+1) := by
   intro Z
   classical
-  letI := C.probability
+  let := C.probability
   have hb : ((∃ c : ℝ, ∀ s, rate s ≤ c) ∨
       (∀ s, C.initialLaw s ≠ 0 → ¬ sourceStateTransient C.transition C.transition_row_sum s)) := by
     rcases hcase with hrec | hbd | hfin
     · exact Or.inr fun s _ ht => (sourceStateTransient_iff_not_recurrent _ _ s).1 ht (hrec s)
     · exact Or.inl hbd
-    · haveI := Fintype.ofFinite S
+    · have := Fintype.ofFinite S
       exact Or.inl ⟨∑ s, rate s, fun s =>
         Finset.single_le_sum (fun i _ => (hr i).le) (Finset.mem_univ s)⟩
   have hae := (source_nonexpl_theorem C A hA rate hr hlaw hiA hZA).2.2 hb
@@ -353,7 +353,7 @@ theorem source_poissonShift_no_recurrent_state (z : ℕ) :
     omega
   have hG : kernelGreenPotential sourcePoissonShiftKernel z z = 1 := by
     unfold kernelGreenPotential
-    rw [tsum_eq_zero_add' ENNReal.summable]
+    rw [tsum_eq_zero_add' CompleteLattice.summable]
     simp only [hpow, tsum_zero, add_zero]
     simp [countableKernelPower]
   have ht : sourceStateTransient sourcePoissonShiftKernel sourcePoissonShiftKernel_row_sum z :=

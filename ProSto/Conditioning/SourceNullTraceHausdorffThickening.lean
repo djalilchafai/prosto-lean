@@ -29,11 +29,11 @@ theorem source_hausdorff_trace_on_events
     exact Measure.restrict_apply_univ A
   have h : (H : Measure X) = ProbabilityTheory.cond μH[d] A := by
     change (M.normalize : Measure X) = _
-    rw [M.toMeasure_normalize_eq_of_nonzero hzero]
+    rw [M.toMeasure_normalize_eq_of_ne_zero hzero]
     ext s hs
-    rw [Measure.smul_apply, ProbabilityTheory.cond, Measure.smul_apply]
+    rw [smul_apply, ProbabilityTheory.cond, smul_apply]
     simp only [ENNReal.smul_def, smul_eq_mul]
-    rw [ENNReal.coe_inv ((M.mass_nonzero_iff).mpr hzero),hm]
+    rw [ENNReal.coe_inv ((M.mass_ne_zero_iff).mpr hzero),hm]
     rfl
   exact ⟨h, h ▸ cond_apply_self hp.ne' hf.ne, fun B => h ▸ cond_apply ha _ B⟩
 

@@ -28,8 +28,8 @@ def sourceConditionalMeanSquareError {Ω : Type*} [MeasurableSpace Ω]
     letI : Fact (B ≤ mΩ) := ⟨hB⟩
     dist (hX.toLp X) (condExpL2 ℝ ℝ hB (hX.toLp X)) =
       Metric.infDist (hX.toLp X) (lpMeas ℝ ℝ B 2 P) := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hB⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hB⟩
   exact (lpMeas ℝ ℝ B 2 P).dist_starProjection_eq_infDist _
 
  theorem sourceConditionalVariance_candidate_memLp
@@ -37,7 +37,7 @@ def sourceConditionalMeanSquareError {Ω : Type*} [MeasurableSpace Ω]
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (X : Ω → ℝ) (hX : MemLp X 2 P) :
     MemLp (sourceSignedConditionalCandidate P B hB X
       (memLp_one_iff_integrable.mp (hX.mono_exponent one_le_two))) 2 P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourceL2Projection_memLp_and_integrable P B hB X hX).1.ae_eq
     (sourceSignedCandidate_ae_eq_L2Projection P B hB X hX).symm
 
@@ -49,7 +49,7 @@ def sourceConditionalMeanSquareError {Ω : Type*} [MeasurableSpace Ω]
       (memLp_one_iff_integrable.mp (hX.mono_exponent one_le_two))
     (sourceConditionalVariance_candidate_memLp P B hB X hX).toLp S =
       condExpL2 ℝ ℝ hB (hX.toLp X) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   apply Lp.ext
   exact (sourceConditionalVariance_candidate_memLp P B hB X hX).coeFn_toLp.trans
     ((sourceSignedCandidate_ae_eq_L2Projection P B hB X hX).trans
@@ -64,8 +64,8 @@ def sourceConditionalMeanSquareError {Ω : Type*} [MeasurableSpace Ω]
       (sourceSignedConditionalCandidate P B hB X
         (memLp_one_iff_integrable.mp (hX.mono_exponent one_le_two))) ≤
       sourceConditionalMeanSquareError P X Y := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hB⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hB⟩
   rw [sourceConditionalMeanSquareError_eq_dist_sq P X _ hX
       (sourceConditionalVariance_candidate_memLp P B hB X hX),
     sourceConditionalVariance_candidate_toLp P B hB X hX,
@@ -83,8 +83,8 @@ def sourceConditionalMeanSquareError {Ω : Type*} [MeasurableSpace Ω]
     let S := sourceSignedConditionalCandidate P B hB X (hX.integrable (by norm_num))
     sourceConditionalMeanSquareError P X Y = sourceConditionalMeanSquareError P X S +
       sourceConditionalMeanSquareError P S Y := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hB⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hB⟩
   dsimp only
   have hs := sourceConditionalVariance_candidate_memLp P B hB X hX
   rw [sourceConditionalMeanSquareError_eq_dist_sq P X Y hX hY,

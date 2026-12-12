@@ -63,9 +63,9 @@ theorem source_square_integrable_process_iff (P : Measure Ω) (X : ℕ → Ω �
   constructor
   · intro h
     exact ⟨(hX n).pow 2, by
-      simpa [HasFiniteIntegral, Real.enorm_eq_ofReal (sq_nonneg _)] using h⟩
+      simpa [HasFiniteIntegral, Real.eNorm_eq_ofReal (sq_nonneg _)] using h⟩
   · intro h
-    simpa [HasFiniteIntegral, Real.enorm_eq_ofReal (sq_nonneg _)] using h.2
+    simpa [HasFiniteIntegral, Real.eNorm_eq_ofReal (sq_nonneg _)] using h.2
 
 /-- Source line 61: `sup_n 𝔼(|X_n|^p) < +∞`. -/
 def SourceBoundedInLp (P : Measure Ω) (p : ℝ) (X : ℕ → Ω → ℝ) : Prop :=
@@ -79,7 +79,7 @@ theorem source_bounded_in_Lp_iff (P : Measure Ω) (p : ℝ) (hp : 0 < p) (X : �
   have hpt : ENNReal.ofReal p ≠ ∞ := ENNReal.ofReal_ne_top
   have he : ∀ n, eLpNorm (X n) (ENNReal.ofReal p) P =
       (∫⁻ ω, ‖X n ω‖ₑ ^ p ∂P) ^ (1 / p) := fun n => by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hpt (hX n), ENNReal.toReal_ofReal hp.le]
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hpt (hX n), ENNReal.toReal_ofReal hp.le]
   simp only [SourceBoundedInLp, he]
   constructor
   · intro h

@@ -10,7 +10,7 @@ namespace ProSto.Poisson
 theorem orderStatisticsUniform_gap_cdf (n : ℕ) (hn : 0 < n) (w : ℝ)
     (hw0 : 0 ≤ w) (hw1 : w ≤ 1) :
     (orderStatisticsUniformGapMeasure n).real (Iic w) = 1-(1-w)^n := by
-  letI : Fact (0 < n) := ⟨hn⟩
+  let : Fact (0 < n) := ⟨hn⟩
   have h := measureReal_compl (μ := orderStatisticsUniformGapMeasure n)
     (s := Ioi w) measurableSet_Ioi
   simpa only [compl_Ioi,measureReal_def,measure_univ,ENNReal.toReal_one,
@@ -29,7 +29,7 @@ theorem orderStatisticsUniform_gap_small_value_bias (m n : ℕ) (hm : 0 < m)
 
 theorem orderStatisticsUniform_unit_uniform_tail (w : ℝ) (hw0 : 0 ≤ w) (hw1 : w ≤ 1) :
     poissonUniformIntervalLaw 1 (Ioi w) = ENNReal.ofReal (1-w) := by
-  rw [poissonUniformIntervalLaw,ProbabilityTheory.cond,Measure.smul_apply,
+  rw [poissonUniformIntervalLaw,ProbabilityTheory.cond,smul_apply,
     Measure.restrict_apply measurableSet_Ioi]
   have he : Ioi w ∩ Ioo (0 : ℝ) 1 = Ioo w 1 := by
     ext x

@@ -50,7 +50,7 @@ theorem gvec_gaussian_actual_law {d : ℕ}
     (f : Ω → EuclideanSpace ℝ (Fin d)) (hf : Measurable f) (hG : HasGaussianLaw f P) :
     GaussianCharacteristicParameters (P.map f) (sourceGvecMean P f) (sourceGvecCov P f) ∧
       P.map f=multivariateGaussian (sourceGvecMean P f) (sourceGvecCov P f) := by
-  letI := hG.isGaussian_map
+  let := hG.isGaussian_map
   have hp := gaussianScalarTests_characteristic (gaussianScalarTests_of_isGaussian (P.map f))
   have hm : (∫ x,x ∂P.map f)=sourceGvecMean P f := by
     change (∫ x,id x ∂P.map f)=∫ ω,f ω ∂P

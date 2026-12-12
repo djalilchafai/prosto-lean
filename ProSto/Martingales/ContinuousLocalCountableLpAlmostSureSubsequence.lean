@@ -18,7 +18,7 @@ private lemma continuousLocal_ae_eventually_not_of_eventual_bound {Ω : Type*}
   obtain ⟨N,hN⟩ := eventually_atTop.mp hb
   have hs : Summable (fun k => q (k+N)) := (summable_nat_add_iff N).2 hq
   have ht : (∑' k : ℕ, P (E (k+N))) ≠ ∞ :=
-    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum (fun k => hN _ (by omega)))
+    ne_top_of_le_ne_top hs.tsum_ofReal_ne_top (tsum_le_tsum (fun k => hN _ (by omega)))
   filter_upwards [ae_eventually_notMem ht] with ω hω
   obtain ⟨K,hK⟩ := eventually_atTop.mp hω
   apply eventually_atTop.mpr

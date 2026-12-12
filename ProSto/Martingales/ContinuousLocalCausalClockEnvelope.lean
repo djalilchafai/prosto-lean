@@ -28,9 +28,9 @@ noncomputable section
   apply iSup_le
   intro q
   by_cases hq : 0 ≤ (q : ℝ) ∧ (q : ℝ)<s
-  · rw [if_pos hq]
-    exact le_iSup_of_le q (by rw [if_pos ⟨hq.1,hq.2.trans_le hst⟩])
-  · rw [if_neg hq]
+  · rw [ite_eq_left hq]
+    exact le_iSup_of_le q (by rw [ite_eq_left ⟨hq.1,hq.2.trans_le hst⟩])
+  · rw [ite_eq_right hq]
     exact bot_le
 
  theorem continuousLocal_causalClockEnvelope_zero {Ω : Type*} (A : ℝ≥0 → Ω → ℝ)
@@ -38,7 +38,7 @@ noncomputable section
   apply le_antisymm _ bot_le
   apply iSup_le
   intro q
-  rw [if_neg (by rintro ⟨h0,hq⟩; exact not_lt_of_ge h0 hq)]
+  rw [ite_eq_right (by rintro ⟨h0,hq⟩; exact not_lt_of_ge h0 hq)]
   exact le_rfl
 
  theorem continuousLocal_causalClockEnvelope_leftLim {Ω : Type*} (A : ℝ≥0 → Ω → ℝ)
@@ -53,7 +53,7 @@ noncomputable section
   · apply iSup_le
     intro q
     by_cases hq : 0 ≤ (q : ℝ) ∧ (q : ℝ)<t
-    · rw [if_pos hq]
+    · rw [ite_eq_left hq]
       have hmid : (q : ℝ)<((q : ℝ)+t)/2 ∧ ((q : ℝ)+t)/2<t := by constructor <;> linarith [hq.2]
       have hb : continuousLocal_causalClockEnvelope A K (((q : ℝ)+t)/2) ω ≤
           sSup ((fun s => continuousLocal_causalClockEnvelope A K s ω) '' Iio t) :=
@@ -61,8 +61,8 @@ noncomputable section
           ((fun s => continuousLocal_causalClockEnvelope A K s ω) '' Iio t) from
           ⟨((q : ℝ)+t)/2,hmid.2,rfl⟩)
       apply le_trans (b := continuousLocal_causalClockEnvelope A K (((q : ℝ)+t)/2) ω) _ hb
-      exact le_iSup_of_le q (by rw [if_pos ⟨hq.1,hmid.1⟩])
-    · rw [if_neg hq]
+      exact le_iSup_of_le q (by rw [ite_eq_left ⟨hq.1,hmid.1⟩])
+    · rw [ite_eq_right hq]
       exact bot_le
 
  theorem continuousLocal_causalClockEnvelope_leftContinuous {Ω : Type*} (A : ℝ≥0 → Ω → ℝ)
@@ -79,12 +79,12 @@ noncomputable section
   apply Measurable.iSup
   intro q
   by_cases hq : 0 ≤ (q : ℝ) ∧ (q : ℝ)<t
-  · simp only [if_pos hq]
+  · simp only [ite_eq_left hq]
     have hqt : (q : ℝ).toNNReal ≤ t := by
       apply Real.toNNReal_le_iff_le_coe.mpr
       exact hq.2.le
     exact ((measurable_const.min (measurable_const.max ((ha _).mono (F.mono hqt)).measurable)).ennreal_ofReal)
-  · simpa only [if_neg hq] using (measurable_const : Measurable[F t] (fun _ : Ω => (0 : ℝ≥0∞)))
+  · simpa only [ite_eq_right hq] using (measurable_const : Measurable[F t] (fun _ : Ω => (0 : ℝ≥0∞)))
 
 end
 end ProSto.Martingales

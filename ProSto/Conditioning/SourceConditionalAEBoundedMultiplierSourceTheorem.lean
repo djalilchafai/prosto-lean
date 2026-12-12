@@ -34,7 +34,7 @@ def SourceAEBoundedMultiplierDctResult {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (hX : Integrable X P) (hZ : AEStronglyMeasurable[B] Z P)
     (C : ℝ) (hbound : ∀ᵐ ω ∂P, ‖Z ω‖ ≤ C) :
     SourceAEBoundedMultiplierDctResult (mΩ:=mΩ) P B hB X Z hX C := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let W := sourceAEBoundedMultiplierVersion (mΩ:=mΩ) P B Z hZ C
   let F := sourceAEBoundedMultiplierSimple (mΩ:=mΩ) P B Z hZ C
   let Y := sourceSignedConditionalCandidate P B hB X hX
@@ -61,7 +61,7 @@ def SourceAEBoundedMultiplierDctResult {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (hX : Integrable X P) (hZ : AEStronglyMeasurable[B] Z P)
     (hbound : ∃ C : ℝ, ∀ᵐ ω ∂P, ‖Z ω‖ ≤ C) :
     ∃ C : ℝ, SourceAEBoundedMultiplierDctResult (mΩ:=mΩ) P B hB X Z hX C := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨C,hC⟩ := hbound
   exact ⟨C,sourceSignedCandidate_aebounded_multiplier_simple_dct P B hB X Z hX hZ C hC⟩
 
@@ -71,9 +71,9 @@ def SourceAEBoundedMultiplierDctResult {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (hX : Integrable X P) (hZ : Measurable[B] Z)
     (hbound : ∃ C : ℝ, ∀ᵐ ω ∂P, ‖Z ω‖ ≤ C) :
     ∃ C : ℝ, SourceAEBoundedMultiplierDctResult (mΩ:=mΩ) P B hB X Z hX C := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hz : AEStronglyMeasurable[B] Z P := by
-    letI : MeasurableSpace Ω := B
+    let : MeasurableSpace Ω := B
     exact hZ.stronglyMeasurable.aestronglyMeasurable
   exact sourceSignedCandidate_aebounded_multiplier_approximation_ae P B hB X Z hX hz hbound
 
@@ -82,7 +82,7 @@ def SourceAEBoundedMultiplierDctResult {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (X Z : Ω → ℝ)
     (hX : Integrable X P) (hZ : AEStronglyMeasurable[B] Z P) (hZi : MemLp Z ⊤ P) :
     ∃ C : ℝ, SourceAEBoundedMultiplierDctResult (mΩ:=mΩ) P B hB X Z hX C := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourceSignedCandidate_aebounded_multiplier_approximation_ae P B hB X Z hX hZ
     ((sourceAEBoundedMultiplier_iff_memLp_top P B hB Z hZ).mpr hZi)
 

@@ -67,12 +67,12 @@ theorem iidRealLILIntervalMixture_probability (ν : Measure ℝ)
     (hp : (∫ a : ℝ≥0, (a : ℝ) ∂iidRealLILPositiveMagnitude ν) = (m : ℝ))
     (hn : (∫ a : ℝ≥0, (a : ℝ) ∂iidRealLILNegativeMagnitude ν) = (m : ℝ)) :
     IsProbabilityMeasure (iidRealLILIntervalMixture ν m) := by
-  letI := iidRealLILSizeBias_probability (iidRealLILPositiveMagnitude ν) m hm
+  let := iidRealLILSizeBias_probability (iidRealLILPositiveMagnitude ν) m hm
     ((iidRealLILPositiveMagnitude_memLp ν hL2).integrable (by norm_num)) hp
-  letI := iidRealLILSizeBias_probability (iidRealLILNegativeMagnitude ν) m hm
+  let := iidRealLILSizeBias_probability (iidRealLILNegativeMagnitude ν) m hm
     ((iidRealLILNegativeMagnitude_memLp ν hL2).integrable (by norm_num)) hn
   constructor
-  simp only [iidRealLILIntervalMixture, Measure.add_apply, Measure.smul_apply,
+  simp only [iidRealLILIntervalMixture, add_apply, smul_apply,
     measure_univ, smul_eq_mul, mul_one]
   rw [← univ_prod_univ, Measure.prod_prod, Measure.prod_prod]
   simp only [measure_univ, mul_one, one_mul]
@@ -91,8 +91,8 @@ theorem iidRealLILIntervalMixture_clock_mean (ν : Measure ℝ)
   have hnl := iidRealLILNegativeMagnitude_memLp ν hL2
   have hpi := hpl.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
   have hni := hnl.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  letI := iidRealLILSizeBias_probability _ m hm hpi hp
-  letI := iidRealLILSizeBias_probability _ m hm hni hn
+  let := iidRealLILSizeBias_probability _ m hm hpi hp
+  let := iidRealLILSizeBias_probability _ m hm hni hn
   have hi0 : Integrable (fun z : ℝ≥0 × ℝ≥0 => (z.1 : ℝ) * z.2)
       (ν {0} • Measure.dirac (0, 0)) :=
     (integrable_dirac (by simp)).smul_measure (measure_ne_top _ _)

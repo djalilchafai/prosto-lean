@@ -74,7 +74,7 @@ private lemma triangle_slice_null {J : Type*} [Fintype J] (a b c e f : J) :
 private lemma relative_closed_null {V : Type*} [TopologicalSpace V] {D H : Set V}
     (denseInterior : D ⊆ closure (interior D)) (closedH : IsClosed H) (emptyH : interior H = ∅) :
     IsNowhereDense ((Subtype.val : D → V) ⁻¹' H) := by
-  apply (closedH.preimage continuous_subtype_val).isNowhereDense_iff.mpr
+  apply (closedH.preimage continuous_subtypeVal).isNowhereDense_iff.mpr
   apply Set.eq_empty_iff_forall_notMem.mpr
   intro w hw
   obtain ⟨U,hU,he⟩ := isOpen_induced_iff.mp
@@ -201,11 +201,11 @@ theorem stochastic_polytope_chart_homeomorphism (d : ℕ) :
             right_inv := fun M => Subtype.ext (decode_eq M), continuous_toFun := ?_,
             continuous_invFun := ?_ }, fun _ _ _ => rfl⟩
   · apply Continuous.subtype_mk
-    exact continuous_pi fun x => continuous_pi fun y => (rowChart_continuous x y).comp continuous_subtype_val
+    exact continuous_pi fun x => continuous_pi fun y => (rowChart_continuous x y).comp continuous_subtypeVal
   · apply Continuous.subtype_mk
     have entry (x y : ChartState d) : Continuous (fun M : stochasticMatrixPolytope d => M.1 x y) := by
       exact ((continuous_apply (A := fun _ : ChartState d => ℝ) y).comp
-        (continuous_apply (A := fun _ : ChartState d => ChartState d → ℝ) x)).comp continuous_subtype_val
+        (continuous_apply (A := fun _ : ChartState d => ChartState d → ℝ) x)).comp continuous_subtypeVal
     exact (continuous_pi fun i : ChartRemainder d => entry i.1.1 i.1.2).prodMk (entry 0 1)
 
 theorem reversible_kernel_cycle_equations {E : Type*} [Countable E] [DecidableEq E]

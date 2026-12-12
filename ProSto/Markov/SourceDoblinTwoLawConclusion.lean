@@ -26,7 +26,9 @@ theorem doblin_two_law_stationary_substitution (K : E → E → ℝ)
         atTop (𝓝 0) := by
     let S := sourceMarkovProcess_from_initial_kernel (fun x => ν₁ {x}) (probabilityMeasure_atom_sum ν₁ hp₁) Q rows
     let R := sourceMarkovProcess_from_initial_kernel (fun x => ν₂ {x}) (probabilityMeasure_atom_sum ν₂ hp₂) Q rows
-    have t := independentMeeting_totalVariation_tendsto_zero S R rfl pos μ inferInstance inv z
+    have hSQ : S.transition = Q := rfl
+    have hRQ : R.transition = Q := rfl
+    have t := independentMeeting_totalVariation_tendsto_zero S R (hRQ.trans hSQ.symm) pos μ inferInstance inv z
     have eq₁ (n) := sourceMarkov_timeLaw_eq_kernelLawMeasure S ν₁ (fun _ => rfl) n
     have eq₂ (n) := sourceMarkov_timeLaw_eq_kernelLawMeasure R ν₂ (fun _ => rfl) n
     simp only [eq₁,eq₂] at t

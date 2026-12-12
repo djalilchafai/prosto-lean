@@ -139,9 +139,9 @@ theorem sourceWaldPartialSum_moments (P : Measure Ω) [IsProbabilityMeasure P]
   · unfold sourceWaldPartialSum
     rw [integral_finsetSum _ (fun k _ => hik k)]
     simp [(fun k => (hid k).integral_eq) ]
-  · rw [lintegral_finsetSum _ (fun k _ => (hε k).enorm)]
+  · rw [lintegral_finsetSum _ (fun k _ => (hε k).eNorm)]
     have : ∀ k, (∫⁻ ω, ‖ε k ω‖ₑ ∂P) = ∫⁻ ω, ‖ε 0 ω‖ₑ ∂P := fun k =>
-      ((hid k).comp (u := fun x : ℝ => ‖x‖ₑ) measurable_enorm).lintegral_eq
+      ((hid k).comp (u := fun x : ℝ => ‖x‖ₑ) measurable_eNorm).lintegral_eq
     simp [this]
 
 /-- Remark `waldfor` with its footnote (lines 1236–1246): if `T` is an `ℕ`-valued
@@ -175,10 +175,10 @@ theorem source_wald_independent_sum (P : Measure Ω) [IsProbabilityMeasure P]
     have hle : ∀ ω, ‖sourceWaldRandomSum ε T ω‖ₑ ≤
         (fun n (x : ℕ → ℝ) => ∑ k ∈ Finset.range n, ‖x k‖ₑ) (T ω) (fun k => ε k ω) := by
       intro ω
-      exact enorm_sum_le (Finset.range (T ω)) (fun k => ε k ω)
+      exact eNorm_sum_le (Finset.range (T ω)) (fun k => ε k ω)
     refine lt_of_le_of_lt (lintegral_mono hle) ?_
     rw [lintegral_indep_count_mixture P T hT _ hXm hTε _
-      (fun n => Finset.measurable_sum _ (fun k _ => (measurable_pi_apply k).enorm))]
+      (fun n => Finset.measurable_sum _ (fun k _ => (measurable_pi_apply k).eNorm))]
     simp_rw [fun n => (sourceWaldPartialSum_moments P ε hε hid hint n).2.2]
     have hTlin : (∫⁻ ω, ‖(T ω : ℝ)‖ₑ ∂P) = ∑' n : ℕ, P (T ⁻¹' {n}) * n := by
       have := lintegral_indep_count_mixture P T hT (fun _ => (0 : ℕ)) measurable_const
@@ -392,8 +392,8 @@ theorem source_compound_poisson_mean (P : Measure Ω) [IsProbabilityMeasure P]
         ∑ k ∈ Finset.range n, (z (k + 1) - z k)) := by
       apply Measurable.mul
       · exact (measurable_const.indicator (measurableSet_singleton x)).comp (measurable_pi_apply 0)
-      · exact Finset.measurable_sum _ (fun k _ =>
-          (measurable_pi_apply (k + 1)).sub (measurable_pi_apply k))
+      · exact Finset.measurable_sum (f := fun k (z : ℕ → ℝ) => z (k + 1) - z k) (Finset.range n)
+          (fun k _ => by fun_prop)
     have hci := setIntegral_count_indep P M hMm (fun ω k => Z k ω) hZm hMind.symm _ hGm n
     rw [hci]
     have := hpartial n

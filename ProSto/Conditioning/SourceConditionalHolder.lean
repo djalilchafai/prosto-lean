@@ -20,7 +20,7 @@ namespace ProSto.Conditioning
         (@sourceHolder_power_integrable Ω mΩ μ X p hpq.pos hX) ω)^(1/p) *
         (sourceSignedConditionalCandidate μ B hB (fun ω => |Y ω|^q)
           (@sourceHolder_power_integrable Ω mΩ μ Y q hpq.symm.pos hY) ω)^(1/q) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let V := hX.aestronglyMeasurable.mk X
   let W := hY.aestronglyMeasurable.mk Y
   have heX : X =ᵐ[μ] V := hX.aestronglyMeasurable.ae_eq_mk

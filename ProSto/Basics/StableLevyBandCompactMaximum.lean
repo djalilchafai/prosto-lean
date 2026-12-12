@@ -16,7 +16,7 @@ theorem stableLevyBand_compact_maximum_lintegral_le (α p ε R : ℝ)
       (stableLevyBandJumpRate α p ε R) T ω
       ∂stableLevyCompoundPathInput (stableLevyBandJumpLaw α p ε R) (stableLevyBandJumpRate α p ε R)) ≤
       ENNReal.ofReal (4*(T : ℝ)*((α/(2-α))*R^(2-α))) := by
-  haveI := stableLevyBandJumpLaw_probability α p ε R hα hp0 hp1 hε hεR
+  have := stableLevyBandJumpLaw_probability α p ε R hα hp0 hp1 hε hεR
   have hr : 0 < stableLevyBandJumpRate α p ε R := stableLevyBandJumpMeasure_mass_positive α p ε R hα hp0 hp1 hε hεR
   have hR : 0 ≤ R := (hε.trans hεR).le
   have hh := stableLevyCenteredCompound_compact_maximum_lintegral (stableLevyBandJumpLaw α p ε R)

@@ -94,7 +94,7 @@ theorem source_independent_sum_clt (P : Measure Ω) [IsProbabilityMeasure P]
     filter_upwards [(Metric.tendsto_nhds.mp hv) ε hε] with n hn
     apply measure_mono_null (t := {ω | u n ω ≠ v n})
     · intro ω hω heq
-      simp only [Set.mem_setOf_eq, not_not] at hω heq
+      simp only [Set.mem_ofPred_eq, not_not] at hω heq
       rw [heq] at hω; linarith
     · rw [← ae_iff]; filter_upwards [hu n] with ω hω; simpa using hω
   apply tlcmart_full_source_theorem P (simpleWalkIncrementFiltration Z hm) (simpleWalkPath Z)
@@ -195,7 +195,7 @@ theorem source_log_variance_clt (P : Measure Ω) [IsProbabilityMeasure P]
     apply measure_mono_null (t := {ω | obliqueBracket (simpleWalkIncrementFiltration Z hm) P
       (simpleWalkPath Z) n ω ≠ H n})
     · intro ω hω heq
-      simp only [Set.mem_setOf_eq] at hω
+      simp only [Set.mem_ofPred_eq] at hω
       have hH1 := source_harmonic_ge_one n hn
       have hsq : (σ n)^2 = H n := by
         simp only [hσdef]
@@ -233,7 +233,7 @@ theorem source_log_variance_clt (P : Measure Ω) [IsProbabilityMeasure P]
     apply tendsto_nhds_of_eventually_eq
     filter_upwards [(Metric.tendsto_nhds.mp hc) ε hε] with n hn
     have : {ω : Ω | ε ≤ dist (c n) 1} = ∅ := by
-      ext ω; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_le]; exact hn
+      ext ω; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_le]; exact hn
     rw [this, measure_empty]
   have h := hclt.continuous_comp_prodMk_of_tendstoInMeasure_const
     (g := fun p : ℝ × ℝ => p.1 * p.2) (by fun_prop) hcm (fun n => aemeasurable_const)
@@ -254,20 +254,20 @@ def sourceSymmetricTwoPoint (a : ℝ) : Measure ℝ :=
 
 instance (a : ℝ) : IsProbabilityMeasure (sourceSymmetricTwoPoint a) := by
   constructor
-  simp only [sourceSymmetricTwoPoint, Measure.smul_apply, Measure.add_apply, measure_univ,
+  simp only [sourceSymmetricTwoPoint, smul_apply, add_apply, measure_univ,
     smul_eq_mul]
   rw [← two_mul, ← mul_assoc, ENNReal.div_mul_cancel (by norm_num) (by norm_num), one_mul]
 
 theorem sourceSymmetricTwoPoint_integral (a : ℝ) (f : ℝ → ℝ) :
     ∫ x, f x ∂sourceSymmetricTwoPoint a = (f a + f (-a)) / 2 := by
   rw [sourceSymmetricTwoPoint, integral_smul_measure, integral_add_measure
-    (integrable_dirac enorm_lt_top) (integrable_dirac enorm_lt_top), integral_dirac, integral_dirac]
+    (integrable_dirac eNorm_lt_top) (integrable_dirac eNorm_lt_top), integral_dirac, integral_dirac]
   simp only [one_div, ENNReal.toReal_inv, ENNReal.toReal_ofNat, smul_eq_mul]
   ring
 
 theorem sourceSymmetricTwoPoint_ae (a : ℝ) :
     ∀ᵐ x ∂sourceSymmetricTwoPoint a, x = a ∨ x = -a := by
-  rw [ae_iff, sourceSymmetricTwoPoint, Measure.smul_apply, Measure.add_apply]
+  rw [ae_iff, sourceSymmetricTwoPoint, smul_apply, add_apply]
   have h1 : Measure.dirac a {x : ℝ | ¬(x = a ∨ x = -a)} = 0 := by
     rw [Measure.dirac_apply' _ (by measurability)]; simp
   have h2 : Measure.dirac (-a) {x : ℝ | ¬(x = a ∨ x = -a)} = 0 := by

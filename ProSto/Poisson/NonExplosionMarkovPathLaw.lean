@@ -112,7 +112,7 @@ theorem nonExplosionConstructCmPathLaw_prefix_map_eq_sum
   intro a
   rw [nonExplosionConstructCmPathLaw_prefix_cylinder ν hν P hP default n a]
   rw [Measure.sum_apply _ (measurableSet_singleton a)]
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
   rw [tsum_eq_single a]
   · simp
   · intro b hba

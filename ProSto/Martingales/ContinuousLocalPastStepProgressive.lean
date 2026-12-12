@@ -32,7 +32,7 @@ noncomputable section
     exact (continuousLocal_physicalDyadicTime_mono n
       (Nat.le_of_lt_succ (Finset.mem_range.mp hi))).trans
       (continuousLocal_physicalDyadicCell_bounds n T).1
-  letI : MeasurableSpace Ω := F T
+  let : MeasurableSpace Ω := F T
   have hcell : Measurable (fun p : Iic T × Ω => continuousLocal_physicalDyadicCell n p.1) := by
     unfold continuousLocal_physicalDyadicCell
     fun_prop

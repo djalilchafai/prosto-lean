@@ -39,7 +39,7 @@ theorem sourceCtmcRunAtom_mass_succ (S : SourceMarkovProcess Ω E)
   rw [Measure.map_apply
     (measurable_generalPathRandomTimeShift S.trajectory (sourceMarkovProcess_coordinate_measurable S) T hT (x r)) hC,
     Measure.restrict_apply (hC.preimage (measurable_generalPathRandomTimeShift S.trajectory
-      (sourceMarkovProcess_coordinate_measurable S) T hT (x r))), Measure.smul_apply,smul_eq_mul] at hm
+      (sourceMarkovProcess_coordinate_measurable S) T hT (x r))), smul_apply,smul_eq_mul] at hm
   have hmass : (canonicalSourceLawFrom S.transition S.transition_row_sum (x r)).measure C =
       S.transition (x r) (x r) ^ m r * S.transition (x r) (x (r+1)) := by
     rw [sourceCtmcFirstExitAtom_measure _ _ _ hxy]

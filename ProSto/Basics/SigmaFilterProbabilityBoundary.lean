@@ -59,27 +59,27 @@ def sigmaFilterProbability : @Measure E (sigmaFilterMeasurableSpace F) := by
     by_cases h : ∃ n, s n ∈ F
     · obtain ⟨n,hn⟩ := h
       have hu : (⋃ k, s k) ∈ F := mem_of_superset hn (subset_iUnion s n)
-      rw [if_pos hu, tsum_eq_single n]
+      rw [ite_eq_left hu, tsum_eq_single n]
       · simp [hn]
       · intro k hk
-        exact if_neg (sigmaFilter_disjoint_not_large F hn (hd hk.symm))
+        exact ite_eq_right (sigmaFilter_disjoint_not_large F hn (hd hk.symm))
     · have hu : (⋃ k, s k) ∉ F := fun hu => h ((sigmaFilter_union_large_iff F s hs).mp hu)
-      simp only [if_neg hu]
+      simp only [ite_eq_right hu]
       have hz : ∀ n, (if s n ∈ F then (1 : ℝ≥0∞) else 0) = 0 := by
         intro n
-        exact if_neg (fun hn => h ⟨n,hn⟩)
+        exact ite_eq_right (fun hn => h ⟨n,hn⟩)
       simp only [hz, tsum_zero]
 
 theorem sigmaFilterProbability_apply (s : Set E)
     (hs : @MeasurableSet E (sigmaFilterMeasurableSpace F) s) :
     sigmaFilterProbability F s = if s ∈ F then 1 else 0 := by
-  letI := sigmaFilterMeasurableSpace F
+  let := sigmaFilterMeasurableSpace F
   exact Measure.ofMeasurable_apply s hs
 
 instance sigmaFilterProbability_probability :
     @IsProbabilityMeasure E (sigmaFilterMeasurableSpace F) (sigmaFilterProbability F) where
   measure_univ := by
-    letI := sigmaFilterMeasurableSpace F
+    let := sigmaFilterMeasurableSpace F
     rw [sigmaFilterProbability_apply F univ MeasurableSet.univ]
     simp
 

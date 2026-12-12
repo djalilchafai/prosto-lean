@@ -53,7 +53,7 @@ theorem ppsArrivalOf_eq (w : ℕ → ℝ) (hp : ∀ k, 0 < w k)
       rw [← ENNReal.ofReal_coe_nnreal, Real.coe_toNNReal _ hq0'] at hq1
       exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ha0).mp hq1
     refine (iInf_le _ q).trans ?_
-    rw [if_pos ⟨hq0', (key q hq0').mpr haq.le⟩]
+    rw [ite_eq_left ⟨hq0', (key q hq0').mpr haq.le⟩]
     refine le_of_lt ?_
     rw [ENNReal.ofReal]
     exact hq2
@@ -110,8 +110,8 @@ theorem poissonized_restart_law (S : SourceMarkovProcess Ω E) (W : ℕ → Ω �
         (Measure.infinitePi (fun _ : ℕ => expMeasure rate)))
       (sourceMarkovConditionedMeasure S
         (fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n) x) := by
-  letI := S.probability
-  letI := isProbabilityMeasure_expMeasure hr
+  let := S.probability
+  let := isProbabilityMeasure_expMeasure hr
   let A : Unit × ℕ → Ω → ℝ := fun q => W q.2
   let rA : Unit → ℝ := fun _ => rate
   have hA : ∀ q, Measurable (A q) := fun q => hW q.2
@@ -205,8 +205,8 @@ theorem poissonized_holding_exit (S : SourceMarkovProcess Ω E) (N : Ω → ℝ 
       ((expMeasure ((sourceCtmcExitSuccess S.transition S.transition_row_sum x : ℝ) * rate)).prod
         (sourceCtmcDiscreteExitMeasure S.transition x))
       (sourceMarkovConditionedMeasure S (fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n) x) := by
-  letI := S.probability
-  letI := isProbabilityMeasure_expMeasure hr
+  let := S.probability
+  let := isProbabilityMeasure_expMeasure hr
   have hZW := pps_waits_indepFun S.measure S.trajectory N W rate hr hWl hWi hNW hind
   let T : Ω → WithTop ℕ := fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n
   let μ := sourceMarkovConditionedMeasure S T x
@@ -271,8 +271,8 @@ theorem poissonized_holding_exit (S : SourceMarkovProcess Ω E) (N : Ω → ℝ 
         sourceCtmcFirstExitDestination_measurable, hB.map_eq⟩
     have hG := measurePreserving_fst.comp hBm
     have hid : MeasurePreserving (id : (ℕ → ℝ) → (ℕ → ℝ)) Wl Wl := ⟨measurable_id, Measure.map_id⟩
-    haveI : IsProbabilityMeasure Wl := sourcePoissonWaitLaw_isProbability rate hr
-    haveI : IsProbabilityMeasure L := (canonicalSourceLawFrom S.transition S.transition_row_sum x).probability
+    have : IsProbabilityMeasure Wl := sourcePoissonWaitLaw_isProbability rate hr
+    have : IsProbabilityMeasure L := (canonicalSourceLawFrom S.transition S.transition_row_sum x).probability
     have hcomp := (hG.prod hid).hasLaw.fun_comp hrestart
     exact hcomp
 
@@ -289,17 +289,17 @@ theorem poissonized_jumpEvent_ae_eq (S : SourceMarkovProcess Ω E) (N : Ω → �
     (n : ℕ) (x : E) :
     sourcePoissonizedJumpEvent S N n x =ᵐ[S.measure]
       sourceMarkovEndpointEvent S (fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n) x := by
-  letI := S.probability
+  let := S.probability
   have hH : sourceMarkovEndpointEvent S (fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n) x =
       S.trajectory ⁻¹' sourceCtmcEmbeddedEndpointSet n x := by
     ext ω
     simp [generalPathStoppedAtEndpoint, generalPathFiniteStoppedEndpoint,
       sourceCtmcEmbeddedEndpointSet]
-  rw [hH, eventuallyEq_set]
+  rw [hH, eventuallyEqSet_iff]
   filter_upwards [sourcePoisson_clock_good_ae S.measure W rate hr hWl hWi, hNW] with ω hg hN
   have hpath := poissonized_path_eq_clock S N W ω hN
   have hJ := sourceCtmcContinuousJumpTimes_eq_embedded (S.trajectory ω) (fun k => W k ω) hg.1 hg.2
-  simp only [sourcePoissonizedJumpEvent, mem_setOf_eq, hpath, hJ, mem_preimage,
+  simp only [sourcePoissonizedJumpEvent, mem_ofPred_eq, hpath, hJ, mem_preimage,
     sourceCtmcEmbeddedEndpointSet, mem_iUnion]
   unfold sourceCtmcEmbeddedClock
   cases hU : sourceCtmcEmbeddedIndex (S.trajectory ω) n with
@@ -352,7 +352,7 @@ theorem source_poissonized_holding_times (S : SourceMarkovProcess Ω E) (N : Ω 
     HasLaw (fun ω => (sourceCtmcPathHoldingExit (sourcePoissonizedPath S N ω) n).1)
       (expMeasure ((sourceCtmcExitSuccess S.transition S.transition_row_sum x : ℝ) * rate))
       (S.measure[|sourcePoissonizedJumpEvent S N n x]) := by
-  letI := S.probability
+  let := S.probability
   have hae := poissonized_jumpEvent_ae_eq S N W rate hr hWl hWi hNW n x
   have hcond : S.measure[|sourcePoissonizedJumpEvent S N n x] =
       sourceMarkovConditionedMeasure S (fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n) x := by
@@ -362,7 +362,7 @@ theorem source_poissonized_holding_times (S : SourceMarkovProcess Ω E) (N : Ω 
   obtain ⟨h1, h2, h3⟩ := poissonized_holding_exit S N W hW rate hr hWl hWi hNW hind n x hx hpos'
   rw [hcond]
   refine ⟨rfl, h1, h2, h3, ?_⟩
-  haveI := sourceCtmcDiscreteExitMeasure_probability S.transition S.transition_row_sum x hx
+  have := sourceCtmcDiscreteExitMeasure_probability S.transition S.transition_row_sum x hx
   exact (measurePreserving_fst.hasLaw).fun_comp h3
 
 /-- Same conclusion stated with the project's literal `PPS(0,λ)` hypothesis

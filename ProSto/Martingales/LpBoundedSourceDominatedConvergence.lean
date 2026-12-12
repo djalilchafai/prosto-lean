@@ -82,7 +82,7 @@ theorem lpSource_dominated_moments_and_Lp
   refine ⟨hMoment, ?_⟩
   have hEq (n : ℕ) : eLpNorm (M n - L) (ENNReal.ofReal p) μ =
       ENNReal.ofReal (∫ ω, |M n ω - L ω| ^ p ∂μ) ^ (1 / p) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hpenn ENNReal.ofReal_ne_top
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hpenn ENNReal.ofReal_ne_top
       ((hMeas n).sub hL.aestronglyMeasurable), ENNReal.toReal_ofReal hp0.le]
     congr 1
     rw [ofReal_integral_eq_lintegral_ofReal (hErrorInt n)

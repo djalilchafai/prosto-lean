@@ -21,9 +21,9 @@ theorem constant_atom_measure_eq_count_multiple (μ : Measure E) (c : ℝ≥0∞
   · intro h
     apply Measure.ext_of_singleton
     intro x
-    simp [Measure.smul_apply,h x]
+    simp [smul_apply,h x]
   · rintro rfl x
-    simp [Measure.smul_apply]
+    simp [smul_apply]
 
 theorem normalized_count_uniform_law [Finite E] [Nonempty E] :
     let c := (Measure.count (univ : Set E))⁻¹
@@ -34,7 +34,7 @@ theorem normalized_count_uniform_law [Finite E] [Nonempty E] :
   have mass : Measure.count (univ : Set E)≠0 := Measure.count_ne_zero_iff.mpr univ_nonempty
   have finiteMass := ((count_measure_cardinality (E:=E)).2.2.mpr inferInstance).ne
   have prob : IsProbabilityMeasure (c • (Measure.count : Measure E)) := ⟨ENNReal.inv_mul_cancel mass finiteMass⟩
-  refine ⟨prob, by simp [Measure.smul_apply],?_⟩
+  refine ⟨prob, by simp [smul_apply],?_⟩
   rintro μ hμ ⟨a,ha⟩
   have eq := (constant_atom_measure_eq_count_multiple μ a).mp ha
   have unit : a * Measure.count (univ : Set E) = 1 := by
@@ -49,7 +49,7 @@ theorem countably_infinite_no_uniform_probability [Infinite E] :
   rintro ⟨μ,hμ,c,hc⟩
   have eq := (constant_atom_measure_eq_count_multiple μ c).mp hc
   have bad := hμ.measure_univ
-  rw [eq,Measure.smul_apply,smul_eq_mul,Measure.count_apply_infinite infinite_univ] at bad
+  rw [eq,smul_apply,smul_eq_mul,Measure.count_apply_infinite infinite_univ] at bad
   by_cases hz : c=0 <;> simp [hz] at bad
 
 end ProSto.Markov

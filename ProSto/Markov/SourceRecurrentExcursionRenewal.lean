@@ -100,7 +100,7 @@ theorem recurrent_return_renewal (S : SourceMarkovProcess Ω E) (x : E)
     rw [← measure_univ (μ := S.measure)]
     apply measure_congr
     filter_upwards [hepoch] with ω hω
-    exact propext ⟨fun _ => Set.mem_univ _, fun _ => (hω.2.2 0).2.2.1⟩
+    exact ⟨fun _ => Set.mem_univ _, fun _ => (hω.2.2 0).2.2.1⟩
   · have hm : Measurable (fun w k => singletonReturnGap x k w) := measurable_pi_iff.mpr (singletonReturnGap_measurable x)
     change S.measure.map ((fun w k => singletonReturnGap x k w) ∘ S.trajectory) =
       Measure.infinitePi (fun _ : ℕ => S.measure.map (singletonReturnGap x 0 ∘ S.trajectory))

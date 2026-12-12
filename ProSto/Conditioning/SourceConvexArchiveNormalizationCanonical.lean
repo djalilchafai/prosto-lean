@@ -17,7 +17,7 @@ theorem sourceConvexArchive_affine_gap_eq_canonical
     letI : MeasurableSpace Ω := mΩ
     sourceConvexArchiveAffineConditionalGap P B hB X hi φ hφ a b =ᵐ[P]
       sourceConvexArchiveExtendedConditionalGap P B hB X hi φ hφ := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourceConvexArchive_affine_conditional_gap_invariant P B hB X hi φ hφ a b
     (sourceConvexExtendedSupport φ hφ).1 (sourceConvexExtendedSupport φ hφ).2 hl
     (sourceConvexExtended_support_le φ hφ)
@@ -38,7 +38,7 @@ theorem sourceConvexArchive_affine_total_dispersion
     sourceConvexArchiveAffineDispersion P X φ a b=
       (∫⁻ ω,sourceConvexArchiveAffineConditionalGap P B hB X hi φ hφ a b ω ∂P)+
         sourceConvexArchiveAffineDispersion P (sourceSignedConditionalCandidate P B hB X hi) φ a b := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hs := (sourceSignedCandidate_properties P B hB X hi).2.1
   have hg := sourceConvexArchive_affine_gap_eq_canonical P B hB X hi φ hφ a b hl
   calc

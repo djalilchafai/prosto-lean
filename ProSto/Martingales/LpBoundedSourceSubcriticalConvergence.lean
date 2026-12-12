@@ -59,7 +59,7 @@ theorem lpSource_subcritical_convergence_of_ae_limit
     lpSource_subcritical_power_UI M hMeas p r hr hrp hBound
   have hr0 : 0 < r := lt_of_lt_of_le (by norm_num) hr
   have hPowMeas (n : ℕ) : Measurable (fun ω => ‖M n ω‖₊ ^ r) :=
-    (NNReal.continuous_rpow_const hr0.le).measurable.comp (hMeas n).nnnorm
+    (NNReal.continuous_rpow_const hr0.le).measurable.comp (hMeas n).nnNorm
   have hUAC := lpSource_UI_to_uniformAbsoluteContinuity _ hPowMeas hUI
   let Lr := hLMeas.mk L
   have hLrMeas : Measurable Lr := hLMeas.stronglyMeasurable_mk.measurable
@@ -75,16 +75,16 @@ theorem lpSource_subcritical_convergence_of_ae_limit
         simpa [Real.norm_eq_abs] using (tendstoInMeasure_iff_norm.mp hProb ε hε))
   have hrENN : ENNReal.ofReal r ≠ 0 := (ENNReal.ofReal_pos.mpr hr0).ne'
   have hMem : MemLp Lr (ENNReal.ofReal r) μ := by
-    rw [memLp_iff, eLpNorm_eq_lintegral_rpow_enorm_toReal hrENN ENNReal.ofReal_ne_top
+    rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal hrENN ENNReal.ofReal_ne_top
       hLrMeas.aestronglyMeasurable, ENNReal.toReal_ofReal hr0.le]
     apply ENNReal.rpow_lt_top_of_nonneg (by positivity)
-    simpa only [enorm_eq_nnnorm] using hFinite.ne
+    simpa only [eNorm_eq_nnNorm] using hFinite.ne
   have hRoot := (ENNReal.continuous_rpow_const (y := 1 / r)).continuousAt.tendsto.comp hError
   have hLpR : Tendsto (fun n => eLpNorm (M n - Lr) (ENNReal.ofReal r) μ) atTop (𝓝 0) := by
     simp only [ENNReal.zero_rpow_of_pos (one_div_pos.mpr hr0)] at hRoot
     apply hRoot.congr'
     filter_upwards with n
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hrENN ENNReal.ofReal_ne_top
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hrENN ENNReal.ofReal_ne_top
       ((hMeas n).aestronglyMeasurable.sub hLrMeas.aestronglyMeasurable),
       ENNReal.toReal_ofReal hr0.le]
     rfl

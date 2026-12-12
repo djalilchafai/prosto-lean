@@ -62,7 +62,7 @@ theorem birth_death_product_recurrence_criterion (K : ℕ → ℕ → ℝ≥0∞
     · exact mass ▸ h.2.1 μ hμ
     · exact (hx.2.ne (h.1 x).2).elim
   · intro hf
-    letI := (normLaw hf).1
+    let := (normLaw hf).1
     exact original_invariant_law_implies_positive_recurrence K hr hi _ (normLaw hf).2 x
 
 end ProSto.Markov

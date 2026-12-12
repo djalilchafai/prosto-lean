@@ -35,7 +35,7 @@ theorem stableDomainRestrictedJumpFiniteMeasure_nonzero_eventually (μ : Measure
     simp_rw [stableDomainRestrictedJumpFiniteMeasure_mass μ a ε _ (ha.positive _)]
     exact stableDomain_scaled_tail_limit μ h a ha ε hε
   filter_upwards [hm.eventually (eventually_gt_nhds (rpow_pos_of_pos hε (-α)))] with n hn
-  apply (FiniteMeasure.mass_nonzero_iff (stableDomainRestrictedJumpFiniteMeasure μ a ε n)).mp
+  apply (FiniteMeasure.mass_ne_zero_iff (stableDomainRestrictedJumpFiniteMeasure μ a ε n)).mp
   exact ne_of_gt (by exact_mod_cast hn)
 
 theorem stableDomainRestrictedJumpProbability_measureReal (μ : Measure ℝ)
@@ -44,7 +44,7 @@ theorem stableDomainRestrictedJumpProbability_measureReal (μ : Measure ℝ)
     (stableDomainRestrictedJumpProbability μ a ε n : Measure ℝ).real s =
       ((stableDomainRestrictedJumpFiniteMeasure μ a ε n).mass : ℝ)⁻¹*
         ((stableDomainRestrictedJumpFiniteMeasure μ a ε n : Measure ℝ).real s) := by
-  rw [stableDomainRestrictedJumpProbability,FiniteMeasure.toMeasure_normalize_eq_of_nonzero _ hn,
+  rw [stableDomainRestrictedJumpProbability,FiniteMeasure.toMeasure_normalize_eq_of_ne_zero _ hn,
     measureReal_nnreal_smul_apply,NNReal.coe_inv]
 
 end ProSto.Basics

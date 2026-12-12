@@ -32,7 +32,7 @@ theorem tendsto_integral_abs_real_error
       atTop (𝓝 0) := by
   have hDmeas : ∀ n, Measurable (fun ω => ‖Xn n ω - X ω‖₊) := by
     intro n
-    exact measurable_nnnorm.comp ((hXnmeas n).sub hXmeas)
+    exact measurable_nnNorm.comp ((hXnmeas n).sub hXmeas)
   have hprobNN : ∀ ε : NNReal, 0 < ε →
       Tendsto (fun n => μ {ω | ε ≤ ‖Xn n ω - X ω‖₊}) atTop (𝓝 0) := by
     intro ε hε

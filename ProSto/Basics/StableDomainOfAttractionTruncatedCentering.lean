@@ -52,7 +52,7 @@ theorem stableDomain_truncated_mean_ratio_zero (μ : Measure ℝ) [IsProbability
     have hh : Tendsto (fun n => x/a n) atTop (𝓝 0) := tendsto_const_nhds.div_atTop ha
     apply hh.congr'
     filter_upwards [ha.eventually_ge_atTop |x|] with n hn
-    simp only [f,stableDomainTruncate,if_pos hn]
+    simp only [f,stableDomainTruncate,ite_eq_left hn]
   have hh := tendsto_integral_of_dominated_convergence (fun _ : ℝ => (1 : ℝ)) hm
     (integrable_const 1) hb hf
   simpa only [f,integral_div,stableDomainTruncatedMean,integral_zero] using hh

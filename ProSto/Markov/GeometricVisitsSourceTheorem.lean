@@ -41,7 +41,7 @@ theorem sourceInitialCondition_trajectory_law
           S.initialLaw S.initialLaw_sum S.transition S.transition_row_sum x x
   have hfinite : S.initialLaw x ≠ ∞ := by
     rw [← S.initial_atom x]
-    letI := S.probability
+    let := S.probability
     exact measure_ne_top _ _
   unfold sourceInitialCondition ProbabilityTheory.cond
   rw [Measure.map_smul _ S.measurable_trajectory.aemeasurable, hRestrict,

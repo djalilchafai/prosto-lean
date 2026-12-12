@@ -37,8 +37,8 @@ def SourceDiagramMeanConverges (P : Measure Ω) (X : ℕ → Ω → ℝ) (Z : Ω
 private lemma eLpNorm_eq_root (P : Measure Ω) (f : Ω → ℝ) (hf : Measurable f)
     {p : ℝ} (hp : 0 < p) :
     eLpNorm f (ENNReal.ofReal p) P = (∫⁻ ω, (‖f ω‖₊ : ℝ≥0∞) ^ p ∂P) ^ (1 / p) := by
-  simpa only [ENNReal.toReal_ofReal hp.le, enorm_eq_nnnorm] using
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_ne_zero_iff.mpr hp)
+  simpa only [ENNReal.toReal_ofReal hp.le, eNorm_eq_nnNorm] using
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_ne_zero_iff.mpr hp)
       ENNReal.ofReal_ne_top hf.aestronglyMeasurable
 
 private lemma mean_iff_eLpNorm (P : Measure Ω) (X : ℕ → Ω → ℝ) (Z : Ω → ℝ)

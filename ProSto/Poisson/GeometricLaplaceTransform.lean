@@ -64,7 +64,7 @@ theorem laplace_transform_scaled_geometric
       ring
     rw [harg, Real.exp_add]
     have hpow : Real.exp ((k : ℝ) * (-θ / N)) = Real.exp (-θ / N) ^ k := by
-      rw [Real.exp_nat_mul]
+      rw [Real.exp_natCast_mul]
     rw [hpow]
     dsimp [q]
     rw [mul_pow]

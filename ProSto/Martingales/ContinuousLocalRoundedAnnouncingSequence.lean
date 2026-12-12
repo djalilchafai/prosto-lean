@@ -47,7 +47,7 @@ noncomputable section
   have hq : Summable (fun k : ℕ => (1/2 : ℝ)^k) :=
     summable_geometric_of_norm_lt_one (by norm_num)
   have hsum : (∑' k, P {ω | τ ω ≤ s k ω}) ≠ ⊤ :=
-    ne_top_of_le_ne_top hq.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hb)
+    ne_top_of_le_ne_top hq.tsum_ofReal_ne_top (tsum_le_tsum hb)
   refine ⟨s,hs,hc,hslim,?_⟩
   filter_upwards [ae_eventually_notMem hsum] with ω hω
   exact hω.mono (fun k hk => lt_of_not_ge hk)

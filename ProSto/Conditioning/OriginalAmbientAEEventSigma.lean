@@ -58,7 +58,7 @@ namespace ProSto.Conditioning
  theorem sourceAmbientAEEventSigma_eq_sup_null {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (m : MeasurableSpace Ω) (hm : m≤mΩ) :
     sourceAmbientAEEventSigma (mΩ:=mΩ) P m=m ⊔ sourceNullGeneratedSigma (mΩ:=mΩ) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   apply le_antisymm
   · rintro A ⟨hA,B,hB,he⟩
     have hBambient : MeasurableSet[mΩ] B := hm B hB

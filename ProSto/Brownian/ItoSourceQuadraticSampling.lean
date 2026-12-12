@@ -74,12 +74,12 @@ lemma itoSourceQuadratic_sampling_error_lintegral (T : ℝ≥0) :
 lemma itoSourceQuadratic_norm_square_formula {A : Type*} [MeasurableSpace A]
     {μ : Measure A} (f : A → ℝ) (hf : AEStronglyMeasurable f μ) :
     eLpNorm f 2 μ = (∫⁻ a, ENNReal.ofReal ((f a)^2) ∂μ)^((2 : ℝ)⁻¹) := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
     (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
   simp only [ENNReal.toReal_ofNat,one_div,ENNReal.rpow_two]
   congr 2
   funext a
-  rw [Real.enorm_eq_ofReal_abs,← ENNReal.ofReal_pow (abs_nonneg _) 2,sq_abs]
+  rw [Real.eNorm_eq_ofReal_abs,← ENNReal.ofReal_pow (abs_nonneg _) 2,sq_abs]
 
 lemma itoSourceQuadratic_sample_L2 (hB : IsSourceFilteredBrownian 1 P F B) (T : ℝ≥0) :
     Tendsto (fun n => eLpNorm (fun p : ℝ × Ω =>

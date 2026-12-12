@@ -22,7 +22,7 @@ theorem levyGaussian_reflected_Iic (r : ℝ) :
 
 theorem levyGaussian_Ici_eq_Ioi (r : ℝ) :
     (gaussianReal 0 1).real (Ici r) = (gaussianReal 0 1).real (Ioi r) := by
-  letI : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
+  let : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
   exact measureReal_congr (Ioi_ae_eq_Ici' (measure_singleton r)).symm
 
 theorem levyGaussian_cdf_zero : cdf (gaussianReal 0 1) 0 = (1/2 : ℝ) := by

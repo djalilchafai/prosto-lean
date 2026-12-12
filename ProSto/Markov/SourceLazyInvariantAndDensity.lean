@@ -34,7 +34,7 @@ theorem lazy_kernel_invariant_measures [MeasurableSpace E] [MeasurableSingletonC
           simp [L,lazyRowKernel,realKernelENN,ENNReal.ofReal_add
             (mul_nonneg (sub_nonneg.mpr he'.le) (hk y y)) he,ENNReal.ofReal_mul (sub_nonneg.mpr he'.le),a,b,add_mul,mul_assoc]
         · simp [L,lazyRowKernel,realKernelENN,eq,ENNReal.ofReal_mul (sub_nonneg.mpr he'.le),a,mul_assoc]
-      _ = _ := by rw [ENNReal.tsum_add,← ENNReal.tsum_mul_left];simp
+      _ = _ := by rw [tsum_add,← ENNReal.tsum_mul_left];simp
   have split (y : E) : μ {y} = a*μ {y}+b*μ {y} := by rw [←add_mul,ab,one_mul]
   constructor
   · rintro ⟨hne,hf,hL⟩

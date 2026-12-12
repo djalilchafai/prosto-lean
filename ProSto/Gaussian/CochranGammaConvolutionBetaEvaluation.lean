@@ -117,7 +117,7 @@ theorem gammaPDF_lconvolution_eq_gammaPDF
           (r ^ a / Real.Gamma a) * (r ^ b / Real.Gamma b) *
             Real.exp (-(r * x)) * x ^ (a + b - 1) * beta a b =
           gammaPDFReal (a + b) r x := by
-        rw [gammaPDFReal, if_pos hx.le]
+        rw [gammaPDFReal, ite_eq_left hx.le]
         calc
           _ = ((r ^ a / Real.Gamma a) * (r ^ b / Real.Gamma b) * beta a b) *
               (x ^ (a + b - 1) * Real.exp (-(r * x))) := by ring

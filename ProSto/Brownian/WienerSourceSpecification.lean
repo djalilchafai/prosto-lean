@@ -34,7 +34,7 @@ theorem sourceWienerMeasure_exists_unique (d : ℕ) :
     ∃! μ : Measure (SourceWienerPath d), IsProbabilityMeasure μ ∧ SourceWienerRectangleSpecification d μ := by
   refine ⟨sourceWienerMeasure d,⟨inferInstance,sourceWienerMeasure_specification d⟩,?_⟩
   rintro μ ⟨hprob,hμ⟩
-  letI := hprob
+  let := hprob
   exact sourceWienerMeasure_unique d μ hμ
 
 end ProSto.Brownian

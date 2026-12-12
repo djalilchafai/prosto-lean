@@ -58,7 +58,7 @@ lemma continuousLocal_variableBlockWeight_eq {Ω : Type*}
   classical
   unfold continuousLocal_variableBlockWeight
   rw [Finset.sum_eq_single j]
-  · exact if_pos hji
+  · exact ite_eq_left hji
   · intro k hk hkj
     have hn : ¬ (p k ≤ i ∧ i<p (k+1)) := by
       intro hki
@@ -101,9 +101,9 @@ lemma continuousLocal_variableBlockWeight_stronglyMeasurable {Ω : Type*}
   apply Finset.stronglyMeasurable_fun_sum
   intro j hj
   by_cases hji : p j ≤ i ∧ i<p (j+1)
-  · simp only [if_pos hji]
+  · simp only [ite_eq_left hji]
     exact (hm (a j)).mono (F.mono (by rw [← href j];exact hb hji.1))
-  · simpa only [if_neg hji] using
+  · simpa only [ite_eq_right hji] using
       (stronglyMeasurable_const : StronglyMeasurable[F (b i)] (fun _ : Ω => (0 : ℝ)))
 
 end

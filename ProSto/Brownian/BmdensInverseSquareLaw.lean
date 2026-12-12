@@ -26,7 +26,7 @@ lemma brownian_level_hit_real_measurable {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) [P.IsComplete] (B : ℝ≥0 → Ω → ℝ)
     (hm : ∀ t, Measurable (B t)) (hc : ∀ᵐ ω ∂P, Continuous (fun r => B r ω))
     (a : ℝ) : Measurable (brownianLevelHittingReal B a) :=
-  measurable_subtype_coe.comp (ENNReal.measurable_toNNReal.comp
+  measurable_subtypeVal.comp (ENNReal.measurable_toNNReal.comp
     (brownian_level_hit_measurable_complete P B hm hc a))
 
 lemma bmdens_hitting_cdf_reflection {Ω : Type*} [mΩ : MeasurableSpace Ω]
@@ -51,7 +51,7 @@ lemma bmdens_hitting_cdf_reflection {Ω : Type*} [mΩ : MeasurableSpace Ω]
         have h' : (brownianLevelHittingTime B a ω).toNNReal ≤ t :=
           ENNReal.coe_le_coe.mp ((ENNReal.coe_toNNReal hn).trans_le h)
         exact_mod_cast h' 
-    exact propext (ht.trans hh)
+    exact ht.trans hh
   rw [measure_congr he]
   have hh := congrArg (fun μ => μ (Ici a)) (bmreflec_supremum_abs_law P B hB hm t)
   rw [Measure.map_apply (brownian_pathSupremum_measurable P B hm hB.cont t) measurableSet_Ici,
@@ -94,7 +94,7 @@ theorem bmdens_positive_inverse_square_law {Ω : Type*} [mΩ : MeasurableSpace �
     (a : ℝ) (ha : 0 < a) :
     P.map (brownianLevelHittingReal B a) = P.map (fun ω => a^2/(B 1 ω)^2) := by
   have hT := brownian_level_hit_real_measurable P B hm hB.cont a
-  have hR : Measurable (fun ω => a^2/(B 1 ω)^2) := measurable_const.div ((hm 1).pow_const _)
+  have hR : Measurable (fun ω => a^2/(B 1 ω)^2) := by have := hm 1; fun_prop
   have hne : ∀ᵐ ω ∂P, B 1 ω ≠ 0 := by
     apply ae_iff.mpr
     simpa only [not_not] using brownian_positive_time_no_atom hB 1 (by norm_num) 0
@@ -117,11 +117,11 @@ theorem bmdens_positive_inverse_square_law {Ω : Type*} [mΩ : MeasurableSpace �
       (bmdens_scaled_endpoint_tail hB hm t a)
     refine hc.trans (measure_congr ?_)
     filter_upwards [hne] with ω hω
-    exact propext (bmdens_inverse_square_threshold a (B 1 ω) r ha.le hr hω)
+    exact bmdens_inverse_square_threshold a (B 1 ω) r ha.le hr hω
   · apply measure_congr
     filter_upwards [hpos, hne] with ω hp hn
     have hratio : 0 < a^2/(B 1 ω)^2 := div_pos (sq_pos_of_pos ha) (sq_pos_of_ne_zero hn)
-    exact propext (iff_of_false (not_le_of_gt (lt_of_le_of_lt (le_of_not_gt hr) hp))
+    exact (iff_of_false (not_le_of_gt (lt_of_le_of_lt (le_of_not_gt hr) hp))
       (not_le_of_gt (lt_of_le_of_lt (le_of_not_gt hr) hratio)))
 /-- The zero-level boundary is the actual first hit at time zero, AE. -/
 lemma bmdens_zero_level_law {Ω : Type*} [mΩ : MeasurableSpace Ω]

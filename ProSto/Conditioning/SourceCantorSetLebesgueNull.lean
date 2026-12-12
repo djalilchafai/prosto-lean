@@ -126,7 +126,7 @@ theorem source_cantorSet_powerSet_cardinal_gt_continuum :
 theorem source_realLebesgueCompletion_not_countablyGenerated :
     ¬ MeasurableSpace.CountablyGenerated (NullMeasurableSpace ℝ volume) := by
   intro hgen
-  letI : MeasurableSpace.CountablyGenerated (NullMeasurableSpace ℝ volume) := hgen
+  let : MeasurableSpace.CountablyGenerated (NullMeasurableSpace ℝ volume) := hgen
   let C := {x : ℝ // x ∈ cantorSet}
   have hC : #C = 𝔠 := by
     calc
@@ -175,9 +175,9 @@ theorem source_unitIntervalLebesgueCompletion_not_countablyGenerated :
     ¬ @MeasurableSpace.CountablyGenerated (Set.Icc (0 : ℝ) 1)
       source_unitIntervalLebesgueCompletion := by
   let I : Type := Set.Icc (0 : ℝ) 1
-  letI : MeasurableSpace I := source_unitIntervalLebesgueCompletion
+  let : MeasurableSpace I := source_unitIntervalLebesgueCompletion
   intro hgen
-  letI : MeasurableSpace.CountablyGenerated I := hgen
+  let : MeasurableSpace.CountablyGenerated I := hgen
   let C : Type := {x : I // (x : ℝ) ∈ cantorSet}
   let Cℝ : Type := {x : ℝ // x ∈ cantorSet}
   have hEquiv : C ≃ Cℝ :=
@@ -234,9 +234,9 @@ which has cardinality strictly larger than the continuum. -/
 theorem source_unitIntervalPowerSet_not_countablyGenerated :
     ¬ @MeasurableSpace.CountablyGenerated (Set.Icc (0 : ℝ) 1) ⊤ := by
   let I : Type := Set.Icc (0 : ℝ) 1
-  letI : MeasurableSpace I := ⊤
+  let : MeasurableSpace I := ⊤
   intro hgen
-  letI : MeasurableSpace.CountablyGenerated I := hgen
+  let : MeasurableSpace.CountablyGenerated I := hgen
   let C : Type := {x : I // (x : ℝ) ∈ cantorSet}
   let Cℝ : Type := {x : ℝ // x ∈ cantorSet}
   have hEquiv : C ≃ Cℝ :=

@@ -16,7 +16,7 @@ noncomputable section
     (haux : Martingale (fun t (ω : NullMeasurableSpace Ω P) => U t ω)
       (continuousLocalCompletedAugmentedFiltration P F) P.completion) :
     Martingale U F P := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   have hm (t : ℝ≥0) : Measurable (U t) := ((hu t).mono (F.le t)).measurable
   have hi (t : ℝ≥0) : Integrable (U t) P :=
     (ProSto.Basics.iidRealLIL_completion_integrable P (U t) (hm t)).mp (haux.integrable t)

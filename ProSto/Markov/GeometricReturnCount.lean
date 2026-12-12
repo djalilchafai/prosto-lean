@@ -132,7 +132,7 @@ theorem kernelGreenPotentialStar_eq_geometric_return_mean
     calc
       (∑' n : ℕ, (returnProbability P T x x) ^ (n + 1)) ≤
           ∑' n : ℕ, (returnProbability P T x x) ^ n :=
-            ENNReal.tsum_le_tsum fun n => by
+            tsum_le_tsum fun n => by
             rw [pow_succ]
             calc
               (returnProbability P T x x) ^ n * returnProbability P T x x ≤

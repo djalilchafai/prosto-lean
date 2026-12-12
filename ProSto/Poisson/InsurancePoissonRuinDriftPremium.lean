@@ -42,7 +42,7 @@ theorem insurancePoissonRuinDrift_above_mean_not_certain
     insuranceRuinTime (fun i => E i ω) (fun i => X i ω) capital premium < ⊤}
   have he : {ω | insuranceRuinTime (fun i => E i ω) (fun i => X i ω) capital premium = ⊤} = Aᶜ := by
     ext ω
-    simp only [A, mem_compl_iff, mem_setOf_eq, not_lt, top_le_iff]
+    simp only [A, mem_compl_iff, mem_ofPred_eq, not_lt, top_le_iff]
   have hc : P {ω | insuranceRuinTime (fun i => E i ω) (fun i => X i ω) capital premium = ⊤} =
       1-P A := by
     rw [he, measure_compl₀ hm (measure_ne_top _ _), measure_univ]

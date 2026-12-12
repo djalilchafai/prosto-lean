@@ -55,7 +55,7 @@ theorem constructCmPathLaw_prefix_suffix_cylinder
       change (if h : n ≤ n then a ⟨n, by omega⟩ else b ⟨n - n, by omega⟩) = b 0
       have hidx : (⟨n, by omega⟩ : Fin (n + 1)) = Fin.last n := Fin.ext rfl
       rw [hidx]
-      simp only [dif_pos (le_rfl : n ≤ n)]
+      simp only [dite_eq_left (le_rfl : n ≤ n)]
       exact hEnd
     · have hjPos : 0 < j.val := Nat.pos_of_ne_zero hj
       simp [c, constructCmGlueFiniteSuffix,

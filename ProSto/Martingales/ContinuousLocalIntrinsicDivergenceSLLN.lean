@@ -22,7 +22,7 @@ theorem continuousLocal_intrinsic_divergence_slln {Ω : Type*} [mΩ : Measurable
     (M A : ℝ≥0 → Ω → ℝ) (hA : IsSourceContinuousBracket F P M A) :
     ∀ᵐ ω ∂P, sourceContinuousBracketDiverges A ω →
       Tendsto (fun t : ℝ≥0 => M t ω/A t ω) atTop (𝓝 0) := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   obtain ⟨X,C,hPair,hxc,hx0,hcc,hc0,hmono,he,hMart,hMom⟩ :=
     continuousLocal_intrinsic_clock_localization P F M A hA
   have hs := continuousLocal_raw_intrinsic_divergence_slln

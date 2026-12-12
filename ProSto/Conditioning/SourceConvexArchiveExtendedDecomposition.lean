@@ -18,7 +18,7 @@ theorem sourceConvexExtended_moment_decomposition
       (∫⁻ ω, sourceConvexArchiveExtendedConditionalGap P B hB X hi φ hφ ω ∂P)+
         ∫⁻ ω, ENNReal.ofReal (sourceConvexExtendedRemainder φ hφ
           (sourceSignedConditionalCandidate P B hB X hi ω)) ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hj := sourceConvexExtended_jensen P B hB X hi _
     (sourceConvexExtended_remainder_convex φ hφ)
   have he : sourcePositiveConditionalAECandidate P B hB
@@ -44,7 +44,7 @@ theorem sourceConvexArchive_extended_total_dispersion
     sourceConvexArchiveExtendedDispersion P X φ hφ=
       (∫⁻ ω, sourceConvexArchiveExtendedConditionalGap P B hB X hi φ hφ ω ∂P)+
         sourceConvexArchiveExtendedDispersion P (sourceSignedConditionalCandidate P B hB X hi) φ hφ := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hs := (sourceSignedCandidate_properties P B hB X hi).2.1
   have hb := sourceConvexExtended_unconditional_jensen P _ hs _
     (sourceConvexExtended_remainder_convex φ hφ)

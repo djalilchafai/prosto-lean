@@ -21,10 +21,10 @@ namespace ProSto.Conditioning
       P.map (fun ω => (ULift.up ω,X ω))=(P.map (ULift.up : Ω → ULift.{0} Ω)) ⊗ₘ K →
       sourceConditionalEssentialSupremum (mΩ:=mΩ) P B hB (fun ω => f (X ω)) (hf.comp hX) =ᵐ[P]
         fun ω => sourceKernelEssentialSupremum K f (ULift.up ω) := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
+  let : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
   intro K hK hJoint
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   let N := sourceConditionalEssentialSupremum (mΩ:=mΩ) P B hB (fun ω => f (X ω)) (hf.comp hX)
   obtain ⟨hmN,hboundN,hminN⟩ := sourceConditionalEssentialSupremum_properties P B hB
     (fun ω => f (X ω)) (hf.comp hX)
@@ -52,10 +52,10 @@ namespace ProSto.Conditioning
       P.map (fun ω => (ULift.up ω,X ω))=(P.map (ULift.up : Ω → ULift.{0} Ω)) ⊗ₘ K →
       sourcePositiveConditionalLpNorm (mΩ:=mΩ) P B hB (fun ω => f (X ω)) (hf.comp hX) p =ᵐ[P]
         fun ω => sourcePositiveMeasureLpNorm (K (ULift.up ω)) f p := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
+  let : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
   intro K hK hJoint
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   by_cases hp : p=∞
   · have hh := sourceKernelEssentialSupremum_source_identification P B hB X hX f hf K hK hJoint
     filter_upwards [hh] with ω hh
@@ -66,7 +66,7 @@ namespace ProSto.Conditioning
     have hc := sourcePositiveCandidate_ae_eq_condLExp P B hB (fun ω => (f (X ω))^p.toReal)
       ((hf.comp hX).pow_const p.toReal)
     filter_upwards [hc,he] with ω hc he
-    simp only [sourcePositiveConditionalLpNorm,if_neg hp,sourcePositiveMeasureLpNorm]
+    simp only [sourcePositiveConditionalLpNorm,ite_eq_right hp,sourcePositiveMeasureLpNorm]
     rw [hc,he]
 
 end ProSto.Conditioning

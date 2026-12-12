@@ -146,7 +146,7 @@ private lemma pathBounds (p : unitInterval) (b : ℕ → Bool) (n : ℕ) :
 private lemma pathIntegrable (p : unitInterval) (P : Measure Ω) [IsProbabilityMeasure P]
     (X : ℕ → Ω → Bool) (hm : ∀ j, Measurable (X j)) (t : ℕ) :
     Integrable (fun ω => (patternSearchPath p (fun j => X j ω) t).val) P := by
-  have hU := measurable_subtype_coe.comp (pathAdapted p X hm t)
+  have hU := measurable_subtypeVal.comp (pathAdapted p X hm t)
   exact (integrable_const (patternLevel p t)).mono'
     ((hU.mono ((patternTossFiltration X hm).le t) le_rfl).aestronglyMeasurable)
     (Filter.Eventually.of_forall fun ω => (Real.norm_of_nonneg (pathBounds p _ t).1).le.trans (pathBounds p _ t).2)
@@ -163,7 +163,7 @@ theorem patternSearch_conditional_drift (p : unitInterval) (hp : 0 < (p : ℝ)) 
   let f : Ω → ℝ := fun ω => (U n ω+1)/p
   let b : Bool → ℝ := fun v => if v then 1 else 0
   let g := b ∘ X n
-  have hU (t : ℕ) : Measurable[ℱ t] (U t) := measurable_subtype_coe.comp (pathAdapted p X hm t)
+  have hU (t : ℕ) : Measurable[ℱ t] (U t) := measurable_subtypeVal.comp (pathAdapted p X hm t)
   have hint (t : ℕ) : Integrable (U t) P := pathIntegrable p P X hm t
   have he : U (n+1) = f * g := by
     funext ω
@@ -195,7 +195,7 @@ theorem patternSearch_centered_martingale (p : unitInterval) (hp : 0 < (p : ℝ)
     Martingale (fun n ω => U n ω - n) (patternTossFiltration X hm) P := by
   let U := fun t ω => (patternSearchPath p (fun j => X j ω) t).val
   let ℱ := patternTossFiltration X hm
-  have hU (t : ℕ) : Measurable[ℱ t] (U t) := measurable_subtype_coe.comp (pathAdapted p X hm t)
+  have hU (t : ℕ) : Measurable[ℱ t] (U t) := measurable_subtypeVal.comp (pathAdapted p X hm t)
   have hint (t : ℕ) : Integrable (U t) P := pathIntegrable p P X hm t
   apply martingale_nat (fun n => ((hU n).sub_const (n : ℝ)).stronglyMeasurable)
     (fun n => (hint n).sub (integrable_const (n : ℝ)))

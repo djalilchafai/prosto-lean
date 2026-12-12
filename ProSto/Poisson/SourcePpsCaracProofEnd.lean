@@ -301,7 +301,7 @@ theorem source_pps_carac_jump_law_from_increments
   refine ⟨fun n hn time => measure_congr ?_, fun hII => ?_,
     pps_source_counting_implies_poisson_increments P N rate hr⟩
   · filter_upwards [source_pps_carac_jump_event_identity P N hmono hcont n hn time] with ω hω
-    exact propext hω
+    exact hω
   · have h := pps_carac_actual_recovered_clock_full_source P N rate hr hN hzero hmono hcont hII
     exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.2, h.2.2.2.2.1⟩
 

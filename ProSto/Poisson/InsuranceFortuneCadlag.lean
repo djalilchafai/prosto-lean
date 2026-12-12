@@ -17,7 +17,7 @@ theorem insuranceFortune_leftLimit_everywhere (w X : ℕ → ℝ) (c p : ℝ)
   by_cases hs : sourcePoissonArrival w n < (t:ℝ)
   · have hU : ∀ᶠ u : ℝ≥0 in 𝓝 t,
         sourcePoissonArrival w n < (u:ℝ) ∧ (u:ℝ) < sourcePoissonArrival w (n+1) :=
-      continuous_subtype_val.continuousAt.preimage_mem_nhds (Ioo_mem_nhds hs hb.2)
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds (Ioo_mem_nhds hs hb.2)
     have he : (fun u : ℝ≥0 => c+p*(u:ℝ)-∑ i ∈ Finset.range n, X i)
         =ᶠ[𝓝[Iio t] t] insuranceRuinFortune w X c p := by
       filter_upwards [nhdsWithin_le_nhds hU] with u hu'

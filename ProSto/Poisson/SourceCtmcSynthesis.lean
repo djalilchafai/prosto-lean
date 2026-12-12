@@ -64,16 +64,16 @@ theorem source_ctmc_construction_from_rate_kernel
           sourceCtmcActualPath S A ω t = S.trajectory ω n) := by
   have ne : Nonempty E := by
     by_contra he
-    letI : IsEmpty E := not_nonempty_iff.mp he
+    let : IsEmpty E := not_nonempty_iff.mp he
     simpa using hν
   let L := canonicalSourceLaw ν hν K hK (Classical.choice ne)
   let M := Measure.infinitePi (fun q : E × ℕ => expMeasure (rate q.1))
-  haveI (q : E × ℕ) : IsProbabilityMeasure (expMeasure (rate q.1)) :=
+  have (q : E × ℕ) : IsProbabilityMeasure (expMeasure (rate q.1)) :=
     isProbabilityMeasure_expMeasure (hr q.1)
-  haveI : IsProbabilityMeasure M := by dsimp [M]; infer_instance
+  have : IsProbabilityMeasure M := by dsimp [M]; infer_instance
   let P := L.measure.prod M
-  haveI : IsProbabilityMeasure L.measure := L.probability
-  haveI : IsProbabilityMeasure P := by dsimp [P]; infer_instance
+  have : IsProbabilityMeasure L.measure := L.probability
+  have : IsProbabilityMeasure P := by dsimp [P]; infer_instance
   let S := sourceMarkovProcess_of_trajectory_law P inferInstance Prod.fst measurable_fst L
     (show P.map Prod.fst = L.measure from measurePreserving_fst.map_eq)
   let A := fun (q : E × ℕ) (ω : (ℕ → E) × (E × ℕ → ℝ)) => ω.2 q
@@ -83,7 +83,7 @@ theorem source_ctmc_construction_from_rate_kernel
   refine ⟨S, A, rfl, rfl, fun q => (measurable_pi_apply q).comp measurable_snd, hA, ?_, ?_, ?_⟩
   · exact (iIndepFun_iff_hasLaw_Pi_infinitePi hA measurable_snd.aemeasurable).mpr hs
   · exact indepFun_prod measurable_id measurable_id
-  · haveI := S.probability
+  · have := S.probability
     filter_upwards [sourceCtmc_waits_positive_ae S.measure (fun k ω => S.trajectory ω k) A rate hr hA]
       with ω hp
     exact generator_path_before_lifetime S A ω hp
@@ -126,7 +126,7 @@ theorem source_ctmc_path_piecewise_constant_cadlag (C : SourceCtmcOriginalConstr
       (∀ t : ℝ≥0, ∃ ε : ℝ, 0 < ε ∧ ∀ s : ℝ≥0, t ≤ s → (s : ℝ) < t + ε → C.path ω s = C.path ω t) ∧
       (∀ t : ℝ≥0, 0 < t → ∃ x : E, ∃ ε : ℝ, 0 < ε ∧
         ∀ s : ℝ≥0, (t : ℝ) - ε < s → s < t → C.path ω s = x) := by
-  haveI := C.chain.probability
+  have := C.chain.probability
   filter_upwards [sourceCtmc_waits_positive_ae C.chain.measure (fun k ω => C.chain.trajectory ω k)
     C.waits C.rate C.rate_pos C.wait_law, C.nonexplosion] with ω hp hlife
   intro J
@@ -168,11 +168,11 @@ theorem source_ctmc_finite_state_nonexplosion [Finite E] (C : SourceMarkovProces
     (hiA : iIndepFun A C.measure) (hZA : IndepFun C.trajectory (fun ω q => A q ω) C.measure) :
     ∀ᵐ ω ∂C.measure,
       nonExplosionTotalTime (sourceCtmcHolding (fun k ω => C.trajectory ω k) A) ω = ∞ := by
-  haveI := C.probability
+  have := C.probability
   have hZ (k : ℕ) : Measurable (fun ω => C.trajectory ω k) :=
     (measurable_pi_apply k).comp C.measurable_trajectory
   by_cases hE : Nonempty E
-  · haveI : Fintype E := Fintype.ofFinite E
+  · have : Fintype E := Fintype.ofFinite E
     obtain ⟨x0, -, hx0⟩ := Finset.exists_max_image Finset.univ rate (Finset.univ_nonempty)
     exact sourceCtmc_nonexplosion_of_bounded_rates C.measure (fun k ω => C.trajectory ω k) hZ A hA
       rate hr hlaw hiA hZA (rate x0) (hr x0) (fun s => hx0 s (Finset.mem_univ s))

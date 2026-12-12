@@ -51,7 +51,7 @@ private theorem integral_sharpGeomLaw (q : ℝ) (hq0 : 0 < q) (hq1 : q < 1)
   simp only [smul_eq_mul, sub_sub_cancel]
   set F : ℕ → ℝ := fun ω => q ^ ω * (1 - q) * (if ω < n then c ω else d) with hF
   have htail : (fun i => F (i + n)) = fun i => (q ^ n * (1 - q) * d) * q ^ i := by
-    funext i; simp only [hF, show ¬ (i + n < n) by omega, if_false]; ring
+    funext i; simp only [hF, show ¬ (i + n < n) by omega, ite_false]; ring
   have hsum : Summable F := by
     rw [← summable_nat_add_iff n, htail]
     exact (summable_geometric_of_lt_one hq0.le hq1).mul_left _
@@ -126,14 +126,14 @@ private theorem sharpX_martingale (q b r : ℝ) (hq0 : 0 < q) (hq1 : q < 1)
     rcases lt_trichotomy ω k with h | rfl | h
     · rw [min_eq_left h.le]
       simp [h, show ω < k + 1 by omega]
-    · simp only [min_self, lt_irrefl, if_false, show ω < ω + 1 by omega, if_true]
+    · simp only [min_self, lt_irrefl, ite_false, show ω < ω + 1 by omega, ite_true]
       split_ifs <;> ring
     · rw [min_eq_right h.le]
-      simp only [show ¬ ω < k + 1 by omega, show ¬ ω < k by omega, if_false]
+      simp only [show ¬ ω < k + 1 by omega, show ¬ ω < k by omega, ite_false]
       split_ifs <;> ring
   rw [hpt, integral_sharpGeomLaw q hq0 hq1, Finset.sum_range_succ,
     Finset.sum_eq_zero (fun ω hω => by simp [c, Finset.mem_range.mp hω])]
-  simp only [c, d, lt_irrefl, if_false, zero_add]
+  simp only [c, d, lt_irrefl, ite_false, zero_add]
   split_ifs
   · rw [pow_succ, pow_succ]
     linear_combination (q ^ k * r ^ k) * hrel
@@ -156,7 +156,7 @@ private theorem sharpX_sup_rpow (b r : ℝ) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (hr 
   · refine Finset.le_sup'_of_le _ (b := min ω n)
       (Finset.mem_range.mpr (Nat.lt_succ_of_le (min_le_right _ _))) (le_of_eq ?_)
     unfold sharpX
-    rw [if_neg (not_lt.mpr (min_le_left _ _))]
+    rw [ite_eq_right (not_lt.mpr (min_le_left _ _))]
 
 private theorem pow_rpow_comm_aux (r p : ℝ) (hr : 0 ≤ r) (j : ℕ) : (r ^ j) ^ p = (r ^ p) ^ j := by
   rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul hr, ← Real.rpow_mul hr, mul_comm]

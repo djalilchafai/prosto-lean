@@ -44,7 +44,7 @@ theorem sourceConditionalLaw_event_isProbability
     ext ω
     simp [sourceBernoulliObservation, Set.indicator]
   have hcond : IsProbabilityMeasure (P[| A]) := cond_isProbabilityMeasure (ne_of_gt hPA)
-  letI := hcond
+  let := hcond
   constructor
   · dsimp [sourceConditionalLawOnEvent]
     infer_instance

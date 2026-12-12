@@ -36,9 +36,9 @@ theorem countable_clock_winner_event_eq_section_lintegral
       ∫⁻ x, (if t ≤ x then
         ∏' j, expMeasure (otherRates j) (Ioi x) else 0) ∂expMeasure rate := by
   let μOther : ℕ → Measure ℝ := fun j => expMeasure (otherRates j)
-  letI : ∀ j, IsProbabilityMeasure (μOther j) := fun j =>
+  let : ∀ j, IsProbabilityMeasure (μOther j) := fun j =>
     ProbabilityTheory.isProbabilityMeasure_expMeasure (hOtherRates j)
-  letI : IsProbabilityMeasure (Measure.infinitePi μOther) := inferInstance
+  let : IsProbabilityMeasure (Measure.infinitePi μOther) := inferInstance
   let S : Set (ℝ × (ℕ → ℝ)) :=
     {p | t ≤ p.1 ∧ ∀ j, p.1 < p.2 j}
   have hS : MeasurableSet S := by
@@ -46,7 +46,7 @@ theorem countable_clock_winner_event_eq_section_lintegral
       exact measurableSet_le measurable_const measurable_fst
     have hQueues : MeasurableSet
         {p : ℝ × (ℕ → ℝ) | ∀ j, p.1 < p.2 j} := by
-      rw [Set.setOf_forall]
+      rw [ofPred_forall]
       exact MeasurableSet.iInter fun j =>
         measurableSet_lt measurable_fst ((measurable_pi_apply j).comp measurable_snd)
     change MeasurableSet

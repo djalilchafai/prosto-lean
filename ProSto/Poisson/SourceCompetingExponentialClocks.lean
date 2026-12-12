@@ -94,7 +94,6 @@ theorem source_exp_compet_winner_event {E Ω : Type*} [MeasurableSpace Ω] (P : 
   refine ⟨fun ω => sourceCompetitionWinner_eq_some_iff V ω z, ?_⟩
   have h0 := exponential_law_nonnegative_ae P (V z) (rates z) (hLaw z)
   filter_upwards [h0] with ω hω
-  apply propext
   rw [sourceCompetitionWinner_eq_some_iff]
   constructor
   · rintro ⟨ht, hs⟩
@@ -289,7 +288,6 @@ theorem source_exp_compet_countable {E Ω : Type*} [Countable E] [Nonempty E]
     have hmin0 : ∀ᵐ ω ∂P, 0 ≤ indexedClockMinimumReal V ω :=
       ae_of_all _ fun ω => ENNReal.toReal_nonneg
     filter_upwards [hmin0] with ω hω
-    apply propext
     exact ⟨fun h => ⟨hω, h⟩, fun h => h.2⟩
   refine ⟨hV, hEq, hAtt, hZW ▸ hWm, hZW ▸ hWne, hatom, hZW ▸ hWi⟩
 
@@ -322,7 +320,7 @@ theorem source_exp_compet_empty_counterexample {E Ω : Type*} [IsEmpty E] [Measu
     have hmap := h.map_eq
     rw [h0] at hmap
     have huniv := congrArg (fun m : Measure ℝ => m univ) hmap
-    simp only [Measure.coe_zero, Pi.zero_apply] at huniv
+    simp only [FunLike.coe_zero, Pi.zero_apply] at huniv
     rw [Measure.map_apply_of_aemeasurable h.aemeasurable MeasurableSet.univ] at huniv
     simp at huniv
 

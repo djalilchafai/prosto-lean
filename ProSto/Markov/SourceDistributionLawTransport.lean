@@ -29,8 +29,7 @@ theorem sourceDistribution_retarget_law (P : Measure Ω) [IsProbabilityMeasure P
   forall_aemeasurable := hX.forall_aemeasurable
   aemeasurable_limit := hW
   tendsto := by
-    have hh : (⟨Measure.map Z Q,inferInstance⟩ : ProbabilityMeasure ℝ)=⟨Measure.map W R,inferInstance⟩ := Subtype.ext hlaw
-    rw [← hh]
-    exact hX.tendsto
+    convert hX.tendsto using 2
+    exact Subtype.ext hlaw.symm
 
 end ProSto.Markov

@@ -34,7 +34,7 @@ theorem sphereGaussian_standard_direction_law (n : ℕ) [NeZero n] :
       volume.withDensity (fun x => f ‖x‖) := by
     simpa [maxwellGaussianProductEuclidean, map_pi_eq_stdGaussian, f] using
       maxwellGaussianProductEuclidean_density n 1 one_ne_zero
-  haveI : IsProbabilityMeasure (volume.withDensity (fun x : EuclideanSpace ℝ (Fin n) => f ‖x‖)) :=
+  have : IsProbabilityMeasure (volume.withDensity (fun x : EuclideanSpace ℝ (Fin n) => f ‖x‖)) :=
     hden ▸ inferInstance
   rw [hden]
   exact sphereGaussian_radial_direction_law f hf
@@ -49,8 +49,8 @@ theorem sphereGaussian_scaled_direction_law (n : ℕ) :
       simp [sphereGaussianScaledDirection]
     rw [hf]
     simp [sphereGaussianSurfaceLaw]
-  · haveI : NeZero n := ⟨hn⟩
-    rw [sphereGaussianSurfaceLaw, if_neg hn, ← sphereGaussian_standard_direction_law n,
+  · have : NeZero n := ⟨hn⟩
+    rw [sphereGaussianSurfaceLaw, ite_eq_right hn, ← sphereGaussian_standard_direction_law n,
       Measure.map_map (by fun_prop) sphereGaussianDirection_measurable]
     rfl
 

@@ -69,7 +69,7 @@ theorem inverse_sampling_endpoint_law (p : ℕ → ℝ≥0∞) (hp : ∑' k, p k
     s 0 = a ∧ s 1 = b ∧ Measurable s ∧
     (volume : Measure ↑unitInterval).map s = inverseCdfMassLaw p := by
   have hm : Measurable (inverseCdfSamplerOnUnitInterval p hp) :=
-    (measurable_inverseCdfSamplerFromMass p hp).comp measurable_subtype_coe
+    (measurable_inverseCdfSamplerFromMass p hp).comp measurable_subtypeVal
   have hs : Measurable (inverseSamplerWithEndpoints p hp a b) :=
     Measurable.ite (measurableSet_singleton 0) measurable_const
       (Measurable.ite (measurableSet_singleton 1) measurable_const hm)
@@ -161,7 +161,6 @@ theorem inverse_sampling_recursion_word_law {Ω : Type*} [MeasurableSpace Ω]
   have ev : {ω | ∀ i : Fin (n+1), X i ω = w i} =ᵐ[μ]
       {ω | constructCmHistoryOnIid ν hν K hK U ω n = w} := by
     filter_upwards [equalPath] with ω he
-    apply propext
     change (∀ i : Fin (n+1), X i ω = w i) ↔ (fun i : Fin (n+1) => constructCmStateOnIid ν hν K hK U ω i) = w
     simp only [he, funext_iff]
   rw [measure_congr ev]

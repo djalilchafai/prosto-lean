@@ -21,7 +21,7 @@ theorem galtonWatsonTransitionMeasure_probability
     have hpair : Measurable (fun row : ℕ → ℕ => (z, row)) :=
       measurable_const.prodMk measurable_id
     exact galtonWatsonNextPopulation_measurable.comp hpair
-  letI : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
+  let : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
     galtonWatson_rowLaw_probability μ
   exact Measure.isProbabilityMeasure_map_iff hf.aemeasurable |>.2 inferInstance
 
@@ -46,9 +46,9 @@ theorem galtonWatson_markov_transition_event_test
     fun z => B ∩ fiber z ∩ event
   let fixedRowEvent : ℕ → Set GaltonWatsonOffspringArray :=
     fun z => {ω | galtonWatsonNextPopulation z (row ω) ∈ C}
-  letI : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
-  letI : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
-  letI : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
+  let : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
+  let : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
+  let : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
     galtonWatson_rowLaw_probability μ
   have hhist_le : galtonWatsonHistorySigma n ≤
       (MeasurableSpace.pi : MeasurableSpace GaltonWatsonOffspringArray) := by

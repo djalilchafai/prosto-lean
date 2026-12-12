@@ -100,7 +100,7 @@ theorem measurable_constructCmTransitionSamplerOnE_joint
         change Measurable (fun u : ↑unitInterval =>
           inverseCdfSamplerFromMass (constructCmCodedMass (P x))
             (tsum_constructCmCodedMass_eq_one (P x) (hP x)) u.val)
-        exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtype_coe
+        exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtypeVal
       change Measurable (constructCmDecode default ∘ _)
       exact hdecode.comp hsample
     exact (measurableSet_singleton y).preimage hmeas
@@ -132,7 +132,7 @@ theorem measurable_constructCmEState
         change Measurable (fun u : ↑unitInterval =>
           inverseCdfSamplerFromMass (constructCmCodedMass ν)
             (tsum_constructCmCodedMass_eq_one ν hν) u.val)
-        exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtype_coe
+        exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtypeVal
       change Measurable (constructCmDecode default ∘ _)
       exact hdecode.comp (hsample.comp (measurable_pi_apply 0))
   | succ n ih =>
@@ -161,7 +161,7 @@ theorem measurable_constructCmEStateFromPrefix
         change Measurable (fun u : ↑unitInterval =>
           inverseCdfSamplerFromMass (constructCmCodedMass ν)
             (tsum_constructCmCodedMass_eq_one ν hν) u.val)
-        exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtype_coe
+        exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtypeVal
       change Measurable (constructCmDecode default ∘ _)
       exact hdecode.comp (hsample.comp
         (measurable_pi_apply (⟨0, by omega⟩ : Fin (0 + 1))))
@@ -285,7 +285,7 @@ theorem constructCmEHistory_joint_transition_atom
       change Measurable (fun u : ↑unitInterval =>
         inverseCdfSamplerFromMass (constructCmCodedMass (P x))
           (tsum_constructCmCodedMass_eq_one (P x) (hP x)) u.val)
-      exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtype_coe
+      exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtypeVal
     exact hdecode.comp hsample
   have hFiber : MeasurableSet {u : ↑unitInterval | gₓ u = y} :=
     (measurableSet_singleton y).preimage hgMeas
@@ -318,7 +318,7 @@ theorem constructCmEHistory_joint_transition_atom
             rw [constructCmTransitionSamplerOnE_map_law P hP default x]
       _ = P x y := by
             rw [Measure.sum_apply _ (measurableSet_singleton y)]
-            simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+            simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
             rw [tsum_eq_single y]
             · simp
             · intro z hzy
@@ -353,7 +353,7 @@ theorem constructCmEState_zero_map_law
       change Measurable (fun u : ↑unitInterval =>
         inverseCdfSamplerFromMass (constructCmCodedMass ν)
           (tsum_constructCmCodedMass_eq_one ν hν) u.val)
-      exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtype_coe
+      exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtypeVal
     exact hdecode.comp hsampler
   change Measure.map (constructCmInitialSamplerOnE ν hν default ∘
     uniformCoordinate 0) uniformSequenceMeasure = _
@@ -380,7 +380,7 @@ theorem constructCmEHistory_singleton_probability
             uniformSequenceMeasure) {x} = ν x := by
         rw [hInitial, Measure.sum_apply _ (measurableSet_singleton x)]
         rw [tsum_eq_single x]
-        · simp [Measure.smul_apply]
+        · simp [smul_apply]
         · intro z hzx
           simp [hzx]
       have hEvent : {ω | constructCmEHistory ν hν P hP default 0 ω = a} =

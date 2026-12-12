@@ -68,7 +68,7 @@ theorem signed_gaussian_pair_counterexample
     change P.map (g ∘ (fun ω => (ε ω, Z ω))) {0} = _
     rw [← AEMeasurable.map_map_of_aemeasurable hg.aemeasurable hInput.aemeasurable,
       hInput.map_eq, fair_sign_gaussian_map g hg]
-    simp only [g, neg_one_mul, add_neg_cancel, one_mul, Measure.add_apply, Measure.smul_apply,
+    simp only [g, neg_one_mul, add_neg_cancel, one_mul, add_apply, smul_apply,
       smul_eq_mul]
     rw [Measure.map_apply (by fun_prop) (measurableSet_singleton _),
       Measure.map_apply (by fun_prop) (measurableSet_singleton _)]

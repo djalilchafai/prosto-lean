@@ -28,7 +28,7 @@ theorem source_integrable_iff_abs_tail_tendsto_zero {Ω : Type*} [MeasurableSpac
     (P : Measure Ω) [IsProbabilityMeasure P] (X : Ω → ℝ) (hX : Measurable X) :
     Integrable X P ↔ Tendsto (sourceAbsTail P X) atTop (𝓝 0) := by
   have hmeasR (R : ℝ) : Measurable ({ω | R ≤ |X ω|}.indicator (fun ω => ‖X ω‖ₑ)) :=
-    hX.enorm.indicator (measurableSet_le measurable_const hX.abs)
+    hX.eNorm.indicator (measurableSet_le measurable_const hX.abs)
   constructor
   · intro hi
     have h := tendsto_lintegral_filter_of_dominated_convergence (μ := P) (l := (atTop : Filter ℝ))
@@ -69,8 +69,8 @@ theorem sourceAbsTail_le_uiTail {Ω : Type*} [MeasurableSpace Ω] (μ : Measure 
   intro ω
   by_cases hω : R ≤ |X ω|
   · have : R0 ≤ ‖X ω‖₊ := by
-      rw [← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs]; linarith
-    dsimp only; rw [Set.indicator_of_mem (by exact hω), ite_eq_left this, enorm_eq_nnnorm]
+      rw [← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs]; linarith
+    dsimp only; rw [Set.indicator_of_mem (by exact hω), ite_eq_left this, eNorm_eq_nnNorm]
   · rw [Set.indicator_of_notMem (by exact hω)]; exact bot_le
 
 theorem uiTail_le_sourceAbsTail {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X : Ω → ℝ)
@@ -80,8 +80,8 @@ theorem uiTail_le_sourceAbsTail {Ω : Type*} [MeasurableSpace Ω] (μ : Measure 
   intro ω
   by_cases hω : R.toNNReal ≤ ‖X ω‖₊
   · have : R ≤ |X ω| := by
-      rw [Real.toNNReal_le_iff_le_coe, coe_nnnorm, Real.norm_eq_abs] at hω; exact hω
-    dsimp only; rw [ite_eq_left hω, Set.indicator_of_mem (by exact this), enorm_eq_nnnorm]
+      rw [Real.toNNReal_le_iff_le_coe, coe_nnNorm, Real.norm_eq_abs] at hω; exact hω
+    dsimp only; rw [ite_eq_left hω, Set.indicator_of_mem (by exact this), eNorm_eq_nnNorm]
   · dsimp only; rw [ite_eq_right hω]; exact bot_le
 
 /-- The source definition (i) agrees with the project's accepted tail
@@ -113,12 +113,12 @@ theorem sourceUIDefinition_iff_uniformIntegrable {Ω ι : Type*} [MeasurableSpac
     SourceUIDefinition μ X ↔ UniformIntegrable X 1 μ := by
   have key (i : ι) (C : ℝ≥0) :
       eLpNorm ({x | C ≤ ‖X i x‖₊}.indicator (X i)) 1 μ = uiTail μ (fun ω => ‖X i ω‖₊) C := by
-    rw [eLpNorm_one_eq_lintegral_enorm ((hX i).indicator
-      (measurableSet_le measurable_const (hX i).nnnorm)).aestronglyMeasurable]
+    rw [eLpNorm_one_eq_lintegral_eNorm ((hX i).indicator
+      (measurableSet_le measurable_const (hX i).nnNorm)).aestronglyMeasurable]
     unfold uiTail
     congr 1; funext ω
     by_cases hω : C ≤ ‖X i ω‖₊
-    · rw [Set.indicator_of_mem (by exact hω), ite_eq_left hω, enorm_eq_nnnorm]
+    · rw [Set.indicator_of_mem (by exact hω), ite_eq_left hω, eNorm_eq_nnNorm]
     · rw [Set.indicator_of_notMem (by exact hω), ite_eq_right hω]; simp
   rw [sourceUIDefinition_iff_isUniformlyIntegrable, uniformIntegrable_iff le_rfl ENNReal.one_ne_top]
   simp only [key]

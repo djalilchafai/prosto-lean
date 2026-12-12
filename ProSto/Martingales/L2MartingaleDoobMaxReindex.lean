@@ -30,11 +30,11 @@ theorem martingaleTailMaxSq_eq_shiftedRaw
     apply iSup_le
     intro j
     by_cases hj : n ≤ j
-    · rw [if_pos hj]
+    · rw [ite_eq_left hj]
       exact le_iSup_of_le (j - n) (by
         have hidx : n + (j - n) = j := Nat.add_sub_of_le hj
         simp [hidx])
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       exact bot_le
   · unfold martingaleTailMaxSq shiftedTailRawMaxSq
     apply iSup_le
@@ -120,10 +120,10 @@ theorem iSup_shiftedTailMoments_eq_originalTailMoments
     apply iSup_le
     intro j
     by_cases hj : n ≤ j
-    · rw [if_pos hj]
+    · rw [ite_eq_left hj]
       have hidx : n + (j - n) = j := Nat.add_sub_of_le hj
       exact le_iSup_of_le (j - n) (by simp [hidx, hj])
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       exact bot_le
 
 /-- Doob's estimate in exactly the source indexing: the second moment of the

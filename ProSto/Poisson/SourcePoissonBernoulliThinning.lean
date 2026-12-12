@@ -256,7 +256,7 @@ theorem sourceThin_joint_law_zero_grid
         =ᵐ[P] {ω | sourceThinBlockSums (W ω, V ω) = k} := by
     filter_upwards [hae] with ω h
     change ((fun i : Fin n => sourceThinned Y N ω (time i.succ) -
-      sourceThinned Y N ω (time i.castSucc)) ∈ ({k} : Set (Fin n → ℕ))) =
+      sourceThinned Y N ω (time i.castSucc)) ∈ ({k} : Set (Fin n → ℕ))) ↔
         (sourceThinBlockSums (W ω, V ω) = k)
     rw [h]; rfl
   rw [measure_congr hev, hpt k, ← Set.univ_pi_singleton, Measure.pi_pi,

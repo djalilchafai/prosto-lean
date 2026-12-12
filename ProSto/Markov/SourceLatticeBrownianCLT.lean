@@ -67,7 +67,7 @@ theorem lattice_walk_brownian_clt {Ω : Type*} [MeasurableSpace Ω] (P : Measure
   let Q := stdGaussian (EuclideanSpace ℝ (Fin d))
   let V := fun v : Fin d → ℤ => Real.sqrt (d:ℝ) • latticeRealStep v
   have hm : Measurable V := Measurable.of_discrete
-  refine TendstoInDistribution.of_inner measurable_id.aemeasurable ?_ ?_
+  refine MeasureTheory.TendstoInDistribution.of_inner measurable_id.aemeasurable ?_ ?_
   · intro n
     exact (Finset.aemeasurable_fun_sum _ (fun i _ => hm.comp_aemeasurable (hU i).aemeasurable)).const_smul ((Real.sqrt (n:ℝ))⁻¹)
   intro t

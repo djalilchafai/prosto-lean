@@ -27,8 +27,8 @@ theorem convergent_kernel_row_is_invariant (K : E → E → ℝ) (hn : ∀ x y, 
   refine ⟨step,?_⟩
   intro h
   let ν := sourceKernelLawMeasure Q μ 1
-  letI : IsProbabilityMeasure ν := sourceKernelLawMeasure_probability Q (sourcePeriodENN_rows K hn hr) μ inferInstance 1
-  letI : ∀ n, IsProbabilityMeasure (row n) := fun n =>
+  let : IsProbabilityMeasure ν := sourceKernelLawMeasure_probability Q (sourcePeriodENN_rows K hn hr) μ inferInstance 1
+  let : ∀ n, IsProbabilityMeasure (row n) := fun n =>
     transitionRowMeasure_isProbability _ (sourceKernelPower_row_sum Q (sourcePeriodENN_rows K hn hr) n) x
   have tv := (sourceTotalVariation_convergence_three μ row).2.mp h
   have adv : Tendsto (fun n => sourceTotalVariation (row (n+1)) ν) atTop (𝓝 0) := by

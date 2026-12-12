@@ -21,7 +21,7 @@ theorem canonical_recurrentClass_trajectory_source
       pathVisitCountAfterZero x ω=∞ ∧
       (∀ n : ℕ,ω n∈sourceCommunicationClass K x) ∧
       (∀ y∈sourceCommunicationClass K x,pathVisitCount y ω=∞) := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   have hvis (y : E) : ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure,
       y∈sourceCommunicationClass K x → pathVisitCount y ω=∞ := by
     by_cases hy : y∈sourceCommunicationClass K x

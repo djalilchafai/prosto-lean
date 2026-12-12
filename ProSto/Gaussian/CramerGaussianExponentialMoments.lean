@@ -42,7 +42,7 @@ theorem cramerGaussian_left_integrable_exp
       (fun ω ↦ Real.exp (t * X ω) * Real.exp (t * Y ω)) P := by
     simpa only [mul_add, Real.exp_add] using cramerGaussian_sum_integrable_exp hS t
   refine hE.integrable_left_of_integrable_op (fun a b : ℝ ↦ a * b) 1 (by norm_num)
-    (by intro a b; simp [enorm_mul]) hprod ?_ ?_ ?_
+    (by intro a b; simp [eNorm_mul]) hprod ?_ ?_ ?_
   · exact (hX.const_mul t).exp.aestronglyMeasurable
   · exact (hY.const_mul t).exp.aestronglyMeasurable
   · intro hz

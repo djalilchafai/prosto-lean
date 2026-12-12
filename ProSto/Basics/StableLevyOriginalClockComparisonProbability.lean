@@ -23,7 +23,7 @@ theorem stableLevyOriginal_clock_comparison_probability_bound {Ω : Type*} [Meas
         {w | δ < stableLevyOriginalPoissonClockMaximum n (T+1) w}+
       P (stableLevyOriginalFiniteWindowBadEvent X a ε n (stableLevyOriginalBoundaryIndexWindow n (T : ℝ) (2*δ)))+
       P {ω | M < stableLevyOriginalRareCount X a ε n (donskerFloorClock n (T+1)+1) ω} := by
-  haveI := sourcePoissonGoodClockLaw_probability _ (stableLevyOriginalPoissonizationRate_positive n)
+  have := sourcePoissonGoodClockLaw_probability _ (stableLevyOriginalPoissonizationRate_positive n)
   let Q := stableLevyOriginalPoissonizationInput P (stableLevyOriginalPoissonizationRate n)
   have hfst : MeasurePreserving (Prod.fst : SourcePoissonGoodClock × Ω → SourcePoissonGoodClock)
       Q (sourcePoissonGoodClockLaw (stableLevyOriginalPoissonizationRate n)) := measurePreserving_fst

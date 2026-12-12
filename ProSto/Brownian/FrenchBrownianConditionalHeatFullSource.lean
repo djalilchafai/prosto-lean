@@ -43,16 +43,16 @@ theorem sourceBrownianCanonicalHeatValue_measurable (d : ℕ)
         f p.2*heatBorelPrintedKernel d t (p.1-p.2)) :=
       ((hf.comp measurable_snd).mul (hk.comp (measurable_fst.sub measurable_snd))).stronglyMeasurable
     change Measurable (fun x => if 0 < t then heatBorelPrintedConvolution d f t x else f x)
-    simpa only [if_pos ht,heatBorelPrintedConvolution] using
+    simpa only [ite_eq_left ht,heatBorelPrintedConvolution] using
       (hm.integral_prod_right' (ν := (volume : Measure (Fin d → ℝ)))).measurable
   · change Measurable (fun x => if 0 < t then heatBorelPrintedConvolution d f t x else f x)
-    simpa only [if_neg ht] using hf
+    simpa only [ite_eq_right ht] using hf
 
 theorem sourceBrownianCanonicalHeatLaplacian_eq_printed (d : ℕ)
     (f : (Fin d → ℝ) → ℝ) (t : ℝ) (ht : 0<t) (x : Fin d → ℝ) :
     sourceBrownianCanonicalHeatLaplacian d f t x = heatBorelPrintedLaplacian d f t x := by
   simp only [sourceBrownianCanonicalHeatLaplacian,sourceBrownianCanonicalHeatValue,
-    if_pos ht,heatBorelPrintedLaplacian]
+    ite_eq_left ht,heatBorelPrintedLaplacian]
 
 theorem sourceBrownianCanonicalHeatValue_hasDerivAt (d : ℕ)
     (f : (Fin d → ℝ) → ℝ) (hf : Measurable f) (M : ℝ) (hb : ∀ x, |f x|≤M)
@@ -71,7 +71,7 @@ theorem sourceBrownianCanonicalHeatValue_spatial_derivatives (d : ℕ)
       (∫ y, f y*heatBorelPrintedSpatialDerivative t (x-y) i) 0 ∧
     HasDerivAt (deriv (fun r : ℝ => sourceBrownianCanonicalHeatValue d f t (x+r•Pi.single i 1)))
       (∫ y, f y*heatBorelPrintedSpatialSecond t (x-y) i) 0 := by
-  simpa only [sourceBrownianCanonicalHeatValue,if_pos ht] using
+  simpa only [sourceBrownianCanonicalHeatValue,ite_eq_left ht] using
     And.intro (heatBorelPrinted_hasDerivAt_coordinate d f hf M hb t ht x i)
       (heatBorelPrinted_second_hasDerivAt_coordinate d f hf M hb t ht x i)
 
@@ -88,7 +88,7 @@ theorem frenchBrownian_canonical_conditional_heat_version
       (by intro x; simpa only [Real.norm_eq_abs] using hb x)
     filter_upwards [h] with ω hω
     simpa only [sourceBrownianCanonicalConditionalHeat,sourceBrownianCanonicalHeatValue,
-      if_pos htR,sourceBrownianHeatConvolution_eq_printed d f t] using hω
+      ite_eq_left htR,sourceBrownianHeatConvolution_eq_printed d f t] using hω
   · have he : t=0 := le_antisymm (le_of_not_gt ht) bot_le
     subst t
     have hm : StronglyMeasurable[sourceBrownianInitialSigma B] (fun ω => f (B 0 ω)) :=

@@ -39,7 +39,7 @@ theorem sourceConvexArchive_nonnegative_gap_interpretation
         (ENNReal.measurable_ofReal.comp_aemeasurable
           ((continuousOn_univ.mp (hφ.continuousOn isOpen_univ)).measurable.comp_aemeasurable hi.aemeasurable)) ω-
         ENNReal.ofReal (φ (sourceSignedConditionalCandidate P B hB X hi ω)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have h := sourceConvexArchive_affine_gap_eq_canonical P B hB X hi φ hφ 0 0
     (fun x => by simpa only [zero_mul,zero_add] using hp x)
   have he : (fun ω => ENNReal.ofReal (sourceConvexArchiveAffineRemainder φ 0 0 (X ω)))=

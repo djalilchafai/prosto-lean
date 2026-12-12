@@ -21,7 +21,7 @@ noncomputable section
     (hm : StronglyAdapted F M) :
     IsStronglyPredictable F (continuousLocal_originalPredictableVersion M) := by
   have hs (n : ℕ) := continuousLocal_strictPastStep_predictable F M hm n
-  letI : MeasurableSpace (ℝ≥0 × Ω) := F.predictable
+  let : MeasurableSpace (ℝ≥0 × Ω) := F.predictable
   change StronglyMeasurable (fun p : ℝ≥0 × Ω => (liminf
     (fun n => (continuousLocal_strictPastStep M n p.1 p.2 : EReal)) atTop).toReal)
   have he (n : ℕ) : Measurable (fun p : ℝ≥0 × Ω =>
@@ -47,7 +47,7 @@ noncomputable section
     have hh := (hω.continuousAt.tendsto).comp (continuousLocal_strictPastCell_tendsto t)
     convert hh using 1
     funext n
-    simp only [continuousLocal_strictPastStep, if_neg ht, Function.comp_apply]
+    simp only [continuousLocal_strictPastStep, ite_eq_right ht, Function.comp_apply]
 
  theorem continuousLocal_actualQV_predictable_version {Ω : Type*} [mΩ : MeasurableSpace Ω]
     {P : Measure Ω} {F : Filtration ℝ≥0 mΩ} {M A : ℝ≥0 → Ω → ℝ}
@@ -64,7 +64,7 @@ noncomputable section
         (𝓕 := F) (MeasurableSet.univ : MeasurableSet[F 0] (univ : Set Ω))) using 1
       ext p
       simp
-    letI : MeasurableSpace (ℝ≥0 × Ω) := F.predictable
+    let : MeasurableSpace (ℝ≥0 × Ω) := F.predictable
     exact (measurable_const.ite hzero hp.measurable).stronglyMeasurable
   have he : ∀ᵐ ω ∂P, ∀ t, A t ω=C t ω := by
     filter_upwards [continuousLocal_originalPredictableVersion_eq_ae P A hA.continuous_ae,hA.zero_ae]
@@ -73,7 +73,7 @@ noncomputable section
     by_cases ht : t=0
     · subst t
       simp [C,hz]
-    · simpa only [C,if_neg ht] using hω t
+    · simpa only [C,ite_eq_right ht] using hω t
   exact ⟨C,hC,(fun ω => by simp [C]),
     continuousLocal_quadraticVariation_of_indistinguishable hA hC.stronglyAdapted
       (Eventually.of_forall (fun ω t => rfl)) he,he⟩

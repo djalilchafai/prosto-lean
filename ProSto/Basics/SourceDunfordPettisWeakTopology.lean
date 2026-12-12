@@ -77,7 +77,7 @@ theorem LinftyTest.exists_bound (h : LinftyTest P) :
   have hfin : eLpNorm h.1 ∞ P ≠ ∞ := h.2.eLpNorm_ne_top
   rw [eLpNorm_exponent_top h.2.aestronglyMeasurable] at hfin ⊢
   filter_upwards [ae_le_eLpNormEssSup (f := h.1) (μ := P)] with ω hω
-  rw [Real.enorm_eq_ofReal_abs] at hω
+  rw [Real.eNorm_eq_ofReal_abs] at hω
   exact (ENNReal.ofReal_le_iff_le_toReal hfin).1 hω
 
 theorem integrable_mul_test (X : Ω → ℝ) (hX : Integrable X P) (h : LinftyTest P) :
@@ -129,16 +129,16 @@ theorem exists_absCont (g : Ω → ℝ) (hg : Integrable g P) {η : ℝ} (hη : 
     ∃ d : ℝ, 0 < d ∧ ∀ A : Set Ω, MeasurableSet A → P A ≤ ENNReal.ofReal d →
       ∫ ω in A, |g ω| ∂P ≤ η := by
   have hfin : ∫⁻ ω, ENNReal.ofReal |g ω| ∂P ≠ ∞ := by
-    have := (ofReal_integral_norm_eq_lintegral_enorm hg).symm
-    simp only [Real.enorm_eq_ofReal_abs] at this
+    have := (ofReal_integral_norm_eq_lintegral_eNorm hg).symm
+    simp only [Real.eNorm_eq_ofReal_abs] at this
     rw [this]; exact ENNReal.ofReal_ne_top
   obtain ⟨δ, hδ0, hδ⟩ := exists_pos_setLIntegral_lt_of_measure_lt hfin
     (ENNReal.ofReal_pos.2 hη).ne'
   obtain ⟨r, -, hr0, hrδ⟩ := ENNReal.lt_iff_exists_real_btwn.1 hδ0
   refine ⟨r, ENNReal.ofReal_pos.1 hr0, fun A hA hPA => ?_⟩
   have h1 := hδ A (hPA.trans_lt hrδ)
-  have h2 := (ofReal_integral_norm_eq_lintegral_enorm (hg.restrict (s := A))).symm
-  simp only [Real.enorm_eq_ofReal_abs, Real.norm_eq_abs] at h2
+  have h2 := (ofReal_integral_norm_eq_lintegral_eNorm (hg.restrict (s := A))).symm
+  simp only [Real.eNorm_eq_ofReal_abs, Real.norm_eq_abs] at h2
   rw [h2] at h1
   exact ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg
     (integral_nonneg fun _ => abs_nonneg _)).1 h1).le
@@ -155,13 +155,13 @@ theorem sourceAbsEvent_eq (f : Ω → ℝ) (hf : Integrable f P) {A : Set Ω} (h
     sourceAbsEvent P f A = ENNReal.ofReal (∫ ω in A, |f ω| ∂P) := by
   unfold sourceAbsEvent
   rw [lintegral_indicator hA]
-  have := ofReal_integral_norm_eq_lintegral_enorm (hf.restrict (s := A))
+  have := ofReal_integral_norm_eq_lintegral_eNorm (hf.restrict (s := A))
   simp only [Real.norm_eq_abs] at this
   exact this.symm
 
 theorem lintegral_enorm_eq (f : Ω → ℝ) (hf : Integrable f P) :
     ∫⁻ ω, ‖f ω‖ₑ ∂P = ENNReal.ofReal (∫ ω, |f ω| ∂P) := by
-  have := ofReal_integral_norm_eq_lintegral_enorm hf
+  have := ofReal_integral_norm_eq_lintegral_eNorm hf
   simp only [Real.norm_eq_abs] at this
   exact this.symm
 

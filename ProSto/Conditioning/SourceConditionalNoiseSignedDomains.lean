@@ -15,7 +15,7 @@ namespace ProSto.Conditioning
     (f : E × F → ℝ) (hf : Measurable f) (hi : Integrable (fun ω => f (X ω,Y ω)) P) :
     letI : MeasurableSpace Ω := mΩ
     Integrable f ((P.map X).prod (P.map Y)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   rw [←sourceConditionalNoise_pair_law P B hB X Y hX hY hIndep]
   exact (integrable_map_measure hf.aestronglyMeasurable
     (hX.prodMk (hY.mono hB le_rfl)).aemeasurable).mpr hi
@@ -28,7 +28,7 @@ namespace ProSto.Conditioning
     (f : E × F → ℝ) (hf : Measurable f) (hi : Integrable (fun ω => f (X ω,Y ω)) P) :
     letI : MeasurableSpace Ω := mΩ
     Integrable (fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω)) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hp := sourceConditionalNoise_signed_product_integrable P B hB X Y hX hY hIndep f hf hi
   have hg : Integrable (fun y => ∫ x, f (x,y) ∂P.map X) (P.map Y) := hp.integral_prod_right
   have hc := hg.comp_aemeasurable (hY.mono hB le_rfl).aemeasurable
@@ -43,7 +43,7 @@ namespace ProSto.Conditioning
     (f : E × F → ℝ) (hf : Measurable f) (hi : Integrable (fun ω => f (X ω,Y ω)) P) :
     letI : MeasurableSpace Ω := mΩ
     ∀ᵐ ω ∂P, Integrable (fun v => f (X v,Y ω)) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hp := sourceConditionalNoise_signed_product_integrable P B hB X Y hX hY hIndep f hf hi
   filter_upwards [ae_of_ae_map (hY.mono hB le_rfl).aemeasurable hp.prod_left_ae] with ω hω
   exact (integrable_map_measure

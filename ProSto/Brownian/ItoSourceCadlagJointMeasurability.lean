@@ -28,11 +28,17 @@ lemma itoSource_countable_sample_joint_measurable
     (u : A → ℝ≥0) (hu : Measurable u) (n : ℕ) :
     Measurable (fun p : A × Ω => H (poissonDyadicUpper n (u p.1)) p.2) := by
   have hk : Measurable (fun p : A × Ω => Nat.floor (u p.1 * (2 : ℝ≥0)^n)) :=
-    Nat.measurable_floor.comp ((hu.comp measurable_fst).mul_const _)
+    by fun_prop
   have he : Measurable (fun p : ℕ × Ω => H (((p.1+1 : ℕ) : ℝ≥0)/2^n) p.2) :=
     measurable_from_prod_countable_right (fun k => by
       change Measurable (H (((k+1 : ℕ) : ℝ≥0)/2^n))
       exact hH _)
+  have heq : (fun p : A × Ω => H (poissonDyadicUpper n (u p.1)) p.2) =
+      (fun q : ℕ × Ω => H (((q.1+1 : ℕ) : ℝ≥0)/2^n) q.2) ∘
+        (fun p : A × Ω => (Nat.floor (u p.1 * (2 : ℝ≥0)^n), p.2)) := by
+    funext p
+    simp only [Function.comp_apply, poissonDyadicUpper]
+  rw [heq]
   exact he.comp (hk.prodMk measurable_snd)
 
 /-- Everywhere right-continuous paths and original measurable sections

@@ -177,14 +177,14 @@ theorem doobPositiveDriftTruncationTime_spec
   classical
   unfold doobPositiveDriftTruncationTime
   by_cases h : ∃ k, R < A (k + 1) ω
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     refine ⟨⟨fun h' => (WithTop.coe_ne_top h').elim, fun h' => ?_⟩, fun n => ?_⟩
     · obtain ⟨k, hk⟩ := h; exact absurd (h' k) (not_le.mpr hk)
     · have key : Nat.find h = n ↔ (R < A (n + 1) ω ∧ ∀ k < n, A (k + 1) ω ≤ R) := by
         rw [Nat.find_eq_iff]; simp only [not_lt]
       rw [← key]
       exact WithTop.coe_inj
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     have h2 : ∀ k, A (k + 1) ω ≤ R := fun k => not_lt.mp fun hk => h ⟨k, hk⟩
     exact ⟨⟨fun _ => h2, fun _ => rfl⟩, fun n => ⟨fun h' => (WithTop.top_ne_coe h').elim,
       fun h' => absurd (h2 n) (not_le.mpr h'.1)⟩⟩

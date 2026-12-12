@@ -22,7 +22,7 @@ theorem canonical_recurrent_hit_eq_infiniteVisits_source
       (canonicalSourceLawFrom K hK y).measure (pathInfiniteVisitsSet x) := by
   have hself := sourceStateRecurrent_infiniteVisits_ae K hK x hx
   have hone : (canonicalSourceLawFrom K hK x).measure (pathInfiniteVisitsSet x) = 1 := by
-    letI := (canonicalSourceLawFrom K hK x).probability
+    let := (canonicalSourceLawFrom K hK x).probability
     apply (prob_compl_eq_zero_iff (pathInfiniteVisitsSet_measurable x)).mp
     exact (ae_iff).mp hself
   have hfactor := (canonical_markovGH_source_theorem K hK).1 y x

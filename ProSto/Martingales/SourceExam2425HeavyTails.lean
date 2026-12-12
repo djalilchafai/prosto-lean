@@ -446,7 +446,7 @@ theorem source_exam2425_heavytail_max_tail (P : Measure Ω) [IsProbabilityMeasur
     calc (⊤ : ℝ≥0∞) = ∑' r : ℕ, ENNReal.ofReal ((b':ℝ) / (b' + ((r:ℝ) + 1))) :=
           (exam2425_tsum_ratio_top b' hb').symm
       _ ≤ ∑' r : ℕ, P {ω | (r:ℝ≥0∞) + 1 ≤ Mx ω} := by
-          refine ENNReal.tsum_le_tsum fun r => ?_
+          refine tsum_le_tsum fun r => ?_
           obtain ⟨h1, h2, h3⟩ := hpt (r+1) (Nat.succ_pos r)
           have e : ENNReal.ofReal ((r+1 : ℕ) : ℝ) = (r:ℝ≥0∞) + 1 := by
             rw [ENNReal.ofReal_natCast]; push_cast; rfl
@@ -608,7 +608,7 @@ theorem source_exam2425_infinite_mean_iff (P : Measure Ω) [IsFiniteMeasure P] (
   have heq : (∫⁻ r in Ioi 0, ‖P.real {ω | r ≤ X ω}‖ₑ) = ∫⁻ ω, ENNReal.ofReal (X ω) ∂P := by
     rw [lintegral_eq_lintegral_meas_le P hpos hX]
     refine lintegral_congr fun r => ?_
-    rw [Real.enorm_eq_ofReal measureReal_nonneg, ofReal_measureReal (measure_ne_top _ _)]
+    rw [Real.eNorm_eq_ofReal measureReal_nonneg, ofReal_measureReal (measure_ne_top _ _)]
   constructor
   · intro htop hint
     have := hint.2

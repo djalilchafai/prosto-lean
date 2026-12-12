@@ -19,7 +19,7 @@ def stableLevyLargeJumpProcess (α p ε : ℝ) (ω : StableLevyCompoundPathSampl
 theorem stableLevyLargeJumpInput_probability (α p ε : ℝ)
     (hα : 0 < α) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) :
     IsProbabilityMeasure (stableLevyLargeJumpInput α p ε) := by
-  haveI := stableLevyTruncatedJumpLaw_probability α p ε hα hp0 hp1 hε
+  have := stableLevyTruncatedJumpLaw_probability α p ε hα hp0 hp1 hε
   exact stableLevyCompoundPathInput_probability _ _ (rpow_pos_of_pos hε _)
 
 theorem stableLevyLargeJumpProcess_measurable (α p ε : ℝ) (t : ℝ≥0) :
@@ -42,7 +42,7 @@ theorem stableLevyLargeJumpProcess_joint_fourier (α p ε : ℝ)
       stableLevyLargeJumpProcess α p ε ω (u j.castSucc))*θ j : ℝ) : ℂ)*Complex.I)
       ∂stableLevyLargeJumpInput α p ε) =
       ∏ j : Fin k,Complex.exp ((((u j.succ : ℝ)-(u j.castSucc : ℝ) : ℝ) : ℂ)*stableLevyLargeJumpExponent α p ε (θ j)) := by
-  haveI := stableLevyTruncatedJumpLaw_probability α p ε hα hp0 hp1 hε
+  have := stableLevyTruncatedJumpLaw_probability α p ε hα hp0 hp1 hε
   change (∫ ω,∏ j : Fin k,Complex.exp ((((stableLevyDriftedCompoundPath (stableLevyLargeJumpDrift α p ε)
     (stableLevyLargeJumpRate α ε) ω (u j.succ)-stableLevyDriftedCompoundPath (stableLevyLargeJumpDrift α p ε)
     (stableLevyLargeJumpRate α ε) ω (u j.castSucc))*θ j : ℝ) : ℂ)*Complex.I)

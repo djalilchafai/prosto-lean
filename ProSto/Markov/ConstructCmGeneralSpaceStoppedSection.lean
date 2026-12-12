@@ -92,7 +92,7 @@ theorem generalPathStoppedEvent_section
       have hEq : {ω | T ω = (t : WithTop ℕ)} ∩ {ω | T ω ≤ i} =
           {ω | T ω = (t : WithTop ℕ)} := by
         ext ω
-        simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+        simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]
         constructor
         · exact fun h => h.1
         · intro h
@@ -101,7 +101,7 @@ theorem generalPathStoppedEvent_section
       exact hFiber
     · have hEq : {ω | T ω = (t : WithTop ℕ)} ∩ {ω | T ω ≤ i} = ∅ := by
         ext ω
-        simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_empty_iff_false,
+        simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_empty_iff_false,
           iff_false]
         rintro ⟨hTt, hTi⟩
         have hle : (t : WithTop ℕ) ≤ (i : WithTop ℕ) := by
@@ -220,8 +220,9 @@ theorem generalPathStoppedSlice_suffixCylinder
     let event (a : I) := {ω : ℕ → E |
       ProSto.Poisson.nonExplosionPathPrefixE t ω = a.val ∧
         constructCmPathSuffixSegment t m ω = b}
-    haveI : Countable I := Subtype.val_injective.countable
+    have : Countable I := Subtype.val_injective.countable
     have hEventMeas (a : I) : MeasurableSet (event a) := by
+      simp only [event]; rw [Set.ofPred_and]
       apply MeasurableSet.inter
       · exact (measurableSet_singleton a.val).preimage
           (ProSto.Poisson.measurable_nonExplosionPathPrefixE (E := E) t)

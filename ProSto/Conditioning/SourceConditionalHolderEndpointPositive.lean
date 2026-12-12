@@ -15,8 +15,8 @@ namespace ProSto.Conditioning
     sourcePositiveConditionalCandidate P B hB (fun ω => U ω * V ω) (hU.mul hV) ≤ᵐ[P]
       fun ω => sourcePositiveConditionalCandidate P B hB U hU ω *
         sourceConditionalEssentialSupremum (mΩ := mΩ) P B hB V hV ω := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
+  let : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
   let N := sourceConditionalEssentialSupremum (mΩ := mΩ) P B hB V hV
   obtain ⟨hN,hVN,hmin⟩ := sourceConditionalEssentialSupremum_properties P B hB V hV
   have hup := sourceSubtribuLift_measurable B hB
@@ -26,7 +26,7 @@ namespace ProSto.Conditioning
   let W : Ω → ℝ≥0∞ × ℝ≥0∞ := fun ω => (U ω,V ω)
   obtain ⟨K,hK,hj,hu,hpos,hbounded,hmean⟩ :=
     conditionalLaw_source_theorem P W (ULift.up : Ω → ULift.{0} Ω) (hU.prodMk hV) hup
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   have hpair : Measurable (fun ω => (ULift.up ω,W ω)) := hup.prodMk (hU.prodMk hV)
   have hev : MeasurableSet {z : ULift.{0} Ω × (ℝ≥0∞ × ℝ≥0∞) | z.2.2 ≤ N z.1.down} :=
     measurableSet_le (measurable_snd.comp measurable_snd) (hn.comp measurable_fst)

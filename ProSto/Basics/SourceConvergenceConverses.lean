@@ -34,7 +34,6 @@ theorem source_weak_constant_barrier (X : ℕ → Ω → ℝ) (Z : Ω → ℝ) {
     filter_upwards [hz] with ω hω
     simp only [A,mem_preimage,mem_compl_iff,mem_Ioo]
     rw [show Z ω = c from hω, ← not_lt,abs_lt]
-    apply propext
     apply not_congr
     constructor <;> intro h <;> constructor <;> linarith [h.1,h.2]
   have htest := (tendstoInDistribution_iff_forall_integral_rclike_tendsto ℝ hw.forall_aemeasurable
@@ -101,7 +100,8 @@ theorem source_probability_integrable_limit_L1_iff_UI (X : ℕ → Ω → ℝ) (
         (ENNReal.continuousAt_toReal ENNReal.zero_ne_top).tendsto.comp hL
     have hU : Tendsto U atTop (𝓝 V) := tendsto_iff_norm_sub_tendsto_zero.mpr hn
     obtain ⟨C,hC⟩ := hU.norm.bddAbove_range
-    refine ⟨C.toNNReal,fun n => ?_⟩
+    refine (iSup_le fun n => ?_ : ⨆ n, eLpNorm (X n) 1 P ≤ ENNReal.ofReal C).trans_lt
+      ENNReal.ofReal_lt_top
     rw [← ofReal_lpNorm (hmL n)]
     exact ENNReal.ofReal_le_ofReal (by simpa only [U,Lp.norm_toLp,toReal_eLpNorm] using hC (mem_range_self n))
   · intro hu

@@ -31,7 +31,7 @@ theorem sourceStateRecurrent_iff_green (K : E → E → ℝ≥0∞)
     sourceStateRecurrent K hK x ↔ kernelGreenPotential K x x=⊤ := by
   have hsplit : kernelGreenPotential K x x=1+kernelGreenPotentialStar K x x := by
     change (∑' n,countableKernelPower K n x x)=_
-    rw [tsum_eq_zero_add' ENNReal.summable]
+    rw [tsum_eq_zero_add' CompleteLattice.summable]
     simp only [countableKernelPower]
     rfl
   rw [hsplit,ENNReal.add_eq_top]

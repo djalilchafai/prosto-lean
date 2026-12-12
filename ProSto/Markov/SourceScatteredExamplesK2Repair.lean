@@ -80,8 +80,8 @@ theorem source_trajectory_deterministic_iff_dirac_rows (S : SourceMarkovProcess 
     by_cases hx : S.initialLaw x = 0
     · simp [hx]
     · have hz := (h x hx).choose_spec (g x)
-      have hgx : g x = (h x hx).choose := dif_pos hx
-      rw [hgx, if_pos rfl] at hz
+      have hgx : g x = (h x hx).choose := dite_eq_left hx
+      rw [hgx, ite_eq_left rfl] at hz
       rw [hgx, hz, one_mul, tsub_self]
 
 /-- The identity kernel on two states. -/

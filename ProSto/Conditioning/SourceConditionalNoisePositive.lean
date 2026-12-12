@@ -19,7 +19,7 @@ namespace ProSto.Conditioning
     sourcePositiveConditionalCandidate P B hB (fun ω => f (X ω,Y ω))
       (hf.comp (hX.prodMk (hY.mono hB le_rfl))) =ᵐ[P]
       fun ω => sourceConditionalNoisePositiveAverage P X f (Y ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hm : Measurable (fun ω => f (X ω,Y ω)) := hf.comp (hX.prodMk (hY.mono hB le_rfl))
   have hg : Measurable[B] (fun ω => sourceConditionalNoisePositiveAverage P X f (Y ω)) :=
     (sourceConditionalNoisePositiveAverage_measurable P X hX f hf).comp hY

@@ -83,7 +83,7 @@ theorem real_moment_tendsto_zero_implies_probability
   let Z : ℕ → Ω → NNReal := fun n ω => ‖Y n ω‖₊
   have hZ : ∀ n, Measurable (Z n) := by
     intro n
-    exact measurable_nnnorm.comp (hY n)
+    exact measurable_nnNorm.comp (hY n)
   exact moment_tendsto_zero_implies_probability μ Z hZ hp (by simpa [Z] using h_moment) ε hε
 
 end ProSto.Basics

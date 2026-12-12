@@ -33,7 +33,7 @@ theorem kalman_gaussian_residual_of_conditional_law
     congr 1
     ext x
     simp [sub,Set.preimage]
-  haveI : IsProbabilityMeasure (P.map T) := (Measure.isProbabilityMeasure_map_iff hT.aemeasurable).mpr inferInstance
+  have : IsProbabilityMeasure (P.map T) := (Measure.isProbabilityMeasure_map_iff hT.aemeasurable).mpr inferInstance
   have hmap : P.map Z=gaussianReal 0 v := by
     simpa only [Measure.snd_map_prodMk hT hZ,Measure.snd_prod] using congrArg Measure.snd hj
   exact ⟨(indepFun_iff_map_prod_eq_prod_map_map hT.aemeasurable hZ.aemeasurable).mpr

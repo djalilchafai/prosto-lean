@@ -33,7 +33,7 @@ theorem canonical_recurrent_invariant_ratio_strongLaw
     ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure,
       Tendsto (fun n => pathRewardSum f n ω / pathRewardSum g n ω) atTop
         (𝓝 ((∫ y, f y ∂μ)/(∫ y, g y ∂μ))) := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   have hpos := invariantENNWeight_pos_of_irreducible K (fun y => μ {y}) hInv
     (sourceMeasure_has_positive_atom μ hne) hirr x
   have hcr : (μ {x}).toReal ≠ 0 := (ENNReal.toReal_pos hpos.ne' (hfinite x)).ne'

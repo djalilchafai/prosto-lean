@@ -83,13 +83,13 @@ theorem source_tail_footnote_fubini
     measurableSet_le measurable_const (continuous_abs.measurable.comp hZ)
   have hFint : Integrable F (μ.prod ν) := by
     refine ⟨hFm, ?_⟩
-    rw [HasFiniteIntegral, lintegral_prod_symm _ hFm.enorm]
+    rw [HasFiniteIntegral, lintegral_prod_symm _ hFm.eNorm]
     refine lt_of_le_of_lt (le_of_eq ?_) hfin
     refine lintegral_congr fun r => ?_
     have : ∀ ω, ‖F (ω, r)‖ₑ = {ω | r ≤ |Z ω|}.indicator (fun _ => ENNReal.ofReal |g r|) ω := by
       intro ω
       by_cases h : r ≤ |Z ω|
-      · simp [F, S, h, Set.indicator, Real.enorm_eq_ofReal_abs]
+      · simp [F, S, h, Set.indicator, Real.eNorm_eq_ofReal_abs]
       · simp [F, S, h, Set.indicator]
     simp only [this]
     rw [lintegral_indicator_const (hsec r)]

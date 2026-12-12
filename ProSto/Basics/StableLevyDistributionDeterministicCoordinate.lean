@@ -34,21 +34,21 @@ theorem stableLevy_distribution_pair_deterministic {Ω Ξ E : Type*}
   · have ht := ProbabilityMeasure.continuous_prod.continuousAt.tendsto.comp
       (h.tendsto.prodMk_nhds (stableLevy_dirac_probability_tendsto c d hc))
     have he (n : ℕ) :
-        ProbabilityMeasure.prod (⟨(P n).map (X n),inferInstance⟩ : ProbabilityMeasure E) (stableLevyDiracProbability (c n)) =
-        ⟨(P n).map (fun ω => (X n ω,c n)),inferInstance⟩ := by
+        ProbabilityMeasure.prod (((P n).map (X n)).toProbabilityMeasure : ProbabilityMeasure E) (stableLevyDiracProbability (c n)) =
+        ((P n).map (fun ω => (X n ω,c n))).toProbabilityMeasure := by
       apply Subtype.ext
       change ((P n).map (X n)).prod (Measure.dirac (c n)) = _
       rw [Measure.prod_dirac]
       exact AEMeasurable.map_map_of_aemeasurable (by fun_prop) (h.forall_aemeasurable n)
-    have he' : ProbabilityMeasure.prod (⟨Q.map Y,inferInstance⟩ : ProbabilityMeasure E) (stableLevyDiracProbability d) =
-        ⟨Q.map (fun ξ => (Y ξ,d)),inferInstance⟩ := by
+    have he' : ProbabilityMeasure.prod ((Q.map Y).toProbabilityMeasure : ProbabilityMeasure E) (stableLevyDiracProbability d) =
+        (Q.map (fun ξ => (Y ξ,d))).toProbabilityMeasure := by
       apply Subtype.ext
       change (Q.map Y).prod (Measure.dirac d) = _
       rw [Measure.prod_dirac]
       exact AEMeasurable.map_map_of_aemeasurable (by fun_prop) h.aemeasurable_limit
     change Tendsto (fun n => ProbabilityMeasure.prod
-      (⟨(P n).map (X n),inferInstance⟩ : ProbabilityMeasure E) (stableLevyDiracProbability (c n))) atTop
-      (𝓝 (ProbabilityMeasure.prod (⟨Q.map Y,inferInstance⟩ : ProbabilityMeasure E) (stableLevyDiracProbability d))) at ht
+      (((P n).map (X n)).toProbabilityMeasure : ProbabilityMeasure E) (stableLevyDiracProbability (c n))) atTop
+      (𝓝 (ProbabilityMeasure.prod ((Q.map Y).toProbabilityMeasure : ProbabilityMeasure E) (stableLevyDiracProbability d))) at ht
     simpa only [he,he'] using ht
 
 end ProSto.Basics

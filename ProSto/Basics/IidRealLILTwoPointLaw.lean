@@ -29,11 +29,11 @@ instance iidRealLILTwoPointLaw_probability (a b : ℝ≥0) :
     IsProbabilityMeasure (iidRealLILTwoPointLaw a b) := by
   classical
   by_cases h : a + b = 0
-  · simpa only [iidRealLILTwoPointLaw, if_pos h] using
+  · simpa only [iidRealLILTwoPointLaw, ite_eq_left h] using
       (inferInstance : IsProbabilityMeasure (Measure.dirac (0 : ℝ)))
   · constructor
-    simp only [iidRealLILTwoPointLaw, if_neg h, Measure.add_apply,
-      Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
+    simp only [iidRealLILTwoPointLaw, ite_eq_right h, add_apply,
+      smul_apply, measure_univ, smul_eq_mul, mul_one]
     have he : b / (a + b) + a / (a + b) = 1 := by
       rw [← add_div, add_comm b a, div_self h]
     simpa only [ENNReal.coe_add, ENNReal.coe_one] using
@@ -43,9 +43,9 @@ theorem iidRealLILTwoPointLaw_integrable (a b : ℝ≥0) (f : ℝ → ℝ) :
     Integrable f (iidRealLILTwoPointLaw a b) := by
   classical
   by_cases h : a + b = 0
-  · rw [iidRealLILTwoPointLaw, if_pos h]
+  · rw [iidRealLILTwoPointLaw, ite_eq_left h]
     exact integrable_dirac (by simp)
-  · rw [iidRealLILTwoPointLaw, if_neg h]
+  · rw [iidRealLILTwoPointLaw, ite_eq_right h]
     exact ((integrable_dirac (a := -(a : ℝ)) (f := f) (by simp)).smul_measure
       ENNReal.coe_ne_top).add_measure
       ((integrable_dirac (a := (b : ℝ)) (f := f) (by simp)).smul_measure
@@ -59,7 +59,7 @@ theorem iidRealLILTwoPointLaw_integral (a b : ℝ≥0) (f : ℝ → ℝ) :
   classical
   by_cases h : a + b = 0
   · simp [iidRealLILTwoPointLaw, h]
-  · rw [iidRealLILTwoPointLaw, if_neg h, if_neg h]
+  · rw [iidRealLILTwoPointLaw, ite_eq_right h, ite_eq_right h]
     rw [integral_add_measure
       ((integrable_dirac (a := -(a : ℝ)) (f := f) (by simp)).smul_measure
         ENNReal.coe_ne_top)
@@ -94,7 +94,7 @@ theorem iidRealLILTwoPointLaw_weight_cancel (a b m : ℝ≥0) :
   · have ha : a = 0 := by simpa using (add_eq_zero.mp h).1
     have hb : b = 0 := by simpa using (add_eq_zero.mp h).2
     simp [ha, hb]
-  · rw [iidRealLILTwoPointLaw, if_neg h, smul_add, smul_smul, smul_smul]
+  · rw [iidRealLILTwoPointLaw, ite_eq_right h, smul_add, smul_smul, smul_smul]
     have h1 : (a + b) / m * (b / (a + b)) = b / m := by
       by_cases hm : m = 0
       · simp [hm]

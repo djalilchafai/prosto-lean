@@ -72,8 +72,8 @@ theorem reversible_finite_exhaustion_pairings (μ : Measure E) (K : E → E → 
   let Hn := fun n (z : E × E) => F n z.2 * star (G n z.1)
   have integ : Integrable H π := sourceReversibleJointMeasure_pairing_integrable μ K rows rev.2.2 f g hf hg
   have swap := sourceReversibleJointMeasure_swap μ K rows rev.2.2
-  have hf' (n) : MemLp (F n) 2 μ := hf.indicator (fin n).measurableSet
-  have hg' (n) : MemLp (G n) 2 μ := hg.indicator (fin n).measurableSet
+  have hf' (n) : MemLp (F n) 2 μ := hf.indicator (fin n).measurableSet.nullMeasurableSet
+  have hg' (n) : MemLp (G n) 2 μ := hg.indicator (fin n).measurableSet.nullMeasurableSet
   have pair n := joint_pairings μ K rows rev.2.2 (F n) (G n) (hf' n) (hg' n)
   have orig := joint_pairings μ K rows rev.2.2 f g hf hg
   have eventually_mem (x : E) : ∀ᶠ n in atTop,x∈A n := by

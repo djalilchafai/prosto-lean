@@ -18,8 +18,8 @@ private theorem binaryClosedValue_measurable : Measurable binaryClosedValue :=
   fairBitsValue_measurable.subtype_mk
 
 private theorem binaryClosedValue_law : HasLaw binaryClosedValue volume fairBitSequenceLaw := by
-  refine ⟨binaryClosedValue_measurable.aemeasurable, unitInterval.measurableEmbedding_coe.map_injective ?_⟩
-  rw [Measure.map_map measurable_subtype_coe binaryClosedValue_measurable, unitInterval.measurePreserving_coe.map_eq]
+  refine ⟨binaryClosedValue_measurable.aemeasurable, unitInterval.measurableEmbedding_subtypeVal.map_injective ?_⟩
+  rw [Measure.map_map measurable_subtypeVal binaryClosedValue_measurable, unitInterval.measurePreserving_subtypeVal.map_eq]
   exact fairBitsValue_has_uniform_law.map_eq
 
 /-- Time n uses exactly the bits with indices pair(n,k), one for each binary

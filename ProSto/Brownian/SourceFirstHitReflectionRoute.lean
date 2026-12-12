@@ -63,9 +63,9 @@ theorem IsFrenchSourceBrownian.first_hit_law_by_reflection
     simp only [mem_ofPred_eq, habs, mul_pow, Real.sq_sqrt t.coe_nonneg]
   refine ⟨measure_congr ?_, hsLaw, congrArg P hsets, ?_, measure_congr ?_⟩
   · filter_upwards [hX.cont, hX.toIsPreBrownianReal.eval_zero_ae_eq_zero] with ω hc hz
-    exact propext (brownian_hit_le_iff_sup_of_zero X a ha.le ω t hc hz)
+    exact (brownian_hit_le_iff_sup_of_zero X a ha.le ω t hc hz)
   · exact (congrArg P hsets.symm).trans ((bmdens_scaled_endpoint_tail hX hm t a).trans (congrArg P hscale))
   · filter_upwards [hne] with ω hω
-    exact propext (div_le_iff₀ (sq_pos_of_ne_zero hω)).symm
+    exact (div_le_iff₀ (sq_pos_of_ne_zero hω)).symm
 
 end ProSto.Brownian

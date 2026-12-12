@@ -18,8 +18,8 @@ theorem real_moment_eq_LpNorm_rpow
     (∫⁻ ω, (‖f ω‖₊ : ℝ≥0∞) ^ p ∂μ) = eLpNorm f (ENNReal.ofReal p) μ ^ p := by
   rw [eLpNorm_eq_eLpNorm' (ENNReal.ofReal_ne_zero_iff.mpr hp) ENNReal.ofReal_ne_top
     hf.aestronglyMeasurable]
-  simpa only [ENNReal.toReal_ofReal hp.le, enorm_eq_nnnorm] using
-    (lintegral_rpow_enorm_eq_rpow_eLpNorm' (μ := μ) (f := f) hp)
+  simpa only [ENNReal.toReal_ofReal hp.le, eNorm_eq_nnNorm] using
+    (lintegral_rpow_eNorm_eq_rpow_eLpNorm' (μ := μ) (f := f) hp)
 
 /-- The general source equivalence uses the actual Lᵖ seminorm and membership,
 not an unconnected moment-convergence predicate. The right-hand UI is exactly
@@ -39,8 +39,8 @@ theorem cvdui_source_Lp
   have hfinite (f : Ω → ℝ) (hf : Measurable f) :
       MemLp f (ENNReal.ofReal p) μ ↔ ∫⁻ ω, (‖f ω‖₊ : ℝ≥0∞) ^ p ∂μ < ∞ := by
     change eLpNorm f (ENNReal.ofReal p) μ < ∞ ↔ _
-    simpa only [ENNReal.toReal_ofReal hp0.le, enorm_eq_nnnorm] using
-      (eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top hq0 hqt hf.aestronglyMeasurable)
+    simpa only [ENNReal.toReal_ofReal hp0.le, eNorm_eq_nnNorm] using
+      (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hq0 hqt hf.aestronglyMeasurable)
   have hErrorMeas (n : ℕ) : Measurable (Xn n - X) := (hXn n).sub hX
   constructor
   · rintro ⟨hXm, hnorm⟩
@@ -80,8 +80,8 @@ theorem cvdui_source_Lp
     simp only [ENNReal.zero_rpow_of_pos (one_div_pos.mpr hp0)] at ht
     have heq (n : ℕ) : eLpNorm (Xn n - X) (ENNReal.ofReal p) μ =
         (∫⁻ ω, (‖Xn n ω - X ω‖₊ : ℝ≥0∞) ^ p ∂μ) ^ (1 / p) := by
-      simpa only [ENNReal.toReal_ofReal hp0.le, enorm_eq_nnnorm, Pi.sub_apply] using
-        eLpNorm_eq_lintegral_rpow_enorm_toReal hq0 hqt (hErrorMeas n).aestronglyMeasurable
+      simpa only [ENNReal.toReal_ofReal hp0.le, eNorm_eq_nnNorm, Pi.sub_apply] using
+        eLpNorm_eq_lintegral_rpow_eNorm_toReal hq0 hqt (hErrorMeas n).aestronglyMeasurable
     change Tendsto (fun n => (∫⁻ ω, (‖Xn n ω - X ω‖₊ : ℝ≥0∞) ^ p ∂μ) ^ (1 / p))
       atTop (𝓝 0) at ht
     have heqFun := funext heq
@@ -132,7 +132,7 @@ theorem cvdui_source_Lp_tails
   rw [cvdui_source_Lp μ Xn hXn X hX p hp hMem]
   exact and_congr Iff.rfl (uniformAbsoluteContinuity_iff_source_tails μ _ fun n =>
     (NNReal.continuous_rpow_const (zero_le_one.trans hp)).measurable.comp
-      (measurable_nnnorm.comp (hXn n)))
+      (measurable_nnNorm.comp (hXn n)))
 
 /-- The first displayed source equivalence, stated with ordinary integrability. -/
 theorem cvdui_source_L1

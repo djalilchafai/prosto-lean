@@ -185,7 +185,7 @@ theorem constructCmDecode_codedMassLaw
   rw [inverseCdfMassLaw,
     Measure.sum_apply _ (MeasurableSet.preimage (measurableSet_singleton x) hdecodeMeas),
     Measure.sum_apply _ (measurableSet_singleton x)]
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
   calc
     (∑' n, constructCmCodedMass ν n *
         ((constructCmDecode default) ⁻¹' ({x} : Set E)).indicator 1 n) = ν x := by
@@ -217,7 +217,7 @@ theorem constructCmInitialSamplerOnE_map_law
     change Measurable (fun u : ↑unitInterval =>
       inverseCdfSamplerFromMass (constructCmCodedMass ν)
         (tsum_constructCmCodedMass_eq_one ν hν) u.val)
-    exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtype_coe
+    exact (measurable_inverseCdfSamplerFromMass _ _).comp measurable_subtypeVal
   change Measure.map (constructCmDecode default ∘
       inverseCdfSamplerOnUnitInterval (constructCmCodedMass ν)
         (tsum_constructCmCodedMass_eq_one ν hν)) volume = _

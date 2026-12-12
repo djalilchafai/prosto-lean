@@ -48,6 +48,7 @@ theorem measurable_sourcePoissonCount (t : ℝ) : Measurable (fun w => sourcePoi
   intro n
   change MeasurableSet {w : ℕ → ℝ | t < sourcePoissonArrival w (n+1) ∨
     (n = 0 ∧ ∀ k, ¬ t < sourcePoissonArrival w (k+1))}
+  rw [Set.ofPred_or]
   apply MeasurableSet.union
   · exact measurableSet_lt measurable_const (measurable_sourcePoissonArrival _)
   · by_cases hn : n = 0

@@ -30,7 +30,7 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 
 theorem source_vitali_nnnorm_abs_rpow (x p : ℝ) : ‖|x| ^ p‖₊ = ‖x‖₊ ^ p := by
   apply NNReal.eq
-  rw [coe_nnnorm, NNReal.coe_rpow, coe_nnnorm, Real.norm_eq_abs, Real.norm_eq_abs,
+  rw [coe_nnNorm, NNReal.coe_rpow, coe_nnNorm, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_nonneg (Real.rpow_nonneg (abs_nonneg x) p)]
 
 /-- `(|X_i|^p)` is u.i. in the source sense iff the NNReal powers are u.i. -/
@@ -54,7 +54,7 @@ theorem source_vitali_rpow_ui_iff_epsDelta {ι : Type*} (μ : Measure Ω) [IsPro
       HasUniformAbsoluteContinuity μ (fun i ω => ‖X i ω‖₊ ^ p) := by
   rw [source_vitali_ui_rpow_iff]
   exact (uniformAbsoluteContinuity_iff_source_tails μ _ fun i =>
-    (NNReal.continuous_rpow_const hp).measurable.comp (measurable_nnnorm.comp (hX i))).symm
+    (NNReal.continuous_rpow_const hp).measurable.comp (measurable_nnNorm.comp (hX i))).symm
 
 /-- Fatou chain along an arbitrary index map `φ`, for an a.s. convergent
 `(X_{φ(k)})`: `E|X| = E liminf |X_{φ(k)}| ≤ liminf E|X_{φ(k)}| ≤ sup_n E|X_n|`. -/
@@ -65,10 +65,10 @@ theorem source_vitali_fatou_chain (μ : Measure Ω) (Xn : ℕ → Ω → ℝ)
     ∫⁻ ω, liminf (fun k => ‖Xn (φ k) ω‖ₑ) atTop ∂μ ≤
       liminf (fun k => ∫⁻ ω, ‖Xn (φ k) ω‖ₑ ∂μ) atTop ∧
     liminf (fun k => ∫⁻ ω, ‖Xn (φ k) ω‖ₑ ∂μ) atTop ≤ ⨆ n, ∫⁻ ω, ‖Xn n ω‖ₑ ∂μ := by
-  refine ⟨?_, lintegral_liminf_le fun k => (hXn (φ k)).enorm, ?_⟩
+  refine ⟨?_, lintegral_liminf_le fun k => (hXn (φ k)).eNorm, ?_⟩
   · apply lintegral_congr_ae
     filter_upwards [hae] with ω hω
-    exact ((continuous_enorm.tendsto (X ω)).comp hω).liminf_eq.symm
+    exact ((continuous_eNorm.tendsto (X ω)).comp hω).liminf_eq.symm
   · exact liminf_le_of_frequently_le' (Frequently.of_forall fun k =>
       le_iSup (fun n => ∫⁻ ω, ‖Xn n ω‖ₑ ∂μ) (φ k))
 
@@ -77,7 +77,7 @@ theorem source_vitali_ui_bounded (μ : Measure Ω) [IsProbabilityMeasure μ]
     (Xn : ℕ → Ω → ℝ) (hXn : ∀ n, Measurable (Xn n)) (hUI : SourceUIDefinition μ Xn) :
     (⨆ n, ∫⁻ ω, ‖Xn n ω‖ₑ ∂μ) < ∞ := by
   obtain ⟨⟨C, hC, hb⟩, _⟩ := (source_vitali_ui_iff_epsDelta μ Xn hXn).mp hUI
-  exact lt_of_le_of_lt (iSup_le fun n => by simpa only [enorm_eq_nnnorm] using hb n) hC
+  exact lt_of_le_of_lt (iSup_le fun n => by simpa only [eNorm_eq_nnNorm] using hb n) hC
 
 /-! ### Commented paragraph, lines 882–892 -/
 
@@ -175,8 +175,8 @@ theorem source_cvdui_proof_direct (μ : Measure Ω) [IsProbabilityMeasure μ]
     ((source_cvdui_L1 μ Xn hXn hInt X hX).mp ⟨hXint, hL1⟩).1, ?_⟩
   have hL1' : Tendsto (fun n => ∫⁻ ω, (‖Xn n ω - X ω‖₊ : ℝ≥0∞) ∂μ) atTop (𝓝 0) := by
     refine hL1.congr fun n => ?_
-    rw [eLpNorm_one_eq_lintegral_enorm ((hXn n).sub hX).aestronglyMeasurable]
-    simp only [Pi.sub_apply, enorm_eq_nnnorm]
+    rw [eLpNorm_one_eq_lintegral_eNorm ((hXn n).sub hX).aestronglyMeasurable]
+    simp only [Pi.sub_apply, eNorm_eq_nnNorm]
   have h := (CVduiDirect.tendsto_probability_and_union_UI_of_tendsto_l1
     Xn hXn hInt X hX hXint hL1').2
   rw [source_vitali_ui_iff_epsDelta μ _ (fun i => by cases i <;> simp [hX, hXn])]
@@ -225,7 +225,7 @@ theorem source_cvdui_proof_converse_L1 (μ : Measure Ω) [IsProbabilityMeasure �
   have hXint := (source_cvdui_proof_converse_integrable μ Xn hXn X hX hprob hUI).2.2
   have hHAC := (source_vitali_ui_iff_epsDelta μ Xn hXn).mp hUI
   have hXb : ∃ C : ℝ≥0∞, C < ∞ ∧ ∫⁻ ω, (‖X ω‖₊ : ℝ≥0∞) ∂μ ≤ C :=
-    ⟨_, by simpa only [HasFiniteIntegral, enorm_eq_nnnorm] using hXint.2, le_rfl⟩
+    ⟨_, by simpa only [HasFiniteIntegral, eNorm_eq_nnNorm] using hXint.2, le_rfl⟩
   have hD := CVduiRealDifferenceUI.hasUniformAbsoluteContinuity_real_error Xn hXn hHAC X hX hXb
   have hprob' := (source_probability_convergence_definition μ Xn X).1.mp hprob
   have hDmeas (n : ℕ) : Measurable (Xn n - X) := (hXn n).sub hX
@@ -239,7 +239,7 @@ theorem source_cvdui_proof_converse_L1 (μ : Measure Ω) [IsProbabilityMeasure �
     have hsplit : ∫⁻ ω, ‖d ω‖ₑ ∂μ =
         ∫⁻ ω, {ω | ε ≤ |d ω|}.indicator (fun ω => ‖d ω‖ₑ) ω ∂μ +
         ∫⁻ ω, {ω | |d ω| < ε}.indicator (fun ω => ‖d ω‖ₑ) ω ∂μ := by
-      rw [← lintegral_add_left (hdm.enorm.indicator hA)]
+      rw [← lintegral_add_left (hdm.eNorm.indicator hA)]
       apply lintegral_congr
       intro ω
       by_cases h : ε ≤ |d ω|
@@ -256,7 +256,7 @@ theorem source_cvdui_proof_converse_L1 (μ : Measure Ω) [IsProbabilityMeasure �
       by_cases hω : ε ≤ |d ω|
       · rw [Set.indicator_of_mem (show ω ∈ {ω | ε ≤ |d ω|} from hω),
           ite_eq_left (show ω ∈ {ω | ε ≤ |Xn n ω - X ω|} from hω)]
-        exact enorm_eq_nnnorm _
+        exact eNorm_eq_nnNorm _
       · rw [Set.indicator_of_notMem (show ω ∉ {ω | ε ≤ |d ω|} from hω),
           ite_eq_right (show ω ∉ {ω | ε ≤ |Xn n ω - X ω|} from hω)]
     have hsmallpart : ∫⁻ ω, {ω | |d ω| < ε}.indicator (fun ω => ‖d ω‖ₑ) ω ∂μ ≤
@@ -278,8 +278,8 @@ theorem source_cvdui_proof_converse_L1 (μ : Measure Ω) [IsProbabilityMeasure �
   · have h := CVduiRealDifferenceUI.tendsto_integral_abs_real_error_of_UI_and_probability
       Xn hXn hHAC X hX hXb hprob'
     refine h.congr fun n => ?_
-    rw [eLpNorm_one_eq_lintegral_enorm ((hXn n).sub hX).aestronglyMeasurable]
-    simp only [Pi.sub_apply, enorm_eq_nnnorm]
+    rw [eLpNorm_one_eq_lintegral_eNorm ((hXn n).sub hX).aestronglyMeasurable]
+    simp only [Pi.sub_apply, eNorm_eq_nnNorm]
 
 /-- Lines 945–952, the `Lᵖ` version of the proof. Direct part: `X ∈ Lᵖ` and
 `Lᵖ` convergence give convergence in probability and u.i. of `(|Xₙ|ᵖ)`.
@@ -323,12 +323,12 @@ theorem source_cvdui_proof_Lp (μ : Measure Ω) [IsProbabilityMeasure μ]
     rwa [Real.rpow_rpow_inv (abs_nonneg _) hp0.ne'] at this
   · exact (source_vitali_rpow_ui_iff_epsDelta μ (fun n ω => Xn n ω - X ω) hDmeas hp0.le).mpr hDUI
   · refine hmom.congr fun n => ?_
-    rw [eLpNorm_one_eq_lintegral_enorm (show AEStronglyMeasurable
+    rw [eLpNorm_one_eq_lintegral_eNorm (show AEStronglyMeasurable
       (fun ω => |Xn n ω - X ω| ^ p) μ from
         (((hXn n).sub hX).abs.pow_const p).aestronglyMeasurable)]
     apply lintegral_congr
     intro ω
-    rw [enorm_eq_nnnorm, source_vitali_nnnorm_abs_rpow, ENNReal.coe_rpow_of_nonneg _ hp0.le]
+    rw [eNorm_eq_nnNorm, source_vitali_nnnorm_abs_rpow, ENNReal.coe_rpow_of_nonneg _ hp0.le]
 
 /-! ### Remark "Variables aléatoires ou lois", lines 955–972 -/
 
@@ -336,7 +336,7 @@ theorem source_cvdui_proof_Lp (μ : Measure Ω) [IsProbabilityMeasure μ]
 theorem source_law_tail_eq (μ : Measure Ω) (Y : Ω → ℝ) (hY : Measurable Y) (R : ℝ) :
     sourceAbsTail μ Y R = ∫⁻ x in {x : ℝ | R ≤ |x|}, ‖x‖ₑ ∂(μ.map Y) := by
   have hS : MeasurableSet {x : ℝ | R ≤ |x|} := measurableSet_le measurable_const measurable_abs
-  rw [← lintegral_indicator hS, lintegral_map (measurable_enorm.indicator hS) hY]
+  rw [← lintegral_indicator hS, lintegral_map (measurable_eNorm.indicator hS) hY]
   rfl
 
 /-- Lines 955–960 and item (i): for measurable real variables, u.i. reads
@@ -401,7 +401,7 @@ theorem source_law_epsDelta_implies_tail {ι : Type*} (ν : ι → Measure ℝ)
       simp only [Set.mem_ofPred_eq, ← ofReal_norm, Real.norm_eq_abs]
       exact (ENNReal.ofReal_le_ofReal_iff (abs_nonneg x)).symm
     rw [hset]
-    refine (meas_ge_le_lintegral_div measurable_enorm.aemeasurable
+    refine (meas_ge_le_lintegral_div measurable_eNorm.aemeasurable
       (by simpa using hRpos) ENNReal.ofReal_ne_top).trans ?_
     refine (ENNReal.div_le_div_right (le_iSup (fun j => ∫⁻ x, ‖x‖ₑ ∂(ν j)) j) _).trans ?_
     apply ENNReal.div_le_of_le_mul
@@ -439,12 +439,12 @@ theorem source_law_valleePoussin_implies_tail {ι : Type*} (ν : ι → Measure 
         apply lintegral_mono
         intro x
         by_cases hx : R ≤ |x|
-        · rw [Set.indicator_of_mem (show x ∈ {x : ℝ | R ≤ |x|} from hx), enorm_eq_nnnorm]
+        · rw [Set.indicator_of_mem (show x ∈ {x : ℝ | R ≤ |x|} from hx), eNorm_eq_nnNorm]
           change (‖x‖₊ : ℝ≥0∞) ≤ (c : ℝ≥0∞) * (φ ‖x‖₊ : ℝ≥0∞)
           rw [← ENNReal.coe_mul]
           apply ENNReal.coe_le_coe.mpr
           apply hR1
-          rw [← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs]
+          rw [← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs]
           linarith
         · rw [Set.indicator_of_notMem (show x ∉ {x : ℝ | R ≤ |x|} from hx)]
           exact zero_le
@@ -478,36 +478,36 @@ theorem source_ui_law_criteria {ι : Type*} (μ : Measure Ω) [IsProbabilityMeas
   · obtain ⟨⟨C, hC, hb⟩, hev⟩ := (source_vitali_ui_iff_epsDelta μ X hX).mp h
     refine ⟨?_, fun ε hε => ?_⟩
     · refine lt_of_le_of_lt (iSup_le fun i => ?_) hC
-      rw [lintegral_map measurable_enorm (hX i)]
-      simpa only [enorm_eq_nnnorm] using hb i
+      rw [lintegral_map measurable_eNorm (hX i)]
+      simpa only [eNorm_eq_nnNorm] using hb i
     · obtain ⟨δ', hδ', hs⟩ := hev ε.toNNReal (Real.toNNReal_pos.mpr hε)
       by_cases htop : δ' = ∞
       · refine ⟨1, one_pos, fun B hB _ => iSup_le fun i => ?_⟩
         have := hs (X i ⁻¹' B i) (htop ▸ le_top) i
-        rw [← lintegral_indicator (hB i), lintegral_map (measurable_enorm.indicator (hB i)) (hX i)]
+        rw [← lintegral_indicator (hB i), lintegral_map (measurable_eNorm.indicator (hB i)) (hX i)]
         refine le_of_eq_of_le ?_ this
         unfold uiEventMoment
         apply lintegral_congr
         intro ω
-        by_cases hω : X i ω ∈ B i <;> simp [Set.indicator, hω, enorm_eq_nnnorm]
+        by_cases hω : X i ω ∈ B i <;> simp [Set.indicator, hω, eNorm_eq_nnNorm]
       · refine ⟨δ'.toReal, ENNReal.toReal_pos hδ'.ne' htop, fun B hB hsup => iSup_le fun i => ?_⟩
         have hmeas : μ (X i ⁻¹' B i) ≤ δ' := by
           rw [← Measure.map_apply (hX i) (hB i)]
           exact (le_iSup (fun j => μ.map (X j) (B j)) i).trans
             (hsup.trans (by rw [ENNReal.ofReal_toReal htop]))
         have := hs (X i ⁻¹' B i) hmeas i
-        rw [← lintegral_indicator (hB i), lintegral_map (measurable_enorm.indicator (hB i)) (hX i)]
+        rw [← lintegral_indicator (hB i), lintegral_map (measurable_eNorm.indicator (hB i)) (hX i)]
         refine le_of_eq_of_le ?_ this
         unfold uiEventMoment
         apply lintegral_congr
         intro ω
-        by_cases hω : X i ω ∈ B i <;> simp [Set.indicator, hω, enorm_eq_nnnorm]
+        by_cases hω : X i ω ∈ B i <;> simp [Set.indicator, hω, eNorm_eq_nnNorm]
   · obtain ⟨φ, hφm, -, -, -, hratio, hb⟩ := (uniformIntegrability_source_criteria μ X hX).2.2
       ((sourceUIDefinition_iff_isUniformlyIntegrable μ X).mp h)
     refine ⟨φ, hratio, lt_of_le_of_lt (iSup_le fun i => ?_) ENNReal.one_lt_top⟩
     show ∫⁻ x, (φ ‖x‖₊ : ℝ≥0∞) ∂(μ.map (X i)) ≤ 1
     rw [lintegral_map (f := fun x : ℝ => (φ ‖x‖₊ : ℝ≥0∞))
-      (hφm.comp measurable_nnnorm).coe_nnreal_ennreal (hX i)]
+      (hφm.comp measurable_nnNorm).coe_nnreal_ennreal (hX i)]
     exact hb i
 
 /-- Companion to (iii): when the family is u.i., the potential in the law-space
@@ -524,7 +524,7 @@ theorem source_ui_law_valleePoussin_measurable {ι : Type*} (μ : Measure Ω)
     ((sourceUIDefinition_iff_isUniformlyIntegrable μ X).mp h)
   refine ⟨φ, hφm, hmono, hconv, hratio, fun i => ?_⟩
   rw [lintegral_map (f := fun x : ℝ => (φ ‖x‖₊ : ℝ≥0∞))
-    (hφm.comp measurable_nnnorm).coe_nnreal_ennreal (hX i)]
+    (hφm.comp measurable_nnNorm).coe_nnreal_ennreal (hX i)]
   exact hb i
 
 end ProSto.Basics

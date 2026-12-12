@@ -36,12 +36,12 @@ theorem rejectionSampler_firstMarked_measure {α : Type*} [MeasurableSpace α]
   have he : rejectionSamplerFirstMarked A B n =
       Set.pi (Finset.range (n+1) : Set ℕ) (fun k => if k=n then B else Aᶜ) := by
     ext ω
-    simp only [rejectionSamplerFirstMarked,mem_setOf_eq,Set.mem_pi,Finset.mem_coe,Finset.mem_range]
+    simp only [rejectionSamplerFirstMarked,mem_ofPred_eq,Set.mem_pi,Finset.mem_coe,Finset.mem_range]
     constructor
     · rintro ⟨hb,hp⟩ k hk
       by_cases hkn : k=n
       · simpa [hkn] using hb
-      · simp only [if_neg hkn,mem_compl_iff]
+      · simp only [ite_eq_right hkn,mem_compl_iff]
         exact hp k (by omega)
     · intro hh
       constructor
@@ -61,7 +61,7 @@ theorem rejectionSampler_firstMarked_measure {α : Type*} [MeasurableSpace α]
     (∏ k ∈ Finset.range n, μ (if k=n then B else Aᶜ)) = ∏ k ∈ Finset.range n, μ Aᶜ := by
       apply Finset.prod_congr rfl
       intro k hk
-      rw [if_neg (by have hkn := Finset.mem_range.mp hk; omega)]
+      rw [ite_eq_right (by have hkn := Finset.mem_range.mp hk; omega)]
     _ = (μ Aᶜ)^n := by simp
 
 theorem rejectionSampler_firstEvent_measure {α : Type*} [MeasurableSpace α]

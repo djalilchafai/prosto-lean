@@ -14,7 +14,7 @@ theorem poissonStereographic_derivative_eq_on_positive {f g : ℝ → ℝ}
     {t a b : ℝ} (ht : 0 < t) (hf : HasDerivAt f a t) (hg : HasDerivAt g b t)
     (he : ∀ s : ℝ, 0 < s → f s = g s) : a = b := by
   apply hf.unique (hg.congr_of_eventuallyEq ?_)
-  filter_upwards [isOpen_Ioi.eventually_mem ht] with s hs
+  filter_upwards [isOpen_Ioi.eventually_mem (show t ∈ Set.Ioi 0 from ht)] with s hs
   exact he s hs
 
 theorem poissonStereographic_exponential_cdf_not_arctan (rate : ℝ) (hr : 0 < rate) :

@@ -20,7 +20,7 @@ def stableLevyCompoundFiniteWaitMarkPrefix (k : ℕ) (ω : StableLevyCompoundPat
 theorem stableLevyCompoundFiniteWaitMarkPrefix_measurable (k : ℕ) :
     Measurable (stableLevyCompoundFiniteWaitMarkPrefix k) := by
   apply Measurable.prodMk
-  · exact measurable_pi_iff.mpr (fun i => (measurable_pi_apply i.val).comp (measurable_subtype_coe.comp measurable_fst))
+  · exact measurable_pi_iff.mpr (fun i => (measurable_pi_apply i.val).comp (measurable_subtypeVal.comp measurable_fst))
   · exact measurable_pi_iff.mpr (fun i => (measurable_pi_apply i.val).comp measurable_snd)
 
 theorem stableLevyCompoundFiniteWaitMarkPrefix_hasLaw (μ : Measure ℝ) [IsProbabilityMeasure μ]
@@ -37,11 +37,11 @@ theorem stableLevyCompoundFiniteWaitMarkPrefix_hasLaw (μ : Measure ℝ) [IsProb
       ((stableLevyOriginalCoordinate_independent μ).precomp Fin.val_injective)
   have hW : MeasurePreserving (fun w : SourcePoissonGoodClock => fun i : Fin k => w.val i.val)
       (sourcePoissonGoodClockLaw rate) (Measure.pi (fun _ : Fin k => expMeasure rate)) :=
-    ⟨measurable_pi_iff.mpr (fun i => (measurable_pi_apply i.val).comp measurable_subtype_coe),hwait.map_eq⟩
+    ⟨measurable_pi_iff.mpr (fun i => (measurable_pi_apply i.val).comp measurable_subtypeVal),hwait.map_eq⟩
   have hM : MeasurePreserving (fun x : StableLevyCanonicalSample => fun i : Fin k => x i.val)
       (stableLevyOriginalIidLaw μ) (Measure.pi (fun _ : Fin k => μ)) :=
     ⟨measurable_pi_iff.mpr (fun i => measurable_pi_apply i.val),hmark.map_eq⟩
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
   exact hW.prod hM |>.hasLaw
 
 end ProSto.Basics

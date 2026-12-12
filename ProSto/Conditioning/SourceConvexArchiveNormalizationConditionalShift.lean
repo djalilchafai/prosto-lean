@@ -17,7 +17,7 @@ theorem sourceConvexNormalization_difference_conditional
       (sourceConvexNormalization_difference_integrable P X hi φ a b c d) =ᵐ[P]
       fun ω => sourceConvexArchiveAffineRemainder φ a b (sourceSignedConditionalCandidate P B hB X hi ω)-
         sourceConvexArchiveAffineRemainder φ c d (sourceSignedConditionalCandidate P B hB X hi ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have he : (fun ω => sourceConvexArchiveAffineRemainder φ a b (X ω)-
       sourceConvexArchiveAffineRemainder φ c d (X ω)) =ᵐ[P] fun ω => (c-a)*X ω+(d-b) :=
     Eventually.of_forall fun ω => by unfold sourceConvexArchiveAffineRemainder; ring

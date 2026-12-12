@@ -40,7 +40,7 @@ theorem sourceConvexSignedExtended_difference_conditional
         (sourceConvexExtended_negative_part_integrable P X hi φ hφ) ω) =ᵐ[P]
       fun ω => (sourceConvexExtendedSupport φ hφ).1*sourceSignedConditionalCandidate P B hB X hi ω+
         (sourceConvexExtendedSupport φ hφ).2 := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let a := (sourceConvexExtendedSupport φ hφ).1
   let b := (sourceConvexExtendedSupport φ hφ).2
   have hn := sourceConvexExtended_negative_part_integrable P X hi φ hφ
@@ -72,7 +72,7 @@ theorem sourceConvexSignedExtended_conditional_remainder
         (sourceConvexExtended_input_aemeasurable P X hi φ hφ) ω).toEReal+
         (((sourceConvexExtendedSupport φ hφ).1*sourceSignedConditionalCandidate P B hB X hi ω+
           (sourceConvexExtendedSupport φ hφ).2 : ℝ) : EReal) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hs := sourceSignedExtendedConditional_remainder_shift P B hB (fun ω => φ (X ω))
     (fun ω => sourceConvexExtendedRemainder φ hφ (X ω))
     (sourceConvexSignedExtended_image_aemeasurable P X hi φ hφ)
@@ -94,7 +94,7 @@ theorem sourceConvexSignedExtended_conditional_gap
         (sourceConvexSignedExtended_image_aemeasurable P X hi φ hφ)
         (sourceConvexExtended_negative_part_integrable P X hi φ hφ) ω-
         (φ (sourceSignedConditionalCandidate P B hB X hi ω) : EReal) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hj := sourceConvexExtended_jensen P B hB X hi (sourceConvexExtendedRemainder φ hφ)
     (sourceConvexExtended_remainder_convex φ hφ)
   filter_upwards [sourceConvexSignedExtended_conditional_remainder P B hB X hi φ hφ,hj] with ω hs hj

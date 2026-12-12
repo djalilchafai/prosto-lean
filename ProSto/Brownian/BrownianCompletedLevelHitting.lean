@@ -66,7 +66,7 @@ theorem brownianLevelHittingTime_isStoppingTime {Ω : Type*}
     exact (measurableSet_le hmin measurable_const).inter
       (measurableSet_le measurable_const hmax)
   · filter_upwards [hc] with ω hω
-    exact propext (brownianLevelHittingTime_le_iff_inf_sup B a ω t hω)
+    exact brownianLevelHittingTime_le_iff_inf_sup B a ω t hω
 
 theorem brownianLevelHittingTime_measurable {Ω : Type*}
     [mΩ : MeasurableSpace Ω] (P : Measure Ω) (F : Filtration ℝ≥0 mΩ)

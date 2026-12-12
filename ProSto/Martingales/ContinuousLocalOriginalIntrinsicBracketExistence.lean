@@ -20,7 +20,7 @@ noncomputable section
     (M : ℝ≥0 → Ω → ℝ) (hM : IsSourceContinuousLocalMartingale F P M) :
     ∃ A : ℝ≥0 → Ω → ℝ, IsSourceContinuousBracket F P M A ∧
       IsSourceContinuousQuadraticVariation F P M A := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   let N := continuousLocal_originalProgressiveVersion M
   have hNv := continuousLocal_original_progressive_source_version P F M hM
   have hNp : IsStronglyProgressive F N := hNv.1

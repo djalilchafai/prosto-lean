@@ -19,8 +19,8 @@ namespace ProSto.Conditioning
     sourcePositiveConditionalCandidate μ B hB (fun ω => U ω*V ω) (hU.mul hV) ≤ᵐ[μ]
       fun ω => (sourcePositiveConditionalCandidate μ B hB (fun ω => (U ω)^p) (hU.pow_const p) ω)^(1/p) *
         (sourcePositiveConditionalCandidate μ B hB (fun ω => (V ω)^q) (hV.pow_const q) ω)^(1/q) := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
+  let : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
   have hcomap : MeasurableSpace.comap (ULift.up : Ω → ULift.{0} Ω)
       (MeasurableSpace.comap ULift.down B) = B := by
     rw [MeasurableSpace.comap_comp]
@@ -32,7 +32,7 @@ namespace ProSto.Conditioning
   let W : Ω → ℝ≥0∞ × ℝ≥0∞ := fun ω => (U ω,V ω)
   obtain ⟨K,hK,hj,hu,hpos,hbounded,hmean⟩ :=
     conditionalLaw_source_theorem μ W (ULift.up : Ω → ULift.{0} Ω) (hU.prodMk hV) hup
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   have ht := hpos (fun z : ℝ≥0∞ × ℝ≥0∞ => z.1*z.2) (measurable_fst.mul measurable_snd)
   have hx := hpos (fun z : ℝ≥0∞ × ℝ≥0∞ => z.1^p) (measurable_fst.pow_const p)
   have hy := hpos (fun z : ℝ≥0∞ × ℝ≥0∞ => z.2^q) (measurable_snd.pow_const q)

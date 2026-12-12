@@ -84,7 +84,7 @@ theorem martingaleTailMomentSup_le_remainingEnergy
   apply iSup_le
   intro j
   by_cases hj : n ≤ j
-  · rw [if_pos hj]
+  · rw [ite_eq_left hj]
     let m := j - n
     have hgap : n + m = j := by simp [m, Nat.add_sub_of_le hj]
     have hVar := hTailVariance n m
@@ -102,7 +102,7 @@ theorem martingaleTailMomentSup_le_remainingEnergy
       simp
     rw [hAbsEq]
     exact ENNReal.ofReal_le_ofReal hbound
-  · rw [if_neg hj]
+  · rw [ite_eq_right hj]
     exact bot_le
 
 /-- The Fatou oscillation used by the source tends to zero under the original

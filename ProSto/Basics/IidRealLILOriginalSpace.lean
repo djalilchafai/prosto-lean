@@ -22,9 +22,9 @@ theorem iidRealLIL_of_common_law {Ω : Type*} [MeasurableSpace Ω]
   have hB : IsBrownianReal B Q := iidRealLILScalarWiener_isBrownian
   have hm (t : ℝ≥0) : Measurable (B t) := ContinuousMap.measurable_eval t
   let G := iidRealLILIntervalMixture ν (iidRealLILCommonMagnitudeMean ν)
-  letI : IsProbabilityMeasure G := (iidRealLILIntervalMixture_centered_construction ν hL2 hc hv).2.1
+  let : IsProbabilityMeasure G := (iidRealLILIntervalMixture_centered_construction ν hL2 hc hv).2.1
   let R := iidRealLILAuxiliaryProduct Q G
-  letI := brownian_completion_isProbability R
+  let := brownian_completion_isProbability R
   let Y := fun n z => (iidRealLILArrayStep Q G B n z).1
   have hY : ∀ᵐ z ∂ R.completion, iidRealLILSequenceEvent (Var[id; ν]) (fun n => Y n z) :=
     iidRealLIL_array_lil Q B hB hm ν hL2 hc hv
@@ -46,7 +46,7 @@ theorem iidRealLIL_original_space {Ω : Type*} [MeasurableSpace Ω]
         Real.sqrt (2 * Var[X 0; P] * (n : ℝ) * Real.log (Real.log (n : ℝ))) : ℝ) : EReal))
           atTop = 1 := by
   let ν := P.map (X 0)
-  letI : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff (hm 0).aemeasurable).mpr inferInstance
+  let : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff (hm 0).aemeasurable).mpr inferInstance
   have hl (n : ℕ) : HasLaw (X n) ν P := ⟨(hm n).aemeasurable, (heq n).map_eq⟩
   have hνL2 : MemLp (id : ℝ → ℝ) 2 ν :=
     (memLp_map_measure_iff measurable_id.aestronglyMeasurable (hm 0).aemeasurable).2 hL2

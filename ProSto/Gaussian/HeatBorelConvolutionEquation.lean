@@ -30,7 +30,7 @@ theorem heatBorelConvolution_time_coefficient_eq_laplacian {n : ℕ}
     heatBorelSpatialSecond_integrable f hf M hb t ht x _ (hv i)
   unfold heatBorelConvolutionLaplacian
   simp_rw [heatBorelConvolution_second_deriv f hf M hb t ht x _ (hv _)]
-  rw [← integral_finset_sum Finset.univ (fun i _ => hi i),← integral_const_mul]
+  rw [← integral_finsetSum Finset.univ (fun i _ => hi i),← integral_const_mul]
   apply integral_congr_ae
   filter_upwards with y
   rw [heatBorelTimeDerivative_half_sum n t ht (x-y)]

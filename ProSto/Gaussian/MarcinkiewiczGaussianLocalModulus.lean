@@ -57,7 +57,7 @@ theorem marcinkiewiczGaussian_local_polynomial_even
     apply Polynomial.eq_of_infinite_eval_eq
     apply (Set.Ioo_infinite (show -r < r by linarith)).mono
     intro t ht
-    simp only [mem_setOf_eq, Polynomial.eval_comp, Polynomial.eval_neg, Polynomial.eval_X]
+    simp only [mem_ofPred_eq, Polynomial.eval_comp, Polynomial.eval_neg, Polynomial.eval_X]
     apply hball
     simpa only [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt, mem_Ioo] using ht
   intro t

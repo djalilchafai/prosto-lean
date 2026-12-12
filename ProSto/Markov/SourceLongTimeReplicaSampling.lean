@@ -87,7 +87,7 @@ theorem long_time_independent_replica_sampling (S : SourceMarkovProcess Ω E)
       have equal : (f ∘ S.trajectory) = ((fun ω => S.trajectory ω n) ⁻¹' {x}).indicator (fun _ => (1:ℝ)) := by
         funext ω
         by_cases he : S.trajectory ω n=x
-        · simpa only [Function.comp_apply,f,if_pos he] using (indicator_of_mem (show ω ∈ ((fun ω => S.trajectory ω n) ⁻¹' {x}) from he) (fun _ : Ω => (1:ℝ))).symm
+        · simpa only [Function.comp_apply,f,ite_eq_left he] using (indicator_of_mem (show ω ∈ ((fun ω => S.trajectory ω n) ⁻¹' {x}) from he) (fun _ : Ω => (1:ℝ))).symm
         · simpa only [Function.comp_apply,f,ite_eq_right he] using (indicator_of_notMem (show ω ∉ ((fun ω => S.trajectory ω n) ⁻¹' {x}) from he) (fun _ : Ω => (1:ℝ))).symm
       rw [equal,integral_indicator ((measurableSet_singleton x).preimage (sourceMarkovProcess_coordinate_measurable S n))]
       simp [ℓ,measureReal_def,Measure.map_apply (sourceMarkovProcess_coordinate_measurable S n) (measurableSet_singleton x)]

@@ -27,7 +27,7 @@ theorem periodicClass_positive_mass (K : E → E → ℝ)
 
 theorem periodicNormalizedClassMeasure_singleton (C : Set E) (μ : Measure E) (x : C) :
     periodicNormalizedClassMeasure C μ {x}=(μ C)⁻¹*μ {x.val} := by
-  rw [periodicNormalizedClassMeasure,Measure.smul_apply,smul_eq_mul,periodicSubtypeMeasure_singleton]
+  rw [periodicNormalizedClassMeasure,smul_apply,smul_eq_mul,periodicSubtypeMeasure_singleton]
 
 theorem periodicClassSkeleton_invariant (K : E → E → ℝ)
     (hK : ∀ x y,0≤K x y) (hrow : ∀ x,∑' y,K x y=1)

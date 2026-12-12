@@ -18,7 +18,7 @@ namespace ProSto.Conditioning
     letI : MeasurableSpace Ω := mΩ
     sourceSignedConditionalCandidate P B hB (D.indicator X) (hX.indicator (hC D hD)) =ᵐ[P]
       fun ω => P.real D*sourceSignedConditionalCandidate P B hB X hX ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hy := sourceSignedCandidate_properties P B hB X hX
   obtain ⟨hz,hzi,hzt⟩ := sourceSignedCandidate_properties P B hB _ (hX.indicator (hC D hD))
   apply sourceSignedConditional_unique P B hB (D.indicator X) _ _ hz
@@ -38,7 +38,7 @@ namespace ProSto.Conditioning
     (hIndep : Indep C B P) (D : Set Ω) (hD : MeasurableSet[C] D) :
     sourceConditionalEventProbability (mΩ:=mΩ) P B hB D (hC D hD).nullMeasurableSet =ᵐ[P]
       fun _ => P.real D := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hm : Measurable[C] (D.indicator (fun _ => (1:ℝ))) := measurable_const.indicator hD
   have hind := indep_of_indep_of_le_left hIndep hm.comap_le
   have he := sourceSignedCandidate_independent_mean P B hB (D.indicator (fun _ => (1:ℝ)))

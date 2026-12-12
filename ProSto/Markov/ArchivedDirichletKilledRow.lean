@@ -15,7 +15,7 @@ theorem dirichlet_killed_substochastic {E : Type*} [Countable E]
       ∃ x : D, (∑' y : D, K x y) < 1 := by
   classical
   have split (x : D) : (∑' y : D, K x y) + (∑' y : ↥Dᶜ, K x y) = 1 := by
-    rw [tsum_subtype,tsum_subtype,←ENNReal.tsum_add,←hK x]
+    rw [tsum_subtype,tsum_subtype,←tsum_add,←hK x]
     apply tsum_congr
     intro y
     by_cases hy : y ∈ D <;> simp [Set.indicator,hy]
@@ -25,7 +25,7 @@ theorem dirichlet_killed_substochastic {E : Type*} [Countable E]
   obtain ⟨y,hy,x,hx,hxy⟩ := hB
   let z : D := ⟨x,hx⟩
   have hp : 0 < ∑' w : ↥Dᶜ, K z w :=
-    hxy.trans_le (ENNReal.le_tsum (f:=fun w : ↥Dᶜ => K z w) ⟨y,hy⟩)
+    hxy.trans_le (le_tsum (f:=fun w : ↥Dᶜ => K z w) ⟨y,hy⟩)
   refine ⟨z,lt_of_le_of_ne ((hle z).trans_eq (split z)) ?_⟩
   intro he
   have hh := split z

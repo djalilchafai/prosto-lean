@@ -26,22 +26,22 @@ theorem cv_aper_full_source_theorem
     (∀ (ν : Measure E), IsProbabilityMeasure ν →
       ProSto.Appendices.SourceBoundedIntegralConvergence μ (sourceKernelLawMeasure (realKernelENN K) ν)) ∧
     (∀ x y, Tendsto (fun n => realKernelPower K n x y) atTop (𝓝 (μ {y}).toReal)) := by
-  letI := hμ
+  let := hμ
   have hp := coupling_period_one_eventual_positive K hK hrow hirr z haper
   have ht (ν : Measure E) (hν : IsProbabilityMeasure ν) :=
     sourceKernelLawMeasure_tv_tendsto_of_eventualPositive (realKernelENN K) (sourcePeriodENN_rows K hK hrow)
       hp μ hμ hInv ν hν z
   have hb (ν : Measure E) (hν : IsProbabilityMeasure ν) :
       ProSto.Appendices.SourceBoundedIntegralConvergence μ (sourceKernelLawMeasure (realKernelENN K) ν) := by
-    letI : ∀ n, IsProbabilityMeasure (sourceKernelLawMeasure (realKernelENN K) ν n) :=
+    let : ∀ n, IsProbabilityMeasure (sourceKernelLawMeasure (realKernelENN K) ν n) :=
       fun n => sourceKernelLawMeasure_probability _ (sourcePeriodENN_rows K hK hrow) ν hν n
     exact (ProSto.Appendices.sourceTotalVariation_convergence_three μ _).1.mpr
       ((ProSto.Appendices.sourceTotalVariation_convergence_three μ _).2.mpr (ht ν hν))
   refine ⟨ht,hb,?_⟩
   intro x y
   let ν : Measure E := Measure.dirac x
-  haveI : IsProbabilityMeasure ν := by dsimp [ν]; infer_instance
-  letI : ∀ n, IsProbabilityMeasure (sourceKernelLawMeasure (realKernelENN K) ν n) :=
+  have : IsProbabilityMeasure ν := by dsimp [ν]; infer_instance
+  let : ∀ n, IsProbabilityMeasure (sourceKernelLawMeasure (realKernelENN K) ν n) :=
     fun n => sourceKernelLawMeasure_probability _ (sourcePeriodENN_rows K hK hrow) ν inferInstance n
   have hh := ((ProSto.Appendices.sourceTotalVariation_convergence_three μ
     (sourceKernelLawMeasure (realKernelENN K) ν)).2.mpr (ht ν inferInstance)) y
@@ -71,10 +71,10 @@ theorem sourceMarkov_cv_aper_full_source_theorem
       (Measure.map (fun ω => S.trajectory ω n) S.measure) μ) atTop (𝓝 0) ∧
     ProSto.Appendices.SourceBoundedIntegralConvergence μ
       (fun n => Measure.map (fun ω => S.trajectory ω n) S.measure) := by
-  letI := S.probability
-  letI := hμ
+  let := S.probability
+  let := hμ
   let ν := Measure.map (fun ω => S.trajectory ω 0) S.measure
-  haveI : IsProbabilityMeasure ν := inferInstance
+  have : IsProbabilityMeasure ν := inferInstance
   have hh := cv_aper_full_source_theorem K hK hrow hirr z haper hpositive μ hμ hInv
   have he (n : ℕ) : Measure.map (fun ω => S.trajectory ω n) S.measure=sourceKernelLawMeasure (realKernelENN K) ν n := by
     rw [sourceMarkov_timeLaw_eq_initialAction,htransition]
@@ -98,8 +98,8 @@ theorem sourceMarkov_cv_aper_weak_full_source
     letI := hμ
     Tendsto (fun n => (Measure.map (fun ω => S.trajectory ω n) S.measure).toProbabilityMeasure)
       atTop (𝓝 μ.toProbabilityMeasure) := by
-  letI := S.probability
-  letI := hμ
+  let := S.probability
+  let := hμ
   apply (ProSto.Appendices.sourceTotalVariation_convergence_weak μ _).mp
   exact (sourceMarkov_cv_aper_full_source_theorem S K hK hrow hirr z haper hpositive htransition μ hμ hInv).2
 

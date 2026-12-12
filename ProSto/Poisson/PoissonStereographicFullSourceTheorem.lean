@@ -55,7 +55,7 @@ theorem poissonStereographic_full_source_theorem {Ω : Type*} [MeasurableSpace �
   have he : {k : ℕ | poissonStereographicPoint (sourcePoissonArrival (fun i => E i ω) (k+1)) ∈
       poissonStereographicCircleArc s t} = poissonStereographicArcHits (fun i => E i ω) s t := by
     ext k
-    simp only [Set.mem_setOf_eq,poissonStereographicPoint_mem_arc,
+    simp only [mem_ofPred_eq,poissonStereographicPoint_mem_arc,
       poissonStereographicArcHits,poissonStereographicAngle_strictMono.lt_iff_lt,
       poissonStereographicAngle_strictMono.le_iff_le]
   rw [he]

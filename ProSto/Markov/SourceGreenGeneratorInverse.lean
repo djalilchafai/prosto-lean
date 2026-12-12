@@ -25,13 +25,13 @@ def greenPartialPotential (K : E → E → ℝ≥0∞) (n : ℕ) (x y : E) : ℝ
 /-- Entrywise convergence, including entries with infinite Green potential. -/
 theorem greenPartialPotential_tendsto [Countable E] (K : E → E → ℝ≥0∞) (x y : E) :
     Tendsto (fun n => greenPartialPotential K n x y) atTop (𝓝 (kernelGreenPotential K x y)) :=
-  (ENNReal.summable (f := fun k => countableKernelPower K k x y)).hasSum.tendsto_sum_nat.comp
+  (CompleteLattice.summable (f := fun k => countableKernelPower K k x y)).hasSum.tendsto_sum_nat.comp
     (tendsto_add_atTop_nat 1)
 
 private theorem greenRealHasSum {ι : Type*} {f : ι → ℝ≥0∞} {v : ℝ≥0∞}
     (hs : ∑' i, f i = v) (hv : v ≠ ⊤) : HasSum (fun i => (f i).toReal) v.toReal := by
   have hfin : ∑' i, f i ≠ ⊤ := hs ▸ hv
-  rw [← hs, ENNReal.tsum_toReal_eq (ENNReal.ne_top_of_tsum_ne_top hfin)]
+  rw [← hs, ENNReal.tsum_toReal_eq (ne_top_of_tsum_ne_top hfin)]
   exact (ENNReal.summable_toReal hfin).hasSum
 
 private theorem greenLeftPower (K : E → E → ℝ≥0∞) (n : ℕ) (x y : E) :
@@ -103,11 +103,11 @@ theorem greenProductsStar (K : E → E → ℝ≥0∞) (x y : E) :
   constructor
   · unfold countableKernelComp kernelGreenPotential kernelGreenPotentialStar
     simp_rw [← ENNReal.tsum_mul_left]
-    rw [ENNReal.tsum_comm]
+    rw [tsum_comm]
     exact tsum_congr (fun n => greenLeftPower K n x y)
   · unfold countableKernelComp kernelGreenPotential kernelGreenPotentialStar
     simp_rw [← ENNReal.tsum_mul_right]
-    rw [ENNReal.tsum_comm]
+    rw [tsum_comm]
     rfl
 
 /-- For a transient chain both PG and GP converge entrywise to G − I.
@@ -126,7 +126,7 @@ theorem transientGreen_generator_inverse [MeasurableSpace E] [MeasurableSingleto
   dsimp only
   have hfin := canonicalGreen_incoming_finite_of_returnProbability_lt_one K hK y (htrans y) x
   have hs : kernelGreenPotential K x y = countableKernelPower K 0 x y + kernelGreenPotentialStar K x y :=
-    tsum_eq_zero_add' ENNReal.summable
+    tsum_eq_zero_add' CompleteLattice.summable
   have hne := ENNReal.add_ne_top.mp (hs ▸ hfin)
   have hsum := congrArg ENNReal.toReal hs
   rw [ENNReal.toReal_add hne.1 hne.2] at hsum

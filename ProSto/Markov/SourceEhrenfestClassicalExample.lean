@@ -27,15 +27,15 @@ theorem source_ehrenfest_entry (x y : Fin (d+1)) :
       else if y.val + 1 = x.val then (x.val : ℝ≥0∞) / d else 0 := by
   unfold ehrenfestCountEntry
   by_cases h1 : y.val = x.val + 1
-  · rw [if_pos h1, if_neg (show ¬ x.val - 1 = y.val by omega), if_pos h1.symm, zero_add]
+  · rw [ite_eq_left h1, ite_eq_right (show ¬ x.val - 1 = y.val by omega), ite_eq_left h1.symm, zero_add]
   · by_cases h2 : y.val + 1 = x.val
-    · rw [if_neg h1, if_pos h2, if_pos (show x.val - 1 = y.val by omega),
-        if_neg (show ¬ x.val + 1 = y.val by omega), add_zero]
-    · rw [if_neg h1, if_neg h2, if_neg (show ¬ x.val + 1 = y.val by omega), add_zero]
+    · rw [ite_eq_right h1, ite_eq_left h2, ite_eq_left (show x.val - 1 = y.val by omega),
+        ite_eq_right (show ¬ x.val + 1 = y.val by omega), add_zero]
+    · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right (show ¬ x.val + 1 = y.val by omega), add_zero]
       by_cases h3 : x.val - 1 = y.val
       · have hx0 : x.val = 0 := by omega
-        rw [if_pos h3, hx0]; simp
-      · rw [if_neg h3]; simp
+        rw [ite_eq_left h3, hx0]; simp
+      · rw [ite_eq_right h3]; simp
 
 /-- Lines 4169–4191: the chain of example `xp:markov` — the observed count of the
 labelled two-urn configuration chain, on its original probability space and for an
@@ -54,7 +54,7 @@ theorem source_ehrenfest_count_chain_matrix {Ω : Type*} [MeasurableSpace Ω] [N
 
 private theorem entry_le (x y : Fin (d+1)) [NeZero d] : ehrenfestCountEntry x y ≠ ⊤ := by
   rw [source_ehrenfest_entry]
-  split_ifs <;> simp [ENNReal.div_eq_top, NeZero.ne d]
+  split_ifs <;> simp [ENNReal.div_eq_top_iff, NeZero.ne d]
 
 /-- The real entries. -/
 theorem source_ehrenfest_entry_real [NeZero d] (x y : Fin (d+1)) :
@@ -81,25 +81,25 @@ private theorem row_sum_real [NeZero d] (x : Fin (d+1)) (g : ℕ → ℝ) :
       (if k = x.val + 1 then ((d:ℝ) - x.val) / d * g (x.val+1) else 0) +
       (if k = x.val - 1 then (if 1 ≤ x.val then (x.val : ℝ) / d * g (x.val - 1) else 0) else 0) := by
     by_cases h1 : k = x.val + 1
-    · rw [if_pos h1, if_pos h1, if_neg (by omega), add_zero, h1]
-    · rw [if_neg h1, if_neg h1, zero_add]
+    · rw [ite_eq_left h1, ite_eq_left h1, ite_eq_right (by omega), add_zero, h1]
+    · rw [ite_eq_right h1, ite_eq_right h1, zero_add]
       by_cases h2 : k + 1 = x.val
-      · rw [if_pos h2, if_pos (by omega), if_pos (by omega), show k = x.val - 1 by omega]
-      · rw [if_neg h2, zero_mul]
+      · rw [ite_eq_left h2, ite_eq_left (by omega), ite_eq_left (by omega), show k = x.val - 1 by omega]
+      · rw [ite_eq_right h2, zero_mul]
         by_cases h3 : k = x.val - 1
-        · rw [if_pos h3, if_neg (by omega)]
-        · rw [if_neg h3]
+        · rw [ite_eq_left h3, ite_eq_right (by omega)]
+        · rw [ite_eq_right h3]
   simp only [split, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_range]
-  rw [if_pos (show x.val - 1 < d + 1 by omega)]
+  rw [ite_eq_left (show x.val - 1 < d + 1 by omega)]
   by_cases h1 : x.val + 1 < d + 1
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     by_cases h2 : 1 ≤ x.val
-    · rw [if_pos h2]
+    · rw [ite_eq_left h2]
     · have h0 : (x.val : ℝ) = 0 := by exact_mod_cast (show x.val = 0 by omega)
-      rw [if_neg h2, h0]; simp
+      rw [ite_eq_right h2, h0]; simp
   · have hd' : (x.val : ℝ) = d := by exact_mod_cast (show x.val = d by omega)
     have h2 : 1 ≤ x.val := by have := NeZero.ne d; omega
-    rw [if_neg h1, if_pos h2, hd']; simp
+    rw [ite_eq_right h1, ite_eq_left h2, hd']; simp
 
 /-- The rows are probability vectors. -/
 theorem source_ehrenfest_row_sum [NeZero d] (x : Fin (d+1)) :
@@ -122,7 +122,7 @@ theorem source_ehrenfest_row_law [NeZero d] (x : Fin (d+1)) :
   intro k
   have hx : x.val ≤ d := Nat.lt_succ_iff.mp x.isLt
   rw [Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _)]
-  simp only [Measure.add_apply, Measure.smul_apply, smul_eq_mul,
+  simp only [add_apply, smul_apply, smul_eq_mul,
     Measure.dirac_apply' _ (measurableSet_singleton _), Set.indicator_apply,
     Set.mem_singleton_iff, Pi.one_apply, mul_ite, mul_one, mul_zero]
   by_cases hk : k ≤ d
@@ -131,33 +131,33 @@ theorem source_ehrenfest_row_law [NeZero d] (x : Fin (d+1)) :
     rw [he, source_transitionRowMeasure_singleton, source_ehrenfest_entry]
     simp only
     by_cases h1 : k = x.val + 1
-    · rw [if_pos h1, if_pos h1.symm, if_neg (show ¬ x.val - 1 = k by omega), add_zero]
-    · rw [if_neg h1, if_neg (Ne.symm h1), zero_add]
+    · rw [ite_eq_left h1, ite_eq_left h1.symm, ite_eq_right (show ¬ x.val - 1 = k by omega), add_zero]
+    · rw [ite_eq_right h1, ite_eq_right (Ne.symm h1), zero_add]
       by_cases h2 : k + 1 = x.val
-      · rw [if_pos h2, if_pos (show x.val - 1 = k by omega)]
-      · rw [if_neg h2]
+      · rw [ite_eq_left h2, ite_eq_left (show x.val - 1 = k by omega)]
+      · rw [ite_eq_right h2]
         by_cases h3 : x.val - 1 = k
         · have hx0 : x.val = 0 := by omega
-          rw [if_pos h3, hx0]; simp
-        · rw [if_neg h3]
+          rw [ite_eq_left h3, hx0]; simp
+        · rw [ite_eq_right h3]
   · have he : (Fin.val ⁻¹' {k} : Set (Fin (d+1))) = ∅ := by
       ext y; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false,
         iff_false]; omega
-    rw [he, measure_empty, if_neg (show ¬ x.val - 1 = k by omega), add_zero]
+    rw [he, measure_empty, ite_eq_right (show ¬ x.val - 1 = k by omega), add_zero]
     by_cases h1 : x.val + 1 = k
     · have : x.val = d := by omega
-      rw [if_pos h1, this]; simp
-    · rw [if_neg h1]
+      rw [ite_eq_left h1, this]; simp
+    · rw [ite_eq_right h1]
 
 private theorem entry_pos_up [NeZero d] (x y : Fin (d+1)) (h : y.val = x.val + 1) :
     0 < ehrenfestCountEntry x y := by
-  rw [source_ehrenfest_entry, if_pos h]
+  rw [source_ehrenfest_entry, ite_eq_left h]
   have : 0 < d - x.val := by omega
   exact ENNReal.div_pos (by exact_mod_cast this.ne') (ENNReal.natCast_ne_top d)
 
 private theorem entry_pos_down [NeZero d] (x y : Fin (d+1)) (h : y.val + 1 = x.val) :
     0 < ehrenfestCountEntry x y := by
-  rw [source_ehrenfest_entry, if_neg (by omega), if_pos h]
+  rw [source_ehrenfest_entry, ite_eq_right (by omega), ite_eq_left h]
   exact ENNReal.div_pos (by exact_mod_cast (show x.val ≠ 0 by omega)) (ENNReal.natCast_ne_top d)
 
 private theorem leads_of_pos {x y : Fin (d+1)} (h : 0 < ehrenfestCountEntry x y) :
@@ -215,7 +215,7 @@ def ehrenfestBinomialMeasure (d : ℕ) : Measure (Fin (d+1)) :=
 
 theorem ehrenfestBinomialMeasure_singleton (x : Fin (d+1)) :
     ehrenfestBinomialMeasure d {x} = ehrenfestBinomialWeight d x := by
-  rw [ehrenfestBinomialMeasure, Measure.coe_finsetSum, Finset.sum_apply,
+  rw [ehrenfestBinomialMeasure, FunLike.coe_sum, Finset.sum_apply,
     Finset.sum_eq_single x]
   · simp
   · intro b _ hb; simp [Measure.dirac_apply' _ (measurableSet_singleton _), Ne.symm hb]
@@ -272,14 +272,14 @@ private theorem binomial_detailed_balance [NeZero d] :
   intro x y
   simp only [ehrenfestBinomialWeight, source_ehrenfest_entry]
   by_cases h1 : y.val = x.val + 1
-  · rw [if_pos h1, if_neg (show ¬ x.val = y.val + 1 by omega),
-      if_pos (show x.val + 1 = y.val by omega), h1, mul_assoc, mul_assoc, ← mul_div_assoc,
+  · rw [ite_eq_left h1, ite_eq_right (show ¬ x.val = y.val + 1 by omega),
+      ite_eq_left (show x.val + 1 = y.val by omega), h1, mul_assoc, mul_assoc, ← mul_div_assoc,
       ← mul_div_assoc, key, mul_div_assoc, mul_div_assoc]
   · by_cases h2 : y.val + 1 = x.val
-    · rw [if_neg h1, if_pos h2, if_pos (show x.val = y.val + 1 by omega), ← h2, mul_assoc,
+    · rw [ite_eq_right h1, ite_eq_left h2, ite_eq_left (show x.val = y.val + 1 by omega), ← h2, mul_assoc,
         mul_assoc, ← mul_div_assoc, ← mul_div_assoc, ← key, mul_div_assoc, mul_div_assoc]
-    · rw [if_neg h1, if_neg h2, if_neg (show ¬ x.val = y.val + 1 by omega),
-        if_neg (show ¬ x.val + 1 = y.val by omega)]
+    · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right (show ¬ x.val = y.val + 1 by omega),
+        ite_eq_right (show ¬ x.val + 1 = y.val by omega)]
       simp
 
 /-- Lines 4222–4224: the binomial law `μ = Bin(d,1/2)` is reversible, hence
@@ -291,7 +291,7 @@ theorem source_ehrenfest_binomial_reversible_invariant [NeZero d] :
   have hne : ehrenfestBinomialMeasure d ≠ 0 := by
     intro h
     have := congrArg (fun μ : Measure (Fin (d+1)) => μ {0}) h
-    simp only [ehrenfestBinomialMeasure_singleton, Measure.coe_zero, Pi.zero_apply] at this
+    simp only [ehrenfestBinomialMeasure_singleton, FunLike.coe_zero, Pi.zero_apply] at this
     exact (ehrenfestBinomialWeight_pos 0).ne' this
   have hf (x : Fin (d+1)) : ehrenfestBinomialMeasure d {x} ≠ ⊤ := by
     rw [ehrenfestBinomialMeasure_singleton]; exact ehrenfestBinomialWeight_ne_top x
@@ -540,8 +540,8 @@ theorem source_ehrenfest_mean_limit_fails_d_one :
       if Even n then 0 else 1 := by
     norm_num
     rcases Nat.even_or_odd n with h | h
-    · rw [h.neg_one_pow, if_pos h]; norm_num
-    · rw [h.neg_one_pow, if_neg (Nat.not_even_iff_odd.mpr h)]; norm_num
+    · rw [h.neg_one_pow, ite_eq_left h]; norm_num
+    · rw [h.neg_one_pow, ite_eq_right (Nat.not_even_iff_odd.mpr h)]; norm_num
   refine ⟨e, ?_⟩
   rintro ⟨l, hl⟩
   simp_rw [e] at hl
@@ -578,10 +578,10 @@ private theorem flip_parity [NeZero d] (a b : Fin (d+1)) (h : ehrenfestCountEntr
   rw [source_ehrenfest_entry] at h
   by_cases h1 : b.val = a.val + 1
   · rw [h1]; push_cast; ring
-  · rw [if_neg h1] at h
+  · rw [ite_eq_right h1] at h
     by_cases h2 : b.val + 1 = a.val
     · rw [← h2]; push_cast; ring_nf; rw [show (2 : ZMod 2) = 0 by decide]; ring
-    · rw [if_neg h2] at h; exact absurd rfl h
+    · rw [ite_eq_right h2] at h; exact absurd rfl h
 
 private theorem power_parity [NeZero d] (n : ℕ) (x y : Fin (d+1))
     (h : countableKernelPower ehrenfestCountEntry n x y ≠ 0) :
@@ -593,7 +593,7 @@ private theorem power_parity [NeZero d] (n : ℕ) (x y : Fin (d+1))
     subst h; simp
   | succ n ih =>
     change (∑' z, _ * _) ≠ 0 at h
-    obtain ⟨z, hz⟩ := (ENNReal.tsum_eq_zero.not).mp h |> not_forall.mp
+    obtain ⟨z, hz⟩ := (tsum_eq_zero_iff.not).mp h |> not_forall.mp
     rw [flip_parity z y (right_ne_zero_of_mul hz), ih z (left_ne_zero_of_mul hz)]
     push_cast; ring
 
@@ -702,6 +702,16 @@ theorem source_ehrenfest_no_convergence_in_law {Ω : Type*} [MeasurableSpace Ω]
   have h2 := tendsto_nhds_unique tendsto_const_nhds od
   exact one_ne_zero (h1.trans h2.symm)
 
+private lemma uniformOfFinset_univ_apply_eq_sum {α : Type*} [Fintype α] [MeasurableSpace α]
+    [MeasurableSingletonClass α] (s : Set α) :
+    Measure.uniformOfFinset (Finset.univ : Finset α) s =
+      ∑ a, s.indicator (fun _ => (Fintype.card α : ℝ≥0∞)⁻¹) a := by
+  classical
+  rw [Measure.uniformOfFinset, FunLike.coe_sum, Finset.sum_apply]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [smul_apply, Measure.dirac_apply, smul_eq_mul, Finset.card_univ]
+  by_cases ha : a ∈ s <;> simp [ha]
+
 /-- The lazy Ehrenfest kernel of lines 4250–4252: once the ball is chosen, a fair coin
 decides which urn receives it, so the ball changes urn with probability `1/2`. -/
 def ehrenfestLazyEntry (x y : Fin (d+1)) : ℝ≥0∞ :=
@@ -711,20 +721,20 @@ def ehrenfestLazyEntry (x y : Fin (d+1)) : ℝ≥0∞ :=
 uniformly and, independently, a fair coin; on heads the ball goes to the other urn,
 on tails it is put back where it was. -/
 theorem source_ehrenfest_lazy_count_law [NeZero d] (A : Finset (Fin d)) (y : Fin (d+1)) :
-    (PMF.uniformOfFintype (Fin d × Bool)).toMeasure.map
+    (Measure.uniformOfFinset (Finset.univ : Finset (Fin d × Bool))).map
         (fun p => ehrenfestCount (if p.2 then ehrenfestMove A p.1 else A)) {y} =
       ehrenfestLazyEntry (ehrenfestCount A) y := by
   classical
   have hd : (d : ℝ≥0∞) ≠ 0 := by exact_mod_cast NeZero.ne d
   rw [Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _),
-    PMF.toMeasure_apply_fintype, Fintype.sum_prod_type]
+    uniformOfFinset_univ_apply_eq_sum, Fintype.sum_prod_type]
   simp only [Fintype.sum_bool, Set.indicator_apply, Set.mem_preimage, Set.mem_singleton_iff,
-    PMF.uniformOfFintype_apply, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool]
+    Fintype.card_prod, Fintype.card_fin, Fintype.card_bool]
   have hu := ehrenfest_uniform_particle_count_law A y
   rw [Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _),
-    PMF.toMeasure_apply_fintype] at hu
+    uniformOfFinset_univ_apply_eq_sum] at hu
   simp only [Set.indicator_apply, Set.mem_preimage, Set.mem_singleton_iff,
-    PMF.uniformOfFintype_apply, Fintype.card_fin] at hu
+    Fintype.card_fin] at hu
   simp only [ite_true, Bool.false_eq_true, ite_false]
   rw [Finset.sum_add_distrib]
   have split : ((d : ℝ≥0∞) * 2)⁻¹ = 2⁻¹ * (d : ℝ≥0∞)⁻¹ := by
@@ -744,7 +754,7 @@ theorem source_ehrenfest_lazy_row_sum [NeZero d] (x : Fin (d+1)) :
   unfold ehrenfestLazyEntry
   have hi : ∑' i : Fin (d+1), (if x = i then (1:ℝ≥0∞) else 0) = 1 := by
     rw [tsum_fintype]; simp
-  rw [ENNReal.tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left, source_ehrenfest_row_sum,
+  rw [tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left, source_ehrenfest_row_sum,
     hi, mul_one, ENNReal.inv_two_add_inv_two]
 
 /-- Lines 4250–4253: the lazy chain is aperiodic, and its invariant measure is
@@ -762,7 +772,7 @@ theorem source_ehrenfest_lazy_aperiodic_reversible [NeZero d] :
     congr 1
     by_cases hxy : x = y
     · subst hxy; rfl
-    · rw [if_neg hxy, if_neg (Ne.symm hxy)]; simp
+    · rw [ite_eq_right hxy, ite_eq_right (Ne.symm hxy)]; simp
   have hr := source_ehrenfest_lazy_row_sum (d := d)
   refine ⟨fun x => ?_, ⟨db0.1.1, db0.1.2.1, db⟩, ⟨db0.1.2.1, db0.1.1, fun y => ?_⟩⟩
   · set K := fun a b : Fin (d+1) => (ehrenfestLazyEntry a b).toReal

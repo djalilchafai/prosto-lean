@@ -224,10 +224,10 @@ theorem measurable_minimalMeanValueParameter (f : ℝ → ℝ) (hf : Differentia
   apply MeasurableSet.iUnion
   intro q
   by_cases hq : 0 ≤ (q : ℝ) ∧ (q : ℝ) ≤ 1 ∧ (q : ℝ) < r
-  · simp only [dif_pos hq]
+  · simp only [dite_eq_left hq]
     exact (measurableSet_singleton (0 : ℝ)).preimage
       (continuous_minimumResidualAbs f hfcont hderiv (q : ℝ)).measurable
-  · simp only [dif_neg hq]
+  · simp only [dite_eq_right hq]
     exact MeasurableSet.empty
 
 /-- The source's selected intermediate point, reconstructed from its least

@@ -29,7 +29,7 @@ theorem discreteCircleKernel_atom (r : ℕ) [NeZero r] (p : ℝ≥0∞) (z w : Z
     discreteCircleKernel r p z {w} =
       (if w = z + 1 then p else 0) + (if w = z - 1 then 1 - p else 0) := by
   change (p • Measure.dirac (z + 1) + (1 - p) • Measure.dirac (z - 1)) {w} = _
-  simp [Measure.add_apply, Measure.smul_apply, Set.indicator_apply,
+  simp [add_apply, smul_apply, Set.indicator_apply,
     smul_eq_mul, mul_ite, eq_comm]
 
 /-- Projecting an integer transition row modulo r gives exactly the

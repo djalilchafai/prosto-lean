@@ -44,7 +44,7 @@ theorem source_recruitment_gain_formula :
   rw [hA, hR]
   constructor
   · funext ω
-    simp only [sourceRecruitmentGain, if_neg (show n ≠ 0 by omega), recruitmentGain, dif_pos hlt]
+    simp only [sourceRecruitmentGain, ite_eq_right (show n ≠ 0 by omega), recruitmentGain, dite_eq_left hlt]
     congr 2
     push_cast [show n - 1 + 1 = n by omega, Nat.cast_sub hn]
     ring
@@ -95,7 +95,7 @@ theorem source_recruitment_snell_recurrence (hN : 1 ≤ N) :
   constructor
   · funext ω
     simp only [Y, snellBackwardValue_eq_after P _ (recruitmentGain Z) (N - 1) (N - 1) le_rfl,
-      recruitmentGain, dif_pos (show N - 1 < N by omega)]
+      recruitmentGain, dite_eq_left (show N - 1 < N by omega)]
     have : ((N - 1 : ℕ) + 1 : ℝ) / N = 1 := by
       rw [div_eq_one_iff_eq (by exact_mod_cast (by omega : N ≠ 0))]
       exact_mod_cast (show N - 1 + 1 = N by omega)
@@ -105,7 +105,7 @@ theorem source_recruitment_snell_recurrence (hN : 1 ≤ N) :
     simp only [Y]
     rw [snellBackwardValue_eq_before P _ (recruitmentGain Z) (N - 1) n hn]
     funext ω
-    simp only [recruitmentGain, dif_pos (show n < N by omega)]
+    simp only [recruitmentGain, dite_eq_left (show n < N by omega)]
 
 /-- Lines 1145–1155: the continuation values `c_n = 𝔼(Y_{n+1} ∣ 𝓕_n)` are deterministic,
 `c_{n-1} = 𝔼(Y_n)`, they decrease, it is optimal to stop at `n` exactly at a record with
@@ -127,7 +127,7 @@ theorem source_recruitment_continuation_threshold (hN : 3 ≤ N) :
   refine ⟨fun n hn => ?_, fun n hn => ?_, recruitmentContinuation_antitone N, m, hm, hmN, hth,
     fun n hn ω => recruitment_Snell_contact_before_terminal P μ Z hZ hl hi m n hth hn ω⟩
   · rw [hY (n + 1) hn]; exact recruitmentExplicitSnell_condExp P μ Z hZ hl hi n hn
-  · rw [hY n hn, recruitmentExplicitSnell, dif_pos hn,
+  · rw [hY n hn, recruitmentExplicitSnell, dite_eq_left hn,
       recruitmentRankSnellValue_integral P μ Z hZ hl hi ⟨n, hn⟩ _
         (recruitmentContinuation_nonnegative N (n + 1)),
       recruitmentContinuation_eq_before N n hn]
@@ -192,7 +192,7 @@ theorem source_recruitment_threshold_choice (hN : 3 ≤ N) :
   · have : recruitmentSuccessEvent Z (recruitmentThresholdStop Z 1) =
         {ω | recruitmentAbsoluteRankZero Z ⟨0, by omega⟩ ω = 0} := by
       ext ω
-      simp only [recruitmentSuccessEvent, hT1, mem_setOf_eq]
+      simp only [recruitmentSuccessEvent, hT1, mem_ofPred_eq]
       constructor
       · rintro ⟨j, hj, h⟩
         have : j = ⟨0, by omega⟩ := Fin.ext hj.symm
@@ -238,14 +238,13 @@ theorem source_recruitment_best_independent_of_past (k : Fin N) (a : ℕ) (hak :
       ({ω | recruitmentRelativeRank Z k ω = 0} ∩ recruitmentFutureSurvival Z k.val) := by
     filter_upwards [recruitment_iid_no_ties_ae P μ Z hZ hl hi] with ω hinj
     have hb := recruitment_best_record_future Z ω hinj k
-    apply propext
-    simp only [recruitmentFutureSurvival, mem_inter_iff, mem_setOf_eq, mem_iInter]
+    simp only [recruitmentFutureSurvival, mem_inter_iff, mem_ofPred_eq, mem_iInter]
     rw [hb, recruitmentRelativeRank_eq_zero_iff]
     refine and_congr_right fun _ => forall_congr' fun j => ?_
     by_cases h : k.val < j.val
-    · simp only [h, if_true, mem_setOf_eq, Ne, recruitmentRelativeRank_eq_zero_iff]
+    · simp only [h, ite_true, mem_ofPred_eq, Ne, recruitmentRelativeRank_eq_zero_iff]
       exact ⟨fun H => H (Fin.lt_def.mpr h), fun H _ => H⟩
-    · simp only [h, if_false, mem_univ, iff_true]
+    · simp only [h, ite_false, mem_univ, iff_true]
       intro hkj; exact absurd (Fin.lt_def.mp hkj) h
   have hle : ∀ j : Fin N, MeasurableSpace.comap (recruitmentRelativeRank Z j) inferInstance ≤
       (inferInstance : MeasurableSpace Ω) := fun j =>
@@ -254,7 +253,7 @@ theorem source_recruitment_best_independent_of_past (k : Fin N) (a : ℕ) (hak :
     indep_iSup_of_disjoint hle (recruitment_relative_rank_independent P μ Z hZ hl hi)
       (S := {j : Fin N | k.val ≤ j.val}) (T := {l : Fin N | a ≤ l.val ∧ l.val < k.val})
       (Set.disjoint_left.mpr fun j h1 h2 => by
-        simp only [mem_setOf_eq] at h1 h2; omega)
+        simp only [mem_ofPred_eq] at h1 h2; omega)
   have hPastle : recruitmentRankAlgebraBetween Z a k.val ≤ (inferInstance : MeasurableSpace Ω) :=
     iSup_le fun l => iSup_le fun _ => hle l
   refine ⟨⟨_, hE, hAE⟩, ?_⟩
@@ -269,7 +268,7 @@ theorem source_recruitment_best_independent_of_past (k : Fin N) (a : ℕ) (hak :
   · rw [IndepSets_iff]
     intro t1 t2 ht1 ht2
     rw [mem_singleton_iff.mp ht1]
-    rw [measure_congr (hAE.inter (ae_eq_refl t2)), measure_congr hAE]
+    rw [measure_congr (hAE.inter (Filter.EventuallyEqSet.refl _ t2)), measure_congr hAE]
     exact (Indep_iff _ _ P).mp hGP _ t2 hE ht2
 
 end ProSto.Martingales

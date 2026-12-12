@@ -11,7 +11,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 
 theorem finiteSourceClassLimit_supported (C : Set E) (μ : Measure E) :
     periodicClassLimitMeasure C μ Cᶜ=0 := by
-  rw [periodicClassLimitMeasure,Measure.smul_apply,
+  rw [periodicClassLimitMeasure,smul_apply,
     Measure.restrict_apply (Set.to_countable Cᶜ).measurableSet]
   simp
 
@@ -20,7 +20,7 @@ theorem finiteSourceClassLimit_subtype (C : Set E) (μ : Measure E) :
   apply Measure.ext_of_singleton
   intro x
   rw [periodicSubtypeMeasure_singleton,periodicNormalizedClassMeasure_singleton,
-    periodicClassLimitMeasure,Measure.smul_apply,smul_eq_mul,
+    periodicClassLimitMeasure,smul_apply,smul_eq_mul,
     Measure.restrict_apply (measurableSet_singleton x.val),
     Set.inter_eq_left.mpr (Set.singleton_subset_iff.mpr x.prop)]
 
@@ -48,7 +48,7 @@ theorem finiteSourceClassZero_disjoint_successive (K : E → E → ℝ)
     (n : ℕ) (hn : 0<n) (hnd : n<sourceKernelPeriod K z) :
     sourceKernelLawMeasure (realKernelENN K) ν n {x}=0 := by
   rw [sourceKernelLawMeasure_singleton]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply tsum_eq_zero_iff.mpr
   intro y
   by_cases hy : y∈sourcePeriodClass K hirr z ⟨0,sourceKernelPeriod_pos K hirr z⟩
   · have hz : countableKernelPower (realKernelENN K) n y x=0 := by

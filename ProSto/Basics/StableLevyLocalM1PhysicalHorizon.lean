@@ -41,8 +41,8 @@ theorem stableLevyLocalM1PhysicalHorizonDistance_clock_formula
           (edist (p.curve s).val.2 (q.curve s).val.2) := by
   have hHR : (0 : ℝ) ≤ (H : ℝ) := H.property
   have hpos : (0 : ℝ) < H := hH
-  haveI : Nonempty (StableLevyM1Parametrization (stableLevyLocalJ1Restriction x H)) := stableLevyM1Parametrization_nonempty _
-  haveI : Nonempty (StableLevyM1Parametrization (stableLevyLocalJ1Restriction y H)) := stableLevyM1Parametrization_nonempty _
+  have : Nonempty (StableLevyM1Parametrization (stableLevyLocalJ1Restriction x H)) := stableLevyM1Parametrization_nonempty _
+  have : Nonempty (StableLevyM1Parametrization (stableLevyLocalJ1Restriction y H)) := stableLevyM1Parametrization_nonempty _
   have hpoint (a b : ℝ) : ENNReal.ofReal (H : ℝ)*edist ((H : ℝ)⁻¹*a) ((H : ℝ)⁻¹*b) = edist a b := by
     simp only [edist_dist,Real.dist_eq]
     rw [← ENNReal.ofReal_mul hHR]

@@ -44,8 +44,8 @@ theorem kakutani_boundary_sign_and_boundedness (K : E → E → ℝ≥0∞) (hK 
   let f : ↥A → ℝ := fun x => sourceKakutaniFunction K hK B g x
   have hfin z hz := (dirichlet_exit_probability_one_iff (homogeneousMarkovPathMeasure K hK z) B).mp (hExit z hz)
   have hf : sourceDirichletSolution K D g f := (dirich_full_source_theorem K hK D hD hnD hB hnB hfin g).1
-  letI : Fintype ↥B := hB.fintype
-  letI : Nonempty ↥B := hnB.to_subtype
+  let : Fintype ↥B := hB.fintype
+  let : Nonempty ↥B := hnB.to_subtype
   obtain ⟨l,_,hl⟩ := Finset.univ.exists_min_image g Finset.univ_nonempty
   obtain ⟨r,_,hr⟩ := Finset.univ.exists_max_image g Finset.univ_nonempty
   have hbound (x : ↥A) := archived_dirichlet_maximum_principle K hK D hD hB hExit g f hf

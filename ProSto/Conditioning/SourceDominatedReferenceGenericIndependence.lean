@@ -42,16 +42,16 @@ theorem sourceDominatedReferenceGeneric_independence_iff_kernel_eq_marginal_ae
   have hνX : IsProbabilityMeasure νX := by
     dsimp [νX, ρ]
     infer_instance
-  letI : IsProbabilityMeasure νY := hνY
-  letI : IsProbabilityMeasure νX := hνX
+  let : IsProbabilityMeasure νY := hνY
+  let : IsProbabilityMeasure νX := hνX
   have hK : IsMarkovKernel K :=
     sourceDominatedReferenceGenericMarkovKernel_isMarkovKernel μ f hf x₀
   have hKX : IsMarkovKernel KX := by
     dsimp [KX]
     infer_instance
-  letI : IsMarkovKernel K := hK
-  letI : IsMarkovKernel KX := hKX
-  letI : IsFiniteKernel K :=
+  let : IsMarkovKernel K := hK
+  let : IsMarkovKernel KX := hKX
+  let : IsFiniteKernel K :=
     sourceDominatedReferenceGenericMarkovKernel_isFiniteKernel μ f hf x₀
   have hComp : Measure.map Prod.swap ρ = νY ⊗ₘ K := by
     simpa [ρ, νY, K] using

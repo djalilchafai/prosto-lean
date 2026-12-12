@@ -28,7 +28,7 @@ noncomputable section
             {ω | M (continuousLocal_physicalDyadicTime n i) ω ∈ U} := by
       ext ⟨t,ω⟩
       simp only [Set.mem_preimage,Function.uncurry_apply_pair,Set.mem_union,Set.mem_prod,
-        Set.mem_singleton_iff,Set.mem_iUnion,Set.mem_Ioc,Set.mem_setOf_eq]
+        Set.mem_singleton_iff,Set.mem_iUnion,Set.mem_Ioc,mem_ofPred_eq]
       by_cases ht : t=0
       · subst t
         simp [continuousLocal_strictPastStep]
@@ -39,19 +39,19 @@ noncomputable section
         · intro hω
           right
           refine ⟨continuousLocal_strictPastCell n t,⟨hlo,hup⟩,?_⟩
-          simpa only [continuousLocal_strictPastStep,if_neg ht] using hω
+          simpa only [continuousLocal_strictPastStep,ite_eq_right ht] using hω
         · intro hω
           rcases hω with ⟨ht0,_⟩ | ⟨i,hi,hω⟩
           · exact False.elim (ht ht0)
           · have hc := continuousLocal_strictPastCell_eq_of_mem n t i hi
-            simpa only [continuousLocal_strictPastStep,if_neg ht,hc] using hω
+            simpa only [continuousLocal_strictPastStep,ite_eq_right ht,hc] using hω
     rw [he]
     apply MeasurableSet.union
     · exact measurableSet_predictable_singleton_bot_prod ((hm 0).measurable hU.measurableSet)
     · apply MeasurableSet.iUnion
       intro i
       exact measurableSet_predictable_Ioc_prod _ _ ((hm _).measurable hU.measurableSet)
-  letI : MeasurableSpace (ℝ≥0 × Ω) := F.predictable
+  let : MeasurableSpace (ℝ≥0 × Ω) := F.predictable
   exact (measurable_of_isOpen hpre).stronglyMeasurable
 
 end

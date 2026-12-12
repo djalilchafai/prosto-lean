@@ -15,7 +15,7 @@ def sourceIndependentProduct (X : ℕ → Ω → ℝ) (x : ℝ) (n : ℕ) (ω : 
 
 private theorem product_measurable (X : ℕ → Ω → ℝ) (hm : ∀ n, Measurable (X n)) (x : ℝ) (n : ℕ) :
     Measurable (sourceIndependentProduct X x n) :=
-  measurable_const.mul (Finset.measurable_prod _ fun j _ => hm j.val)
+  Measurable.const_mul (Finset.measurable_prod _ fun (j : Fin n) _ => hm j.val) x
 
 theorem source_independent_product_martingale (P : Measure Ω) [IsProbabilityMeasure P]
     (X : ℕ → Ω → ℝ) (hm : ∀ n, Measurable (X n)) (hi : iIndepFun X P)
@@ -37,7 +37,7 @@ theorem source_independent_product_martingale (P : Measure Ω) [IsProbabilityMea
     have hhist : Measurable[G n] (simpleWalkIncrementHistory X n) := by
       change Measurable[simpleWalkPastSigma _] _
       rw [simpleWalkPastSigma_eq_comap]; exact comap_measurable _
-    exact measurable_const.mul (Finset.measurable_prod _ (fun j _ => (measurable_pi_apply j).comp hhist))
+    exact Measurable.const_mul (Finset.measurable_prod _ (fun j _ => (measurable_pi_apply j).comp hhist)) x
   have hFG (n : ℕ) : F n ≤ G n := by
     apply iSup₂_le
     intro j hj

@@ -22,7 +22,7 @@ theorem countableKernelPower_no_ascent (K : ℕ → ℕ → ℝ≥0∞) (hK : �
   | succ n ih =>
     intro a b hab
     change (∑' z, countableKernelPower K n a z * K z b) = 0
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro z
     by_cases hz : a < z
     · rw [ih a z hz, zero_mul]
@@ -36,7 +36,7 @@ theorem countableKernelPower_no_descent (K : ℕ → ℕ → ℝ≥0∞) (hK : �
   | succ n ih =>
     intro a b hab
     change (∑' z, countableKernelPower K n a z * K z b) = 0
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro z
     by_cases hz : z < a
     · rw [ih a z hz, zero_mul]
@@ -124,7 +124,7 @@ theorem reflectedFair_null_period_counting :
   intro h K hK
   have hp : ∀ x, 0 < reflectedFairP x := fun x => by unfold reflectedFairP; split_ifs <;> norm_num
   have hq : ∀ x, 0 < x → 0 < reflectedFairQ x := fun x hx => by
-    unfold reflectedFairQ; rw [if_neg (by omega)]; norm_num
+    unfold reflectedFairQ; rw [ite_eq_right (by omega)]; norm_num
   have hγ : ∀ x, birthDeathGamma reflectedFairP reflectedFairQ x = 1 := by
     intro x
     unfold birthDeathGamma
@@ -229,7 +229,7 @@ theorem death_process_properties {p q r : ℕ → ℝ} (h : BirthDeathParams p q
     simp only [K, birthDeathKernel_cases]
     have e1 : ¬ (b + 1 = a) := by omega
     have e2 : ¬ (b = a) := by omega
-    simp only [e1, e2, if_false]
+    simp only [e1, e2, ite_false]
     split_ifs <;> simp [hp0]
   have hnoasc := countableKernelPower_no_ascent K hup
   have hleads_down : ∀ x, sourceKernelLeads K (x + 1) x := by
@@ -320,7 +320,7 @@ theorem death_process_properties {p q r : ℕ → ℝ} (h : BirthDeathParams p q
       exact S.initialLaw_sum
     refine ⟨hmono, hhit, ?_⟩
     have hae : ∀ᵐ ω ∂S.measure, ∃ n, S.trajectory ω n = 0 := by
-      letI := S.probability
+      let := S.probability
       rw [ae_iff]
       have hm : MeasurableSet {ω | ∃ n, S.trajectory ω n = 0} := S.measurable_trajectory hC
       have := prob_compl_eq_zero_iff hm |>.mpr hhit
@@ -362,7 +362,7 @@ theorem birth_process_properties {p q r : ℕ → ℝ} (h : BirthDeathParams p q
     simp only [K, birthDeathKernel_cases]
     have e2 : ¬ (b = a) := by omega
     have e3 : ¬ (b = a + 1) := by omega
-    simp only [e2, e3, if_false]
+    simp only [e2, e3, ite_false]
     split_ifs <;> simp [hq0]
   have hnodesc := countableKernelPower_no_descent K hdown
   have hleads_up : ∀ x, sourceKernelLeads K x (x + 1) := by
@@ -404,7 +404,7 @@ theorem birth_process_properties {p q r : ℕ → ℝ} (h : BirthDeathParams p q
     · have e1 : y ≠ x + 1 := by omega
       have e2 : y ≠ x := by omega
       simp [h1, e1, e2]
-    · simp only [h1, if_false]
+    · simp only [h1, ite_false]
       by_cases h3 : y = x + 1
       · have e2 : y ≠ x := by omega
         simp [h3]
@@ -422,7 +422,7 @@ theorem birthDeath_queue_conditional {p q r : ℕ → ℝ} (h : BirthDeathParams
     S.measure[|{ω | S.trajectory ω n = x}] {ω | S.trajectory ω (n + 1) = x + 1} = ENNReal.ofReal (p x) ∧
     (0 < x → S.measure[|{ω | S.trajectory ω n = x}] {ω | S.trajectory ω (n + 1) + 1 = x} =
       ENNReal.ofReal (q x)) := by
-  letI := S.probability
+  let := S.probability
   have hm : MeasurableSet {ω | S.trajectory ω n = x} :=
     (sourceMarkovProcess_coordinate_measurable S n) (measurableSet_singleton x)
   have key (y : ℕ) : S.measure[|{ω | S.trajectory ω n = x}] {ω | S.trajectory ω (n + 1) = y} =
@@ -439,7 +439,7 @@ theorem birthDeath_queue_conditional {p q r : ℕ → ℝ} (h : BirthDeathParams
     simp [e1, e2]
   · intro hx
     have hset : {ω | S.trajectory ω (n + 1) + 1 = x} = {ω | S.trajectory ω (n + 1) = x - 1} := by
-      ext ω; simp only [Set.mem_setOf_eq]; omega
+      ext ω; simp only [Set.mem_ofPred_eq]; omega
     rw [hset, key, hS, birthDeathKernel_cases]
     simp [show x - 1 + 1 = x by omega]
 

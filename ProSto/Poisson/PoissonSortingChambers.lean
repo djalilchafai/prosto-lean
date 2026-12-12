@@ -48,7 +48,6 @@ theorem poisson_sort_map_chamber (n : ℕ) (μ : Measure (Fin n → ℝ))
   have he : (poissonUniformSort n ⁻¹' A) =ᵐ[μ]
       ⋃ σ : Equiv.Perm (Fin n), (fun w : Fin n → ℝ => w ∘ σ) ⁻¹' B := by
     filter_upwards [hties] with w hw
-    apply propext
     constructor
     · intro h
       exact Set.mem_iUnion.mpr ⟨Tuple.sort w, poissonUniformSort_strictMono n w hw, h⟩
@@ -64,6 +63,6 @@ theorem poisson_sort_map_chamber (n : ℕ) (μ : Measure (Fin n → ℝ))
     rw [← Measure.map_apply (hperm σ) hB, hinv σ]
   simp_rw [hm]
   rw [tsum_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin]
-  simp only [Measure.smul_apply, Measure.restrict_apply hA, B, Set.inter_comm A]
+  simp only [smul_apply, Measure.restrict_apply hA, B, Set.inter_comm A]
 
 end ProSto.Poisson

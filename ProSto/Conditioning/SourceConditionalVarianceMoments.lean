@@ -18,7 +18,7 @@ def sourceConditionalVariance {Ω : Type*} [mΩ : MeasurableSpace Ω]
     {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (X : Ω → ℝ) (hX : MemLp X 2 P) :
     Integrable (sourceConditionalVariance (mΩ:=mΩ) P B hB X hX) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourceSignedCandidate_properties P B hB _ hX.integrable_sq).2.1.sub
     (sourceConditionalVariance_candidate_memLp P B hB X hX).integrable_sq
 
@@ -26,7 +26,7 @@ def sourceConditionalVariance {Ω : Type*} [mΩ : MeasurableSpace Ω]
     {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (X : Ω → ℝ) (hX : MemLp X 2 P) :
     Measurable[B] (sourceConditionalVariance (mΩ:=mΩ) P B hB X hX) := by
-  letI : MeasurableSpace Ω := B
+  let : MeasurableSpace Ω := B
   exact (sourceSignedCandidate_properties P B hB _ hX.integrable_sq).1.sub
     ((sourceSignedCandidate_properties P B hB X (hX.integrable (by norm_num))).1.pow_const 2)
 
@@ -43,7 +43,7 @@ def sourceConditionalVariance {Ω : Type*} [mΩ : MeasurableSpace Ω]
     letI : MeasurableSpace Ω := mΩ
     let S := sourceSignedConditionalCandidate P B hB X (hX.integrable (by norm_num))
     (∫ ω, X ω*S ω ∂P) = ∫ ω, (S ω)^2 ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let S := sourceSignedConditionalCandidate P B hB X (hX.integrable (by norm_num))
   have hs : MemLp S 2 P := sourceConditionalVariance_candidate_memLp P B hB X hX
   have hp := sourceSignedCandidate_multiplier_pullout P B hB X S
@@ -78,7 +78,7 @@ def sourceConditionalVariance {Ω : Type*} [mΩ : MeasurableSpace Ω]
     sourceConditionalMeanSquareError P X
       (sourceSignedConditionalCandidate P B hB X (hX.integrable (by norm_num))) =
       ∫ ω, sourceConditionalVariance (mΩ:=mΩ) P B hB X hX ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hs := sourceConditionalVariance_candidate_memLp P B hB X hX
   rw [sourceConditionalMeanSquareError_expansion P X _ hX hs,
     sourceConditionalVariance_cross_moment P B hB X hX]

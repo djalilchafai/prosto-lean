@@ -49,14 +49,14 @@ theorem powered_real_errors_haveUniformAbsoluteContinuity
   have hAmeas : ∀ n, Measurable (A n) := by
     intro n
     exact (NNReal.continuous_rpow_const (le_trans (by norm_num) hp)).measurable.comp
-      (measurable_nnnorm.comp (hXnmeas n))
+      (measurable_nnNorm.comp (hXnmeas n))
   have hBmeas : Measurable B := by
     exact (NNReal.continuous_rpow_const (le_trans (by norm_num) hp)).measurable.comp
-      (measurable_nnnorm.comp hXmeas)
+      (measurable_nnNorm.comp hXmeas)
   have hDmeas : ∀ n, Measurable (D n) := by
     intro n
     exact (NNReal.continuous_rpow_const (le_trans (by norm_num) hp)).measurable.comp
-      (measurable_nnnorm.comp ((hXnmeas n).sub hXmeas))
+      (measurable_nnNorm.comp ((hXnmeas n).sub hXmeas))
   have hBfinite : ∫⁻ ω, (B ω : ENNReal) ∂μ < ∞ := by
     simpa [B] using hXpow
   have hKtop : K ≠ ∞ := by

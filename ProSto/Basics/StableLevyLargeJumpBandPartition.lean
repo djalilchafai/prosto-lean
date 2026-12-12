@@ -11,7 +11,7 @@ theorem stableLevyTruncatedJumpMeasure_band_add (α p δ R : ℝ) (hδR : δ ≤
     stableLevyTruncatedJumpMeasure α p R+stableLevyBandJumpMeasure α p δ R = stableLevyTruncatedJumpMeasure α p δ := by
   have hu : {x : ℝ | R < |x|} ∪ stableLevyJumpBand δ R = {x : ℝ | δ < |x|} := by
     ext x
-    simp only [stableLevyJumpBand,mem_union,Set.mem_sdiff,Set.mem_setOf_eq]
+    simp only [stableLevyJumpBand,mem_union,Set.mem_sdiff,mem_ofPred_eq]
     constructor
     · rintro (hx | hx)
       · exact lt_of_le_of_lt hδR hx

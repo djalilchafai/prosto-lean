@@ -22,7 +22,7 @@ theorem galtonWatson_fixed_prefix_integrable
       rw [hm]
       exact hμ
     exact hmap.comp_measurable ((measurable_pi_apply k).comp (measurable_pi_apply n))
-  have hsum := integrable_finset_sum (Finset.range z) (fun k _ => hfcoord k)
+  have hsum := integrable_finsetSum (Finset.range z) (fun k _ => hfcoord k)
   have heq : (fun ω : GaltonWatsonOffspringArray =>
       (galtonWatsonRowPrefixSum z n ω : ℝ)) =
       fun ω => ∑ k ∈ Finset.range z, f (ω n k) := by

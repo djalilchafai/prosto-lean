@@ -24,9 +24,9 @@ theorem iidRealLIL_array_lil {Ω : Type*} [MeasurableSpace Ω]
       limsup (fun n => (((∑ k ∈ Finset.range n, (iidRealLILArrayStep Q G B k z).1) /
         iidRealLILWalkScale (Var[id; ν]) n : ℝ) : EReal)) atTop = 1 := by
   let G := iidRealLILIntervalMixture ν (iidRealLILCommonMagnitudeMean ν)
-  letI : IsProbabilityMeasure G := (iidRealLILIntervalMixture_centered_construction ν hL2 hc hv).2.1
+  let : IsProbabilityMeasure G := (iidRealLILIntervalMixture_centered_construction ν hL2 hc hv).2.1
   let P := iidRealLILAuxiliaryProduct Q G
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   let S := NullMeasurableSpace (Ω × (ℕ → ℝ≥0 × ℝ≥0)) P
   let BP : ℝ≥0 → S → ℝ := fun t z => B t z.1
   have hBc := iidRealLILPrefixCompleted_isBrownian Q G B hB

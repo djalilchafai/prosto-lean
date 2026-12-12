@@ -65,7 +65,7 @@ theorem finiteHittingRecurrence_add_residual_eq_solution
         simp [haF x hx]
       · rw [finiteHittingRecurrence_step K F n x hx]
         simp only [finiteHittingResidual, hx, ↓reduceIte]
-        rw [← ENNReal.tsum_add]
+        rw [← tsum_add]
         calc
           (∑' y, (K x y * finiteHittingRecurrence K F n y +
               if y ∈ F then 0 else K x y * finiteHittingResidual K F a n y)) =

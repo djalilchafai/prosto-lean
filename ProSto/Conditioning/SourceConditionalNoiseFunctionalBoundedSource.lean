@@ -19,7 +19,7 @@ namespace ProSto.Conditioning
     (hIndep : Indep (MeasurableSpace.comap X inferInstance) B P)
     (f : E × F → ℝ) (hf : Measurable f) (C : ℝ) (hb : ∀ p, ‖f p‖ ≤ C) :
     SourceNoiseFunctionalBoundedClass (mΩ:=mΩ) P B hB X Y f := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   apply sourceNoiseFunctional_bounded_monotone_class
     (Set.image2 (· ×ˢ ·) {A : Set E | MeasurableSet A} {D : Set F | MeasurableSet D})
     generateFrom_prod.symm isPiSystem_prod
@@ -50,7 +50,7 @@ namespace ProSto.Conditioning
     sourceSignedConditionalCandidate P B hB (fun ω => f (X ω,Y ω))
       (sourceNoiseFunctional_observation_integrable P B hB X Y hX hY f hf C hb) =ᵐ[P]
       fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨hm,hbound,hi,he⟩ := sourceNoiseFunctional_bounded_class P B hB X Y hX hY hIndep f hf C hb
   exact he
 

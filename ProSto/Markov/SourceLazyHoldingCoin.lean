@@ -13,7 +13,7 @@ theorem lazy_kernel_coin_row (K : E → E → ℝ) (hk : ∀ x y, 0≤K x y)
       ∀ y, (coin.bind (fun hold => if hold then PMF.pure x else transition)) y =
         ENNReal.ofReal (lazyRowKernel K (fun _ => (e:ℝ)) x y) := by
   let coin := PMF.bernoulli e he
-  let trans : PMF E := ⟨fun y => realKernelENN K x y,ENNReal.summable.hasSum_iff.mpr (sourcePeriodENN_rows K hk hr x)⟩
+  let trans : PMF E := ⟨fun y => realKernelENN K x y,CompleteLattice.summable.hasSum_iff.mpr (sourcePeriodENN_rows K hk hr x)⟩
   have yes : coin true=e := by simp [coin,PMF.bernoulli_apply]
   have no : coin false=1-(e:ℝ≥0∞) := by simp [coin,PMF.bernoulli_apply]
   refine ⟨coin,trans,yes,no,fun _ => rfl,?_⟩
@@ -24,8 +24,8 @@ theorem lazy_kernel_coin_row (K : E → E → ℝ) (hk : ∀ x y, 0≤K x y)
   rw [PMF.bind_apply,tsum_fintype,Fintype.sum_bool,yes,no]
   by_cases eq : x=y
   · subst y
-    simp only [if_pos (rfl : true=true),if_neg (by decide : ¬ false=true),PMF.pure_apply_self,mul_one,t]
-    simp only [lazyRowKernel,if_pos rfl,if_true,PMF.pure_apply_self,mul_one]
+    simp only [ite_eq_left (rfl : true=true),ite_eq_right (by decide : ¬ false=true),PMF.pure_apply_self,mul_one,t]
+    simp only [lazyRowKernel,ite_eq_left rfl,ite_true,PMF.pure_apply_self,mul_one]
     have split : ENNReal.ofReal ((1-(e:ℝ))*K x x+(e:ℝ)) =
         ENNReal.ofReal ((1-(e:ℝ))*K x x)+ENNReal.ofReal (e:ℝ) :=
       ENNReal.ofReal_add (mul_nonneg (sub_nonneg.mpr le) (hk x x)) e.2

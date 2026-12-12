@@ -19,8 +19,8 @@ private theorem finite_left_invariant_line [Nonempty E] (K : E → E → ℝ≥0
     LinearMap.ker ((A.transpose - 1).toLin') = Submodule.span ℝ {fun x => (π x).toReal} := by
   intro A
   let p := fun x => (π x).toReal
-  have kfin x y := ENNReal.ne_top_of_tsum_ne_top ((hr x).trans_ne ENNReal.one_ne_top) y
-  have pfin x := ENNReal.ne_top_of_tsum_ne_top (prob.trans_ne ENNReal.one_ne_top) x
+  have kfin x y := ne_top_of_tsum_ne_top ((hr x).trans_ne ENNReal.one_ne_top) y
+  have pfin x := ne_top_of_tsum_ne_top (prob.trans_ne ENNReal.one_ne_top) x
   have ppos x := ENNReal.toReal_pos (invariantENNWeight_pos_of_irreducible K π inv
     (probabilityENNWeight_finite_nonzero π prob).2 ir x).ne' (pfin x)
   have pinv : A.transpose *ᵥ p = p := by
@@ -30,7 +30,7 @@ private theorem finite_left_invariant_line [Nonempty E] (K : E → E → ℝ≥0
       ENNReal.toReal_mul] at h
     exact h
   have ker (v : E → ℝ) : v ∈ LinearMap.ker ((A.transpose-1).toLin') ↔ A.transpose *ᵥ v = v := by
-    simp [LinearMap.mem_ker,Matrix.toLin'_apply,sub_eq_zero]
+    simp [LinearMap.mem_ker,Matrix.mulVecLin_apply,sub_eq_zero,Matrix.mulVec_transpose]
   apply le_antisymm
   · intro v hv
     obtain ⟨u,_,hu⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty (fun x => v x / p x)
@@ -66,7 +66,7 @@ theorem finite_closed_class_invariant_eigenspace (K : E → E → ℝ≥0∞) (h
     let p := fun u : C => (sourceRecurrentClassProbability K hr x hx u).toReal
     LinearMap.ker ((A.transpose-1).toLin') = Submodule.span ℝ {p} := by
   intro C Q A p
-  letI : Nonempty C := ⟨⟨x,sourceCommunicationClass_self K x⟩⟩
+  let : Nonempty C := ⟨⟨x,sourceCommunicationClass_self K x⟩⟩
   let μ := sourceRecurrentClassProbability K hr x hx
   have data := sourceRecurrentClassProbability_properties K hr x hx
   have sum : (∑' u : C, μ u) = 1 := by
@@ -82,7 +82,7 @@ theorem finite_class_measure_transient_zero (K : E → E → ℝ≥0∞) (hr : �
     (μ : Measure E) (inv : chapterInvariantMeasure K μ) :
     μ univ < ⊤ ∧ μ {y | sourceStateTransient K hr y}=0 := by
   have finite := (finite_state_measure_and_tests μ inv.1 inv.2.1).1
-  letI : IsFiniteMeasure μ := ⟨finite⟩
+  let : IsFiniteMeasure μ := ⟨finite⟩
   exact ⟨finite,(finite_invariant_measure_transient_targets K hr μ inv.2.2).2⟩
 
 theorem finite_closed_class_restriction_recurrent (K : E → E → ℝ≥0∞) (hr : ∀ x, ∑' y, K x y=1) :

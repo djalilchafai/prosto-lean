@@ -25,7 +25,7 @@ theorem transitionMLEPairCount_cast_eq_source (η : ℕ → E) (n : ℕ) (x y : 
 theorem transitionMLE_completed_eq_source_on_visited (η : ℕ → E) (n : ℕ) (x y : E)
     (hn : transitionMLERowCount η n x ≠ 0) :
     (transitionMLECompletedKernel η n x y).toReal = transitionKernelEstimator x y η n := by
-  rw [transitionMLECompletedKernel, if_neg hn, ENNReal.toReal_div]
+  rw [transitionMLECompletedKernel, ite_eq_right hn, ENNReal.toReal_div]
   simp only [ENNReal.toReal_natCast, transitionMLEPairCount_cast_eq_source,
     transitionMLERowCount_eq_source, transitionKernelEstimator]
 

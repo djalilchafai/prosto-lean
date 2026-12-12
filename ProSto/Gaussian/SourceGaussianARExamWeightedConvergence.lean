@@ -38,7 +38,9 @@ theorem gaussian_ar_weighted_diverges {Ω : Type*} [MeasurableSpace Ω] (P : Mea
   let Y := gaussianARExamWeighted θ ε
   let E := fun n : ℕ => ε (n+1) ⁻¹' Ioi (1:ℝ)
   let q := gaussianReal 0 1 (Ioi (1:ℝ))
-  have hprob (n : ℕ) : P (E n) = q := (hl (n+1)).measure_eq measurableSet_Ioi
+  have hprob (n : ℕ) : P (E n) = q :=
+    (hl (n+1)).measure_eq (p := fun x => x ∈ Ioi (1:ℝ))
+      (by rw [ofPred_mem_eq]; exact measurableSet_Ioi)
   have hem (n : ℕ) : MeasurableSet (E n) := measurableSet_Ioi.preimage (hm _)
   have hin : iIndepFun (fun n => ε (n+1)) P := hi.precomp Nat.succ_injective
   have hei : iIndepSet E P := by
@@ -76,7 +78,7 @@ theorem gaussian_ar_weighted_diverges {Ω : Type*} [MeasurableSpace Ω] (P : Mea
       linarith
     have hzero : q ≤ 0 := le_of_tendsto_of_tendsto' tendsto_const_nhds
       (by simpa using (hA.comp (tendsto_add_atTop_nat 1)).add hA) hn
-    exact gaussian_excursion_positive (le_zero_iff.mp hzero)
+    exact gaussian_excursion_positive (nonpos_iff_eq_zero.mp hzero)
 
 /-- In the subcritical case the ordinary original-space series is square
 integrable and the given partial sums converge to it both a.s. and in L². -/
@@ -315,8 +317,8 @@ theorem gaussian_ar_weighted_uniform_integrable {Ω : Type*} [MeasurableSpace Ω
     exact ENNReal.coe_le_coe.mpr (Real.toNNReal_le_toNNReal (hC (mem_range_self n)))
   exact ⟨ProSto.Martingales.continuousLocal_unifIntegrable_of_uniform_two P Y
     (fun i => (h2 i).aestronglyMeasurable) _ ENNReal.coe_ne_top hb,
-    C.toNNReal, fun i => (eLpNorm_le_eLpNorm_of_exponent_le
-      (f := Y i) (by norm_num : (1:ℝ≥0∞) ≤ 2)).trans (hb i)⟩
+    (iSup_le fun i => (eLpNorm_le_eLpNorm_of_exponent_le
+      (f := Y i) (by norm_num : (1:ℝ≥0∞) ≤ 2)).trans (hb i)).trans_lt ENNReal.coe_lt_top⟩
 
 /-- At either unit boundary θ=1 or θ=−1, the squared L² norm grows
 exactly as n+1 and each m-step tail has squared norm m. -/

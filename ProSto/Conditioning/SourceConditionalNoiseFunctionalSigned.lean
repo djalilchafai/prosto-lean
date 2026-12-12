@@ -52,7 +52,7 @@ theorem sourceNoiseFunctional_signed_source
     Integrable (fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω)) P ∧
     (sourceSignedConditionalCandidate P B hB (fun ω => f (X ω,Y ω)) hi =ᵐ[P]
       fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hip : Integrable (fun ω => max (f (X ω,Y ω)) 0) P := hi.pos_part
   have hin : Integrable (fun ω => max (-f (X ω,Y ω)) 0) P := hi.neg.pos_part
   obtain ⟨hfp,hep⟩ := sourceNoiseFunctional_positive_row_finite P B hB X Y hX hY hIndep

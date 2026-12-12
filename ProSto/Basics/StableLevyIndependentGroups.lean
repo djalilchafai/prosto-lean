@@ -32,7 +32,7 @@ theorem stableLevy_disjoint_sums_independent {Ω J ι : Type*} [MeasurableSpace 
   classical
   let ν := fun i => P.map (X i)
   let μ := fun j => Measure.infinitePi (fun i : s j => ν i.val)
-  haveI : ∀ j, IsProbabilityMeasure (μ j) := fun j => by dsimp [μ,ν]; infer_instance
+  have : ∀ j, IsProbabilityMeasure (μ j) := fun j => by dsimp [μ,ν]; infer_instance
   have hl (i : ι) : HasLaw (X i) (ν i) P := ⟨(hm i).aemeasurable,rfl⟩
   have hinj : Function.Injective (fun u : (j : J) × s j => u.2.val) := by
     rintro ⟨j,a⟩ ⟨k,b⟩ hab

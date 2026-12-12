@@ -48,7 +48,7 @@ theorem itoSourceDyadic_difference_finite_horizon_norm
       itoSourceElementaryCadlagIntegrand (itoSourceDyadicGrid T n) V (2^n) p.1 p.2
   change eLpNorm f 2 _=eLpNorm f 2 _
   rw [itoSourceTimeProbability,Measure.restrict_prod_eq_prod_univ,
-    ← eLpNorm_indicator_eq_eLpNorm_restrict (measurableSet_Ioc.prod MeasurableSet.univ)]
+    ← eLpNorm_indicator_eq_eLpNorm_restrict (measurableSet_Ioc.prod MeasurableSet.univ).nullMeasurableSet]
   apply eLpNorm_congr_ae
   have hne := (Measure.quasiMeasurePreserving_fst
     (μ := (volume : Measure ℝ)) (ν := P)).ae ((volume : Measure ℝ).ae_ne 0)

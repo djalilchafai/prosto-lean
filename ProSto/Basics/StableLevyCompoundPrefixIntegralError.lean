@@ -15,10 +15,10 @@ theorem stableLevyCompound_prefix_integral_error (μ : Measure ℝ) [IsProbabili
     |(∫ ω,f (stableLevyCompoundFinitePrefixJ1Trajectory k T ω) ∂stableLevyCompoundPathInput μ rate)-
       (∫ ω,f (stableLevyCompoundJ1Trajectory T ω) ∂stableLevyCompoundPathInput μ rate)| ≤
         2*‖f‖*(rate*(T : ℝ)/(k : ℝ)) := by
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   let s : Set StableLevyCompoundPathSample := {ω | k < sourcePoissonCount ω.1.val T}
   have hs : MeasurableSet s := measurableSet_lt measurable_const
-    ((measurable_sourcePoissonCount (T : ℝ)).comp (measurable_subtype_coe.comp measurable_fst))
+    ((measurable_sourcePoissonCount (T : ℝ)).comp (measurable_subtypeVal.comp measurable_fst))
   have hb := stableLevy_bounded_test_integral_disagreement (stableLevyCompoundPathInput μ rate)
     (stableLevyCompoundFinitePrefixJ1Trajectory k T) (stableLevyCompoundJ1Trajectory T)
     (stableLevyCompoundFinitePrefixJ1Trajectory_measurable k T) (stableLevyCompoundJ1Trajectory_measurable T)

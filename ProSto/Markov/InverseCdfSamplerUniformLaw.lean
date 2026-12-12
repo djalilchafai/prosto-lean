@@ -22,7 +22,7 @@ private theorem inverseCdfCumulativeMass_le_one
     inverseCdfCumulativeMass p m ≤ 1 := by
   unfold inverseCdfCumulativeMass
   calc
-    _ ≤ ∑' k, p k := ENNReal.sum_le_tsum _
+    _ ≤ ∑' k, p k := sum_le_tsum _
     _ = 1 := hp
 
 private theorem inverseCdfCumulativeMass_toReal_mem_unitInterval
@@ -79,7 +79,6 @@ theorem unitInterval_volume_inverseCdf_positive_fiber
         ({(1 : ↑unitInterval)} : Set ↑unitInterval) = 0 := by
       simp
     filter_upwards [compl_mem_ae_iff.mpr hnull] with u hu
-    apply propext
     simp only [Set.mem_inter_iff, Set.mem_Iio, Set.mem_Ioc]
     constructor
     · exact And.left
@@ -142,7 +141,6 @@ theorem unitInterval_volume_inverseCdf_zero_fiber
         ({(1 : ↑unitInterval)} : Set ↑unitInterval) = 0 := by
       simp
     filter_upwards [compl_mem_ae_iff.mpr hnull] with u hu
-    apply propext
     simp only [Set.mem_union, Set.mem_singleton_iff]
     have hne : u ≠ (1 : ↑unitInterval) := by simpa using hu
     simp [hne]
@@ -178,10 +176,10 @@ theorem map_inverseCdfSamplerOnUnitInterval_eq_massLaw
   intro m
   have hmeas : Measurable (inverseCdfSamplerOnUnitInterval p hp) := by
     change Measurable (fun u : ↑unitInterval => inverseCdfSamplerFromMass p hp u.val)
-    exact (measurable_inverseCdfSamplerFromMass p hp).comp measurable_subtype_coe
+    exact (measurable_inverseCdfSamplerFromMass p hp).comp measurable_subtypeVal
   rw [Measure.map_apply hmeas (measurableSet_singleton m)]
   rw [inverseCdfMassLaw, Measure.sum_apply _ (measurableSet_singleton m)]
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
   have hsum : (∑' i, p i * ({m} : Set ℕ).indicator 1 i) = p m := by
     rw [tsum_eq_single m]
     · simp

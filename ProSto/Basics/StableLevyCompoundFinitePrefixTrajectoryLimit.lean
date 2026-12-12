@@ -19,8 +19,8 @@ theorem stableLevyCompoundFinitePrefix_J1_distribution (k : ℕ) (T : ℝ≥0) (
     TendstoInDistribution (fun _ => stableLevyCompoundFinitePrefixJ1Trajectory k T) atTop
       (stableLevyCompoundFinitePrefixJ1Trajectory k T)
       (fun n => stableLevyCompoundPathInput (μ n) (r n)) (stableLevyCompoundPathInput ν s) := by
-  haveI (n : ℕ) := stableLevyCompoundPathInput_probability (μ n) (r n) (hr n)
-  haveI := stableLevyCompoundPathInput_probability ν s hs
+  have (n : ℕ) := stableLevyCompoundPathInput_probability (μ n) (r n) (hr n)
+  have := stableLevyCompoundPathInput_probability ν s hs
   exact stableLevy_finite_jump_J1_distribution_of_parameter_convergence k _ _ _ _
     (stableLevyCompoundFinitePrefixParameters_distribution k T μ ν r hr s hs hμ hrlim)
     (stableLevyCompoundFinitePrefixParameters_good_ae ν s hs k T hT)

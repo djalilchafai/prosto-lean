@@ -38,14 +38,14 @@ def sourcePositiveConditionalLpNorm {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P] (B : MeasurableSpace Ω) (hB : B ≤ mΩ)
     (U : Ω → ℝ≥0∞) (hU : Measurable[mΩ] U) (p : ℝ≥0∞) :
     Measurable[B] (sourcePositiveConditionalLpNorm (mΩ:=mΩ) P B hB U hU p) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   by_cases hp : p=∞
   · rw [hp,sourcePositiveConditionalLpNorm_top]
     exact (sourceConditionalEssentialSupremum_properties P B hB U hU).1
   · have hPow : Measurable[mΩ] (fun ω => (U ω)^p.toReal) := hU.pow_const p.toReal
     have hh : Measurable[B] (fun ω =>
         (sourcePositiveConditionalCandidate P B hB (fun ω => (U ω)^p.toReal) hPow ω)^(1/p.toReal)) := by
-      letI : MeasurableSpace Ω := B
+      let : MeasurableSpace Ω := B
       exact (sourcePositiveCandidate_measurable P B hB _ hPow).pow_const (1/p.toReal)
     rw [sourcePositiveConditionalLpNorm_finite P B hB U hU p hp]
     exact hh
@@ -56,7 +56,7 @@ def sourcePositiveConditionalLpNorm {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (p : ℝ≥0∞) (he : U =ᵐ[P] V) :
     sourcePositiveConditionalLpNorm (mΩ:=mΩ) P B hB U hU p =ᵐ[P]
       sourcePositiveConditionalLpNorm (mΩ:=mΩ) P B hB V hV p := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   by_cases hp : p=∞
   · simpa only [hp,sourcePositiveConditionalLpNorm_top] using
       sourceConditionalEssentialSupremum_congr_ae P B hB U V hU hV he
@@ -64,6 +64,6 @@ def sourcePositiveConditionalLpNorm {Ω : Type*} [mΩ : MeasurableSpace Ω]
       (hU.pow_const p.toReal) (hV.pow_const p.toReal)
       (he.mono fun ω h => congrArg (fun u : ℝ≥0∞ => u^p.toReal) h)
     filter_upwards [hh] with ω hh
-    simp only [sourcePositiveConditionalLpNorm,if_neg hp,hh]
+    simp only [sourcePositiveConditionalLpNorm,ite_eq_right hp,hh]
 
 end ProSto.Conditioning

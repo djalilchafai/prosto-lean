@@ -291,7 +291,7 @@ theorem gwi_mean_step (hM : IsExam2425GWImmigration P μ μp X I) [IsProbability
   have hZ : ∀ ω, (gwiPop X I (n+1) ω : ℝ≥0∞) = h (gwiPop X I n ω) ω := fun ω => rfl
   simp only [hZ]
   rw [hk, h1, h2]
-  simp only [hint, mul_add, ENNReal.tsum_add, ← ENNReal.tsum_mul_left]
+  simp only [hint, mul_add, tsum_add, ← ENNReal.tsum_mul_left]
   congr 1 <;> congr 1 <;> funext j <;> ring
 
 
@@ -512,9 +512,9 @@ theorem gwiNorm_integral_le (hM : IsExam2425GWImmigration P μ μp X I) [IsProba
 theorem gwiNorm_eLpNorm_one_le (hM : IsExam2425GWImmigration P μ μp X I) [IsProbabilityMeasure P]
     (hm : 1 < gwiMean μ) (n : ℕ) :
     eLpNorm (gwiNorm μ X I n) 1 P ≤ ((1 + gwiMean μp / (gwiMean μ - 1)).toNNReal : ℝ≥0∞) := by
-  rw [eLpNorm_one_eq_lintegral_enorm (gwiNorm_integrable hM n).aestronglyMeasurable]
+  rw [eLpNorm_one_eq_lintegral_eNorm (gwiNorm_integrable hM n).aestronglyMeasurable]
   have : ∫⁻ ω, ‖gwiNorm μ X I n ω‖ₑ ∂P = ∫⁻ ω, ENNReal.ofReal (gwiNorm μ X I n ω) ∂P :=
-    lintegral_congr fun ω => Real.enorm_eq_ofReal (gwiNorm_nonneg μ n ω)
+    lintegral_congr fun ω => Real.eNorm_eq_ofReal (gwiNorm_nonneg μ n ω)
   rw [this, ← ofReal_integral_eq_lintegral_ofReal (gwiNorm_integrable hM n)
     (ae_of_all _ (gwiNorm_nonneg μ n)), ENNReal.ofReal]
   exact ENNReal.coe_le_coe.mpr (Real.toNNReal_le_toNNReal (gwiNorm_integral_le hM hm n))
@@ -526,7 +526,8 @@ theorem gwiNorm_ae_limit (hM : IsExam2425GWImmigration P μ μp X I) [IsProbabil
     (∀ᵐ ω ∂P, 0 ≤ Yinf ω) ∧ Integrable Yinf P := by
   intro Yinf
   have hsub := gwiNorm_submartingale hM hm
-  have hbdd := gwiNorm_eLpNorm_one_le hM hm
+  have hbdd : ⨆ n, eLpNorm (gwiNorm μ X I n) 1 P < ∞ :=
+    lt_of_le_of_lt (iSup_le (gwiNorm_eLpNorm_one_le hM hm)) ENNReal.coe_lt_top
   have hlim := hsub.ae_tendsto_limitProcess hbdd
   refine ⟨hlim, ?_, memLp_one_iff_integrable.1 (hsub.memLp_limitProcess hbdd)⟩
   filter_upwards [hlim] with ω hω
@@ -663,7 +664,7 @@ theorem gwi_pop_sq_lintegral (hM : IsExam2425GWImmigration P μ μp X I) [IsProb
     have hZ : ∀ ω, ((gwiPop X I (n+1) ω : ℝ≥0∞)) ^ 2 = h (gwiPop X I n ω) ω := fun ω => rfl
     simp only [hZ]
     rw [hk]
-    simp only [hint, mul_add, ENNReal.tsum_add]
+    simp only [hint, mul_add, tsum_add]
     have t : ∀ (C : ℝ≥0∞) (g : ℕ → ℝ≥0∞), ∑' a, P {ω | gwiPop X I n ω = a} * (C * g a) =
         C * ∑' a, P {ω | gwiPop X I n ω = a} * g a := fun C g => by
       rw [← ENNReal.tsum_mul_left]; congr 1; funext a; ring

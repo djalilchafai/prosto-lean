@@ -26,9 +26,9 @@ lemma scalarBrownian_finOne_filtered {Ω : Type*} [mΩ : MeasurableSpace Ω]
     exact continuous_pi (fun _ => hω)
   · intro s t hst
     have hL := hB.toIsPreBrownianReal.hasLaw_sub t s
-    have hdist : nndist (t : ℝ) (s : ℝ) = t-s := by
+    have hdist : nnDist (t : ℝ) (s : ℝ) = t-s := by
       apply NNReal.eq
-      simp only [coe_nndist, Real.dist_eq]
+      simp only [coe_nnDist, Real.dist_eq]
       rw [abs_of_nonneg (sub_nonneg.mpr (show (s : ℝ) ≤ t from hst.le)),
         NNReal.coe_sub hst.le]
     have hL' : HasLaw (fun ω => B t ω - B s ω) (gaussianReal 0 (t-s)) P := by

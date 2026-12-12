@@ -175,8 +175,8 @@ theorem deltaMethod_firstOrder
     have hn₂ := hN₂ n (le_trans (le_max_right _ _) hn)
     have hEq : ∀ ω, W n ω = Xn n ω - bseq n := by
       intro ω
-      dsimp [W, U, c]
-      field_simp
+      change a n * (Xn n ω - bseq n) * (a n)⁻¹ = Xn n ω - bseq n
+      rw [mul_right_comm, mul_inv_cancel₀ hn₂, one_mul]
     have hEvents : {ω | ε ≤ dist (Xn n ω) (bseq n)} =
         {ω | ε ≤ dist (W n ω) 0} := by
       ext ω
@@ -190,7 +190,9 @@ theorem deltaMethod_firstOrder
   have hYmeas : ∀ n, Measurable (Y n) := by
     intro n
     have hsel := measurable_minimalMeanValuePoint f hf hfcont hderiv
-    exact hsel.comp ((hXmeas n).prodMk measurable_const)
+    show Measurable (fun ω => minimalMeanValuePoint f (Xn n ω) (bseq n))
+    exact Measurable.comp (g := fun p : ℝ × ℝ => minimalMeanValuePoint f p.1 p.2)
+      (f := fun ω => (Xn n ω, bseq n)) hsel ((hXmeas n).prodMk measurable_const)
   have hbetween : ∀ n ω,
       min (Xn n ω) (bseq n) ≤ Y n ω ∧
         Y n ω ≤ max (Xn n ω) (bseq n) := by

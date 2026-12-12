@@ -17,7 +17,7 @@ private theorem reflection_sup_tail_one_of_nonpositive {Ω : Type*} [MeasurableS
       filter_upwards [hB.cont,hB.toIsPreBrownianReal.eval_zero_ae_eq_zero] with ω hc hz
       have h : B 0 ω ≤ pathSupremum (B := B) 1 ω := le_csSup
         (isCompact_Icc.image hc).bddAbove ⟨0,⟨le_rfl,zero_le⟩,rfl⟩
-      exact propext ⟨fun _ => mem_univ _, fun _ => hx.trans (hz ▸ h)⟩
+      exact ⟨fun _ => mem_univ _, fun _ => hx.trans (hz ▸ h)⟩
     _ = 1 := measure_univ
 
 /-- Every negative threshold makes the left side exactly one and the doubled

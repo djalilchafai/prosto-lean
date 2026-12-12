@@ -24,7 +24,7 @@ theorem canonicalReturnProbability_lt_one_of_green_diag_finite
     (hgreen : kernelGreenPotential K x x ≠ ⊤) :
     canonicalReturnProbability K hK x x < 1 := by
   have hle : kernelGreenPotentialStar K x x ≤ kernelGreenPotential K x x :=
-    ENNReal.tsum_comp_le_tsum_of_injective Nat.succ_injective
+    tsum_comp_le_tsum_of_injective Nat.succ_injective
       (fun n => countableKernelPower K n x x)
   have hstar : kernelGreenPotentialStar K x x ≠ ⊤ := ne_top_of_le_ne_top hgreen hle
   exact returnProbability_self_lt_one_of_diagonal_ne_top K

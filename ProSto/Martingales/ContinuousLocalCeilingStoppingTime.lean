@@ -36,11 +36,11 @@ noncomputable section
   have he : {ω | continuousLocal_ceilingTime δ τ ω ≤ (t : WithTop ℝ≥0)}=
       ⋃ n : ℕ, if (n : ℝ≥0)*δ ≤ t then {ω | τ ω ≤ ((n : ℝ≥0)*δ : ℝ≥0)} else ∅ := by
     ext ω
-    simp only [mem_setOf_eq,mem_iUnion]
+    simp only [mem_ofPred_eq,mem_iUnion]
     rw [continuousLocal_ceilingTime_le_iff δ hδ τ ω t]
     constructor
     · rintro ⟨n,hn,hτn⟩
-      exact ⟨n,by simpa only [if_pos hn,mem_setOf_eq] using hτn⟩
+      exact ⟨n,by simpa only [ite_eq_left hn,mem_ofPred_eq] using hτn⟩
     · rintro ⟨n,hn⟩
       split_ifs at hn with hnt
       · exact ⟨n,hnt,hn⟩

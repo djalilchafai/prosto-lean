@@ -17,7 +17,7 @@ namespace ProSto.Conditioning
     (hIndep : Indep C H P) (A D : Set Ω) (hA : MeasurableSet[B] A) (hD : MeasurableSet[C] D) :
     letI : MeasurableSpace Ω := mΩ
     (∫⁻ ω in A ∩ D, X ω ∂P)=P D*(∫⁻ ω in A, X ω ∂P) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let T := A.indicator X
   let Z := D.indicator (fun _ => (1:ℝ≥0∞))
   have hmT : Measurable T := hX.indicator (hB A hA)
@@ -50,9 +50,9 @@ namespace ProSto.Conditioning
     ((∫⁻ ω in A ∩ D, X ω ∂P)=P D*(∫⁻ ω in A, X ω ∂P)) ∧
       ((∫⁻ ω in A, X ω ∂P)=(∫⁻ ω in A, Y ω ∂P)) ∧
       ((∫⁻ ω in A ∩ D, Y ω ∂P)=P D*(∫⁻ ω in A, Y ω ∂P)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let H := MeasurableSpace.comap X inferInstance ⊔ B
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hBH : B ≤ H := le_sup_right
   have hXH : Measurable[H] X := Measurable.of_comap_le le_sup_left
   have hy := sourcePositiveCandidate_measurable P B hB X hX

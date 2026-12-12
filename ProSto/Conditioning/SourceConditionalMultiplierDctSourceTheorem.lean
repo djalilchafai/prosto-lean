@@ -26,7 +26,7 @@ namespace ProSto.Conditioning
       Integrable (fun ω => X ω*Z ω) P ∧
       Integrable (fun ω => sourceSignedConditionalCandidate P B hB X hX ω*Z ω) P ∧
       (∫ ω, X ω*Z ω ∂P) = ∫ ω, sourceSignedConditionalCandidate P B hB X hX ω*Z ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let F := sourceBoundedMultiplierSimple B Z hZ C
   let Y := sourceSignedConditionalCandidate P B hB X hX
   have hiY : Integrable Y P := (sourceSignedCandidate_properties P B hB X hX).2.1
@@ -49,7 +49,7 @@ namespace ProSto.Conditioning
     Integrable (fun ω => X ω*Z ω) P ∧
       Integrable (fun ω => sourceSignedConditionalCandidate P B hB X hX ω*Z ω) P ∧
       (∫ ω, X ω*Z ω ∂P) = ∫ ω, sourceSignedConditionalCandidate P B hB X hX ω*Z ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨C,hC⟩ := hbound
   obtain ⟨F,hb,hl,hs,hr,hc,hi,hyi,he⟩ :=
     sourceSignedCandidate_bounded_multiplier_simple_dct P B hB X Z hX hZ C hC

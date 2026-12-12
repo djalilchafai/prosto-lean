@@ -26,12 +26,12 @@ theorem innerHaar_tsum_iSup {ι κ : Type*} [Preorder ι]
     (hf : ∀ k, Monotone (f k)) :
     (∑' k, ⨆ i, f k i) = ⨆ i, ∑' k, f k i := by
   apply le_antisymm
-  · rw [ENNReal.tsum_eq_iSup_sum]
+  · rw [tsum_eq_iSup_sum]
     apply iSup_le
     intro s
     rw [innerHaar_finset_sum_iSup s f hf]
-    exact iSup_le fun i => le_iSup_of_le i (ENNReal.sum_le_tsum s)
-  · exact iSup_le fun i => ENNReal.tsum_le_tsum fun k => le_iSup (f k) i
+    exact iSup_le fun i => le_iSup_of_le i (sum_le_tsum s)
+  · exact iSup_le fun i => tsum_le_tsum fun k => le_iSup (f k) i
 
 def innerHaarDirectedMeasure {α ι : Type*} [MeasurableSpace α]
     [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]

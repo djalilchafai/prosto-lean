@@ -39,8 +39,9 @@ theorem rejectionSampler_ratio_measurable (f g : ℝ → ℝ≥0)
 
 theorem rejectionSampler_accept_measurable (f g : ℝ → ℝ≥0)
     (hf : Measurable f) (hg : Measurable g) (c : ℝ) :
-    MeasurableSet {z : ℝ×ℝ | rejectionSamplerAccept f g c z} :=
-  (measurableSet_lt measurable_const (hg.coe_nnreal_real.comp measurable_fst)).inter
+    MeasurableSet {z : ℝ×ℝ | rejectionSamplerAccept f g c z} := by
+  simp only [rejectionSamplerAccept, ofPred_and]
+  exact (measurableSet_lt measurable_const (hg.coe_nnreal_real.comp measurable_fst)).inter
     (measurableSet_lt measurable_snd ((rejectionSampler_ratio_measurable f g hf hg c).comp measurable_fst))
 
 theorem rejectionSampler_reject_zero_density (f g : ℝ → ℝ≥0) (c : ℝ) (y u : ℝ)

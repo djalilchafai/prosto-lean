@@ -22,7 +22,7 @@ lemma continuousLocal_originalDyadicClockValue_measurable {Ω : Type*} [mΩ : Me
       (continuousLocal_originalDyadicClockValue M u k i) := by
   have hs (j : ℕ) := continuousLocal_originalQVApprox_stronglyMeasurable F M hm
     (continuousLocal_physicalDyadicTime k i) (u k i j)
-  letI : MeasurableSpace Ω := F (continuousLocal_physicalDyadicTime k i)
+  let : MeasurableSpace Ω := F (continuousLocal_physicalDyadicTime k i)
   have hk (j : ℕ) : Measurable (fun ω =>
       (continuousLocal_originalQVApprox M (continuousLocal_physicalDyadicTime k i) (u k i j) ω : EReal)) :=
     (hs j).measurable.coe_real_ereal

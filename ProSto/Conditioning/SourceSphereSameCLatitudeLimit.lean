@@ -18,8 +18,8 @@ private def sphereRotation (u : E ≃ₗᵢ[ℝ] E) : S ≃ₜ S where
   invFun x := ⟨u.symm x.1, by simp⟩
   left_inv x := Subtype.ext (u.symm_apply_apply x.1)
   right_inv x := Subtype.ext (u.apply_symm_apply x.1)
-  continuous_toFun := (u.continuous.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (u.symm.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (u.continuous.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (u.symm.continuous.comp continuous_subtypeVal).subtype_mk _
 
 private theorem rotation_cone (u : E ≃ₗᵢ[ℝ] E) (A : Set S) :
     Ioo (0:ℝ) 1 • (Subtype.val '' (sphereRotation u ⁻¹' A)) =

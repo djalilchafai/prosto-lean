@@ -56,11 +56,13 @@ theorem maxwell_vanishing_smoothing_limit {n : ℕ} {Ω : Type*} [MeasurableSpac
   have hchar (t) : Tendsto (fun r => charFun (P.map (S r)) t) (𝓝[>] 0)
       (𝓝 (charFun (P.map X) t)) := by
     have hc : Continuous (fun r : ℝ => charFun (P.map X) t *
-        Complex.exp (-r ^ 2 * ‖t‖ ^ 2 / 2)) := by fun_prop
+        Complex.exp (-r ^ 2 * ‖t‖ ^ 2 / 2)) :=
+      continuous_const.mul (Complex.continuous_exp.comp
+        (((Complex.continuous_ofReal.pow 2).neg.mul continuous_const).div_const 2))
     have he r : charFun (P.map (S r)) t = charFun (P.map X) t *
         Complex.exp (-r ^ 2 * ‖t‖ ^ 2 / 2) := by
       rw [hfac, hZ.map_eq, maxwell_standard_noise_characteristic_function]
-    simp_rw [he]
+    refine Tendsto.congr (fun r => (he r).symm) ?_
     simpa using (hc.continuousAt (x := (0 : ℝ))).tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
   have hXlaw : HasLaw X (P.map X) P := ⟨hX, rfl⟩
   have : IsProbabilityMeasure (P.map X) := ⟨by rw [Measure.map_apply_of_aemeasurable hX MeasurableSet.univ]; simp⟩

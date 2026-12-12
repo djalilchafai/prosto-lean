@@ -11,7 +11,7 @@ namespace ProSto.Basics
 theorem stableLevyJumpBand_partition (δ ε R : ℝ) (hδε : δ ≤ ε) (hεR : ε ≤ R) :
     stableLevyJumpBand ε R ∪ stableLevyJumpBand δ ε = stableLevyJumpBand δ R := by
   ext x
-  simp only [stableLevyJumpBand,mem_union,Set.mem_sdiff,Set.mem_setOf_eq,not_lt]
+  simp only [stableLevyJumpBand,mem_union,Set.mem_sdiff,mem_ofPred_eq,not_lt]
   constructor
   · rintro (h | h)
     · exact ⟨lt_of_le_of_lt hδε h.1,h.2⟩

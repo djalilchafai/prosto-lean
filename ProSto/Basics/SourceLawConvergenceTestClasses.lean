@@ -249,7 +249,7 @@ theorem source_law_convergence_iff_laplace
     have hWK : ∀ᵐ ω ∂Q, |W ω| ≤ 1 := by
       filter_upwards [hZpos] with ω hω using hbound _ hω
     have hpow (x : ℝ) (k : ℕ) : Real.exp (-x) ^ k = Real.exp (-(k : ℝ) * x) := by
-      rw [← Real.exp_nat_mul]; ring_nf
+      rw [← Real.exp_natCast_mul]; ring_nf
     have hYW : TendstoInDistribution Y atTop W (fun _ => P) Q := by
       rw [source_law_convergence_iff_moments_of_common_compact P Q Y W
         (fun n => (hX n).neg.exp) hZ.neg.exp hYK hWK]
@@ -311,7 +311,7 @@ theorem source_law_convergence_iff_generating_function
     have hs : Real.exp (-t) ∈ Icc (0 : ℝ) 1 :=
       ⟨(Real.exp_pos _).le, Real.exp_le_one_iff.mpr (by linarith)⟩
     have e (m : ℕ) : Real.exp (-t * m) = Real.exp (-t) ^ m := by
-      rw [← Real.exp_nat_mul]; ring_nf
+      rw [← Real.exp_natCast_mul]; ring_nf
     simpa only [e] using h _ hs
 
 /-- Bounded measurable test functions are too many: `1/(n+1) → 0` in law, but the
@@ -350,13 +350,13 @@ def sourceSmoothCompactAlgebra : StarSubalgebra ℝ (ℝ →ᵇ ℝ) where
       have h2 : HasCompactSupport (fun x => d * φ x) := hφc.mul_left (f := fun _ => d)
       have h3 : HasCompactSupport (fun x => φ x * ψ x) := hψc.mul_left (f := φ)
       exact (h1.add h2).add h3
-    · simp only [BoundedContinuousFunction.coe_mul, Pi.mul_apply, ha, hb]
+    · simp only [FunLike.coe_mul, Pi.mul_apply, ha, hb]
       ring
   one_mem' := ⟨1, 0, contDiff_const, HasCompactSupport.zero, fun x => by simp⟩
   add_mem' := by
     rintro a b ⟨c, φ, hφ, hφc, ha⟩ ⟨d, ψ, hψ, hψc, hb⟩
     refine ⟨c + d, φ + ψ, hφ.add hψ, hφc.add hψc, fun x => ?_⟩
-    simp only [BoundedContinuousFunction.coe_add, Pi.add_apply, ha, hb]
+    simp only [FunLike.coe_add, Pi.add_apply, ha, hb]
     ring
   zero_mem' := ⟨0, 0, contDiff_const, HasCompactSupport.zero, fun x => by simp⟩
   algebraMap_mem' r := ⟨r, 0, contDiff_const, HasCompactSupport.zero, fun x => by simp⟩

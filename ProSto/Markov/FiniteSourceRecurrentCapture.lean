@@ -36,7 +36,7 @@ theorem sourceMarkovProcess_lintegral_visits (S : SourceMarkovProcess Ω E) (y :
     rw [lintegral_indicator hEvent]
     simp
   simp_rw [hterm,sourceMarkovProcess_marginal]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   apply tsum_congr
   intro x
   exact ENNReal.tsum_mul_left
@@ -76,7 +76,7 @@ pathwise counting identity is the source pigeonhole argument. -/
 theorem finite_path_total_visits_eq_top [Finite E] (ω : ℕ → E) :
     (∑' y,pathVisitCount y ω)=⊤ := by
   unfold pathVisitCount
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   simp
 
 /-- The original process actually reaches a recurrent state almost surely. -/

@@ -62,7 +62,7 @@ theorem sourceProbabilityMass_countableProbabilityMeasure
     sourceProbabilityMass (countableProbabilityMeasure f) x = f x := by
   unfold sourceProbabilityMass countableProbabilityMeasure
   rw [Measure.sum_apply _ (measurableSet_singleton x)]
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
   rw [tsum_eq_single x]
   · simp [ENNReal.toReal_ofReal (hf x)]
   · intro y hy
@@ -105,7 +105,7 @@ theorem sourceEscapingPointwiseLimit_not_probability :
     ¬ ∃ μ : Measure ℕ, IsProbabilityMeasure μ ∧
       ∀ x, sourceProbabilityMass μ x = 0 := by
   rintro ⟨μ, hμ, hzero⟩
-  letI := hμ
+  let := hμ
   have hsum := sourceProbabilityMass_hasSum μ
   have hzeroSum : (∑' x, sourceProbabilityMass μ x) = 0 := by
     calc

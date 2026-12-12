@@ -60,7 +60,7 @@ theorem insuranceRuinDrift_exp_memLp_two {r : ℝ} (hr : 0 < r) :
 
 theorem insuranceRuinDrift_exp_variance {r : ℝ} (hr : 0 < r) :
     Var[id;expMeasure r] = 1/r^2 := by
-  letI := isProbabilityMeasure_expMeasure hr
+  let := isProbabilityMeasure_expMeasure hr
   rw [variance_eq_sub (insuranceRuinDrift_exp_memLp_two hr)]
   simp only [Function.id_def, Pi.pow_apply]
   rw [insuranceRuinDrift_exp_second_moment hr, integral_id_expMeasure hr]

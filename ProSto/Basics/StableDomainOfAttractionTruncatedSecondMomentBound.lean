@@ -35,7 +35,7 @@ theorem stableDomain_truncated_second_moment_dyadic_bound (μ : Measure ℝ)
     rw [he,ENNReal.ofReal_mul
       (mul_nonneg (mul_nonneg (sq_nonneg R) hc) (stableDomain_absolute_tail_nonneg μ R)),
       ENNReal.ofReal_pow (by positivity : 0 ≤ c/4)]
-  have ht := ENNReal.tsum_le_tsum hs
+  have ht := tsum_le_tsum hs
   rw [ENNReal.tsum_mul_left,ENNReal.tsum_geometric] at ht
   exact ht
 

@@ -58,7 +58,7 @@ lemma lli_ae_eventually_notMem_of_eventual_bound {Ω : Type*} [MeasurableSpace �
   obtain ⟨N,hN⟩ := eventually_atTop.mp hbound
   have htail : Summable (fun n => q (n+N)) := (summable_nat_add_iff N).mpr hq
   have hsum : (∑' n : ℕ, P (E (n+N))) ≠ ∞ :=
-    ne_top_of_le_ne_top htail.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum (fun n => hN _ (by omega)))
+    ne_top_of_le_ne_top htail.tsum_ofReal_ne_top (tsum_le_tsum (fun n => hN _ (by omega)))
   filter_upwards [ae_eventually_notMem hsum] with ω hω
   obtain ⟨K,hK⟩ := eventually_atTop.mp hω
   apply eventually_atTop.mpr

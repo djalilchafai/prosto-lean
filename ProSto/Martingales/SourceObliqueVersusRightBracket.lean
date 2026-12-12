@@ -16,10 +16,14 @@ noncomputable section
 namespace ProSto.Martingales
 
 /-- The uniform probability on four points. -/
-def bracketExampleP : Measure (Fin 4) := (PMF.uniformOfFintype (Fin 4)).toMeasure
+def bracketExampleP : Measure (Fin 4) := Measure.uniformOfFinset (Finset.univ : Finset (Fin 4))
 
 instance : IsProbabilityMeasure bracketExampleP := by
-  unfold bracketExampleP; infer_instance
+  unfold bracketExampleP
+  constructor
+  rw [Measure.uniformOfFinset_apply]
+  simp
+  exact ENNReal.div_self (by norm_num) (by simp)
 
 /-- The centred step `1, -1, 2, -2`. -/
 def bracketExampleZ : Fin 4 → ℝ := ![1, -1, 2, -2]
@@ -32,7 +36,7 @@ def bracketExampleF : Filtration ℕ (inferInstance : MeasurableSpace (Fin 4)) w
   seq n := if n = 0 then ⊥ else ⊤
   mono' i j hij := by
     by_cases hi : i = 0
-    · simp only [hi, if_true]; exact bot_le
+    · simp only [hi, ite_true]; exact bot_le
     · have hj : j ≠ 0 := by omega
       simp [hi, hj]
   le' n := fun s _ => MeasurableSet.of_discrete
@@ -40,8 +44,7 @@ def bracketExampleF : Filtration ℕ (inferInstance : MeasurableSpace (Fin 4)) w
 theorem bracketExample_integral (f : Fin 4 → ℝ) :
     ∫ ω, f ω ∂bracketExampleP = (f 0 + f 1 + f 2 + f 3) / 4 := by
   rw [integral_fintype (Integrable.of_finite)]
-  simp [bracketExampleP, Measure.real, PMF.toMeasure_apply_singleton _ _ MeasurableSet.of_discrete,
-    Fin.sum_univ_four]
+  simp [bracketExampleP, Measure.real, Fin.sum_univ_four]
   ring
 
 theorem bracketExample_condExp_zero (f : Fin 4 → ℝ) :
@@ -63,7 +66,7 @@ theorem source_oblique_ne_right_bracket :
   have hint : ∀ n, Integrable (bracketExampleM n) bracketExampleP := fun n => Integrable.of_finite
   have hsm : ∀ n, StronglyMeasurable[bracketExampleF n] (bracketExampleM n) := fun n => by
     by_cases hn : n = 0
-    · subst hn; simp only [bracketExampleM, if_true]; exact stronglyMeasurable_zero
+    · subst hn; simp only [bracketExampleM, ite_true]; exact stronglyMeasurable_zero
     · have : (bracketExampleF n : MeasurableSpace (Fin 4)) = ⊤ := by
         change (if n = 0 then ⊥ else ⊤ : MeasurableSpace (Fin 4)) = ⊤; simp [hn]
       rw [this]; exact StronglyMeasurable.of_discrete

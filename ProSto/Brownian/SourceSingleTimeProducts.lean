@@ -13,7 +13,7 @@ private theorem later_sign_not_earlier_event {Ω : Type*} [MeasurableSpace Ω]
     {t u : ℝ≥0} (htu : t < u) (D : Set ℝ) (hD : MeasurableSet D) :
     ¬ ∀ᵐ ω ∂P, (0 < B u ω ↔ B t ω ∈ D) := by
   intro hf
-  let v := nndist (u:ℝ) (t:ℝ)
+  let v := nnDist (u:ℝ) (t:ℝ)
   have hv : v ≠ 0 := by
     intro hz
     have he : dist (u : ℝ) (t : ℝ) = 0 := congrArg NNReal.toReal hz

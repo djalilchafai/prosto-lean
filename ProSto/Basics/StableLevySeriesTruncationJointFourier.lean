@@ -26,8 +26,8 @@ theorem stableLevySeriesTruncation_joint_fourier (α p : ℝ)
       ∂stableLevySeriesProcessInput α p) =
       ∏ j : Fin k,Complex.exp ((((u j.succ : ℝ)-(u j.castSucc : ℝ) : ℝ) : ℂ)*
         stableLevyLargeJumpExponent α p (stableLevyDyadicRadius N) (θ j)) := by
-  haveI := stableLevyLargeJumpInput_probability α p (1/2) hα hp0 hp1 (by norm_num)
-  haveI := stableLevyBandSeriesInput_probability α p hα hp0 hp1
+  have := stableLevyLargeJumpInput_probability α p (1/2) hα hp0 hp1 (by norm_num)
+  have := stableLevyBandSeriesInput_probability α p hα hp0 hp1
   let L : StableLevyCompoundPathSample → ℂ := fun ω => ∏ j : Fin k,Complex.exp ((((stableLevyLargeJumpProcess α p (1/2) ω (u j.succ)-
     stableLevyLargeJumpProcess α p (1/2) ω (u j.castSucc))*θ j : ℝ) : ℂ)*Complex.I)
   let S : StableLevyBandSeriesSample → ℂ := fun z => ∏ j : Fin k,Complex.exp ((((stableLevyBandRawPartialSum α p N z (u j.succ)-

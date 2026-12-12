@@ -50,12 +50,12 @@ theorem stableLevyLargeJumpMarkProbability_conditional (μ : Measure ℝ) [IsPro
       (stableLevyRareJumpProbability μ a ε n : ℝ)⁻¹*
         μ.real ((fun x => x/a n) ⁻¹' s ∩ stableLevyLargeJumpEvent (a n) ε) := by
   have hnon : stableLevyLargeJumpMarkFiniteMeasure μ a ε n ≠ 0 := by
-    apply (FiniteMeasure.mass_nonzero_iff _).mp
+    apply (FiniteMeasure.mass_ne_zero_iff _).mp
     intro hz
     have hreal := stableLevyLargeJumpMarkFiniteMeasure_mass μ a ε n
     rw [hz,NNReal.coe_zero] at hreal
     linarith
-  rw [stableLevyLargeJumpMarkProbability,FiniteMeasure.toMeasure_normalize_eq_of_nonzero _ hnon,
+  rw [stableLevyLargeJumpMarkProbability,FiniteMeasure.toMeasure_normalize_eq_of_ne_zero _ hnon,
     measureReal_nnreal_smul_apply,NNReal.coe_inv,stableLevyLargeJumpMarkFiniteMeasure_mass]
   congr 1
   change ((μ.map (fun x => x/a n)).restrict {x : ℝ | ε < |x|}).real s = _

@@ -181,7 +181,7 @@ theorem doobVariation_lintegral_le
     calc
       (∑' n : ℕ, ∫⁻ ω, term n ω ∂μ) ≤
           ∑' n : ℕ, ENNReal.ofReal C * μ {ω | n + 1 ≤ T ω} :=
-        ENNReal.tsum_le_tsum hterm_bound
+        tsum_le_tsum hterm_bound
       _ = ENNReal.ofReal C * (∑' n : ℕ, μ {ω | n + 1 ≤ T ω}) :=
         ENNReal.tsum_mul_left
   have htail := stoppingTime_lintegral_eq_tsum_tail μ ℱ T hT

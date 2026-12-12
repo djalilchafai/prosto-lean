@@ -20,7 +20,7 @@ namespace ProSto.Conditioning
         (@sourceHolder_power_integrable Ω mΩ μ X p hpq.pos hX) ω)^(1/p) *
         (sourceSignedConditionalCandidate μ B hB (fun ω => |Y ω|^q)
           (@sourceHolder_power_integrable Ω mΩ μ Y q hpq.symm.pos hY) ω)^(1/q) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourceSignedCandidate_abs_le μ B hB _ (sourceHolder_product_integrable μ X Y p q hpq hX hY)).trans
     (sourceSignedCandidate_holder μ B hB X Y p q hpq hX hY)
 
@@ -37,7 +37,7 @@ namespace ProSto.Conditioning
         (@sourceHolder_product_integrable Ω mΩ μ X Y p q hpq hX hY) ω=0 ∧
       sourceSignedConditionalCandidate μ B hB (fun ω => |X ω*Y ω|)
         (@sourceHolder_product_integrable Ω mΩ μ X Y p q hpq hX hY).abs ω=0 := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hi := sourceHolder_product_integrable μ X Y p q hpq hX hY
   filter_upwards [sourceSignedCandidate_holder μ B hB X Y p q hpq hX hY,
     sourceSignedCandidate_abs_le μ B hB (fun ω => X ω*Y ω) hi,

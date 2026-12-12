@@ -17,8 +17,9 @@ theorem poissonUniformSimplex_joint_measurable (n : ℕ) :
     simp [poissonUniformSimplex]
   rw [he]
   exact ((poisson_strict_order_measurable n).preimage measurable_snd).inter
-    (MeasurableSet.iInter fun i =>
-      (measurableSet_lt measurable_const ((measurable_pi_apply i).comp measurable_snd)).inter
+    (MeasurableSet.iInter fun i => by
+      rw [Set.ofPred_and]
+      exact (measurableSet_lt measurable_const ((measurable_pi_apply i).comp measurable_snd)).inter
         (measurableSet_lt ((measurable_pi_apply i).comp measurable_snd) measurable_fst))
 
 theorem poissonUniformOrderDensity_joint_measurable (n : ℕ) :

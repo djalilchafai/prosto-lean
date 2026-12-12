@@ -19,7 +19,7 @@ theorem sourceMarkov_conditionedMeasure_eq_of_endpoint_ae
     (hT : IsStoppingTime (sourceMarkovProcessFiltration S) T) (x : E)
     (ha : ∀ᵐ ω ∂S.measure, ω ∈ sourceMarkovEndpointEvent S T x) :
     sourceMarkovConditionedMeasure S T x = S.measure := by
-  letI := S.probability
+  let := S.probability
   have hm : S.measure (sourceMarkovEndpointEvent S T x) = 1 :=
     (mem_ae_iff_prob_eq_one (sourceMarkovEndpointEvent_measurable S T hT x)).mp ha
   change (S.measure (sourceMarkovEndpointEvent S T x))⁻¹ •
@@ -36,7 +36,7 @@ theorem sourceMarkov_regeneration_of_endpoint_ae
       (canonicalSourceLawFrom S.transition S.transition_row_sum x).measure ∧
     Indep (MeasurableSpace.comap (sourceMarkovStoppedShift S T x) MeasurableSpace.pi)
       hT.measurableSpace S.measure := by
-  letI := S.probability
+  let := S.probability
   have hm : S.measure (sourceMarkovEndpointEvent S T x) = 1 :=
     (mem_ae_iff_prob_eq_one (sourceMarkovEndpointEvent_measurable S T hT x)).mp ha
   have he := sourceMarkov_conditionedMeasure_eq_of_endpoint_ae S T hT x ha
@@ -63,7 +63,7 @@ theorem canonical_recurrent_successiveSingletonReturns_finite_ae
       ∃ t, actualSuccessiveSetReturn {x} k ω = some t ∧ ω t = x := by
     induction k with
     | zero =>
-      letI := S.probability
+      let := S.probability
       have hz : ∀ᵐ ω ∂S.measure, ω 0 = x := by
         apply (mem_ae_iff_prob_eq_one ((measurableSet_singleton x).preimage (measurable_pi_apply 0))).mpr
         exact (canonicalSourceLawFrom K hK x).initial_atom x |>.trans

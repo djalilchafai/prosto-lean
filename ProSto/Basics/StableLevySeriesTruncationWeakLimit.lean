@@ -14,7 +14,7 @@ theorem stableLevySeriesTruncation_J1_distribution (α p : ℝ)
     letI := stableLevySeriesProcessInput_probability α p hα hp0 hp1
     TendstoInDistribution (fun N => stableLevySeriesTruncationJ1Trajectory α p N T) atTop
       (stableLevySeriesJ1Trajectory α p hα2 T) (fun _ => stableLevySeriesProcessInput α p) (stableLevySeriesProcessInput α p) := by
-  haveI := stableLevySeriesProcessInput_probability α p hα hp0 hp1
+  have := stableLevySeriesProcessInput_probability α p hα hp0 hp1
   exact tendstoInDistribution_of_ae_tendsto (fun N => (stableLevySeriesTruncationJ1Trajectory_measurable α p N T).aemeasurable)
     (stableLevySeriesJ1Trajectory_measurable α p hα2 T).aemeasurable
     (Eventually.of_forall (fun ω => stableLevySeriesTruncation_J1_tendsto α p hα2 ω T))

@@ -44,7 +44,7 @@ private theorem finiteHistoryMeasure_isProbability
   have hHtop : μ H ≠ ∞ := measure_ne_top μ H
   have hnorm : (μ H)⁻¹ * μ H = 1 := ENNReal.inv_mul_cancel hHp hHtop
   change finiteHistoryMeasure μ H Set.univ = 1
-  simp [finiteHistoryMeasure, Measure.smul_apply, Measure.restrict_apply hHm,
+  simp [finiteHistoryMeasure, smul_apply, Measure.restrict_apply hHm,
     hnorm]
 
 private theorem independent_exp_transform_partial_product_theta
@@ -107,7 +107,7 @@ theorem finite_history_explosion_laplace
       (fun ω => Real.exp (-θ * ∑ i ∈ Finset.range (n + 1), U i ω)) =
       ∏ i ∈ Finset.range (n + 1), rate i / (rate i + θ) := by
   let ν := finiteHistoryMeasure μ H
-  letI : IsProbabilityMeasure ν := finiteHistoryMeasure_isProbability μ H hHm hHp
+  let : IsProbabilityMeasure ν := finiteHistoryMeasure_isProbability μ H hHm hHp
   have hUmeas (k : ℕ) : AEMeasurable (U k) ν := (hLaw k).aemeasurable
   have hLaplace (k : ℕ) :
       ∫ ω, Real.exp (-θ * U k ω) ∂ν = rate k / (rate k + θ) := by
@@ -130,7 +130,7 @@ theorem finite_history_explosion_laplace
         fun ω => ∏ i ∈ Finset.range (n + 1), Real.exp (-θ * U i ω) := by
     funext ω
     exact hsum ω
-  rw [finiteHistoryIntegral, if_neg hHp]
+  rw [finiteHistoryIntegral, ite_eq_right hHp]
   rw [hIntegrand, hprod]
   apply Finset.prod_congr rfl
   intro i hi

@@ -50,7 +50,7 @@ theorem iidRealLILTwoPointKernel_mixture (ν : Measure ℝ)
             ((z.1 / m : ℝ≥0) : ℝ≥0∞) * Measure.dirac (z.2 : ℝ) s := by
       have hh := congrArg (fun μ : Measure ℝ => μ s)
         (iidRealLILTwoPointLaw_weight_cancel z.1 z.2 m)
-      simpa only [Measure.smul_apply, Measure.add_apply, smul_eq_mul] using hh
+      simpa only [smul_apply, add_apply, smul_eq_mul] using hh
     simp_rw [he]
     have hfneg : Measurable (fun a : ℝ≥0 => Measure.dirac (-(a : ℝ)) s) :=
       (Measure.measurable_coe hs).comp (Measure.measurable_dirac.comp (by fun_prop))
@@ -88,7 +88,7 @@ theorem iidRealLILTwoPointKernel_mixture (ν : Measure ℝ)
           (f := fun a : ℝ≥0 => (a : ℝ)) (by fun_prop) hs 1)
     rw [he1, he2]
     have hh := congrArg (fun μ : Measure ℝ => μ s) (iidRealLIL_magnitude_decomposition ν)
-    simpa only [Measure.add_apply, Measure.smul_apply, smul_eq_mul, add_assoc] using hh
+    simpa only [add_apply, smul_apply, smul_eq_mul, add_assoc] using hh
   · exact (Measure.measurable_coe hs).comp iidRealLILTwoPointLaw_measurable
 
 theorem iidRealLIL_centered_interval_kernel_representation (ν : Measure ℝ)

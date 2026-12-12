@@ -22,7 +22,7 @@ def sourceWienerClosedInterval (s t : ℝ≥0) : SourceWienerHilbert :=
 
 theorem sourceWienerClosedInterval_eq (s t : ℝ≥0) :
     sourceWienerClosedInterval s t = sourceWienerInterval s t := by
-  letI : NullSingletonClass sourceWienerTimeMeasure := by
+  let : NullSingletonClass sourceWienerTimeMeasure := by
     change NullSingletonClass ((volume : Measure ℝ).restrict (Ici 0))
     infer_instance
   exact ((indicatorConstLp_inj (μ := sourceWienerTimeMeasure) measurableSet_Ioc

@@ -22,8 +22,8 @@ theorem stableLevy_distribution_transport_eventual_laws {Ω Ξ A B E : Type*}
   constructor
   · exact hY
   · exact hW
-  · have he' : (⟨Q.map Z,inferInstance⟩ : ProbabilityMeasure E) =
-        ⟨S.map W,inferInstance⟩ := Subtype.ext hlim
+  · have he' : (Q.map Z).toProbabilityMeasure = (S.map W).toProbabilityMeasure :=
+      Subtype.ext hlim
     rw [← he']
     apply h.tendsto.congr'
     filter_upwards [hpre] with n hn

@@ -56,10 +56,10 @@ private lemma stoppedPartitionClock_increment_law {Ω : Type*} [MeasurableSpace 
   have h := hB.toIsPreBrownianReal.hasLaw_sub (stoppedPartitionClock c δ (i+1))
     (stoppedPartitionClock c δ i)
   have hle := stoppedPartitionClock_monotone c δ (Nat.le_succ i)
-  have he : nndist (stoppedPartitionClock c δ (i+1) : ℝ) (stoppedPartitionClock c δ i : ℝ)=
+  have he : nnDist (stoppedPartitionClock c δ (i+1) : ℝ) (stoppedPartitionClock c δ i : ℝ)=
       (((stoppedPartitionClock c δ (i+1) : ℝ)-(stoppedPartitionClock c δ i : ℝ)).toNNReal) := by
     apply NNReal.eq
-    simp only [coe_nndist,Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr (show
+    simp only [coe_nnDist,Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr (show
       (stoppedPartitionClock c δ i : ℝ) ≤ (stoppedPartitionClock c δ (i+1) : ℝ) from hle)),
       Real.coe_toNNReal _ (sub_nonneg.mpr (show
       (stoppedPartitionClock c δ i : ℝ) ≤ (stoppedPartitionClock c δ (i+1) : ℝ) from hle))]

@@ -14,7 +14,7 @@ theorem brownianLevyDensityReal_hasDerivAt (a t : ℝ) (ht : 0<t) :
   have hdpos : 0<2*Real.pi*t^3 := by positivity
   have hspos : 0<Real.sqrt (2*Real.pi*t^3) := Real.sqrt_pos.mpr hdpos
   have hd := (((hasDerivAt_id t).pow 3).const_mul (2*Real.pi)).sqrt hdpos.ne'
-  have he := (((hasDerivAt_const t (-(a^2))).div ((hasDerivAt_id t).const_mul 2) (by positivity))).exp
+  have he := (((hasDerivAt_const t (-(a^2))).div ((hasDerivAt_id t).const_mul 2) (by simp [ht.ne']))).exp
   have hf := ((hasDerivAt_const t |a|).div hd hspos.ne').mul he
   have heq : brownianLevyDensityReal a =ᶠ[𝓝 t]
       (fun s : ℝ => |a|/Real.sqrt (2*Real.pi*s^3)*Real.exp (-(a^2)/(2*s))) := by

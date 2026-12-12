@@ -69,8 +69,8 @@ theorem sourceCtmc_actual_embedded_restart_law (S : SourceMarkovProcess Ω E)
         (Measure.infinitePi (fun _ : ℕ => expMeasure (rate x))))
       (sourceMarkovConditionedMeasure S
         (fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n) x) := by
-  letI := S.probability
-  letI := isProbabilityMeasure_expMeasure (hr x)
+  let := S.probability
+  let := isProbabilityMeasure_expMeasure (hr x)
   let T : Ω → WithTop ℕ := fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n
   let H := sourceMarkovEndpointEvent S T x
   have hH : H = S.trajectory ⁻¹' sourceCtmcEmbeddedEndpointSet n x := by

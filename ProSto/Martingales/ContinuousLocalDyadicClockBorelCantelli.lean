@@ -58,7 +58,7 @@ theorem continuousLocal_dyadic_clock_eventually_bound {Ω : Type*} [mΩ : Measur
         congr 1
         simpa only [q,continuousLocal_dyadicClockIndex_level] using continuousLocal_dyadic_tail_ratio δ hδ k
   have hsum : (∑' k : ℕ, P (E k)) ≠ ∞ :=
-    ne_top_of_le_ne_top hq.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hb)
+    ne_top_of_le_ne_top hq.tsum_ofReal_ne_top (tsum_le_tsum hb)
   filter_upwards [ae_eventually_notMem hsum] with ω hω
   filter_upwards [hω] with k hk
   intro t

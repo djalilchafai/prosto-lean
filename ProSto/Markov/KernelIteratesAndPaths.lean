@@ -252,7 +252,7 @@ private theorem exists_pos_of_ennreal_tsum_pos {f : α → ℝ≥0∞}
     intro x
     by_contra hne
     exact hnone ⟨x, pos_iff_ne_zero.mpr hne⟩
-  have hzero : (∑' x, f x) = 0 := ENNReal.tsum_eq_zero.mpr hall
+  have hzero : (∑' x, f x) = 0 := tsum_eq_zero_iff.mpr hall
   rw [hzero] at h
   exact (lt_irrefl 0 h)
 
@@ -271,7 +271,7 @@ theorem iterate_pos_of_positive_transition_sequence
           ENNReal.ofReal (K x y) :=
         ENNReal.mul_pos (ne_of_gt ih) (ne_of_gt (ENNReal.ofReal_pos.mpr hzy))
       exact lt_of_lt_of_le hterm
-        (ENNReal.le_tsum (f := fun w => countableKernelPower (realKernelENN K) n _ w *
+        (le_tsum (f := fun w => countableKernelPower (realKernelENN K) n _ w *
           ENNReal.ofReal (K w y)) x)
 
 /-- Conversely, positivity of the `n`-step iterated kernel produces a

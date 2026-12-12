@@ -42,33 +42,33 @@ theorem reflectedOutwardKernel_row_sum : ∀ x, ∑' y, reflectedOutwardKernel x
   intro x
   cases x with
   | zero =>
-    simp [reflectedOutwardKernel, ENNReal.tsum_add]
+    simp [reflectedOutwardKernel, tsum_add]
     norm_cast
     norm_num [outwardUpMass, outwardDownMass]
   | succ n =>
-    simp [reflectedOutwardKernel, ENNReal.tsum_add]
+    simp [reflectedOutwardKernel, tsum_add]
     norm_cast
     norm_num [outwardUpMass, outwardDownMass]
 
 theorem reflectedOutwardKernel_action_zero (μ : ℕ → ℝ≥0∞) :
     (∑' x, reflectedOutwardKernel x 0 * μ x) =
       (outwardDownMass : ℝ≥0∞) * μ 0 + (outwardDownMass : ℝ≥0∞) * μ 1 := by
-  simp [reflectedOutwardKernel, add_mul, ite_mul, ENNReal.tsum_add]
+  simp [reflectedOutwardKernel, add_mul, ite_mul, tsum_add]
 
 theorem reflectedOutwardKernel_action_succ (μ : ℕ → ℝ≥0∞) (n : ℕ) :
     (∑' x, reflectedOutwardKernel x (n + 1) * μ x) =
       (outwardUpMass : ℝ≥0∞) * μ n + (outwardDownMass : ℝ≥0∞) * μ (n + 2) := by
-  simp [reflectedOutwardKernel, add_mul, ite_mul, ENNReal.tsum_add]
+  simp [reflectedOutwardKernel, add_mul, ite_mul, tsum_add]
 
 theorem reflectedOutwardKernel_rowAction_zero (f : ℕ → ℝ≥0∞) :
     (∑' y, reflectedOutwardKernel 0 y * f y) =
       (outwardUpMass : ℝ≥0∞) * f 1 + (outwardDownMass : ℝ≥0∞) * f 0 := by
-  simp [reflectedOutwardKernel, add_mul, ite_mul, ENNReal.tsum_add]
+  simp [reflectedOutwardKernel, add_mul, ite_mul, tsum_add]
 
 theorem reflectedOutwardKernel_rowAction_succ (f : ℕ → ℝ≥0∞) (n : ℕ) :
     (∑' y, reflectedOutwardKernel (n + 1) y * f y) =
       (outwardUpMass : ℝ≥0∞) * f (n + 2) + (outwardDownMass : ℝ≥0∞) * f n := by
-  simp [reflectedOutwardKernel, add_mul, ite_mul, ENNReal.tsum_add]
+  simp [reflectedOutwardKernel, add_mul, ite_mul, tsum_add]
 
 theorem reflectedOutwardKernel_irreducible :
     ∀ x y : ℕ, ∃ n : ℕ, 0 < n ∧ 0 < countableKernelPower reflectedOutwardKernel n x y := by

@@ -13,7 +13,7 @@ theorem galtonWatson_currentRow_independent_of_history
         (fun ω : GaltonWatsonOffspringArray => ω n) inferInstance)
       (galtonWatsonHistorySigma n)
       (galtonWatsonOffspringArrayLaw μ) := by
-  letI : IsProbabilityMeasure (galtonWatsonOffspringArrayLaw μ) :=
+  let : IsProbabilityMeasure (galtonWatsonOffspringArrayLaw μ) :=
     galtonWatson_arrayLaw_probability μ
   have hrow : Measurable (fun ω : GaltonWatsonOffspringArray => ω n) := by
     exact measurable_pi_apply n

@@ -19,7 +19,7 @@ noncomputable section
     ∃ A : ℝ≥0 → Ω → ℝ, IsSourceContinuousQuadraticVariation F P M A ∧
       ∀ᵐ ω ∂P, sourceContinuousBracketDiverges A ω →
         Tendsto (fun t : ℝ≥0 => M t ω/A t ω) atTop (𝓝 0) := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   obtain ⟨A,hA,X,C,hi,hq,heM,heA⟩ := continuousLocal_original_quadratic_clock_exists P F M hM
   have h0base : StronglyMeasurable[(continuousLocalCompletionFiltration P F) 0]
       (fun ω : NullMeasurableSpace Ω P => M 0 ω) := hM.1 0

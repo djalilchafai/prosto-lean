@@ -23,7 +23,7 @@ noncomputable section
         IsSourceContinuousQuadraticVariation (continuousLocalCompletedAugmentedFiltration P F) P.completion X C ∧
         (∀ᵐ ω : NullMeasurableSpace Ω P ∂P.completion, ∀ t, M t ω-M 0 ω=X t ω) ∧
         (∀ᵐ ω : NullMeasurableSpace Ω P ∂P.completion, ∀ t, A t ω=C t ω) := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   obtain ⟨X,C,hi,hq,hxc,hx0,hcc,hc0,hcm,he⟩ := continuousLocal_completed_global_quadratic_pair P F M hM
   have hQM := continuousLocal_actualQV_of_centered_paths hq he
   obtain ⟨u,hu,hvalues⟩ := continuousLocal_originalDyadicClockValues_exist hQM

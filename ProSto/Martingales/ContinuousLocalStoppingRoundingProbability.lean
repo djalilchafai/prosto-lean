@@ -45,7 +45,7 @@ noncomputable section
     intro ω
     filter_upwards [continuousLocal_rounding_gap_eventually α τ _ continuousLocal_stoppingGridStep_tendsto hgap ω]
       with j hj
-    simpa only [mem_setOf_eq,mem_empty_iff_false,iff_false] using hj
+    simpa only [mem_ofPred_eq,mem_empty_iff_false,iff_false] using hj
   simpa only [measure_empty] using tendsto_measure_of_ae_tendsto_indicator_of_isFiniteMeasure
     (μ := P) atTop MeasurableSet.empty hE hlim
 

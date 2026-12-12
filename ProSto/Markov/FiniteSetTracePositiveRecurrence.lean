@@ -22,7 +22,7 @@ theorem finiteSetTrace_positive_recurrence
     CanonicalKernelRecurrent Q hQ ∧
       (∀ x : F,canonicalMeanReturnTime Q hQ x<⊤) ∧
       (∃! π : F → ℝ≥0∞,InvariantENNWeight Q π ∧ (∑' y,π y)=1) := by
-  letI := hF.fintype
+  let := hF.fintype
   obtain ⟨x,hx⟩ := hne
   exact finite_irreducible_positiveRecurrent _ (finiteSetTraceTransition_row_sum K hK F hmean)
     (finiteSetTraceTransition_irreducible K hK F hirr) ⟨x,hx⟩
@@ -33,11 +33,13 @@ theorem finiteSet_excursion_mean_bound
     (F : Set E) (hF : F.Finite)
     (hmean : ∀ x∈F,canonicalMeanPositiveSetHit K hK F x<⊤) :
     ∃ M : ℝ≥0∞,M<⊤ ∧ ∀ x∈F,canonicalMeanPositiveSetHit K hK F x≤M := by
-  letI := hF.fintype
+  let := hF.fintype
   refine ⟨∑ x : F,canonicalMeanPositiveSetHit K hK F x,
     ENNReal.sum_lt_top.mpr (fun x _ => hmean x x.prop),?_⟩
   intro x hx
-  exact Finset.single_le_sum (f:=fun y : F => canonicalMeanPositiveSetHit K hK F y)
-    (fun _ _ => bot_le) (Finset.mem_univ (⟨x,hx⟩ : F))
+  have h := Finset.single_le_sum (s := (Finset.univ : Finset F))
+    (f := fun y : F => canonicalMeanPositiveSetHit K hK F y)
+    (fun _ _ => zero_le) (Finset.mem_univ (⟨x,hx⟩ : F))
+  exact h
 
 end ProSto.Markov

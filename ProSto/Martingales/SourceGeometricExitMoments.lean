@@ -40,7 +40,7 @@ theorem source_geometric_clock_moments {Ω : Type*} [MeasurableSpace Ω]
         ((mul_le_mul_of_nonneg_right ht (hpos ω)).trans (mul_le_mul_of_nonneg_left hb hθ.le))
       _ = w*w^(K ω) := by
         rw [←mul_assoc,eq,mul_add,mul_one,Real.exp_add,mul_comm (Real.log w),
-          Real.exp_nat_mul,Real.exp_log hw₀,mul_comm]
+          Real.exp_natCast_mul,Real.exp_log hw₀,mul_comm]
   have interior : 0∈interior (integrableExpSet L P) := mem_interior_iff_mem_nhds.mpr
     (Filter.mem_of_superset (Iio_mem_nhds hθ) (fun t ht => good t ht.le))
   exact ⟨⟨θ,hθ,good θ le_rfl⟩,integrable_pow_of_mem_interior_integrableExpSet interior,

@@ -48,7 +48,7 @@ def chargedPathInclusion (F : Set E) : (ℕ → F) → (ℕ → E) := fun w n =>
 
 omit [Countable E] [MeasurableSingletonClass E] in
 theorem measurable_chargedPathInclusion (F : Set E) : Measurable (chargedPathInclusion F) :=
-  measurable_pi_iff.mpr fun n => measurable_subtype_coe.comp (measurable_pi_apply n)
+  measurable_pi_iff.mpr fun n => measurable_subtypeVal.comp (measurable_pi_apply n)
 
 omit [Countable E] [MeasurableSingletonClass E] in
 /-- The product σ-algebra on `F^ℕ` is the trace of the product σ-algebra of `E^ℕ`. -/

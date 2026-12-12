@@ -111,7 +111,7 @@ theorem suffixHitMass_eq_finitePrefixHittingProbability
       simpa [pref, initialTwoHistory] using hz
     have hzeroNot : ω ⟨0, Finset.mem_Iic.mpr (by omega)⟩ ∉ F := by
       simpa [hzero] using hx
-    exact propext (finitePrefixHitSet_iff_shift n F ω hzeroNot)
+    exact finitePrefixHitSet_iff_shift n F ω hzeroNot
   change μ {ω | ω ∈ finitePrefixHitSet (n + 1) F} =
     finitePrefixHittingProbability K F n y
   rw [measure_congr hset]

@@ -61,7 +61,7 @@ theorem pps_infinite_wait_prefix_tail_block_law
         (fun i : Fin m => ω i.val, fun j : Fin (n + 1) => ω (m + j.val))) =
       (Measure.pi (fun _ : Fin m => ProbabilityTheory.expMeasure rate)).prod
         (Measure.pi (fun _ : Fin (n + 1) => ProbabilityTheory.expMeasure rate)) := by
-  letI : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
+  let : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
   let μsum : (i : Fin m ⊕ Fin (n + 1)) → Measure ℝ := fun _ =>
     ProbabilityTheory.expMeasure rate
@@ -129,7 +129,7 @@ theorem pps_infinite_randomPrefix_borel_factorization
         (s - ppsFixedPrefixTime z.1) z.2 ∈ D}
   let S₀ : Set ((Fin m → ℝ) × (Fin (n + 1) → ℝ)) :=
     {z | z.1 ∈ A ∧ ppsRandomPrefixCountEvent s z}
-  letI : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
+  let : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
   have hprefixBlock : Measurable (fun ω : ℕ → ℝ => fun i : Fin m => ω i.val) := by
     apply measurable_pi_iff.mpr

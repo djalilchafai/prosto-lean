@@ -18,7 +18,7 @@ theorem sourceBrownian_continuous_path_hasLaw
   obtain ⟨X,hmX,hX⟩ := source_continuous_path_representative P B
     (fun t => (hB.adapted t).mono (F.le t) le_rfl) hB.continuous_ae
   refine ⟨X,hmX,hX,hmX.aemeasurable,?_⟩
-  haveI : IsProbabilityMeasure (P.map X) := (Measure.isProbabilityMeasure_map_iff hmX.aemeasurable).mpr inferInstance
+  have : IsProbabilityMeasure (P.map X) := (Measure.isProbabilityMeasure_map_iff hmX.aemeasurable).mpr inferInstance
   apply sourceWiener_measure_ext_positive
   intro I
   let V : SourceWienerPath d → I → Fin d → ℝ := fun w i => sourceWienerEvaluation d i.val.val w

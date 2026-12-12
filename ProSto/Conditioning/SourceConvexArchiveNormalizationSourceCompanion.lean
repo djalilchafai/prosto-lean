@@ -26,7 +26,7 @@ theorem sourceConvexArchive_canonical_extended_L2_interpretation
     (sourceConvexArchiveExtendedDispersion P X φ hφ=
       (∫⁻ ω,sourceConvexArchiveExtendedConditionalGap P B hB X hi φ hφ ω ∂P)+
         sourceConvexArchiveExtendedDispersion P (sourceSignedConditionalCandidate P B hB X hi) φ hφ) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   dsimp only
   exact ⟨fun a b h => sourceConvexArchive_affine_gap_eq_canonical P B hB X (hX.integrable (by norm_num)) φ hφ a b h,
     fun a b h => sourceConvexArchive_affine_dispersion_eq_canonical P X (hX.integrable (by norm_num)) φ hφ a b h,
@@ -48,7 +48,7 @@ theorem sourceConvexArchive_arbitrary_affine_square_conditional_gap
     sourceConvexArchiveAffineConditionalGap P B hB X (hX.integrable (by norm_num)) (fun x => x^2)
       ((show Even (2:ℕ) from ⟨1,by norm_num⟩).convexOn_pow) a b =ᵐ[P]
       fun ω => ENNReal.ofReal (sourceConditionalVariance P B hB X hX ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourceConvexArchive_affine_gap_eq_canonical P B hB X (hX.integrable (by norm_num)) _
     ((show Even (2:ℕ) from ⟨1,by norm_num⟩).convexOn_pow) a b hl).trans
       (sourceConvexArchive_extended_square_conditional_gap P B hB X hX)

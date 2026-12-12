@@ -62,8 +62,8 @@ theorem sourceSignedCandidate_dominated_convergence
   have hRawLp : Tendsto (fun n => eLpNorm (fun ω => X n ω-Z ω) 1 μ) atTop (𝓝 0) := by
     have he (n : ℕ) : eLpNorm (fun ω => X n ω-Z ω) 1 μ = ENNReal.ofReal (∫ ω, |X n ω-Z ω| ∂μ) := by
       change eLpNorm (X n-Z) 1 μ = _
-      rw [eLpNorm_one_eq_lintegral_enorm ((hX n).sub hZ).aestronglyMeasurable,
-        ← ofReal_integral_norm_eq_lintegral_enorm ((hX n).sub hZ)]
+      rw [eLpNorm_one_eq_lintegral_eNorm ((hX n).sub hZ).aestronglyMeasurable,
+        ← ofReal_integral_norm_eq_lintegral_eNorm ((hX n).sub hZ)]
       simp only [Real.norm_eq_abs,Pi.sub_apply]
     simpa only [he,ENNReal.ofReal_zero,Function.comp_def] using ENNReal.continuous_ofReal.continuousAt.tendsto.comp hRaw
   refine ⟨hZ,hAE,?_,?_⟩

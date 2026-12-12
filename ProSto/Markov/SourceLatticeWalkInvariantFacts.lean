@@ -59,7 +59,7 @@ theorem latticeWalk_irreducible_reversible_no_law (d : ℕ) (hd : 0 < d) :
       (sourceStateRecurrent_iff_actual_return K hr x).mp (hpos x).1
     obtain ⟨x, hx⟩ : ∃ x, π {x} ≠ 0 := by
       by_contra hall
-      push_neg at hall
+      push Not at hall
       have : π Set.univ = 0 := by
         rw [← Set.iUnion_of_singleton (α := Fin d → ℤ)]
         exact measure_iUnion_null hall
@@ -74,9 +74,9 @@ theorem latticeWalk_irreducible_reversible_no_law (d : ℕ) (hd : 0 < d) :
       · rw [← eπ]
       · rw [one_smul] at ec; exact ec.symm
     have huniv := congrArg (fun m : Measure (Fin d → ℤ) => m Set.univ) this
-    simp only [Measure.smul_apply, smul_eq_mul, measure_univ] at huniv
+    simp only [smul_apply, smul_eq_mul, measure_univ] at huniv
     have hinf : (Measure.count : Measure (Fin d → ℤ)) Set.univ = ⊤ := by
-      haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+      have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
       apply Measure.count_apply_infinite
       rw [Set.infinite_univ_iff]
       exact Infinite.of_injective (fun n : ℤ => fun _ : Fin d => n) (fun a b hab => congrFun hab ⟨0, hd⟩)

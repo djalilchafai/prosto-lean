@@ -25,7 +25,7 @@ theorem brownian_small_time_supremum_limit
   have heq (n : ℕ) : P (bmpropRawSupremumEvent (B := X) n) = P (R n) := by
     apply measure_congr
     filter_upwards [hX.cont] with ω hc
-    exact propext (positivePathSupremumEvent_iff_rational _ (bmpropTime_pos n) ω hc)
+    exact positivePathSupremumEvent_iff_rational _ (bmpropTime_pos n) ω hc
   have hlim := tendsto_measure_iInter_atTop (μ := P)
     (fun n => (hmeas n).nullMeasurableSet) (bmpropRationalEvent_antitone (B := X))
     ⟨0, measure_ne_top P (R 0)⟩

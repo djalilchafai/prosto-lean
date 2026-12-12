@@ -20,7 +20,7 @@ theorem source_ehrenfest_lazy_same_invariant_measures {d : ℕ} [NeZero d]
       2⁻¹ * (∑' z, ehrenfestCountEntry z y * w z) + 2⁻¹ * w y := by
     unfold ehrenfestLazyEntry
     simp_rw [add_mul, mul_assoc]
-    rw [ENNReal.tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
+    rw [tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
     congr 2
     rw [tsum_eq_single y (fun z hz => by simp [hz])]
     simp

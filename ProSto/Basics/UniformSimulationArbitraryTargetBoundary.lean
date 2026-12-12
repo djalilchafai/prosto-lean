@@ -57,7 +57,7 @@ theorem targetLaw_range_zero (f : ℝ → Target) : targetLaw (range f) = 0 := b
     have he := Filter.inter_mem h (range_small f)
     rw [inter_compl_self] at he
     exact Filter.empty_notMem largeFilter he
-  exact if_neg hn
+  exact ite_eq_right hn
 
 theorem no_real_input_law (P : Measure ℝ) [IsProbabilityMeasure P]
     (f : ℝ → Target) : ¬ HasLaw f targetLaw P := by

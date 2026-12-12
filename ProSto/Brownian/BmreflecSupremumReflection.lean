@@ -37,11 +37,10 @@ theorem bmreflec_supremum_reflection {Ω : Type*} [mΩ : MeasurableSpace Ω]
   have hL : {ω | a ≤ pathSupremum (B := B) t ω ∧ B t ω ≤ b} =ᵐ[P]
       {ω | brownianLevelHittingTime B a ω ≤ t ∧ B t ω ≤ b} := by
     filter_upwards [hB.cont, hB.toIsPreBrownianReal.eval_zero_ae_eq_zero] with ω hc hz
-    exact propext (and_congr_left fun _ => (brownian_hit_le_iff_sup_of_zero B a ha ω t hc hz).symm)
+    exact and_congr_left fun _ => (brownian_hit_le_iff_sup_of_zero B a ha ω t hc hz).symm
   have hR : {ω | brownianLevelHittingTime B a ω ≤ t ∧ 2*a-b ≤ B t ω} =ᵐ[P]
       {ω | 2*a-b ≤ B t ω} := by
     filter_upwards [hB.cont, hB.toIsPreBrownianReal.eval_zero_ae_eq_zero] with ω hc hz
-    apply propext
     constructor
     · exact And.right
     · intro hω

@@ -24,7 +24,7 @@ theorem galtonWatson_next_population_fiber_integral
         (galtonWatsonPopulation (n + 1) ω : ℝ))
       (fun ω => (galtonWatsonRowPrefixSum z n ω : ℝ)) A := by
     intro ω hω
-    simp only [A, Set.mem_setOf_eq] at hω
+    simp only [A, Set.mem_ofPred_eq] at hω
     simp [galtonWatsonPopulation, galtonWatsonRowPrefixSum, hω]
   rw [show {ω : GaltonWatsonOffspringArray |
       galtonWatsonPopulation n ω = z} = A by rfl]

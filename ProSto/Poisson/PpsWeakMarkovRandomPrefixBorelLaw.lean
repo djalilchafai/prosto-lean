@@ -32,9 +32,9 @@ private theorem expProduct_survival_shift_borel
   let μ : Measure (Fin (n + 1) → ℝ) :=
     Measure.pi (fun _ : Fin (n + 1) => ProbabilityTheory.expMeasure rate)
   let S : Set (Fin (n + 1) → ℝ) := {v | v 0 ∈ Ioi r}
-  letI : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
+  let : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
-  letI : IsProbabilityMeasure μ := by
+  let : IsProbabilityMeasure μ := by
     dsimp [μ]
     infer_instance
   have hshift : Measurable (ppsShiftResidualVector (n := n) r) := by
@@ -112,12 +112,12 @@ theorem pps_randomPrefix_borel_factorization
         (s - ppsFixedPrefixTime z.1) z.2 ∈ D}
   let S₀ : Set ((Fin m → ℝ) × (Fin (n + 1) → ℝ)) :=
     {z | z.1 ∈ A ∧ ppsRandomPrefixCountEvent s z}
-  letI : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
+  let : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
-  letI : IsProbabilityMeasure μpre := by
+  let : IsProbabilityMeasure μpre := by
     dsimp [μpre]
     infer_instance
-  letI : IsProbabilityMeasure μfuture := by
+  let : IsProbabilityMeasure μfuture := by
     dsimp [μfuture]
     infer_instance
   have hTime : Measurable

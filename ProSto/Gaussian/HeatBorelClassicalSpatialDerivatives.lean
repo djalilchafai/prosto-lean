@@ -25,10 +25,8 @@ theorem heatBorelConvolution_deriv_line {n : ℕ}
       abel
     · simp only [mul_one]
   rw [hc.deriv]
-  apply integral_congr_ae
-  filter_upwards with y
-  congr 1
-  abel
+  refine integral_congr_ae (ae_of_all _ fun y => ?_)
+  simp only [add_sub_right_comm x (r•v) y]
 
 theorem heatBorelConvolution_second_hasDerivAt {n : ℕ}
     (f : HeatBorelSpace n → ℝ) (hf : Measurable f) (M : ℝ) (hb : ∀ y, |f y|≤M)

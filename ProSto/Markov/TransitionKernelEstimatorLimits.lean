@@ -84,7 +84,7 @@ theorem sourceMarkov_positive_transitionEstimator_tendsto (S : SourceMarkovProce
     (hxy : 0<S.transition x y) :
     ∀ᵐ ω ∂S.measure,
       Tendsto (transitionKernelEstimator x y (S.trajectory ω)) atTop (𝓝 (S.transition x y).toReal) := by
-  letI := hprob
+  let := hprob
   have hrec : CanonicalKernelRecurrent S.transition S.transition_row_sum :=
     fun z => canonical_recurrentAt_of_meanReturnTime_lt_top S.transition S.transition_row_sum z (hpositive z)
   have hsum := probabilityMeasure_atom_sum μ hprob

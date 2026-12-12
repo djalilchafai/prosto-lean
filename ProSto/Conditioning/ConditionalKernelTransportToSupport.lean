@@ -31,7 +31,7 @@ def jointSupportEmbedding (D : Set ℝ) (h : E ≃ᵐ D) : F × E → F × ℝ :
 theorem supportCoordinate_measurableEmbedding
     (D : Set ℝ) (hD : MeasurableSet D) (h : E ≃ᵐ D) :
     MeasurableEmbedding (supportCoordinate D h) := by
-  exact (MeasurableEmbedding.subtype_coe hD).comp h.measurableEmbedding
+  exact (MeasurableEmbedding.subtypeVal hD).comp h.measurableEmbedding
 
 theorem jointSupportEmbedding_measurableEmbedding
     (D : Set ℝ) (hD : MeasurableSet D) (h : E ≃ᵐ D) :
@@ -108,7 +108,7 @@ theorem transportedConditionalKernel_isMarkovKernel
     (D : Set ℝ) (hD : MeasurableSet D) (hz₀ : z₀ ∈ D) (h : E ≃ᵐ D) :
     IsMarkovKernel (transportedConditionalKernel ρ z₀ D hD h) := by
   let QD := supportModifiedConditionalKernel ρ z₀ D hD
-  haveI : IsMarkovKernel QD := supportModifiedConditionalKernel_isMarkovKernel ρ z₀ D hD
+  have : IsMarkovKernel QD := supportModifiedConditionalKernel_isMarkovKernel ρ z₀ D hD
   apply conditionalKernelOnSupport_isMarkovKernel QD D hD h
   intro y
   exact supportModifiedConditionalKernel_apply_D ρ z₀ D hD hz₀ y
@@ -185,9 +185,9 @@ theorem jointMeasureOnSupport_rectangle
   let QD := supportModifiedConditionalKernel ρ z₀ D hD
   have hCompProd : jointFirstMarginal ρ ⊗ₘ QD = ρ :=
     supportModifiedConditionalKernel_compProd_eq ρ z₀ D hD hSupport
-  letI : IsProbabilityMeasure (jointMeasureOnSupport ρ D h) :=
+  let : IsProbabilityMeasure (jointMeasureOnSupport ρ D h) :=
     jointMeasureOnSupport_isProbabilityMeasure ρ D hD h hSupport
-  haveI : IsMarkovKernel QD := supportModifiedConditionalKernel_isMarkovKernel ρ z₀ D hD
+  have : IsMarkovKernel QD := supportModifiedConditionalKernel_isMarkovKernel ρ z₀ D hD
   have hImage : φ '' (B ×ˢ A) = B ×ˢ (f '' A) := by
     ext p
     rcases p with ⟨y, z⟩
@@ -203,15 +203,15 @@ theorem jointMeasureOnSupport_rectangle
       exact congrArg (fun t : ℝ => (y, t)) hz
   have hComap : jointMeasureOnSupport ρ D h (B ×ˢ A) = ρ (φ '' (B ×ˢ A)) :=
     Measure.comap_apply φ hφ.injective hφ.measurableSet_image' ρ (hB.prod hA)
-  letI : IsProbabilityMeasure (jointFirstMarginal ρ) := by
+  let : IsProbabilityMeasure (jointFirstMarginal ρ) := by
     dsimp [jointFirstMarginal]
     infer_instance
-  letI : IsMarkovKernel QD := supportModifiedConditionalKernel_isMarkovKernel ρ z₀ D hD
-  letI : SFinite (jointFirstMarginal ρ) := inferInstance
-  letI : IsFiniteKernel QD := by
+  let : IsMarkovKernel QD := supportModifiedConditionalKernel_isMarkovKernel ρ z₀ D hD
+  let : SFinite (jointFirstMarginal ρ) := inferInstance
+  let : IsFiniteKernel QD := by
     refine ⟨1, ENNReal.one_lt_top, ?_⟩
     intro y
-    haveI : IsProbabilityMeasure (QD y) :=
+    have : IsProbabilityMeasure (QD y) :=
       (supportModifiedConditionalKernel_isMarkovKernel ρ z₀ D hD).isProbabilityMeasure y
     simp
   calc

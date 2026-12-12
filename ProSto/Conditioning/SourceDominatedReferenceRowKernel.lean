@@ -57,10 +57,10 @@ theorem sourceDominatedReferenceMarkovKernel_isMarkovKernel
   unfold sourceDominatedReferenceMarkovRow
   by_cases h : 0 < sourceDominatedReferenceSecondMarginal volume f y ∧
       sourceDominatedReferenceSecondMarginal volume f y < ∞
-  · simp only [dif_pos h]
+  · simp only [dite_eq_left h]
     exact sourceDominatedReferenceConditionalRow_isProbabilityMeasure
       volume f hf y h.1 h.2
-  · simp only [dif_neg h]
+  · simp only [dite_eq_right h]
     exact Measure.dirac.isProbabilityMeasure
 
 /-- On every positive finite fiber the repaired kernel is exactly the
@@ -79,7 +79,7 @@ mass one. -/
 theorem sourceDominatedReferenceMarkovKernel_isFiniteKernel
     (f : ℝ × ℝ → ℝ≥0∞) (hf : Measurable f) :
     IsFiniteKernel (sourceDominatedReferenceMarkovKernel f hf) := by
-  haveI : IsMarkovKernel (sourceDominatedReferenceMarkovKernel f hf) :=
+  have : IsMarkovKernel (sourceDominatedReferenceMarkovKernel f hf) :=
     sourceDominatedReferenceMarkovKernel_isMarkovKernel f hf
   refine ⟨1, ENNReal.one_lt_top, ?_⟩
   intro y
@@ -101,10 +101,10 @@ theorem sourceDominatedReference_swappedLaw_eq_compProd
   have hq : Measurable q := sourceDominatedReferenceSecondMarginal_measurable
     volume f hf
   have hK : IsMarkovKernel K := sourceDominatedReferenceMarkovKernel_isMarkovKernel f hf
-  letI : IsMarkovKernel K := hK
-  letI : IsFiniteKernel K := sourceDominatedReferenceMarkovKernel_isFiniteKernel f hf
-  letI : SFinite (volume.withDensity q) := inferInstance
-  letI : IsProbabilityMeasure (volume.withDensity q) :=
+  let : IsMarkovKernel K := hK
+  let : IsFiniteKernel K := sourceDominatedReferenceMarkovKernel_isFiniteKernel f hf
+  let : SFinite (volume.withDensity q) := inferInstance
+  let : IsProbabilityMeasure (volume.withDensity q) :=
     sourceDominatedReferenceMarginal_isProbabilityMeasure volume volume f hf
   have hRect : ∀ (B A : Set ℝ), MeasurableSet B → MeasurableSet A →
       (Measure.map Prod.swap ρ) (B ×ˢ A) =
@@ -158,7 +158,7 @@ theorem sourceDominatedReference_swappedLaw_eq_compProd
     intro s hs
     rcases Set.mem_image2.mp hs with ⟨B, hB, A, hA, rfl⟩
     exact hRect B A hB hA
-  haveI : IsFiniteMeasure (Measure.map Prod.swap ρ) := by
+  have : IsFiniteMeasure (Measure.map Prod.swap ρ) := by
     refine ⟨?_⟩
     rw [hUniv]
     rw [Measure.compProd_apply_univ]
@@ -185,12 +185,12 @@ theorem sourceDominatedReference_boundedTest_condExp
   have hρ : IsProbabilityMeasure ρ := by
     dsimp [ρ]
     infer_instance
-  letI : IsProbabilityMeasure ρ := hρ
+  let : IsProbabilityMeasure ρ := hρ
   have hν : IsProbabilityMeasure ν :=
     sourceDominatedReferenceMarginal_isProbabilityMeasure volume volume f hf
-  letI : IsProbabilityMeasure ν := hν
+  let : IsProbabilityMeasure ν := hν
   have hK : IsMarkovKernel K := sourceDominatedReferenceMarkovKernel_isMarkovKernel f hf
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   exact conditionalKernel_eq_condExp_of_jointLaw ρ ν K
     (sourceDominatedReference_swappedLaw_eq_compProd f hf) φ hφ hBound
 
@@ -243,12 +243,12 @@ theorem sourceDominatedReference_boundedTest_ratio_condExp
   let ρ := Measure.map Prod.swap ((volume.prod volume).withDensity f)
   let ν := volume.withDensity (sourceDominatedReferenceSecondMarginal volume f)
   let K := sourceDominatedReferenceMarkovKernel f hf
-  haveI : IsProbabilityMeasure ρ := by
+  have : IsProbabilityMeasure ρ := by
     dsimp [ρ]
     infer_instance
-  haveI : IsProbabilityMeasure ν :=
+  have : IsProbabilityMeasure ν :=
     sourceDominatedReferenceMarginal_isProbabilityMeasure volume volume f hf
-  haveI : IsMarkovKernel K := sourceDominatedReferenceMarkovKernel_isMarkovKernel f hf
+  have : IsMarkovKernel K := sourceDominatedReferenceMarkovKernel_isMarkovKernel f hf
   have hJoint : ρ = ν ⊗ₘ K := by
     exact sourceDominatedReference_swappedLaw_eq_compProd f hf
   have hCond := sourceDominatedReference_boundedTest_condExp f hf φ hφ hBound
@@ -307,7 +307,7 @@ theorem sourceDominatedReference_boundedTest_ratio_condExp_of_pair
     rw [hSwap, hMarginal]
     exact sourceDominatedReference_swappedLaw_eq_compProd f hf
   have hK : IsMarkovKernel K := sourceDominatedReferenceMarkovKernel_isMarkovKernel f hf
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   obtain ⟨C, hC⟩ := hBound
   have hInt : Integrable (fun ω => φ (X ω)) P := by
     apply Integrable.of_bound (hφ.stronglyMeasurable.comp_measurable hX).aestronglyMeasurable C
@@ -354,7 +354,7 @@ theorem sourceDominatedReference_conditionalEvent_eq_kernel
       sourceDominatedReferenceConditionalRow volume f y := by
     simp [sourceDominatedReferenceMarkovKernel,
       sourceDominatedReferenceMarkovRow, hGood]
-  haveI : IsMarkovKernel (sourceDominatedReferenceMarkovKernel f hf) :=
+  have : IsMarkovKernel (sourceDominatedReferenceMarkovKernel f hf) :=
     sourceDominatedReferenceMarkovKernel_isMarkovKernel f hf
   have hfiniteA : sourceDominatedReferenceMarkovKernel f hf y A < ∞ :=
     measure_lt_top _ _

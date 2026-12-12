@@ -109,9 +109,9 @@ theorem nonExplosion_selectedWaitVector_hasLaw
       (Measure.pi (fun k : Fin (n + 1) => expMeasure (rate (z k))))
       (nonExplosionClockProductMeasure rate) := by
   classical
-  letI : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
+  let : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
     fun q => isProbabilityMeasure_expMeasure (hrate q.1)
-  letI : ∀ k : Fin (n + 1), IsProbabilityMeasure (expMeasure (rate (z k))) :=
+  let : ∀ k : Fin (n + 1), IsProbabilityMeasure (expMeasure (rate (z k))) :=
     fun k => isProbabilityMeasure_expMeasure (hrate (z k))
   have hmap : (nonExplosionClockProductMeasure rate).map
       (nonExplosionSelectedWaitVector z) =
@@ -141,21 +141,21 @@ theorem nonExplosion_selectedWaitVector_independent
       nonExplosionSelectedWaitVector z clocks k)
       (nonExplosionClockProductMeasure rate) := by
   classical
-  letI : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
+  let : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
     fun q => isProbabilityMeasure_expMeasure (hrate q.1)
-  letI : ∀ k : Fin (n + 1), IsProbabilityMeasure (expMeasure (rate (z k))) :=
+  let : ∀ k : Fin (n + 1), IsProbabilityMeasure (expMeasure (rate (z k))) :=
     fun k => isProbabilityMeasure_expMeasure (hrate (z k))
   rw [iIndepFun_iff]
   intro s A hA
   let B : Fin (n + 1) → Set ℝ := fun k => if hk : k ∈ s then
     Classical.choose (MeasurableSpace.measurableSet_comap.mp (hA k hk)) else ∅
   have hBmeas (k : Fin (n + 1)) (hk : k ∈ s) : MeasurableSet (B k) := by
-    simp only [B, dif_pos hk]
+    simp only [B, dite_eq_left hk]
     exact (Classical.choose_spec
       (MeasurableSpace.measurableSet_comap.mp (hA k hk))).1
   have hBeq (k : Fin (n + 1)) (hk : k ∈ s) :
       (fun clocks => nonExplosionSelectedWaitVector z clocks k) ⁻¹' B k = A k := by
-    simp only [B, dif_pos hk]
+    simp only [B, dite_eq_left hk]
     exact (Classical.choose_spec
       (MeasurableSpace.measurableSet_comap.mp (hA k hk))).2
   let D : Set (Fin (n + 1) → ℝ) := ⋂ k ∈ s, {x | x k ∈ B k}
@@ -248,18 +248,18 @@ theorem nonExplosion_iIndepFun_of_jointLaw
     (hX : HasLaw X (Measure.pi laws) μ) :
     iIndepFun (fun i ω => X ω i) μ := by
   classical
-  letI : ∀ i, IsProbabilityMeasure (laws i) := hlaws
+  let : ∀ i, IsProbabilityMeasure (laws i) := hlaws
   rw [iIndepFun_iff]
   intro s A hA
   let B : ι → Set ℝ := fun i => if hi : i ∈ s then
     Classical.choose (MeasurableSpace.measurableSet_comap.mp (hA i hi)) else ∅
   have hBmeas (i : ι) (hi : i ∈ s) : MeasurableSet (B i) := by
-    simp only [B, dif_pos hi]
+    simp only [B, dite_eq_left hi]
     exact (Classical.choose_spec
       (MeasurableSpace.measurableSet_comap.mp (hA i hi))).1
   have hBeq (i : ι) (hi : i ∈ s) :
       (fun ω => X ω i) ⁻¹' B i = A i := by
-    simp only [B, dif_pos hi]
+    simp only [B, dite_eq_left hi]
     exact (Classical.choose_spec
       (MeasurableSpace.measurableSet_comap.mp (hA i hi))).2
   let D : Set (ι → ℝ) := ⋂ i ∈ s, {x | x i ∈ B i}
@@ -394,19 +394,19 @@ theorem nonExplosion_pathClockWaitVector_conditional_law
         (nonExplosionHistoryClockMeasure pathLaw rate)
         {ω : nonExplosionClockHistorySpace S n | ω.1 = z}) := by
   classical
-  letI : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
+  let : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
     fun q => isProbabilityMeasure_expMeasure (hrate q.1)
-  letI : ∀ k : Fin (n + 1), IsProbabilityMeasure (expMeasure (rate (z k))) :=
+  let : ∀ k : Fin (n + 1), IsProbabilityMeasure (expMeasure (rate (z k))) :=
     fun k => isProbabilityMeasure_expMeasure (hrate (z k))
   let μC := nonExplosionClockProductMeasure rate
-  haveI : IsProbabilityMeasure μC :=
+  have : IsProbabilityMeasure μC :=
     ⟨by simp [μC, nonExplosionClockProductMeasure, Measure.infinitePi_eq_pi]⟩
   let μ := nonExplosionHistoryClockMeasure pathLaw rate
   have hμ : μ Set.univ = 1 := by
     rw [show μ = pathLaw.prod μC by rfl,
       ← Set.univ_prod_univ, Measure.prod_prod]
     simp
-  haveI : IsProbabilityMeasure μ := ⟨hμ⟩
+  have : IsProbabilityMeasure μ := ⟨hμ⟩
   let H : Set (nonExplosionClockHistorySpace S n) := {ω | ω.1 = z}
   have hHmeas : MeasurableSet H := by
     dsimp [H]
@@ -436,7 +436,7 @@ theorem nonExplosion_pathClockWaitVector_conditional_law
           ((nonExplosionSelectedWaitVector z) ⁻¹' D) := by
     ext ω
     rcases ω with ⟨path, clocks⟩
-    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq,
+    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_ofPred_eq,
       Set.mem_prod]
     constructor
     · rintro ⟨hD, hpath⟩
@@ -454,7 +454,7 @@ theorem nonExplosion_pathClockWaitVector_conditional_law
     rw [Measure.map_apply hUmeas hD]
     change (finiteHistoryMeasure μ H)
       ((nonExplosionPathClockWaitVector (S := S) (n := n) rate) ⁻¹' D) = _
-    rw [finiteHistoryMeasure, Measure.smul_apply, smul_eq_mul,
+    rw [finiteHistoryMeasure, smul_apply, smul_eq_mul,
       Measure.restrict_apply (hUmeas hD)]
     rw [show ((nonExplosionPathClockWaitVector (S := S) (n := n) rate) ⁻¹' D) ∩ H =
       ({z} : Set (Fin (n + 1) → S)) ×ˢ

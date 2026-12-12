@@ -49,7 +49,7 @@ theorem generalPathStoppedEndpointEvent_eq
   classical
   ext ω
   by_cases hyx : y = x
-  · rw [if_pos hyx]
+  · rw [ite_eq_left hyx]
     constructor
     · intro hEvent
       obtain ⟨t, ht⟩ := Set.mem_iUnion.mp hEvent
@@ -60,7 +60,7 @@ theorem generalPathStoppedEndpointEvent_eq
       obtain ⟨t, ht⟩ := Set.mem_iUnion.mp hEnd
       exact Set.mem_iUnion.mpr ⟨t,
         ⟨⟨⟨hAω, hEnd⟩, ht.1⟩, by simpa [hyx] using ht.2⟩⟩
-  · rw [if_neg hyx]
+  · rw [ite_eq_right hyx]
     simp only [Set.mem_empty_iff_false, iff_false]
     intro hEvent
     obtain ⟨t, ht⟩ := Set.mem_iUnion.mp hEvent
@@ -145,7 +145,7 @@ theorem measurableSet_generalPathFiniteStoppedEndpoint
       exact hTime.inter hCoord
     · have hEmpty : {ω | T ω = (t : WithTop ℕ) ∧ X ω t = x ∧ t ≤ i} = ∅ := by
         ext ω
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨_, _, hti'⟩
         exact hti hti'
       rw [hEmpty]
@@ -228,7 +228,7 @@ theorem generalPathStoppedShift_prefixAtom
         (ProSto.Poisson.nonExplosionPathPrefixE (E := E) n) ⁻¹' {b} := by
       ext ω
       simp only [constructCmPrefixAtom,
-        ProSto.Poisson.nonExplosionPathPrefixE, Set.mem_setOf_eq,
+        ProSto.Poisson.nonExplosionPathPrefixE, Set.mem_ofPred_eq,
         Set.mem_preimage, Set.mem_singleton_iff]
       constructor
       · intro h

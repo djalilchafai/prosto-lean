@@ -44,6 +44,6 @@ theorem orderStatisticsUniform_parametrization_slice (a b : ℕ)
   change Fin.append u (Fin.cons p.1 (Fin.cons p.2 v)) ∈
     orderStatisticsUniformIntervalSimplex (a+(b+2)) 0 1 ↔ _
   rw [orderStatisticsUniform_adjacent_slice]
-  simp only [orderStatisticsUniformPairSupport,mem_setOf_eq,and_assoc]
+  simp only [orderStatisticsUniformPairSupport,mem_ofPred_eq,and_assoc]
 
 end ProSto.Poisson

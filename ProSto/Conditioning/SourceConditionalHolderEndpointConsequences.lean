@@ -13,11 +13,11 @@ namespace ProSto.Conditioning
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (Y : Ω → ℝ)
     (hY : AEStronglyMeasurable[mΩ] Y P) (hm : Measurable[B] Y) :
     sourceConditionalEssentialNorm (mΩ := mΩ) P B hB Y hY =ᵐ[P] fun ω => ‖Y ω‖ₑ := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨hN,hbound,hmin⟩ := sourceConditionalEssentialNorm_properties P B hB Y hY
   have hme : Measurable[B] (fun ω => ‖Y ω‖ₑ) := by
-    letI : MeasurableSpace Ω := B
-    exact hm.enorm
+    let : MeasurableSpace Ω := B
+    exact hm.eNorm
   have hupper := hmin _ hme (Eventually.of_forall fun _ => le_rfl)
   filter_upwards [hupper,hbound] with ω hu hl using le_antisymm hu hl
 
@@ -26,7 +26,7 @@ namespace ProSto.Conditioning
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (c : ℝ) :
     sourceConditionalEssentialNorm (mΩ := mΩ) P B hB (fun _ => c) aestronglyMeasurable_const =ᵐ[P]
       fun _ => ‖c‖ₑ := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourceConditionalEssentialNorm_projection P B hB _ _ measurable_const
 
  theorem sourcePositiveCandidate_holder_top_one
@@ -36,7 +36,7 @@ namespace ProSto.Conditioning
     sourcePositiveConditionalCandidate P B hB (fun ω => U ω*V ω) (hU.mul hV) ≤ᵐ[P]
       fun ω => sourceConditionalEssentialSupremum (mΩ := mΩ) P B hB U hU ω *
         sourcePositiveConditionalCandidate P B hB V hV ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hc := sourcePositiveCandidate_congr_ae P B hB
     (fun ω => U ω*V ω) (fun ω => V ω*U ω) (hU.mul hV) (hV.mul hU)
     (Eventually.of_forall fun ω => mul_comm _ _)
@@ -53,7 +53,7 @@ namespace ProSto.Conditioning
       (hY.mul_of_top_right hX).abs ≤ᵐ[P]
       fun ω => (sourceConditionalEssentialNorm (mΩ := mΩ) P B hB X hX.aestronglyMeasurable ω).toReal *
         sourceSignedConditionalCandidate P B hB (fun ω => |Y ω|) hY.abs ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hc := sourceSignedCandidate_congr_ae P B hB
     (fun ω => |X ω*Y ω|) (fun ω => |Y ω*X ω|)
     (hY.mul_of_top_right hX).abs (hY.mul_of_top_left hX).abs
@@ -71,7 +71,7 @@ namespace ProSto.Conditioning
       (hY.mul_of_top_right hX) ω|) ≤ᵐ[P]
       fun ω => (sourceConditionalEssentialNorm (mΩ := mΩ) P B hB X hX.aestronglyMeasurable ω).toReal *
         sourceSignedConditionalCandidate P B hB (fun ω => |Y ω|) hY.abs ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourceSignedCandidate_abs_le P B hB _ (hY.mul_of_top_right hX)).trans
     (sourceSignedCandidate_holder_top_one P B hB X Y hX hY)
 

@@ -109,7 +109,7 @@ theorem sourceMarkovConditionedMeasure_probability (S : SourceMarkovProcess Ω E
   have hfinite : S.measure (sourceMarkovEndpointEvent S T x) ≠ ⊤ := measure_ne_top _ _
   constructor
   simp [sourceMarkovConditionedMeasure, generalPathEndpointConditionedMeasure,
-    Measure.smul_apply, smul_eq_mul, Measure.restrict_apply, ENNReal.inv_mul_cancel hpos hfinite]
+    smul_apply, smul_eq_mul, Measure.restrict_apply, ENNReal.inv_mul_cancel hpos hfinite]
 
 /-- Under finite-endpoint conditioning, T is finite AE and the stopped
 state is x, without assuming global or AE finiteness under the original law. -/

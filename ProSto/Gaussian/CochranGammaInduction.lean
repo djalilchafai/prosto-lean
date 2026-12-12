@@ -66,7 +66,7 @@ theorem iteratedStandardNormalSquareLaw_eq_gammaInductionTarget
       | zero =>
           rw [hSq]
           have hhalf : 0 < (1 : ℝ) / 2 := by norm_num
-          letI := isProbabilityMeasure_gammaMeasure hhalf hhalf
+          let := isProbabilityMeasure_gammaMeasure hhalf hhalf
           rw [show gammaInductionTarget 0 = Measure.dirac 0 by simp [gammaInductionTarget],
             show gammaInductionTarget 1 = ProbabilityTheory.gammaMeasure (1 / 2) (1 / 2) by
               simp [gammaInductionTarget]]

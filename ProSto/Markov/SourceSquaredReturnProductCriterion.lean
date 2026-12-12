@@ -27,7 +27,7 @@ theorem square_return_literal_counterexample :
   have tt := reflected_walk_transition p (by norm_num [p]) (by norm_num [p])
   have loop : 0 < K 0 0 := by rw [show K 0 0 = _ from tt.2.2.1]; apply ENNReal.coe_pos.mpr; apply tsub_pos_of_lt; norm_num [p]
   have row := tt.1
-  have kfin (a b : ℕ) : K a b ≠ ⊤ := ENNReal.ne_top_of_tsum_ne_top (by rw [show (∑' i, K a i)=1 from row a]; exact ENNReal.one_ne_top) b
+  have kfin (a b : ℕ) : K a b ≠ ⊤ := ne_top_of_tsum_ne_top (by rw [show (∑' i, K a i)=1 from row a]; exact ENNReal.one_ne_top) b
   let Q := fun a b => (K a b).toReal
   have qr (a : ℕ) : ∑' b, Q a b = 1 := by
     change (∑' b, (K a b).toReal) = 1
@@ -42,9 +42,9 @@ theorem square_return_literal_counterexample :
   have g := (sourceStateTransient_iff_green K row 0).1
     (reflected_walk_outward_transient p (by norm_num [p]) (by norm_num [p]) (by norm_num [p]) 0)
   have sq : (∑' n, countableKernelPower K n 0 0 ^ 2) < ⊤ := by
-    refine lt_of_le_of_lt (ENNReal.tsum_le_tsum fun n => ?_) g
+    refine lt_of_le_of_lt (tsum_le_tsum fun n => ?_) g
     have le1 : countableKernelPower K n 0 0 ≤ 1 :=
-      (ENNReal.le_tsum (f:=countableKernelPower K n 0) 0).trans_eq (sourceKernelPower_row_sum K row n 0)
+      (le_tsum (f:=countableKernelPower K n 0) 0).trans_eq (sourceKernelPower_row_sum K row n 0)
     simpa only [pow_two,mul_one] using (mul_le_mul_right le1 (countableKernelPower K n 0 0))
   exact ⟨K,row,tt.2.2.2.2,sourceKernelPeriod_one_of_self_loop Q kn qr ir
     (x:=0) (ENNReal.toReal_pos loop.ne' (kfin 0 0)),
@@ -77,7 +77,9 @@ theorem square_return_coupling_merge (K : E → E → ℝ) (kn : ∀ x y, 0 ≤ 
   · intro ν₁ ν₂ h₁ h₂
     let S := sourceMarkovProcess_from_initial_kernel (fun x => ν₁ {x}) (probabilityMeasure_atom_sum ν₁ h₁) Q rows
     let R := sourceMarkovProcess_from_initial_kernel (fun x => ν₂ {x}) (probabilityMeasure_atom_sum ν₂ h₂) Q rows
-    let Z := independentProductSourceProcess S R rfl
+    have hRS : R.transition = S.transition :=
+      (show R.transition = Q from rfl).trans (show S.transition = Q from rfl).symm
+    let Z := independentProductSourceProcess S R hRS
     let := S.probability
     let := R.probability
     have finite : ∀ᵐ ω ∂S.measure.prod R.measure, independentMeetingTime S R ω < ⊤ := by
@@ -86,8 +88,8 @@ theorem square_return_coupling_merge (K : E → E → ℝ) (kn : ∀ x y, 0 ≤ 
       rw [independentMeetingTime,lt_top_iff_ne_top,ne_eq,sourcePathFirstHit_eq_top_iff,not_not]
       exact ⟨n,show (Z.trajectory ω n).1=(Z.trajectory ω n).2 by rw [hn]⟩
     have ht := coupling_stoppingTime_survival_tendsto_zero _ (sourceMarkovProcessFiltration Z)
-      (independentMeetingTime S R) (independentMeetingTime_isStoppingTime S R rfl) finite
-    have le (n : ℕ) := independentMeeting_totalVariation_bound S R rfl n
+      (independentMeetingTime S R) (independentMeetingTime_isStoppingTime S R hRS) finite
+    have le (n : ℕ) := independentMeeting_totalVariation_bound S R hRS n
     have hx (n : ℕ) := sourceMarkov_timeLaw_eq_kernelLawMeasure S ν₁ (fun _ => rfl) n
     have hy (n : ℕ) := sourceMarkov_timeLaw_eq_kernelLawMeasure R ν₂ (fun _ => rfl) n
     let _ (n : ℕ) : IsProbabilityMeasure (sourceKernelLawMeasure Q ν₁ n) := sourceKernelLawMeasure_probability Q rows ν₁ h₁ n

@@ -49,7 +49,7 @@ lemma stableUniversalitySingleEvent_probability (k n : ℕ) (j : Fin n) :
       exact ht.trans (stableUniversalityLacunaryLaw_low_probability k)
   have hset : (⋂ i ∈ (Finset.univ : Finset (Fin n)), X i.val ⁻¹' sets i)=stableUniversalitySingleEvent X k n j := by
     ext ω
-    simp only [mem_iInter,Finset.mem_univ,true_implies,mem_preimage,stableUniversalitySingleEvent,mem_setOf_eq]
+    simp only [mem_iInter,Finset.mem_univ,true_implies,mem_preimage,stableUniversalitySingleEvent,mem_ofPred_eq]
     apply forall_congr'
     intro i
     dsimp [sets]
@@ -62,7 +62,7 @@ lemma stableUniversalitySingleEvent_probability (k n : ℕ) (j : Fin n) :
       if i=j then stableUniversalityWeight k/2 else 1-stableUniversalityTail k)=
       (1-stableUniversalityTail k)^(n-1) := by
     have hi' : ∀ i ∈ (Finset.univ : Finset (Fin n)).erase j, i≠j := fun i hi => (Finset.mem_erase.mp hi).1
-    simp only [Finset.prod_congr rfl (fun i hi => if_neg (hi' i hi)),Finset.prod_const,
+    simp only [Finset.prod_congr rfl (fun i hi => ite_eq_right (hi' i hi)),Finset.prod_const,
       Finset.card_erase_of_mem (Finset.mem_univ j),Finset.card_univ,Fintype.card_fin]
   rw [hp]
 

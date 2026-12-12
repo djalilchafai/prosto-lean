@@ -96,15 +96,15 @@ theorem exam2526_hc_kernel_formula (hd : 1 ≤ d) (x y : Fin d → ZMod 2) :
       if hammingDist x y = 1 then (2 * (d : ℝ≥0∞))⁻¹ else if x = y then 2⁻¹ else 0 := by
   unfold exam2526HcKernel
   by_cases h1 : hammingDist x y = 1
-  · rw [if_pos h1, exam2526_hc_card_one x y h1]; simp
-  · rw [if_neg h1]
+  · rw [ite_eq_left h1, exam2526_hc_card_one x y h1]; simp
+  · rw [ite_eq_right h1]
     by_cases hxy : x = y
     · subst hxy
-      rw [if_pos rfl, exam2526_hc_card_self]
+      rw [ite_eq_left rfl, exam2526_hc_card_self]
       have hd0 : (d : ℝ≥0∞) ≠ 0 := by exact_mod_cast (by omega : d ≠ 0)
       rw [ENNReal.mul_inv (Or.inl two_ne_zero) (Or.inl ENNReal.ofNat_ne_top), mul_comm,
         mul_assoc, ENNReal.inv_mul_cancel hd0 (ENNReal.natCast_ne_top d), mul_one]
-    · rw [if_neg hxy, exam2526_hc_card_zero x y hxy h1]; simp
+    · rw [ite_eq_right hxy, exam2526_hc_card_zero x y hxy h1]; simp
 
 theorem exam2526_hc_kernel_symm (hd : 1 ≤ d) (x y : Fin d → ZMod 2) :
     exam2526HcKernel d x y = exam2526HcKernel d y x := by
@@ -256,7 +256,7 @@ theorem exam2526_tfs_of_slices {Ω E : Type*} {mΩ : MeasurableSpace Ω} [Counta
   set Y := stoppedValue X T with hY
   have hYk : ∀ (k : ℕ) y, {ω | T ω = k} ∩ Y ⁻¹' {y} = {ω | T ω = k} ∩ {ω | X k ω = y} := by
     intro k y; ext ω
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff, hY,
+    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff, hY,
       stoppedValue]
     constructor
     · rintro ⟨h1, h2⟩; exact ⟨h1, by rw [h1] at h2; exact h2⟩
@@ -274,7 +274,7 @@ theorem exam2526_tfs_of_slices {Ω E : Type*} {mΩ : MeasurableSpace Ω} [Counta
   have hYtop : ∀ y, {ω | T ω = ⊤} ∩ Y ⁻¹' {y} = {ω | T ω = ⊤} ∩
       {ω | X (⊤ : WithTop ℕ).untopA ω = y} := by
     intro y; ext ω
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff, hY,
+    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff, hY,
       stoppedValue]
     constructor
     · rintro ⟨h1, h2⟩; exact ⟨h1, by rw [h1] at h2; exact h2⟩
@@ -290,7 +290,7 @@ theorem exam2526_tfs_of_slices {Ω E : Type*} {mΩ : MeasurableSpace Ω} [Counta
     exact Nat.cast_injective (ha.1.symm.trans hb.1)
   have hsumT : ∑' k : ℕ, ρ {ω | T ω = k} = 1 := by
     rw [← measure_iUnion (fun a b hab => Set.disjoint_left.mpr (fun ω ha hb =>
-      hab (Nat.cast_injective ((Set.mem_setOf_eq.mp ha).symm.trans hb)))) hTk]
+      hab (Nat.cast_injective ((Set.mem_ofPred_eq.mp ha).symm.trans hb)))) hTk]
     have := measure_compl (MeasurableSet.iUnion hTk) (measure_ne_top ρ _)
     rw [← hTtop', hfin, measure_univ] at this
     have h2 := prob_le_one (μ := ρ) (s := ⋃ k : ℕ, {ω | T ω = k})
@@ -382,16 +382,16 @@ theorem cyl_I (n : ℕ) (ι : Fin n → Fin d) :
   let sets : ℕ → Set (Fin d) := fun k => if h : k < n then {ι ⟨k, h⟩} else Set.univ
   have hset : {ω | ∀ k : Fin n, M.I k ω = ι k} = ⋂ k ∈ Finset.range n, M.I k ⁻¹' sets k := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_range, Set.mem_preimage, sets]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_range, Set.mem_preimage, sets]
     constructor
-    · intro h k hk; rw [dif_pos hk]; exact h ⟨k, hk⟩
-    · intro h k; have := h k.val k.isLt; rw [dif_pos k.isLt] at this; exact this
+    · intro h k hk; rw [dite_eq_left hk]; exact h ⟨k, hk⟩
+    · intro h k; have := h k.val k.isLt; rw [dite_eq_left k.isLt] at this; exact this
   rw [hset, M.indI.measure_inter_preimage_eq_mul (Finset.range n)
     (fun k _ => MeasurableSet.of_discrete)]
   rw [Finset.prod_congr rfl (g := fun _ => (d : ℝ≥0∞)⁻¹)]
   · simp
   · intro k hk
-    simp only [sets, dif_pos (Finset.mem_range.mp hk)]
+    simp only [sets, dite_eq_left (Finset.mem_range.mp hk)]
     exact M.unifI k _
 
 theorem cyl_B (n : ℕ) (β : Fin n → ZMod 2) :
@@ -399,16 +399,16 @@ theorem cyl_B (n : ℕ) (β : Fin n → ZMod 2) :
   let sets : ℕ → Set (ZMod 2) := fun k => if h : k < n then {β ⟨k, h⟩} else Set.univ
   have hset : {ω | ∀ k : Fin n, M.B k ω = β k} = ⋂ k ∈ Finset.range n, M.B k ⁻¹' sets k := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_range, Set.mem_preimage, sets]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_range, Set.mem_preimage, sets]
     constructor
-    · intro h k hk; rw [dif_pos hk]; exact h ⟨k, hk⟩
-    · intro h k; have := h k.val k.isLt; rw [dif_pos k.isLt] at this; exact this
+    · intro h k hk; rw [dite_eq_left hk]; exact h ⟨k, hk⟩
+    · intro h k; have := h k.val k.isLt; rw [dite_eq_left k.isLt] at this; exact this
   rw [hset, M.indB.measure_inter_preimage_eq_mul (Finset.range n)
     (fun k _ => MeasurableSet.of_discrete)]
   rw [Finset.prod_congr rfl (g := fun _ => (2 : ℝ≥0∞)⁻¹)]
   · simp
   · intro k hk
-    simp only [sets, dif_pos (Finset.mem_range.mp hk)]
+    simp only [sets, dite_eq_left (Finset.mem_range.mp hk)]
     exact M.unifB k _
 
 /-- Atoms of the driver vector: `P(X_0=x_0, I=ι, B=β) = P(X_0=x_0) (2d)^{-n}`. -/
@@ -429,7 +429,7 @@ theorem atom (n : ℕ) (p : (Fin d → ZMod 2) × (Fin n → Fin d) × (Fin n �
       (fun ω => ((fun k => M.I k ω), (fun k => M.B k ω))) ⁻¹' C := by
     ext ω
     simp only [pre, Set.mem_preimage, Set.mem_singleton_iff, Prod.mk.injEq, Set.mem_inter_iff,
-      C, Set.mem_prod, Set.mem_setOf_eq, funext_iff]
+      C, Set.mem_prod, Set.mem_ofPred_eq, funext_iff]
   rw [hset, M.ind0.measure_inter_preimage_eq_mul _ _ MeasurableSet.of_discrete hCm]
   have hIB : (fun ω => ((fun k => M.I k ω), (fun k => M.B k ω))) ⁻¹' C =
       (fun ω k => M.I k ω) ⁻¹' {s | ∀ k : Fin n, s k = ι k} ∩
@@ -456,9 +456,9 @@ theorem atom_succ (n : ℕ) (p : (Fin d → ZMod 2) × (Fin n → Fin d) × (Fin
   have hset : M.pre n ⁻¹' {p} ∩ {ω | (M.I n ω, M.B n ω) = e} =
       M.pre (n + 1) ⁻¹' {(p.1, Fin.snoc p.2.1 e.1, Fin.snoc p.2.2 e.2)} := by
     ext ω
-    simp only [pre, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq,
+    simp only [pre, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq,
       Prod.ext_iff, funext_iff, Fin.forall_fin_succ', Fin.snoc_castSucc, Fin.snoc_last]
-    simp only [Fin.coe_castSucc, Fin.val_last]
+    simp only [Fin.val_castSucc, Fin.val_last]
     tauto
   rw [hset, M.atom, M.atom, pow_succ, mul_assoc]
 
@@ -504,7 +504,7 @@ theorem filteredMarkov :
           Finset.univ.filter (fun e : Fin d × ZMod 2 => exam2526HcStep y e = z)} := by
       rw [← hA']
       ext ω
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Finset.mem_filter, Finset.mem_univ,
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Finset.mem_filter, Finset.mem_univ,
         true_and, X]
       constructor
       · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨⟨h1, h2⟩, by rw [← h2]; exact h3⟩
@@ -533,7 +533,7 @@ theorem T_le_iff (n : ℕ) (ω : Ω) : M.T ω ≤ n ↔ M.covered n ω := by
     · exact absurd hT (by simp)
   · intro hc
     have h : ∃ n, M.covered n ω := ⟨n, hc⟩
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact ENat.natCast_le_natCast.mpr (Nat.find_min' h hc)
 
 theorem T_eq_iff (k : ℕ) (ω : Ω) :
@@ -549,14 +549,14 @@ theorem T_eq_iff (k : ℕ) (ω : Ω) :
     · exact absurd hT (by simp)
   · rintro ⟨hc, hmin⟩
     have h : ∃ n, M.covered n ω := ⟨k, hc⟩
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     congr 1
     exact (Nat.find_eq_iff h).mpr ⟨hc, hmin⟩
 
 theorem covered_eq_pre (n : ℕ) :
     {ω | M.covered n ω} = M.pre n ⁻¹' {p | ∀ i, ∃ t : Fin n, p.2.1 t = i} := by
   ext ω
-  simp only [covered, Set.mem_setOf_eq, Set.mem_preimage, pre]
+  simp only [covered, Set.mem_ofPred_eq, Set.mem_preimage, pre]
   exact forall_congr' (fun i => ⟨fun ⟨k, hk, h⟩ => ⟨⟨k, hk⟩, h⟩, fun ⟨t, h⟩ => ⟨t, t.isLt, h⟩⟩)
 
 /-- `T` is a stopping time for `ℱ_n = σ(X_0, I_1,…,I_n, B_1,…,B_n)`. -/
@@ -576,7 +576,7 @@ theorem T_finite (_hd : 1 ≤ d) : M.P {ω | M.T ω = ⊤} = 0 := by
       have hnc : ¬ M.covered m ω := by
         intro hc
         have := (M.T_le_iff m ω).mpr hc
-        rw [Set.mem_setOf_eq.mp hω] at this
+        rw [Set.mem_ofPred_eq.mp hω] at this
         exact absurd this (by simp)
       simp only [covered, not_forall, not_exists, not_and] at hnc
       obtain ⟨i, hi⟩ := hnc
@@ -621,7 +621,7 @@ theorem G_shift (v : Fin d → ZMod 2) (n : ℕ) (x0 : Fin d → ZMod 2) (ι : F
     by_cases hj : j = ι (Fin.last n)
     · subst hj
       simp only [Function.update_self]
-      rw [if_pos ⟨Fin.last n, rfl⟩]
+      rw [ite_eq_left ⟨Fin.last n, rfl⟩]
     · rw [Function.update_of_ne hj, Function.update_of_ne hj]
       simp only [Pi.add_apply]
       congr 1
@@ -629,14 +629,14 @@ theorem G_shift (v : Fin d → ZMod 2) (n : ℕ) (x0 : Fin d → ZMod 2) (ι : F
         rw [Fin.exists_fin_succ' (P := fun t => ι t = j)]
         simp [Fin.init, Ne.symm hj, eq_comm]
       by_cases he : ∃ t, ι t = j
-      · rw [if_pos (this.mpr he), if_pos he]
-      · rw [if_neg (fun h => he (this.mp h)), if_neg he]
+      · rw [ite_eq_left (this.mpr he), ite_eq_left he]
+      · rw [ite_eq_right (fun h => he (this.mp h)), ite_eq_right he]
 
 theorem slice_eq_pre (k : ℕ) (x : Fin d → ZMod 2) :
     {ω | M.T ω = k} ∩ {ω | M.X k ω = x} = M.pre k ⁻¹' {p | ((∀ i, ∃ t : Fin k, p.2.1 t = i) ∧
       ∀ m < k, ¬ ∀ i, ∃ t : Fin k, t.val < m ∧ p.2.1 t = i) ∧ G k p = x} := by
   ext ω
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage, T_eq_iff, X_eq_G]
+  simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_preimage, T_eq_iff, X_eq_G]
   have hc : M.covered k ω ↔ ∀ i, ∃ t : Fin k, (M.pre k ω).2.1 t = i := by
     simp only [covered, pre]
     exact forall_congr' (fun i => ⟨fun ⟨j, hj, h⟩ => ⟨⟨j, hj⟩, h⟩, fun ⟨t, h⟩ => ⟨t, t.isLt, h⟩⟩)
@@ -670,20 +670,20 @@ theorem slice_indep_of_state (k : ℕ) (x x' : Fin d → ZMod 2) :
   have hatom : M.P (M.pre k ⁻¹' {(shiftEquiv (d := d)) k (x - x') (x0, ι, β)}) =
       M.P (M.pre k ⁻¹' {(x0, ι, β)}) := by
     rw [M.atom, M.atom]; rfl
-  simp only [Set.indicator, Set.mem_setOf_eq]
+  simp only [Set.indicator, Set.mem_ofPred_eq]
   rw [hatom]
   have key : ∀ (c1 c2 : Prop) [Decidable c1] [Decidable c2] (a : ℝ≥0∞), (c1 ↔ c2) →
       (if c1 then a else 0) = (if c2 then a else 0) := by
     intro c1 c2 _ _ a h; by_cases hc : c2
-    · rw [if_pos hc, if_pos (h.mpr hc)]
-    · rw [if_neg hc, if_neg (fun h' => hc (h.mp h'))]
+    · rw [ite_eq_left hc, ite_eq_left (h.mpr hc)]
+    · rw [ite_eq_right hc, ite_eq_right (fun h' => hc (h.mp h'))]
   apply key
   change ((∀ i, ∃ t, ι t = i) ∧ ∀ m < k, ¬ ∀ i, ∃ t : Fin k, t.val < m ∧ ι t = i) ∧
       G k (x0, ι, β + (x - x') ∘ ι) = x ↔
     ((∀ i, ∃ t, ι t = i) ∧ ∀ m < k, ¬ ∀ i, ∃ t : Fin k, t.val < m ∧ ι t = i) ∧ G k (x0, ι, β) = x'
   by_cases hcov : ∀ i, ∃ t, ι t = i
   · have hmask : (fun j => if ∃ t, ι t = j then (x - x') j else 0) = x - x' := by
-      funext j; rw [if_pos (hcov j)]
+      funext j; rw [ite_eq_left (hcov j)]
     rw [G_shift, hmask]
     have : (G k (x0, ι, β) + (x - x') = x) ↔ G k (x0, ι, β) = x' := by
       constructor

@@ -27,10 +27,10 @@ theorem darmoisSkitovich_full_source {ι Ω : Type*} [Fintype ι]
   let r : DarmoisSkitovichRatioIndex a b :=
     ⟨a i/b i,darmoisSkitovich_ratio_mem a b i hs⟩
   have hmr := darmoisSkitovichGroupVariable_aemeasurable P a b X hm (r:ℝ)
-  letI : IsProbabilityMeasure (P.map (darmoisSkitovichGroupVariable a b X r)) :=
+  let : IsProbabilityMeasure (P.map (darmoisSkitovichGroupVariable a b X r)) :=
     (Measure.isProbabilityMeasure_map_iff hmr).mpr inferInstance
   have hpoly := darmoisSkitovich_actual_group_log_polynomial P X hm hi a b hab r
-  letI : IsGaussian (P.map (darmoisSkitovichGroupVariable a b X r)) :=
+  let : IsGaussian (P.map (darmoisSkitovichGroupVariable a b X r)) :=
     marcinkiewiczGaussian_local_logModulus_polynomial_exists _ hpoly
   have hG : HasGaussianLaw (darmoisSkitovichGroupVariable a b X r) P :=
     IsGaussian.hasGaussianLaw hmr

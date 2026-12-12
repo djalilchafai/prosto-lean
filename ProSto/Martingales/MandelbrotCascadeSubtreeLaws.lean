@@ -97,11 +97,8 @@ theorem mandelbrotCascadeSubtreeTotal_measurable_generated
     Measurable[mandelbrotCascadeGeneratedSigma W S]
       (mandelbrotCascadeTotalEnergy (mandelbrotCascadeShiftWeights W b) root k) := by
   unfold mandelbrotCascadeTotalEnergy mandelbrotCascadeVertexEnergy mandelbrotCascadeShiftWeights
-  apply Finset.measurable_sum
-  intro a ha
-  apply measurable_const.mul
-  apply Finset.measurable_prod
-  intro j hj
+  refine Finset.measurable_sum _ fun a _ =>
+    Measurable.const_mul (Finset.measurable_prod _ fun j _ => ?_) _
   exact Measurable.of_comap_le (le_iSup_of_le (b::mandelbrotCascadePrefix a j)
     (le_iSup_of_le (hS _ (mandelbrotCascadePrefix_ne_nil a j)) le_rfl))
 

@@ -14,7 +14,7 @@ theorem transitionMLE_kernel_real_coordinates {E : Type*}
   have htop : (∑' y, Q x y) ≠ ⊤ := by rw [hQ]; simp
   have hs := ENNReal.summable_toReal htop
   have he : (∑' y, (Q x y).toReal) = 1 := by
-    rw [← ENNReal.tsum_toReal_eq (ENNReal.ne_top_of_tsum_ne_top htop), hQ]
+    rw [← ENNReal.tsum_toReal_eq (ne_top_of_tsum_ne_top htop), hQ]
     simp
   simpa only [he] using hs.hasSum
 
@@ -28,6 +28,6 @@ theorem transitionMLE_real_coordinates_stochastic {E : Type*}
 theorem transitionMLE_real_coordinates_inverse {E : Type*}
     (Q : E → E → ℝ≥0∞) (hQ : ∀ x, ∑' y, Q x y = 1) (x y : E) :
     ENNReal.ofReal (Q x y).toReal = Q x y :=
-  ENNReal.ofReal_toReal (ENNReal.ne_top_of_tsum_ne_top (by rw [hQ]; simp) y)
+  ENNReal.ofReal_toReal (ne_top_of_tsum_ne_top (by rw [hQ]; simp) y)
 
 end ProSto.Markov

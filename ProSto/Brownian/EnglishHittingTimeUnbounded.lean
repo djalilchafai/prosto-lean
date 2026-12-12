@@ -24,8 +24,8 @@ lemma englishHitting_nullMeasurable {Ω : Type*} [mΩ : MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {B : ℝ≥0 → Ω → ℝ}
     (hB : IsBrownianReal B P) (hm : ∀ t, Measurable (B t)) (a : ℝ) :
     NullMeasurable (brownianLevelHittingTime B a) P := by
-  letI : MeasurableSpace (NullMeasurableSpace Ω P) := inferInstance
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : MeasurableSpace (NullMeasurableSpace Ω P) := inferInstance
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   exact brownian_level_hit_measurable_complete P.completion B
     (brownian_completion_eval_measurable P B hm)
     (brownian_completion_isBrownian P hB).cont a
@@ -47,7 +47,7 @@ private lemma positive_hit_not_bounded_complete {Ω : Type*} [MeasurableSpace Ω
     apply Integrable.mono' (integrable_const (1 : ℝ))
       ((Real.continuous_exp.measurable.comp (measurable_const.mul hmeas)).aestronglyMeasurable)
     filter_upwards with ω
-    change ‖Real.exp (-(c ^ 2 / 2) * ((brownianLevelHittingTime B a ω).toNNReal : ℝ))‖ ≤ 1
+    simp only [Function.comp_apply, Pi.mul_apply, brownianLevelHittingReal]
     rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), Real.exp_le_one_iff]
     have ht : 0 ≤ ((brownianLevelHittingTime B a ω).toNNReal : ℝ) := NNReal.coe_nonneg _
     exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (by positivity)) ht
@@ -70,8 +70,8 @@ theorem frenchHitting_nonzero_not_bounded {Ω : Type*} [mΩ : MeasurableSpace Ω
     (a : ℝ) (ha : a ≠ 0) (M : ℝ≥0) :
     ¬ ∀ᵐ ω ∂P, brownianLevelHittingTime B a ω ≤ (M : ℝ≥0∞) := by
   intro hb
-  letI : MeasurableSpace (NullMeasurableSpace Ω P) := inferInstance
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : MeasurableSpace (NullMeasurableSpace Ω P) := inferInstance
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   have hBc := brownian_completion_isBrownian P hB
   have hmc := brownian_completion_eval_measurable P B hm
   have hb' : ∀ᵐ ω ∂P.completion,

@@ -54,7 +54,7 @@ theorem source_cadlag_law_ext (μ ν : Measure SourceCadlagSpace) [IsFiniteMeasu
     (h : ∀ I : Finset ℝ≥0, μ.map (fun f : SourceCadlagSpace => I.restrict f.val) =
       ν.map (fun f : SourceCadlagSpace => I.restrict f.val)) : μ = ν := by
   have hr (I : Finset ℝ≥0) : Measurable (fun f : SourceCadlagSpace => I.restrict f.val) :=
-    (Finset.measurable_restrict I).comp measurable_subtype_coe
+    (Finset.measurable_restrict I).comp measurable_subtypeVal
   have hcyl : ∀ (I : Finset ℝ≥0) (S : Set (I → ℕ)), MeasurableSet S →
       μ (Subtype.val ⁻¹' cylinder I S) = ν (Subtype.val ⁻¹' cylinder I S) := by
     intro I S hS
@@ -79,7 +79,7 @@ def sourceCadlagVec {k : ℕ} (t : Fin k → ℝ≥0) (f : SourceCadlagSpace) : 
 
 theorem measurable_sourceCadlagVec {k : ℕ} (t : Fin k → ℝ≥0) :
     Measurable (sourceCadlagVec t) :=
-  Measurable.of_eval fun i => (measurable_pi_apply (t i)).comp measurable_subtype_coe
+  Measurable.of_eval fun i => (measurable_pi_apply (t i)).comp measurable_subtypeVal
 
 /-- Same statement with finite time vectors `(t_1,…,t_k)`. -/
 theorem source_cadlag_law_ext_vec (μ ν : Measure SourceCadlagSpace) [IsFiniteMeasure μ]
@@ -103,7 +103,7 @@ def sourceCadlagIncrements (k : ℕ) (t : ℕ → ℝ≥0) (f : SourceCadlagSpac
 theorem measurable_sourceCadlagIncrements (k : ℕ) (t : ℕ → ℝ≥0) :
     Measurable (sourceCadlagIncrements k t) := by
   have h : ∀ u, Measurable (fun f : SourceCadlagSpace => f.val u) :=
-    fun u => (measurable_pi_apply u).comp measurable_subtype_coe
+    fun u => (measurable_pi_apply u).comp measurable_subtypeVal
   refine Measurable.prodMk (h _) (Measurable.of_eval fun i => ?_)
   exact ((measurable_of_countable (fun n : ℕ => (n : ℤ))).comp (h _)).sub
     ((measurable_of_countable (fun n : ℕ => (n : ℤ))).comp (h _))
@@ -127,7 +127,7 @@ theorem source_cadlag_law_ext_increments (μ ν : Measure SourceCadlagSpace) [Is
         (if hj : j < k then ((f.val (t (j+1)) : ℤ) - f.val (t j)) else 0) =
         ∑ j ∈ Finset.range i.val, ((f.val (t (j+1)) : ℤ) - f.val (t j)) := by
       refine Finset.sum_congr rfl fun j hj => ?_
-      rw [dif_pos ((Finset.mem_range.mp hj).trans i.isLt)]
+      rw [dite_eq_left ((Finset.mem_range.mp hj).trans i.isLt)]
     have htel := Finset.sum_range_sub (fun j => (f.val (t j) : ℤ)) i.val
     rw [hsum, htel]
     have hti : t i.val = s i := by simp [t, i.isLt]
@@ -144,10 +144,10 @@ def sourceGoodClock (w : ℕ → ℝ) : Prop :=
 
 theorem measurableSet_sourceGoodClock : MeasurableSet {w : ℕ → ℝ | sourceGoodClock w} := by
   have h1 : MeasurableSet {w : ℕ → ℝ | ∀ i, 0 < w i} := by
-    simp only [setOf_forall]
+    simp only [ofPred_forall]
     exact MeasurableSet.iInter fun i => measurableSet_lt measurable_const (measurable_pi_apply i)
   have h2 : MeasurableSet {w : ℕ → ℝ | ∀ k : ℕ, ∃ n, (k : ℝ) < sourcePoissonArrival w n} := by
-    simp only [setOf_forall, setOf_exists]
+    simp only [ofPred_forall, ofPred_exists]
     exact MeasurableSet.iInter fun k => MeasurableSet.iUnion fun n =>
       measurableSet_lt measurable_const (measurable_sourcePoissonArrival n)
   exact h1.inter h2
@@ -206,14 +206,14 @@ theorem source_poisson_cadlag_random_variable
       (sourcePoissonProcessLaw rate).map I.restrict := by
     intro I
     have hr' : Measurable (fun f : SourceCadlagSpace => I.restrict f.val) :=
-      (Finset.measurable_restrict I).comp measurable_subtype_coe
+      (Finset.measurable_restrict I).comp measurable_subtypeVal
     rw [Measure.map_map hr' hm, ← hpath.map_eq, Measure.map_map (Finset.measurable_restrict I) hpathm]
     apply Measure.map_congr
     filter_upwards [hae] with ω hω
     simp only [Function.comp_apply, hω]
   refine ⟨hm, hae, hfdd, fun ν hν => ?_⟩
   have hr0 : Measurable (fun f : SourceCadlagSpace => (∅ : Finset ℝ≥0).restrict f.val) :=
-    (Finset.measurable_restrict _).comp measurable_subtype_coe
+    (Finset.measurable_restrict _).comp measurable_subtypeVal
   have hlawp : IsProbabilityMeasure (sourcePoissonProcessLaw rate) := by
     rw [← hpath.map_eq]; exact (Measure.isProbabilityMeasure_map_iff hpathm.aemeasurable).mpr inferInstance
   have hνu : ν univ = sourcePoissonProcessLaw rate univ := by
@@ -227,7 +227,7 @@ theorem source_poisson_cadlag_random_variable
 
 theorem continuous_sourceCadlag_eval (u : ℝ≥0) :
     Continuous (fun f : SourceCadlagSpace => f.val u) :=
-  (continuous_apply u).comp continuous_subtype_val
+  (continuous_apply u).comp continuous_subtypeVal
 
 theorem source_cadlag_cylinder_le_borel :
     (inferInstance : MeasurableSpace SourceCadlagSpace) ≤ borel SourceCadlagSpace := by
@@ -297,7 +297,7 @@ theorem sourceCadlag_cylinder_eq_generated :
   · refine MeasurableSpace.generateFrom_le ?_
     rintro _ ⟨⟨d, k⟩, rfl⟩
     exact (measurableSet_singleton k).preimage
-      ((measurable_pi_apply (d : ℝ≥0)).comp measurable_subtype_coe)
+      ((measurable_pi_apply (d : ℝ≥0)).comp measurable_subtypeVal)
 
 theorem source_cadlag_cylinder_card_le :
     #{s : Set SourceCadlagSpace | MeasurableSet s} ≤ 𝔠 := by
@@ -325,7 +325,7 @@ theorem sourceStep_rightCont (a : ℝ) (u : ℝ≥0) :
     simp [h, this]
   · apply tendsto_const_nhds.congr'
     have hU : ∀ᶠ v : ℝ≥0 in 𝓝 u, (v : ℝ) < a :=
-      continuous_subtype_val.continuousAt.preimage_mem_nhds (Iio_mem_nhds (lt_of_not_ge h))
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds (Iio_mem_nhds (lt_of_not_ge h))
     filter_upwards [nhdsWithin_le_nhds hU] with v hv
     simp [h, not_le.mpr hv]
 
@@ -355,7 +355,7 @@ theorem sourceTwoJump_mem_isolating {x y : ℝ} (hx : x ∈ Ico (0:ℝ) 1) (hy :
   simp only [sourceIsolating, mem_ofPred_eq, sourceTwoJump, h1, h2]
   have hA : ¬ (3 - x ≤ y) := by linarith [hx.2, hy.2]
   have hB : x ≤ 3 - y := by linarith [hx.2, hy.2]
-  simp only [hA, hB, if_false, if_true, add_zero]
+  simp only [hA, hB, ite_false, ite_true, add_zero]
   constructor
   · rintro ⟨ha, hb⟩
     have hxy : x ≤ y := by by_contra h; simp [h] at ha

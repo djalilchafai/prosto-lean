@@ -29,7 +29,7 @@ def itoSourceChartTimeMeasure (T : ℝ≥0) : Measure StableLevyJ1Time :=
   ((volume : Measure ℝ).restrict (Ioc 0 (T : ℝ))).map (itoSourceTimeChart T)
 
 instance itoSourceChartTimeMeasure_finite (T : ℝ≥0) : IsFiniteMeasure (itoSourceChartTimeMeasure T) := by
-  haveI : IsFiniteMeasure ((volume : Measure ℝ).restrict (Ioc 0 (T : ℝ))) :=
+  have : IsFiniteMeasure ((volume : Measure ℝ).restrict (Ioc 0 (T : ℝ))) :=
     ⟨by simp only [Measure.restrict_apply_univ, Real.volume_Ioc, ENNReal.ofReal_lt_top]⟩
   unfold itoSourceChartTimeMeasure
   infer_instance

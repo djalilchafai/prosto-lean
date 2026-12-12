@@ -13,7 +13,7 @@ open ProSto.Poisson
 theorem stableLevyCompoundPath_mark_hasLaw (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (rate : ℝ) (hr : 0 < rate) (j : ℕ) :
     HasLaw (fun ω : StableLevyCompoundPathSample => ω.2 j) μ (stableLevyCompoundPathInput μ rate) := by
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
   exact (stableLevyOriginalCoordinate_hasLaw μ j).fun_comp
     (measurePreserving_snd : MeasurePreserving Prod.snd (stableLevyCompoundPathInput μ rate) (stableLevyOriginalIidLaw μ)).hasLaw
 

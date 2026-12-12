@@ -38,7 +38,7 @@ theorem sourceWienerStepIntegralRaw_integral (a : SourceWienerStepCoefficients) 
     exact hB.toIsPreBrownianReal.integrable_eval t |>.const_mul _
 
 theorem sourceWienerVariable_gaussian (f : SourceWienerHilbert) : HasGaussianLaw (sourceWienerVariable P B hB f) P := by
-  letI := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
+  let := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
   obtain ⟨a,ha⟩ := sourceWienerStep_approximation_exists f
   have hlim := sourceWienerIntegral_tendsto_of_step_approximation P B hB f a ha
   have he : Tendsto (fun n => eLpNorm ((sourceWienerStepIntegralRaw P B hB (a n) : Ω → ℝ)-
@@ -49,7 +49,7 @@ theorem sourceWienerVariable_gaussian (f : SourceWienerHilbert) : HasGaussianLaw
     (fun n => sourceWienerStepIntegralRaw_gaussian P B hB (a n)) (Lp.memLp _) he
 
 theorem sourceWienerVariable_integral (f : SourceWienerHilbert) : (∫ ω,sourceWienerVariable P B hB f ω ∂P) = 0 := by
-  letI := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
+  let := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
   obtain ⟨a,ha⟩ := sourceWienerStep_approximation_exists f
   have hlim := sourceWienerIntegral_tendsto_of_step_approximation P B hB f a ha
   have he : Tendsto (fun n => eLpNorm ((sourceWienerStepIntegralRaw P B hB (a n) : Ω → ℝ)-
@@ -62,7 +62,7 @@ theorem sourceWienerVariable_integral (f : SourceWienerHilbert) : (∫ ω,source
 
 theorem sourceWienerVariable_covariance (f g : SourceWienerHilbert) :
     covariance (sourceWienerVariable P B hB f) (sourceWienerVariable P B hB g) P = inner ℝ f g := by
-  letI := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
+  let := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
   have hf : MemLp (sourceWienerVariable P B hB f) 2 P := Lp.memLp _
   have hg : MemLp (sourceWienerVariable P B hB g) 2 P := Lp.memLp _
   rw [covariance_eq_sub hf hg,sourceWienerVariable_integral P B hB f,

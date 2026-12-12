@@ -45,7 +45,7 @@ theorem finiteSource_roots_in_spectrum_of_invariant (K : E → E → ℝ)
       exact hx.ne' (periodicSupported_atom_zero C ν hs x hn)
     apply finiteSourceCyclicFourierVector_nonzero p d hd (ζ⁻¹) x
     · rw [show p 0 x=(ν {x}).toReal from congrFun (finiteSourceRowPower_zero K _) x]
-      letI := hν
+      let := hν
       exact (ENNReal.toReal_pos hx.ne' (measure_ne_top ν {x})).ne'
     · intro r hr hrd
       rw [show p r x=(sourceKernelLawMeasure (realKernelENN K) ν r {x}).toReal from

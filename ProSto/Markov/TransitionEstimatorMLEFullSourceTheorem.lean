@@ -33,7 +33,7 @@ theorem transitionMLE_completed_source_companion
       transitionMLE_full_likelihood_maximal ν η n Q hQ,
       transitionMLE_log_likelihood_maximal ν η n Q hQ⟩⟩
   intro hE
-  letI := hE
+  let := hE
   exact transitionMLERealKernels_compact E
 
 theorem transitionMLE_candidate_prefix_probability

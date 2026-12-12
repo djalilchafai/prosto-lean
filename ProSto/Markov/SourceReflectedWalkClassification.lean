@@ -11,7 +11,7 @@ namespace ProSto.Markov
 
 private theorem reflected_row (p : ℝ≥0) (f : ℕ → ℝ≥0∞) (n : ℕ) :
     (∑' j,reflectedWalkKernel p n j*f j)=(p:ℝ≥0∞)*f (n+1) + ((1-p:ℝ≥0):ℝ≥0∞)*f (n-1) := by
-  cases n <;> simp [reflectedWalkKernel,add_mul,ite_mul,ENNReal.tsum_add]
+  cases n <;> simp [reflectedWalkKernel,add_mul,ite_mul,tsum_add]
 
 theorem reflected_walk_foster_drift (p : ℝ≥0) (hp : 0<p) (h1 : p<1) (hin : (p:ℝ)<1/2) :
     let K := reflectedWalkKernel p
@@ -102,7 +102,7 @@ theorem reflected_walk_fair_null :
   have zrec (n : ℕ) (j : ℤ) : countableKernelPower symmetricIntegerWalkKernel (n+1) 0 j =
       a*countableKernelPower symmetricIntegerWalkKernel n 0 (j-1)+a*countableKernelPower symmetricIntegerWalkKernel n 0 (j+1) := by
     change (∑' i,countableKernelPower symmetricIntegerWalkKernel n 0 i * symmetricIntegerWalkKernel i j)=_
-    simp only [zcol,mul_add,mul_ite,mul_zero,ENNReal.tsum_add]; simp [mul_comm]
+    simp only [zcol,mul_add,mul_ite,mul_zero,tsum_add]; simp [mul_comm]
   have le (n : ℕ) (z : ℤ) : countableKernelPower symmetricIntegerWalkKernel n 0 z≤countableKernelPower K n 0 (fold z) := by
     induction n generalizing z with
     | zero =>
@@ -123,7 +123,7 @@ theorem reflected_walk_fair_null :
         rw [h₁,h₂]
   have green : kernelGreenPotential K 0 0=⊤ := top_unique (by
     rw [←symmetric_integer_walk_green_infinite]
-    exact ENNReal.tsum_le_tsum (fun n => by simpa [fold] using le n 0))
+    exact tsum_le_tsum (fun n => by simpa [fold] using le n 0))
   have rec0 := (sourceStateRecurrent_iff_green K hr 0).mpr green
   have hi := (reflected_walk_transition p (by norm_num [p]) (by norm_num [p])).2.2.2.2
   have μ := reflected_walk_weight_invariance p (by norm_num [p]) (by norm_num [p])

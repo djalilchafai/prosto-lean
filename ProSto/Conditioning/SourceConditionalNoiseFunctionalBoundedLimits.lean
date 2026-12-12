@@ -19,7 +19,7 @@ namespace ProSto.Conditioning
     (hL : ∀ n, SourceNoiseFunctionalBoundedClass (mΩ:=mΩ) P B hB X Y (f n))
     (ht : ∀ p, Tendsto (fun n => f n p) atTop (𝓝 (g p))) :
     SourceNoiseFunctionalBoundedClass (mΩ:=mΩ) P B hB X Y g := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hf (n : ℕ) : Measurable (f n) := (hL n).1
   have hbg (p : E × F) : ‖g p‖ ≤ C :=
     le_of_tendsto (ht p).norm (Eventually.of_forall fun n => hb n p)

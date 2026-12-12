@@ -20,7 +20,7 @@ theorem greenVisit_identity_matrix (K : E → E → ℝ≥0∞) :
     Matrix.of (kernelGreenPotential K) = 1 + Matrix.of (kernelGreenPotentialStar K) := by
   ext x y
   have h : kernelGreenPotential K x y = countableKernelPower K 0 x y + kernelGreenPotentialStar K x y :=
-    tsum_eq_zero_add' ENNReal.summable
+    tsum_eq_zero_add' CompleteLattice.summable
   change kernelGreenPotential K x y = (1 : Matrix E E ℝ≥0∞) x y + kernelGreenPotentialStar K x y
   simpa only [countableKernelPower, Matrix.one_apply] using h
 

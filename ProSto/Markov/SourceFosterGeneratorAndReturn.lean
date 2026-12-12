@@ -62,7 +62,7 @@ theorem foster_first_positive_entrance_method (K : E → E → ℝ≥0∞)
     rwa [mul_add,hcancel,← hrow] at h
   have hhit (x) (hx : x ∈ F) : canonicalMeanPositiveSetHit K hK F x < ⊤ := by
     rw [canonicalMeanPositiveSetHit_firstStep]
-    refine (add_le_add le_rfl (ENNReal.tsum_le_tsum fun y =>
+    refine (add_le_add le_rfl (tsum_le_tsum fun y =>
       mul_le_mul_of_nonneg_left (foster_sourceFirstHitMean_le K hK F W hW y) (show 0 ≤ K x y from bot_le))).trans_lt ?_
     rw [hrow]
     exact ENNReal.add_lt_top.mpr ⟨ENNReal.one_lt_top,ENNReal.mul_lt_top hc

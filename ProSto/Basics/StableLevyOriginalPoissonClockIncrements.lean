@@ -15,7 +15,7 @@ def stableLevyPoissonClockCenteredIncrement (r : ℝ) (k : ℕ) (w : SourcePoiss
 
 theorem stableLevyPoissonClockCenteredIncrement_measurable (r : ℝ) (k : ℕ) :
     Measurable (stableLevyPoissonClockCenteredIncrement r k) :=
-  ((measurable_pi_apply k).comp measurable_subtype_coe).sub_const _
+  ((measurable_pi_apply k).comp measurable_subtypeVal).sub_const _
 
 theorem stableLevyPoissonClockCenteredIncrement_independent (r : ℝ) (hr : 0 < r) :
     iIndepFun (stableLevyPoissonClockCenteredIncrement r) (sourcePoissonGoodClockLaw r) :=
@@ -29,13 +29,13 @@ theorem stableLevyPoissonClockCenteredIncrement_identDistrib (r : ℝ) (hr : 0 <
 
 theorem stableLevyPoissonClockCenteredIncrement_memLp (r : ℝ) (hr : 0 < r) (k : ℕ) :
     MemLp (stableLevyPoissonClockCenteredIncrement r k) 2 (sourcePoissonGoodClockLaw r) := by
-  haveI := sourcePoissonGoodClockLaw_probability r hr
+  have := sourcePoissonGoodClockLaw_probability r hr
   exact ((sourcePoissonGoodClockLaw_coordinate_law r hr k).memLp_comp
     (insuranceRuinDrift_exp_memLp_two hr)).sub (memLp_const _)
 
 theorem stableLevyPoissonClockCenteredIncrement_mean (r : ℝ) (hr : 0 < r) (k : ℕ) :
     (∫ w,stableLevyPoissonClockCenteredIncrement r k w ∂sourcePoissonGoodClockLaw r) = 0 := by
-  haveI := sourcePoissonGoodClockLaw_probability r hr
+  have := sourcePoissonGoodClockLaw_probability r hr
   have hL := sourcePoissonGoodClockLaw_coordinate_law r hr k
   have hInt := (hL.memLp_comp (insuranceRuinDrift_exp_memLp_two hr)).integrable (by norm_num)
   change (∫ w : SourcePoissonGoodClock,w.val k-1/r ∂sourcePoissonGoodClockLaw r) = 0
@@ -47,10 +47,10 @@ theorem stableLevyPoissonClockCenteredIncrement_mean (r : ℝ) (hr : 0 < r) (k :
 
 theorem stableLevyPoissonClockCenteredIncrement_variance (r : ℝ) (hr : 0 < r) :
     Var[stableLevyPoissonClockCenteredIncrement r 0;sourcePoissonGoodClockLaw r] = 1/r^2 := by
-  haveI := sourcePoissonGoodClockLaw_probability r hr
+  have := sourcePoissonGoodClockLaw_probability r hr
   change Var[(fun w : SourcePoissonGoodClock => w.val 0-1/r);sourcePoissonGoodClockLaw r] = _
   rw [variance_sub_const
-    (((measurable_pi_apply 0).comp measurable_subtype_coe).aestronglyMeasurable)]
+    (((measurable_pi_apply 0).comp measurable_subtypeVal).aestronglyMeasurable)]
   exact (sourcePoissonGoodClockLaw_coordinate_law r hr 0).variance_eq.trans (insuranceRuinDrift_exp_variance hr)
 
 end ProSto.Basics

@@ -10,7 +10,7 @@ namespace ProSto.Markov
 
 private theorem ruin_row_action (p : ℝ≥0∞) (v : ℕ → ℝ≥0∞) (k : ℕ) :
     (∑' y, ruinWalkKernel p (k+1) y * v y) = p*v (k+2) + (1-p)*v k := by
-  simp [ruinWalkKernel,add_mul,ite_mul,ENNReal.tsum_add]
+  simp [ruinWalkKernel,add_mul,ite_mul,tsum_add]
 
 /-- The point-start probability of eventual ruin is the least nonnegative
 solution of the elementary half-line recurrence and the unit boundary. -/

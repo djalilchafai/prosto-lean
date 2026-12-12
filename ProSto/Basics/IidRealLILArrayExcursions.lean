@@ -46,7 +46,7 @@ theorem iidRealLILArrayFreshPath_pair_hasLaw {Ω : Type*} [MeasurableSpace Ω]
   refine ⟨((iidRealLILArrayFreshPath_measurable Q G B hB hm n).prodMk hmZ).aemeasurable, ?_⟩
   have hh := (Classical.choose_spec (iidRealLIL_array_fresh_path_pair Q G B hB hm n)).2.2
     univ MeasurableSet.univ
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   simpa only [iidRealLILArrayFreshPath, Measure.restrict_univ, measure_univ, one_smul] using hh
 
 def iidRealLILExcursionSquareLaw (G : Measure (ℝ≥0 × ℝ≥0)) : Measure ℝ≥0∞ :=

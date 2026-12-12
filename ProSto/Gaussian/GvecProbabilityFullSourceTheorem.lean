@@ -44,7 +44,7 @@ theorem gvecProbability_vector_L2
   have hcoord (i : Fin d) := gvecProbability_scalar_L2 (Y i) (y i) (hYm i) (hYi i) (hym i) (hci i)
   have hsum : MemLp (fun ω => ∑ i : Fin d, |y i ω|) 2 P := by
     simpa only [Real.norm_eq_abs] using
-      memLp_finset_sum Finset.univ (fun i _ => (hcoord i).1.norm)
+      memLp_finsetSum Finset.univ (fun i _ => (hcoord i).1.norm)
   have hfm : MemLp f 2 P := hsum.mono hf.aestronglyMeasurable
     (ae_of_all _ fun ω => gvecProbability_vector_norm_le (f ω))
   refine ⟨hfm, ?_⟩

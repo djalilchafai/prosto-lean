@@ -33,39 +33,37 @@ theorem poissonBus_joint_upper_rectangles
             {ω | u ≤ poissonBusBackward t (fun i => E i ω) ∧
               v < poissonBusForward t (fun i => E i ω)} := by
           filter_upwards [hne] with ω hω
-          apply propext
           constructor
           · rintro ⟨hU,hV⟩
             exact ⟨hU,lt_of_le_of_ne hV hω.symm⟩
           · rintro ⟨hU,hV⟩
             exact ⟨hU,hV.le⟩
         rw [measure_congr he,poissonBus_joint_tail P E hE rate hr hlaw hind t u v hu hut hv,
-          poissonBus_backward_law_Ici,if_pos hut,poissonBus_exp_Ici rate u hr,if_pos hu,
-          poissonBus_exp_Ici rate v hr,if_pos hv,
+          poissonBus_backward_law_Ici,ite_eq_left hut,poissonBus_exp_Ici rate u hr,ite_eq_left hu,
+          poissonBus_exp_Ici rate v hr,ite_eq_left hv,
           ← ENNReal.ofReal_mul (Real.exp_nonneg _),← Real.exp_add]
         congr 2
         ring
-      · rw [poissonBus_exp_Ici rate v hr,if_neg hv,mul_one]
+      · rw [poissonBus_exp_Ici rate v hr,ite_eq_right hv,mul_one]
         have he : {ω | u ≤ poissonBusBackward t (fun i => E i ω) ∧
             v ≤ poissonBusForward t (fun i => E i ω)} =ᵐ[P]
             {ω | u ≤ poissonBusBackward t (fun i => E i ω)} := by
           filter_upwards [hg] with ω hω
-          exact propext ⟨And.left,fun hh => ⟨hh,(le_of_not_ge hv).trans hω.2.2.le⟩⟩
+          exact ⟨And.left,fun hh => ⟨hh,(le_of_not_ge hv).trans hω.2.2.le⟩⟩
         rw [measure_congr he]
         exact poissonBus_backward_upper_tail P E hE rate hr hlaw hind t t.prop u
-    · rw [poissonBus_backward_law_Ici,if_pos hut,poissonBus_exp_Ici rate u hr,if_neg hu,one_mul]
+    · rw [poissonBus_backward_law_Ici,ite_eq_left hut,poissonBus_exp_Ici rate u hr,ite_eq_right hu,one_mul]
       have he : {ω | u ≤ poissonBusBackward t (fun i => E i ω) ∧
           v ≤ poissonBusForward t (fun i => E i ω)} =ᵐ[P]
           {ω | v ≤ poissonBusForward t (fun i => E i ω)} := by
         filter_upwards [hg] with ω hω
-        exact propext ⟨And.right,fun hh => ⟨(le_of_not_ge hu).trans hω.1,hh⟩⟩
+        exact ⟨And.right,fun hh => ⟨(le_of_not_ge hu).trans hω.1,hh⟩⟩
       rw [measure_congr he,← hV.map_eq,Measure.map_apply hVm measurableSet_Ici]
       rfl
-  · rw [poissonBus_backward_law_Ici,if_neg hut,zero_mul]
+  · rw [poissonBus_backward_law_Ici,ite_eq_right hut,zero_mul]
     have he : {ω | u ≤ poissonBusBackward t (fun i => E i ω) ∧
         v ≤ poissonBusForward t (fun i => E i ω)} =ᵐ[P] ∅ := by
       filter_upwards [hg] with ω hω
-      apply propext
       simp only [mem_empty_iff_false,iff_false]
       intro hh
       exact hut (hh.1.trans hω.2.1)
@@ -79,8 +77,8 @@ theorem poissonBus_joint_hasLaw
     (t : ℝ≥0) :
     HasLaw (fun ω => (poissonBusBackward t (fun i => E i ω),poissonBusForward t (fun i => E i ω)))
       ((poissonBusBackwardLaw rate t).prod (expMeasure rate)) P := by
-  letI := poissonBus_backward_law_probability rate t hr
-  letI := isProbabilityMeasure_expMeasure hr
+  let := poissonBus_backward_law_probability rate t hr
+  let := isProbabilityMeasure_expMeasure hr
   have hm : Measurable (fun ω =>
       (poissonBusBackward t (fun i => E i ω),poissonBusForward t (fun i => E i ω))) :=
     ((poissonBus_backward_measurable t).comp (measurable_pi_iff.mpr hE)).prodMk

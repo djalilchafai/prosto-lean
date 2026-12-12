@@ -14,9 +14,9 @@ theorem darmoisSkitovich_self_independent_dirac {Ω : Type*} [MeasurableSpace Ω
     (P : Measure Ω) [IsProbabilityMeasure P] (X : Ω → ℝ)
     (hm : AEMeasurable X P) (hi : IndepFun X X P) :
     ∃ m : ℝ, P.map X = Measure.dirac m := by
-  letI : IsProbabilityMeasure (P.map X) :=
+  let : IsProbabilityMeasure (P.map X) :=
     (Measure.isProbabilityMeasure_map_iff hm).mpr inferInstance
-  letI : IsZeroOneMeasure (P.map X) := ⟨by
+  let : IsZeroOneMeasure (P.map X) := ⟨by
     intro s hs
     rw [Measure.map_apply_of_aemeasurable hm hs]
     exact measure_eq_zero_or_one_of_indep_self

@@ -29,7 +29,7 @@ theorem sourceObservationFactor_comp
   funext ω
   let hy : ∃ ω' : Ω, Y ω' = Y ω := ⟨ω, rfl⟩
   unfold sourceObservationFactor
-  rw [dif_pos hy]
+  rw [dite_eq_left hy]
   exact hC _ _ (Classical.choose_spec hy)
 
 /-- The signed-integrable discrete conditional expectation factors through the
@@ -153,7 +153,7 @@ theorem sourceDiscreteObservation_conditional_law_probability
     (Y X : Ω → ℝ) (hY : Measurable Y) (hX : Measurable X)
     (y : ℝ) (hy : 0 < P {ω | Y ω = y}) :
     IsProbabilityMeasure ((P[| {ω | Y ω = y}]).map X) := by
-  letI : IsProbabilityMeasure (P[| {ω | Y ω = y}]) :=
+  let : IsProbabilityMeasure (P[| {ω | Y ω = y}]) :=
     cond_isProbabilityMeasure (ne_of_gt hy)
   infer_instance
 
@@ -233,7 +233,7 @@ theorem sourceDiscreteObservation_factor_eq_conditional_law_mean
       (sourceDiscreteObservationCell Y hCount) X ω =
       (∫ z in A, X z ∂P) / P.real A := by
     rw [hCand]
-    rw [discreteAtomAverage, if_pos hden, hCell]
+    rw [discreteAtomAverage, ite_eq_left hden, hCell]
   have hMean := sourceDiscreteObservation_conditional_law_mean_integrable
     P Y X hY hX y hy hXInt
   calc

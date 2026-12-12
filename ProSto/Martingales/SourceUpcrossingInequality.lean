@@ -35,9 +35,9 @@ theorem source_sum_Icc_le_telescope (y : ℕ → ℝ) (u : ℕ) :
   | succ n ih =>
       rw [Finset.sum_Icc_succ_top (by omega), ih]
       by_cases h : n + 1 ≤ u
-      · rw [if_pos h, min_eq_right h, min_eq_right (by omega : n ≤ u)]
+      · rw [ite_eq_left h, min_eq_right h, min_eq_right (by omega : n ≤ u)]
         simp
-      · rw [if_neg h, min_eq_left (by omega : u ≤ n + 1), min_eq_left (by omega : u ≤ n)]
+      · rw [ite_eq_right h, min_eq_left (by omega : u ≤ n + 1), min_eq_left (by omega : u ≤ n)]
         ring
 
 theorem source_sum_Icc_interval_telescope (y : ℕ → ℝ) (s u n : ℕ) (hsu : s ≤ u) :
@@ -147,7 +147,7 @@ theorem source_count_downward_closed (P : ℕ → Prop)
       by_cases hL : P L
       · have hall : ∀ k ∈ Finset.range (L + 1), P k :=
           fun k hk => hdown k L (by simp at hk; omega) hL
-        rw [Finset.sum_congr rfl (fun k hk => if_pos (hall k hk))]
+        rw [Finset.sum_congr rfl (fun k hk => ite_eq_left (hall k hk))]
         simp only [Finset.sum_const, Finset.card_range, smul_eq_mul, mul_one]
         exact ⟨hb j, fun h => hdown j L (by omega) hL⟩
       · have hb' : ∀ j, P j → j < L := by
@@ -156,7 +156,7 @@ theorem source_count_downward_closed (P : ℕ → Prop)
           rcases Nat.lt_succ_iff_lt_or_eq.mp this with h | h
           · exact h
           · exact absurd (h ▸ hj) hL
-        rw [Finset.sum_range_succ, if_neg hL, add_zero]
+        rw [Finset.sum_range_succ, ite_eq_right hL, add_zero]
         exact ih hb' j
 
 theorem source_completion_iff_lt_count (x : ℕ → ℝ) {a b : ℝ} (hab : a < b) (n j : ℕ) :
@@ -246,7 +246,7 @@ theorem source_upcrossing_transform_identity
     apply Finset.sum_eq_zero
     intro k hk
     have hk' := Finset.mem_Icc.mp hk
-    rw [if_neg (sourceUpcrossingHolding_no_omitted_intervals x hab (n + 1) (n + 1) k
+    rw [ite_eq_right (sourceUpcrossingHolding_no_omitted_intervals x hab (n + 1) (n + 1) k
       le_rfl (by omega))]
   have hNle : N ≤ n + 1 := by
     have h := (source_completion_iff_lt_count x hab n)
@@ -293,8 +293,8 @@ theorem source_upcrossing_transform_identity
               simp only; omega
         rw [hu]
         by_cases hsn : s < n
-        · rw [if_pos hsn, min_eq_left (le_of_lt hsn)]
-        · rw [if_neg hsn, min_eq_right (by omega), sub_self]
+        · rw [ite_eq_left hsn, min_eq_left (le_of_lt hsn)]
+        · rw [ite_eq_right hsn, min_eq_right (by omega), sub_self]
   rw [hstep1, hsplit, Finset.sum_congr rfl hdone, hcur]
 
 /-- Source lines 2177–2179: `Y_{S_{N_n+1}} = 0` on `{S_{N_n+1} < ∞}` and
@@ -393,13 +393,13 @@ theorem source_upcrossing_holding_values
   rw [htsum]
   by_cases hex : ∃ j, sourceUpcrossingHoldingEvent x a b j k
   · obtain ⟨j, hj⟩ := hex
-    rw [if_pos ⟨j, hj⟩, tsum_eq_single j]
-    · exact if_pos hj
+    rw [ite_eq_left ⟨j, hj⟩, tsum_eq_single j]
+    · exact ite_eq_left hj
     · intro i hi
-      rw [if_neg]
+      rw [ite_eq_right]
       exact fun h => hi (hdisj i j h hj)
-  · rw [if_neg hex]
-    exact (tsum_congr fun j => if_neg fun h => hex ⟨j, h⟩).trans tsum_zero
+  · rw [ite_eq_right hex]
+    exact (tsum_congr fun j => ite_eq_right fun h => hex ⟨j, h⟩).trans tsum_zero
 
 /-- Source lines 2183–2188: `{S_k < n ≤ T_k} = {S_k ≤ n-1} ∩ {T_k ≤ n-1}ᶜ ∈ ℱ_{n-1}`
 (for `n ≥ 1`); hence `H` is predictable and `K = 1 - H` is nonnegative and
@@ -426,7 +426,7 @@ theorem source_upcrossing_holding_predictable
       ext ω
       have h := (source_upcrossing_holding_values X hab ω (m + 1) (m + 1) (by omega)
         (by omega)).2.2 j
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_compl_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_compl_iff]
       rw [h]
       constructor
       · rintro ⟨h1, h2⟩
@@ -487,7 +487,7 @@ theorem source_upcrossing_transform_telescoping
     simp only [le_refl, min_self] at this
     rw [← this]
     exact Finset.sum_congr rfl fun k hk => by
-      rw [if_pos (Finset.mem_Icc.mp hk).2]
+      rw [ite_eq_left (Finset.mem_Icc.mp hk).2]
   refine ⟨htel, ?_, ?_, ?_⟩
   · exact Finset.sum_congr rfl fun k _ => by ring
   · unfold discreteTransform

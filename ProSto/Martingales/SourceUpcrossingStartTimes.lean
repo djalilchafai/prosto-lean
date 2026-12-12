@@ -42,8 +42,8 @@ private theorem chain_highAfter_iff (x : ℕ → ℝ) {a b : ℝ} (hab : a < b) 
   have hlow : ∀ i, sourceHighAfter x b n i ≤ a → i ≤ n ∧ x i ≤ a := by
     intro i hi
     by_cases h : i ≤ n
-    · simp only [sourceHighAfter, if_pos h] at hi; exact ⟨h, hi⟩
-    · simp only [sourceHighAfter, if_neg h] at hi; linarith
+    · simp only [sourceHighAfter, ite_eq_left h] at hi; exact ⟨h, hi⟩
+    · simp only [sourceHighAfter, ite_eq_right h] at hi; linarith
   intro k
   induction k with
   | zero =>
@@ -154,7 +154,7 @@ theorem measurableSet_bounded_start_chain
       have hset : {ω | SourceBoundedStartChain (fun i => X i ω) a b n 0 start} =
           ⋃ i : ℕ, ⋃ (_ : start ≤ i ∧ i ≤ n), {ω | X i ω ≤ a} := by
         ext ω
-        simp only [SourceBoundedStartChain, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
+        simp only [SourceBoundedStartChain, Set.mem_ofPred_eq, Set.mem_iUnion, exists_prop]
         constructor
         · rintro ⟨i, h1, h2, h3⟩; exact ⟨i, ⟨h1, h2⟩, h3⟩
         · rintro ⟨i, ⟨h1, h2⟩, h3⟩; exact ⟨i, h1, h2, h3⟩
@@ -168,7 +168,7 @@ theorem measurableSet_bounded_start_chain
             ({ω | X i ω ≤ a} ∩ {ω | b ≤ X j ω}) ∩
               {ω | SourceBoundedStartChain (fun i => X i ω) a b n k (j + 1)} := by
         ext ω
-        simp only [SourceBoundedStartChain, Set.mem_setOf_eq, Set.mem_iUnion,
+        simp only [SourceBoundedStartChain, Set.mem_ofPred_eq, Set.mem_iUnion,
           Set.mem_inter_iff, exists_prop]
         constructor
         · rintro ⟨i, j, h1, h2, h3, h4, h5, h6⟩; exact ⟨i, j, ⟨h1, h2, h3⟩, ⟨h4, h5⟩, h6⟩

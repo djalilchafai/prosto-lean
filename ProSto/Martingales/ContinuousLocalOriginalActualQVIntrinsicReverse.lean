@@ -17,7 +17,7 @@ noncomputable section
     (M A : ℝ≥0 → Ω → ℝ) (hM : IsSourceContinuousLocalMartingale F P M)
     (hA : IsSourceContinuousQuadraticVariation F P M A) :
     IsSourceContinuousBracket F P M A := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   obtain ⟨X,C,hi,hq,hxc,hx0,hcc,hc0,hcm,heM⟩ := continuousLocal_completed_global_quadratic_pair P F M hM
   have hQA := continuousLocalNullAugmentation_quadraticVariation P.completion
     (continuousLocalCompletionFiltration P F) (continuousLocalCompletion_quadraticVariation P F hA)

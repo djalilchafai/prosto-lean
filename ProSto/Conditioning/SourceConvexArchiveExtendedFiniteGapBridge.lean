@@ -14,7 +14,7 @@ theorem sourceConvexExtended_finite_conditional_gap
     letI : MeasurableSpace Ω := mΩ
     sourceConvexArchiveExtendedConditionalGap P B hB X hi φ hφ =ᵐ[P]
       fun ω => ENNReal.ofReal (sourceConvexArchiveConditionalGap P B hB X φ hi hφX ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let R := fun ω => sourceConvexExtendedRemainder φ hφ (X ω)
   have hr : Integrable R P := sourceConvexExtended_remainder_integrable P X hi φ hφ hφX
   have hc := sourcePositiveAECandidate_eq_raw P B hB (fun ω => ENNReal.ofReal (R ω))

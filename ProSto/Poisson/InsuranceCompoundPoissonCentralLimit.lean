@@ -36,7 +36,7 @@ theorem InsurancePoissonRuinDriftModel.compound_centralLimit_seq
     (integral_map (h.claim_measurable 0).aemeasurable aestronglyMeasurable_id).trans h.claim_mean
   have ha : (∫ x, x^2 ∂P.map (X 0)) = second :=
     (integral_map (h.claim_measurable 0).aemeasurable (by fun_prop)).trans h.claim_second
-  haveI : IsProbabilityMeasure (P.map (X 0)) :=
+  have : IsProbabilityMeasure (P.map (X 0)) :=
     (Measure.isProbabilityMeasure_map_iff (h.claim_measurable 0).aemeasurable).2 inferInstance
   have hsecond : 0 < second := by nlinarith [h.claim_variance_pos, sq_nonneg mean]
   have hrs : 0 ≤ rate * second := mul_nonneg h.rate_pos.le hsecond.le

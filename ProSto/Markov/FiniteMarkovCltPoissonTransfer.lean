@@ -51,7 +51,7 @@ theorem finiteMarkov_clt_of_compensated (S : SourceMarkovProcess Ω E)
     letI := S.probability
     TendstoInDistribution (finiteMarkovNormalizedSum S μ f) atTop id (fun _ => S.measure)
       (gaussianReal 0 (Real.toNNReal (finiteMarkovPoissonVariance K μ g))) := by
-  letI := S.probability
+  let := S.probability
   have hh := hclt.add_of_tendstoInMeasure_const (finiteMarkovBoundaryTerm_tendsto S g)
     (fun n => (finiteMarkovBoundaryTerm_measurable S g n).aemeasurable)
   apply MeasureTheory.TendstoInDistribution.congr _ (Filter.Eventually.of_forall (fun _ => add_zero _)) hh

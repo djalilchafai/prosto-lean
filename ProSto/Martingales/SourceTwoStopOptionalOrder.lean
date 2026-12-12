@@ -17,10 +17,10 @@ variable {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMe
 omit [IsProbabilityMeasure P] in
 private theorem ui_sub {Y Z : ℕ → Ω → ℝ} (hy : UniformIntegrable Y 1 P)
     (hz : UniformIntegrable Z 1 P) : UniformIntegrable (Y-Z) 1 P := by
-  obtain ⟨C,hc⟩ := hy.2
-  obtain ⟨D,hd⟩ := hz.2
-  exact ⟨hy.1.sub hz.1 le_rfl,C+D,fun n => (eLpNorm_sub_le le_rfl).trans
-    (by simpa using add_le_add (hc n) (hd n))⟩
+  refine ⟨hy.1.sub hz.1, lt_of_le_of_lt (iSup_le fun n => ?_)
+    (ENNReal.add_lt_top.2 ⟨hy.2, hz.2⟩)⟩
+  exact (eLpNorm_sub_le le_rfl).trans (add_le_add (le_iSup (fun i => eLpNorm (Y i) 1 P) n)
+    (le_iSup (fun i => eLpNorm (Z i) 1 P) n))
 
 /-- A uniformly integrable discrete submartingale stays uniformly integrable
 after stopping. Its increasing predictable part has an integrable supremum. -/
@@ -69,8 +69,7 @@ theorem source_stopped_submartingale_ui (h : Submartingale X F P) (hx : UniformI
   have hmu : UniformIntegrable M 1 P := ui_sub hx hau
   have hms := (source_stopped_martingale_ui P F M hm S hS hmu).2
   have hn : UniformIntegrable (-(stoppedProcess A S)) 1 P := by
-    obtain ⟨C,hC⟩ := hsu.2
-    exact ⟨hsu.1.neg,C,fun n => by simpa using hC n⟩
+    exact ⟨hsu.1.neg, by simpa using hsu.2⟩
   have he := ui_sub hms hn
   rw [sub_neg_eq_add,←stoppedProcess_add,hsum] at he
   exact he
@@ -118,9 +117,8 @@ theorem source_two_stop_optional_order (S T : Ω → WithTop ℕ)
   have sup (h : Supermartingale X F P) : Integrable (stoppedValue X S) P ∧
       Integrable (stoppedValue X T) P ∧ (∫ ω, stoppedValue X T ω ∂P) ≤ ∫ ω, stoppedValue X S ω ∂P := by
     obtain ⟨hf,hu⟩ := prep h.integrable h.stronglyAdapted
-    obtain ⟨C,hC⟩ := hu.2
     have hn : UniformIntegrable (stoppedProcess (-X) T) 1 P :=
-      ⟨hu.1.neg,C,fun n => by simpa using hC n⟩
+      ⟨hu.1.neg, by simpa using hu.2⟩
     obtain ⟨hs,ht,he⟩ := submartingale_order_of_stopped_ui h.neg S T hS hT hst hf hn
     refine ⟨by simpa using hs.neg,by simpa using ht.neg,?_⟩
     change (∫ ω, -stoppedValue X S ω ∂P) ≤ ∫ ω, -stoppedValue X T ω ∂P at he

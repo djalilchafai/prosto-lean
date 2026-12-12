@@ -61,10 +61,9 @@ theorem sourceCtmcActualJumpEndpointEvent_ae_eq (S : SourceMarkovProcess Ω E)
     (n : ℕ) (x : E) :
     sourceCtmcActualJumpEndpointEvent S A n x =ᵐ[S.measure]
       sourceMarkovEndpointEvent S (fun ω => sourceCtmcEmbeddedIndex (S.trajectory ω) n) x := by
-  letI := S.probability
+  let := S.probability
   have hp := sourceCtmc_waits_positive_ae S.measure (fun k ω => S.trajectory ω k) A rate hr hlaw
   filter_upwards [hp,hnonexplosion] with ω hp hn
-  apply propext
   have hb := sourceCtmc_arrivals_unbounded (fun k ω => S.trajectory ω k) A ω hp hn
   have h := sourceCtmc_actual_endpoint_iff (S.trajectory ω)
     (fun k => sourceCtmcWait (fun k ω => S.trajectory ω k) A k ω) hp hb n x

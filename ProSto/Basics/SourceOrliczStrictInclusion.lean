@@ -126,7 +126,7 @@ theorem source_Lphi_ssubset_L1_of_disjoint_events {Ω : Type*} [MeasurableSpace 
     intro ω
     by_cases h : ∃ k, ω ∈ A (n k)
     · obtain ⟨k, hk⟩ := h
-      simp only [X, hS_mem _ k ω hk, ENNReal.coe_toReal, Real.enorm_eq_ofReal_abs,
+      simp only [X, hS_mem _ k ω hk, ENNReal.coe_toReal, Real.eNorm_eq_ofReal_abs,
         NNReal.abs_eq, ENNReal.ofReal_coe_nnreal]
     · push Not at h
       simp [X, hS_not _ ω h]

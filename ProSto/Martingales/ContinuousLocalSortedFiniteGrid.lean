@@ -27,9 +27,9 @@ lemma continuousLocal_sortedFiniteGrid_mono (s : Finset ℝ≥0) (hne : s.Nonemp
   intro i j hij
   by_cases hj : j<s.card
   · have hi : i<s.card := hij.trans_lt hj
-    simp only [continuousLocal_sortedFiniteGrid,dif_pos hi,dif_pos hj]
+    simp only [continuousLocal_sortedFiniteGrid,dite_eq_left hi,dite_eq_left hj]
     exact (s.orderEmbOfFin rfl).monotone (show (⟨i,hi⟩ : Fin s.card) ≤ ⟨j,hj⟩ from hij)
-  · simp only [continuousLocal_sortedFiniteGrid,dif_neg hj]
+  · simp only [continuousLocal_sortedFiniteGrid,dite_eq_right hj]
     exact s.le_max' _ (continuousLocal_sortedFiniteGrid_mem s hne i)
 
 lemma continuousLocal_sortedFiniteGrid_last (s : Finset ℝ≥0) (hne : s.Nonempty) :
@@ -37,13 +37,13 @@ lemma continuousLocal_sortedFiniteGrid_last (s : Finset ℝ≥0) (hne : s.Nonemp
   classical
   have hp : 0<s.card := Finset.card_pos.mpr hne
   have hi : s.card-1<s.card := by omega
-  simpa only [continuousLocal_sortedFiniteGrid,dif_pos hi] using s.orderEmbOfFin_last rfl hp
+  simpa only [continuousLocal_sortedFiniteGrid,dite_eq_left hi] using s.orderEmbOfFin_last rfl hp
 
 lemma continuousLocal_sortedFiniteGrid_zero (s : Finset ℝ≥0) (hne : s.Nonempty) :
     continuousLocal_sortedFiniteGrid s hne 0=s.min' hne := by
   classical
   have hp : 0<s.card := Finset.card_pos.mpr hne
-  simpa only [continuousLocal_sortedFiniteGrid,dif_pos hp] using s.orderEmbOfFin_zero rfl hp
+  simpa only [continuousLocal_sortedFiniteGrid,dite_eq_left hp] using s.orderEmbOfFin_zero rfl hp
 
 def continuousLocal_finiteGridRank (s : Finset ℝ≥0) (x : ℝ≥0) (hx : x ∈ s) : ℕ :=
   ((s.orderIsoOfFin rfl).symm ⟨x,hx⟩ : Fin s.card)
@@ -56,7 +56,7 @@ lemma continuousLocal_sortedFiniteGrid_rank (s : Finset ℝ≥0) (hne : s.Nonemp
     continuousLocal_sortedFiniteGrid s hne (continuousLocal_finiteGridRank s x hx)=x := by
   classical
   unfold continuousLocal_sortedFiniteGrid
-  rw [dif_pos (continuousLocal_finiteGridRank_lt s x hx)]
+  rw [dite_eq_left (continuousLocal_finiteGridRank_lt s x hx)]
   change ((s.orderIsoOfFin rfl) ((s.orderIsoOfFin rfl).symm ⟨x,hx⟩) : ℝ≥0)=x
   rw [OrderIso.apply_symm_apply]
 

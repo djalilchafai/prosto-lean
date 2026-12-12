@@ -22,7 +22,7 @@ theorem countable_epoch_path_realization
   classical
   let κ k := Kernel.ofFunOfCountable (fun h : Finset.Iic k → E =>
     (Q k (h ⟨k,Finset.mem_Iic.mpr le_rfl⟩) : Measure E))
-  letI (k : ℕ) : IsMarkovKernel (κ k) := ⟨fun _ => inferInstanceAs (IsProbabilityMeasure (Q _ _ : Measure E))⟩
+  let (k : ℕ) : IsMarkovKernel (κ k) := ⟨fun _ => inferInstanceAs (IsProbabilityMeasure (Q _ _ : Measure E))⟩
   let P := Kernel.trajMeasure (X := fun _ : ℕ => E) (ν 0 : Measure E) κ
   refine ⟨⟨P,inferInstance⟩,?_,fun k => Kernel.condDistrib_trajMeasure (X := fun _ : ℕ => E)⟩
   intro k
@@ -49,7 +49,7 @@ theorem countable_epoch_path_realization
     rw [Measure.map_apply (measurable_pi_apply _) (measurableSet_singleton y),step]
     change P {ω | ω (k+1) ∈ ({y} : Set E)} = _
     calc
-      _ = ∫⁻ h, κ k h {y} ∂P.map (frestrictLe k) := by simpa [Set.preimage,Set.setOf_and] using same.symm
+      _ = ∫⁻ h, κ k h {y} ∂P.map (frestrictLe k) := by simpa [Set.preimage,ofPred_and] using same.symm
       _ = ∫⁻ ω, (Q k (ω k) : Measure E) {y} ∂P := lintegral_map (measurable_of_countable _) (measurable_frestrictLe k)
       _ = ∫⁻ x, (Q k x : Measure E) {y} ∂(ν k : Measure E) := by
         change P.map (fun ω => ω k) = (ν k : Measure E) at ih
@@ -85,11 +85,11 @@ theorem countable_epoch_martingale_minimizers (P : Measure (ℕ → E)) [IsProba
     rw [lintegral_tsum gm]
     apply ne_of_lt
     calc
-      _ ≤ ∑' k, ENNReal.ofReal (ε k) := ENNReal.tsum_le_tsum (fun k => by
+      _ ≤ ∑' k, ENNReal.ofReal (ε k) := tsum_le_tsum (fun k => by
         rw [←ofReal_integral_eq_lintegral_ofReal integrable_condExp (gn k),mass]
         exact ENNReal.ofReal_le_ofReal (bound k))
       _ < ⊤ := by rw [← ENNReal.ofReal_tsum_of_nonneg (fun k => measureReal_nonneg.trans (bound k)) sum];exact ENNReal.ofReal_lt_top
-  have af := ae_lt_top' (AEMeasurable.ennreal_tsum gm) finite
+  have af := ae_lt_top' (AEMeasurable.tsum gm) finite
   filter_upwards [af,ae_all_iff.mpr gn,MeasureTheory.ae_mem_limsup_atTop_iff P adapt] with ω hfin hn hlevy
   have sg : Summable (fun k => g k ω) := (ENNReal.summable_toReal hfin.ne).congr
     (fun k => ENNReal.toReal_ofReal (hn k))

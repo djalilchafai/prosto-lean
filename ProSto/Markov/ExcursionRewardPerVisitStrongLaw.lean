@@ -22,7 +22,7 @@ theorem canonical_nonnegative_reward_epoch_strongLaw
     ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure,
       Tendsto (fun n => pathRewardSum f (singletonReturnNat x n ω) ω / (n : ℝ)) atTop
         (𝓝 (∫ y, f y ∂returnOccupationMeasure K hK x)) := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   have hl := (ProSto.Martingales.iidStrongLaw_reverse_source (singletonExcursionReward x f)
     (singletonExcursionReward_measurable x f)
     (singletonExcursionReward_iIndepFun K hK x hrec f)
@@ -45,7 +45,7 @@ theorem canonical_nonnegative_reward_per_visit_strongLaw
     ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure,
       Tendsto (fun n => pathRewardSum f n ω / (singletonVisitCount x ω n : ℝ)) atTop
         (𝓝 (∫ y, f y ∂returnOccupationMeasure K hK x)) := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   have hz : ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure, ω 0 = x := by
     apply (mem_ae_iff_prob_eq_one ((measurableSet_singleton x).preimage (measurable_pi_apply 0))).mpr
     exact ((canonicalSourceLawFrom K hK x).initial_atom x).trans (canonicalSourceLawFrom_initial_self K hK x)

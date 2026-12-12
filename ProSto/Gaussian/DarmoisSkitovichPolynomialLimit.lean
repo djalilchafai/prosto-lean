@@ -25,7 +25,7 @@ def darmoisSkitovichPolynomialEvaluation {I : Type*} (n : ℕ) (x : I → ℝ) :
 theorem darmoisSkitovichPolynomialEvaluation_closed_range {I : Type*}
     (n : ℕ) (x : I → ℝ) :
     IsClosed (Set.range (darmoisSkitovichPolynomialEvaluation n x)) := by
-  exact (darmoisSkitovichPolynomialEvaluation n x).range.closed_of_finiteDimensional
+  exact (darmoisSkitovichPolynomialEvaluation n x).range.isClosed_of_finiteDimensional
 
 theorem darmoisSkitovich_polynomial_pointwise_limit {I : Type*}
     (n : ℕ) (x : I → ℝ) (f : ℕ → I → ℝ) (g : I → ℝ)

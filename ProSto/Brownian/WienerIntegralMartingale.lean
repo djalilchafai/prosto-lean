@@ -42,7 +42,7 @@ theorem sourceWienerMartingale_ae (f : SourceWienerHilbert) (t : ℝ≥0) :
 
 theorem sourceWienerMartingale_isMartingale (f : SourceWienerHilbert) :
     Martingale (sourceWienerMartingale P B hB hBm f) (sourceWienerIntegralFiltration B hBm) P := by
-  letI := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
+  let := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
   exact martingale_condExp _ _ _
 
 end ProSto.Brownian

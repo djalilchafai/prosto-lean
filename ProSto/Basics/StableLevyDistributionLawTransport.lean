@@ -23,10 +23,12 @@ theorem stableLevy_distribution_transport_laws {Ω Ξ A B E : Type*}
   constructor
   · exact hY
   · exact hW
-  · have he (n : ℕ) : (⟨(P n).map (X n),inferInstance⟩ : ProbabilityMeasure E) =
-        ⟨(R n).map (Y n),inferInstance⟩ := Subtype.ext (hpre n)
-    have he' : (⟨Q.map Z,inferInstance⟩ : ProbabilityMeasure E) =
-        ⟨S.map W,inferInstance⟩ := Subtype.ext hlim
-    simpa only [he,he'] using h.tendsto
+  · have he : (fun n => ((R n).map (Y n)).toProbabilityMeasure) =
+        fun n => ((P n).map (X n)).toProbabilityMeasure :=
+      funext fun n => Subtype.ext (hpre n).symm
+    have he' : (S.map W).toProbabilityMeasure = (Q.map Z).toProbabilityMeasure :=
+      Subtype.ext hlim.symm
+    rw [he, he']
+    exact h.tendsto
 
 end ProSto.Basics

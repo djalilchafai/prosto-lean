@@ -55,7 +55,7 @@ theorem sourceMarkov_positiveSetExcursion_integral_lt_top
     (∫⁻ ω in generalPathStoppedAtEndpoint S.trajectory T A y,
       returnTimeCount (actualFirstPositiveSetHit F) (sourceMarkovStoppedShift S T y ω)
       ∂S.measure)<⊤ := by
-  letI := S.probability
+  let := S.probability
   rw [sourceMarkov_positiveSetExcursion_integral S T hT A hA y F]
   exact ENNReal.mul_lt_top (measure_lt_top _ _) hm
 

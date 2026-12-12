@@ -26,7 +26,7 @@ theorem sourceMarkov_uniformPoint_tail_bound (S : SourceMarkovProcess Ω E)
   calc
     (∑' x,S.initialLaw x*(canonicalSourceLawFrom S.transition S.transition_row_sum x).measure C)≤
         ∑' x,S.initialLaw x*(1-δ)^n := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro x
       exact mul_le_mul' le_rfl (uniformPointHit_canonical_tail_bound S.transition S.transition_row_sum z δ hδ n x)
     _ = (1-δ)^n := by rw [ENNReal.tsum_mul_right,S.initialLaw_sum,one_mul]

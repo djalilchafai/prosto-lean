@@ -39,9 +39,9 @@ theorem sourceL2_condExpL2_least_squares
     letI : Fact (B ≤ mΩ) := ⟨hB⟩
     ∀ y : lpMeas ℝ ℝ B 2 μ,
       ‖x - (condExpL2 ℝ ℝ hB x : Lp ℝ 2 μ)‖ ^ 2 ≤ ‖x - (y : Lp ℝ 2 μ)‖ ^ 2 := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hB⟩
-  letI : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hB⟩
+  let : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
   let K := lpMeas ℝ ℝ B 2 μ
   have hmin := K.starProjection_minimal x
   have hle (y : K) : ‖x - K.starProjection x‖ ≤ ‖x - (y : Lp ℝ 2 μ)‖ := by
@@ -68,9 +68,9 @@ theorem sourceL2_condExpL2_unique_least_squares
       ∀ z : lpMeas ℝ ℝ B 2 μ,
         sourceL2SquaredLoss μ x (y : Lp ℝ 2 μ) ≤
           sourceL2SquaredLoss μ x (z : Lp ℝ 2 μ) := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hB⟩
-  letI : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hB⟩
+  let : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
   let K := lpMeas ℝ ℝ B 2 μ
   let p : K := condExpL2 ℝ ℝ hB x
   have hpProjection : (p : Lp ℝ 2 μ) = K.starProjection x := rfl

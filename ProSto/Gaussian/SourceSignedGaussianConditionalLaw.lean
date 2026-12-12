@@ -15,7 +15,7 @@ def signedGaussianConditionalKernel : Kernel ℝ ℝ where
   measurable' := by
     apply Measure.measurable_of_measurable_coe
     intro s hs
-    simp only [rademacherSourceLaw, Measure.add_apply, Measure.smul_apply, smul_eq_mul]
+    simp only [rademacherSourceLaw, add_apply, smul_apply, smul_eq_mul]
     exact (measurable_const.mul ((Measure.measurable_coe hs).comp
       (Measure.measurable_dirac.comp measurable_neg))).add
       (measurable_const.mul ((Measure.measurable_coe hs).comp Measure.measurable_dirac))
@@ -37,7 +37,7 @@ private theorem signed_graph_mixture (μ : Measure ℝ) [SFinite μ] :
   rw [← Measure.compProd_deterministic measurable_neg,
     ← Measure.compProd_deterministic (f := fun x : ℝ => x) measurable_id]
   ext s hs
-  rw [Measure.compProd_apply hs, Measure.add_apply, Measure.smul_apply, Measure.smul_apply,
+  rw [Measure.compProd_apply hs, add_apply, smul_apply, smul_apply,
     Measure.compProd_apply hs, Measure.compProd_apply hs]
   have hm₁ := Kernel.measurable_kernel_prodMk_left (κ := negK) hs
   have hm₂ := Kernel.measurable_kernel_prodMk_left (κ := idK) hs

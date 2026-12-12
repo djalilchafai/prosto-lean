@@ -18,7 +18,7 @@ namespace ProSto.Conditioning
     letI : MeasurableSpace Ω := mΩ
     sourceSignedConditionalCandidate P B hB (fun ω => f (X ω,Y ω)) hi =ᵐ[P]
       fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hg : Measurable[B] (fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω)) :=
     (sourceConditionalNoiseSignedAverage_measurable P X hX f hf).comp hY
   obtain ⟨hc,hci,hct⟩ := sourceSignedCandidate_properties P B hB _ hi

@@ -25,7 +25,7 @@ theorem finite_state_transient_iff_one_way_reachable (K : E → E → ℝ≥0∞
   · intro ht
     have nc := (sourceStateTransient_iff_not_recurrent K hr x).mp ht
     rw [finite_state_recurrent_iff_class_closed,closedSet_iff_no_exit_edge] at nc
-    push_neg at nc
+    push Not at nc
     obtain ⟨u,hu,y,hy,edge⟩ := nc
     have uy : sourceKernelLeads K u y := ⟨1,by decide,by simpa [countableKernelPower_one] using pos_iff_ne_zero.mpr edge⟩
     have xy : sourceKernelLeads K x y := by
@@ -52,9 +52,9 @@ theorem finite_transition_skeleton_determines_partition (K J : E → E → ℝ�
     simp only [finite_state_transient_iff_one_way_reachable,reach]
   refine ⟨reach,fun x => ?_,?_,Set.ext transient⟩
   · ext y
-    simp only [sourceCommunicationClass,Set.mem_setOf_eq,sourceKernelCommunicates,reach]
+    simp only [sourceCommunicationClass,mem_ofPred_eq,sourceKernelCommunicates,reach]
   · ext x
-    simp only [Set.mem_setOf_eq]
+    simp only [mem_ofPred_eq]
     have t := transient x
     rw [sourceStateTransient_iff_not_recurrent,sourceStateTransient_iff_not_recurrent] at t
     exact not_iff_not.mp t

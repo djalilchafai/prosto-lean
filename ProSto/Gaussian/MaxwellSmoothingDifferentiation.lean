@@ -132,13 +132,13 @@ theorem hasFDerivAt_gaussianKernel_integral
   have h_lip : ∀ᵐ y ∂μ,
       LipschitzOnWith (Real.nnabs (bound y)) (integrand · y) Set.univ := by
     filter_upwards [] with y
-    apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le
+    apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le
       (fun z _ => (hasFDerivAt_maxwellGaussianKernel_sub z y).differentiableAt)
       (fun z _ => ?_) convex_univ
     have hz := hasFDerivAt_maxwellGaussianKernel_sub z y
     rw [hz.fderiv]
     rw [Real.nnabs_of_nonneg (hbound_nonneg y)]
-    rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal _ (hbound_nonneg y)]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ (hbound_nonneg y)]
     exact hderiv_bound z y
   have h_diff : ∀ᵐ y ∂μ,
       HasFDerivAt (integrand · y) (integrandDeriv y) x := by

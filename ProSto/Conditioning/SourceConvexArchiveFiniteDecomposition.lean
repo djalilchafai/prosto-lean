@@ -28,7 +28,7 @@ theorem sourceConvexArchive_conditional_gap_properties
     Measurable[B] (sourceConvexArchiveConditionalGap P B hB X φ hX hφX) ∧
       Integrable (sourceConvexArchiveConditionalGap P B hB X φ hX hφX) P ∧
       0 ≤ᵐ[P] sourceConvexArchiveConditionalGap P B hB X φ hX hφX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hc : Continuous φ := continuousOn_univ.mp (hφ.continuousOn isOpen_univ)
   have hm := (sourceSignedCandidate_properties P B hB X hX).1
   have ht := sourceSignedCandidate_properties P B hB (fun ω => φ (X ω)) hφX
@@ -59,7 +59,7 @@ theorem sourceConvexArchive_total_dispersion
     sourceConvexArchiveDispersion P X φ =
       (∫ ω, sourceConvexArchiveConditionalGap P B hB X φ hX hφX ω ∂P)+
         sourceConvexArchiveDispersion P (sourceSignedConditionalCandidate P B hB X hX) φ := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hi := sourceConvexArchive_conditional_moment_integrable P B hB X φ hφ hX hφX
   unfold sourceConvexArchiveDispersion sourceConvexArchiveConditionalGap
   rw [integral_sub (sourceSignedCandidate_properties P B hB _ hφX).2.1 hi,

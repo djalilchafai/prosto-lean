@@ -40,7 +40,7 @@ theorem sphereGaussian_polar_lintegral
       intro x
       simp only [F, homeomorphUnitSphereProd_apply_fst_coe,
         homeomorphUnitSphereProd_apply_snd_coe, sphereGaussianDirection]
-    _ = _ := lintegral_prod_mul (hH.comp measurable_subtype_coe).aemeasurable
-      (hf.comp measurable_subtype_coe).aemeasurable
+    _ = _ := lintegral_prod_mul (hH.comp measurable_subtypeVal).aemeasurable
+      (hf.comp measurable_subtypeVal).aemeasurable
 
 end ProSto.Gaussian

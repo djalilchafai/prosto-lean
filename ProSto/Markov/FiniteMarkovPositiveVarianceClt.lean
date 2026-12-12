@@ -28,7 +28,7 @@ theorem finiteMarkov_positiveVariance_compensated_clt
     TendstoInDistribution (fun n ω => -finiteMarkovCompensated S K g n ω/Real.sqrt (n : ℝ))
       atTop id (fun _ => S.measure)
       (gaussianReal 0 (Real.toNNReal (finiteMarkovPoissonVariance K μ g))) := by
-  letI := S.probability
+  let := S.probability
   obtain ⟨B,hBnonneg,hB⟩ := finiteMarkovCompensated_increment_bound S K g
   exact boundedMartingale_positiveVariance_clt S.measure (sourceMarkovProcessFiltration S)
     (finiteMarkovCompensated S K g) (finiteMarkovCompensated_martingale S K hK hrow htransition g)

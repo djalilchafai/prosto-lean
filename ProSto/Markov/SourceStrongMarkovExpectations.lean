@@ -51,7 +51,7 @@ theorem sourceMarkovConditionedMeasure_lintegral_indicator (S : SourceMarkovProc
     rfl
   have hpast : sourceMarkovConditionedMeasure S T x A = S.measure HA / S.measure H := by
     change ((S.measure H)⁻¹ • S.measure.restrict H) A = _
-    rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply hAAmbient, ← hHA]
+    rw [smul_apply, smul_eq_mul, Measure.restrict_apply hAAmbient, ← hHA]
     exact mul_comm _ _
   rw [hleft, h, hpast, mul_comm]
 

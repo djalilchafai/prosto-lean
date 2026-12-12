@@ -35,7 +35,7 @@ theorem itoSource_null_augmented_continuous_pair
     apply ae_iff.mpr
     have he : {ω : Ω | ¬ ω ∈ C}=N := by
       ext ω
-      simp only [C,mem_compl_iff,not_not,mem_setOf_eq]
+      simp only [C,mem_compl_iff,not_not,mem_ofPred_eq]
     rw [he]
     exact hnull
   have hgood (ω : Ω) (hω : ω ∈ C) : Continuous (fun t => M t ω) ∧

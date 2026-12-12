@@ -65,7 +65,7 @@ theorem iidRealLIL_fresh_coordinate_independent_stopping_prefix {Ω A : Type*}
         (iidRealLILPrefixCompletedFiltration Q G B hm n) T hT)
       (iidRealLILAuxiliaryProduct Q G).completion := by
   let P := iidRealLILAuxiliaryProduct Q G
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hraw := iidRealLIL_fresh_coordinate_independent_product_prefix Q G n
   have hfull := iidRealLIL_indepFun_completion P
     (fun z : Ω × (ℕ → A) => z.2 n)

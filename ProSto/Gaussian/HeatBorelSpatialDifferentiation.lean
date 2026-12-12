@@ -51,12 +51,15 @@ theorem heatBorelConvolution_hasDerivAt_line_zero {n : ℕ}
     (fun z r => heatBorelKernel_hasDerivAt_line t ht z v r) (1/(4*t))
     (heatBorelSpatialBound n t*(2/t)) (by positivity)
     (fun z r hr => heatBorelSpatialDerivative_local_bound t ht z v r hv hr)
-  convert h using 1
-  funext r
-  apply integral_congr_ae
-  filter_upwards with y
-  congr 1
-  abel
+  have hfun : (fun r : ℝ => heatBorelConvolution n f t (x+r•v)) =
+      fun r : ℝ => ∫ y, f y*sourceHeatKernel n t ((x-y)+r•v) := by
+    funext r
+    unfold heatBorelConvolution
+    refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
+    change f y * sourceHeatKernel n t (x + r•v - y) = f y * sourceHeatKernel n t ((x-y)+r•v)
+    rw [sub_add_eq_add_sub]
+  rw [hfun]
+  exact h
 
 theorem heatBorelSpatialDerivativeIntegral_hasDerivAt_line_zero {n : ℕ}
     (f : HeatBorelSpace n → ℝ) (hf : Measurable f) (M : ℝ) (hb : ∀ y, |f y|≤M)

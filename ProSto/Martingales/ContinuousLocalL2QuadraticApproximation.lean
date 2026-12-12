@@ -38,7 +38,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbability
   · subst T
     simp only [continuousLocal_originalQVApprox_zero,Pi.zero_apply,integral_zero,sub_self]
     exact ⟨integrable_zero Ω ℝ P,trivial⟩
-  · simpa only [continuousLocal_originalQVApprox,dif_neg hT] using
+  · simpa only [continuousLocal_originalQVApprox,dite_eq_right hT] using
       continuousLocal_l2_strictQuadratic_moment hM h2
         (bmvarUniformPartition 0 (T : ℝ) (by exact_mod_cast pos_iff_ne_zero.mpr hT) n)
 
@@ -48,7 +48,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbability
   by_cases hT : T=0
   · subst T
     simp only [continuousLocal_originalQVApprox_zero,Pi.zero_apply,le_refl]
-  · simp only [continuousLocal_originalQVApprox,dif_neg hT,brownianPartitionQuadraticVariation]
+  · simp only [continuousLocal_originalQVApprox,dite_eq_right hT,brownianPartitionQuadraticVariation]
     exact Finset.sum_nonneg (fun i _ => sq_nonneg _)
 
  theorem continuousLocal_l2_originalQVApprox_one_bound (hM : Martingale M F P)
@@ -56,11 +56,11 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbability
     eLpNorm (continuousLocal_originalQVApprox M T n) 1 P ≤
       ENNReal.ofReal (∫ ω, (M T ω)^2 ∂P) := by
   obtain ⟨hi,he⟩ := continuousLocal_l2_originalQVApprox_moment hM h2 T n
-  rw [eLpNorm_one_eq_lintegral_enorm hi.aestronglyMeasurable]
+  rw [eLpNorm_one_eq_lintegral_eNorm hi.aestronglyMeasurable]
   have hn : (fun ω => ‖continuousLocal_originalQVApprox M T n ω‖ₑ)=
       (fun ω => ENNReal.ofReal (continuousLocal_originalQVApprox M T n ω)) := by
     funext ω
-    rw [Real.enorm_eq_ofReal_abs,abs_of_nonneg (continuousLocal_originalQVApprox_nonnegative T n ω)]
+    rw [Real.eNorm_eq_ofReal_abs,abs_of_nonneg (continuousLocal_originalQVApprox_nonnegative T n ω)]
   rw [hn,← ofReal_integral_eq_lintegral_ofReal hi
     (Eventually.of_forall (continuousLocal_originalQVApprox_nonnegative T n)),he]
   exact ENNReal.ofReal_le_ofReal (sub_le_self _ (integral_nonneg (fun ω => sq_nonneg (M 0 ω))))

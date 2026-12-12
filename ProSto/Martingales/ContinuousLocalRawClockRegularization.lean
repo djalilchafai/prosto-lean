@@ -35,16 +35,16 @@ noncomputable section
   refine ⟨C,hadapt,?_,?_,?_,?_⟩
   · intro ω
     by_cases hω : ω ∈ E
-    · simpa only [C,if_pos hω] using (continuous_const : Continuous (fun _ : ℝ≥0 => (0 : ℝ)))
-    · simpa only [C,if_neg hω] using (hgood ω hω).1
+    · simpa only [C,ite_eq_left hω] using (continuous_const : Continuous (fun _ : ℝ≥0 => (0 : ℝ)))
+    · simpa only [C,ite_eq_right hω] using (hgood ω hω).1
   · intro ω
     by_cases hω : ω ∈ E
     · simp [C,hω]
-    · simpa only [C,if_neg hω] using (hgood ω hω).2.1
+    · simpa only [C,ite_eq_right hω] using (hgood ω hω).2.1
   · intro ω
     by_cases hω : ω ∈ E
-    · simpa only [C,if_pos hω] using (monotone_const : Monotone (fun _ : ℝ≥0 => (0 : ℝ)))
-    · simpa only [C,if_neg hω] using (hgood ω hω).2.2
+    · simpa only [C,ite_eq_left hω] using (monotone_const : Monotone (fun _ : ℝ≥0 => (0 : ℝ)))
+    · simpa only [C,ite_eq_right hω] using (hgood ω hω).2.2
   · have hne : ∀ᵐ ω ∂P, ω ∉ E := by apply ae_iff.mpr;simpa using hE
     filter_upwards [hne] with ω hω
     intro t

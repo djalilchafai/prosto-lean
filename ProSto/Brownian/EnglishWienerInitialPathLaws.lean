@@ -93,7 +93,7 @@ theorem english_wiener_paths_nonzero_start_counterexample :
       (brownianSourceVectorModel_zero_ae 1))
   · intro T hT hmass W hW hLaw
     have hι : MeasurePreserving (Subtype.val : T → BrownianSourceVectorSample 1) (P.comap Subtype.val) P :=
-      ⟨measurable_subtype_coe, (map_comap_subtype_coe hT P).trans
+      ⟨measurable_subtypeVal, (map_comap_subtypeVal hT P).trans
         (Measure.restrict_eq_self_of_ae_mem ((mem_ae_iff_prob_eq_one hT).mpr hmass))⟩
     exact impossible (english_wiener_restriction_forces_zero
       (englishDeterministicNonzeroStart_isEnglish.measurable 0) hι hLaw (ae_of_all _ fun ω => hW ω 0))

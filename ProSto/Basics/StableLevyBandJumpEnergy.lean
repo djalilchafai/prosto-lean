@@ -15,7 +15,7 @@ theorem stableLevyBandJumpMeasure_second_le (α p ε R : ℝ)
   have he : (fun x : ℝ => x^2) =ᵐ[stableLevyBandJumpMeasure α p ε R]
       (fun x => (stableDomainTruncate R x)^2) := by
     filter_upwards [stableLevyBandJumpMeasure_support α p ε R] with x hx
-    rw [stableDomainTruncate,if_pos hx.2]
+    rw [stableDomainTruncate,ite_eq_left hx.2]
   rw [integral_congr_ae he]
   have hh := integral_mono_measure (Measure.restrict_le_self : stableLevyBandJumpMeasure α p ε R ≤ stableLevyJumpMeasure α p)
     (Eventually.of_forall (fun x => sq_nonneg (stableDomainTruncate R x))) hmom.1
@@ -36,7 +36,7 @@ theorem stableLevyBand_grid_maximum_second_le (α p ε R : ℝ)
         |stableLevyCenteredCompoundPath (stableLevyBandJumpLaw α p ε R) (stableLevyBandJumpRate α p ε R) ω (t (j+1))|) N ω)^2
       ∂stableLevyCompoundPathInput (stableLevyBandJumpLaw α p ε R) (stableLevyBandJumpRate α p ε R)) ≤
       4*(t (N+1) : ℝ)*((α/(2-α))*R^(2-α)) := by
-  haveI := stableLevyBandJumpLaw_probability α p ε R hα hp0 hp1 hε hεR
+  have := stableLevyBandJumpLaw_probability α p ε R hα hp0 hp1 hε hεR
   have hr : 0 < stableLevyBandJumpRate α p ε R := stableLevyBandJumpMeasure_mass_positive α p ε R hα hp0 hp1 hε hεR
   have hR : 0 ≤ R := (hε.trans hεR).le
   have hb : ∀ᵐ x : ℝ ∂stableLevyBandJumpLaw α p ε R, |x| ≤ (⟨R,hR⟩ : ℝ≥0) := stableLevyBandJumpLaw_bound α p ε R

@@ -25,7 +25,7 @@ omit [Countable E] [DecidableEq E] in
 theorem sourceReversibleWeightMeasure_singleton (μ : E → ℝ≥0∞) (x : E) :
     sourceReversibleWeightMeasure μ {x} = μ x := by
   rw [sourceReversibleWeightMeasure, Measure.sum_apply _ (measurableSet_singleton x)]
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
   rw [tsum_eq_single x]
   · simp
   · intro y hy
@@ -80,7 +80,7 @@ theorem kolmogorov_full_source_theorem (K : E → E → ℝ≥0∞)
     refine ⟨c,hc,hfin,?_⟩
     apply Measure.ext_of_singleton
     intro x
-    rw [Measure.smul_apply, smul_eq_mul]
+    rw [smul_apply, smul_eq_mul]
     exact he x
 
 omit [MeasurableSingletonClass E] [Countable E] in

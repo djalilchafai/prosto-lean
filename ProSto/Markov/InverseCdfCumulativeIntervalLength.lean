@@ -38,7 +38,7 @@ theorem inverseCdfRealCumulativeMass_succ
         have hle : inverseCdfCumulativeMass p m ≤ 1 := by
           unfold inverseCdfCumulativeMass
           calc
-            _ ≤ ∑' k, p k := ENNReal.sum_le_tsum _
+            _ ≤ ∑' k, p k := sum_le_tsum _
             _ = 1 := hp
         exact lt_of_le_of_lt hle ENNReal.one_lt_top
   have htotal : inverseCdfCumulativeMass p (m + 1) ≠ ∞ := by
@@ -46,7 +46,7 @@ theorem inverseCdfRealCumulativeMass_succ
     have hle : inverseCdfCumulativeMass p (m + 1) ≤ 1 := by
       unfold inverseCdfCumulativeMass
       calc
-        _ ≤ ∑' k, p k := ENNReal.sum_le_tsum _
+        _ ≤ ∑' k, p k := sum_le_tsum _
         _ = 1 := hp
     exact lt_of_le_of_lt hle ENNReal.one_lt_top
   have hsplit := inverseCdfCumulativeMass_succ p (m + 1) (by omega)

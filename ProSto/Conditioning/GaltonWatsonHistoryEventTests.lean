@@ -22,8 +22,8 @@ theorem galtonWatson_prefix_sum_history_event_test
   let row : GaltonWatsonOffspringArray → ℕ → ℕ := fun ω => ω n
   let S : (ℕ → ℕ) → ℝ := fun r => ∑ k ∈ Finset.range z, (r k : ℝ)
   let X : GaltonWatsonOffspringArray → ℝ := fun ω => S (row ω)
-  letI : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
-  letI : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
+  let : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
+  let : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
   have houter : Measurable (fun ω : GaltonWatsonOffspringArray => ω n) :=
     measurable_pi_apply n
   have hrow : Measurable row := by
@@ -84,8 +84,8 @@ theorem galtonWatson_next_population_history_event_test
     fun ω => (galtonWatsonPopulation (n + 1) ω : ℝ)
   let candidate : GaltonWatsonOffspringArray → ℝ :=
     fun ω => m * (galtonWatsonPopulation n ω : ℝ)
-  letI : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
-  letI : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
+  let : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
+  let : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
   have hpopB : Measurable[galtonWatsonHistorySigma n] (galtonWatsonPopulation n) := by
     apply measurable_iff_comap_le.mpr
     unfold galtonWatsonHistorySigma
@@ -180,8 +180,8 @@ theorem galtonWatson_next_population_condExp_history_ae
     fun ω => (galtonWatsonPopulation (n + 1) ω : ℝ)
   let g : GaltonWatsonOffspringArray → ℝ :=
     fun ω => (∫ k : ℕ, (k : ℝ) ∂μ) * (galtonWatsonPopulation n ω : ℝ)
-  letI : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
-  letI : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
+  let : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
+  let : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
   have hle : B ≤ (MeasurableSpace.pi : MeasurableSpace GaltonWatsonOffspringArray) := by
     unfold B galtonWatsonHistorySigma
     apply iSup_le

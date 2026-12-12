@@ -46,7 +46,7 @@ theorem sourceFosterExtendedAverage_eq_integral
       sourceFosterExtendedAverage K V b x=
         ((∫ y,V y ∂transitionRowMeasure K x : ℝ) : EReal) := by
   let ν := transitionRowMeasure K x
-  haveI := transitionRowMeasure_isProbability K hK x
+  have := transitionRowMeasure_isProbability K hK x
   have hnon : ∀ᵐ y ∂ν,0≤V y-b := ae_of_all _ (fun y => sub_nonneg.mpr (hlower y))
   have hcent := sourceFosterCenteredAverage_lt_top_of_extended_lt_top K V b x hfinite
   have hfi : Integrable (fun y => V y-b) ν := by
@@ -83,7 +83,7 @@ theorem sourceFosterExtendedAverage_independent_lowerBound
     sourceFosterExtendedAverage K V b x=sourceFosterExtendedAverage K V c x := by
   have hold := sourceFosterExtendedAverage_eq_integral K hK V b hb x hfinite
   let ν := transitionRowMeasure K x
-  haveI := transitionRowMeasure_isProbability K hK x
+  have := transitionRowMeasure_isProbability K hK x
   have hshift : Integrable (fun y => V y-c) ν := hold.1.sub (integrable_const c)
   have hn : ∀ᵐ y ∂ν,0≤V y-c := ae_of_all _ (fun y => sub_nonneg.mpr (hc y))
   have hcent : sourceFosterCenteredAverage K V c x<⊤ := by

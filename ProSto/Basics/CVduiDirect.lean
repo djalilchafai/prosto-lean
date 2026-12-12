@@ -287,13 +287,13 @@ theorem tendsto_probability_and_union_UI_of_tendsto_l1
     exact (hXnmeas n).sub hXmeas
   have hDmeas : ∀ n, Measurable (D n) := by
     intro n
-    exact measurable_nnnorm.comp (hEmeas n)
-  have hVmeas : Measurable V := measurable_nnnorm.comp hXmeas
+    exact measurable_nnNorm.comp (hEmeas n)
+  have hVmeas : Measurable V := measurable_nnNorm.comp hXmeas
   have hYmeas : ∀ i, Measurable (Y i) := by
     intro i
     cases i with
     | none => exact hVmeas
-    | some n => exact measurable_nnnorm.comp (hXnmeas n)
+    | some n => exact measurable_nnNorm.comp (hXnmeas n)
   have hDfinite : ∀ n, ∫⁻ ω, (D n ω : ENNReal) ∂μ < ∞ := by
     intro n
     have hEint : Integrable (E n) μ := (hXnL1 n).sub hXL1

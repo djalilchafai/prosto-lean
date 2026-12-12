@@ -29,7 +29,7 @@ theorem iidRealLIL_randomized_exit_representation (ν : Measure ℝ)
   let Q := iidRealLILScalarWienerMeasure
   let G := iidRealLILIntervalMixture ν (iidRealLILCommonMagnitudeMean ν)
   have hG := iidRealLIL_centered_interval_kernel_representation ν hL2 hc hv
-  letI : IsProbabilityMeasure G := hG.1
+  let : IsProbabilityMeasure G := hG.1
   have hLaw : HasLaw iidRealLILPathExitValue ν (Q.prod G) := by
     refine ⟨iidRealLILPathExitValue_measurable.aemeasurable, ?_⟩
     rw [← hG.2.1]

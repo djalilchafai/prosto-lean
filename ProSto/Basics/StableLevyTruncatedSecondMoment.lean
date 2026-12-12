@@ -14,7 +14,7 @@ theorem stableLevy_truncated_second_moment (α p R : ℝ)
       stableDomainTruncatedSecondMoment (stableLevyJumpMeasure α p) R =
         (α/(2-α))*R^(2-α) := by
   let ν := stableLevyJumpMeasure α p
-  letI : NullSingletonClass ν := ⟨fun x => stableLevyJumpMeasure_singleton α p x⟩
+  let : NullSingletonClass ν := ⟨fun x => stableLevyJumpMeasure_singleton α p x⟩
   have he : (fun x => ENNReal.ofReal ((stableDomainTruncate R x)^2)) =
       (Icc (-R) R).indicator (fun x : ℝ => ENNReal.ofReal (x^2)) := by
     funext x

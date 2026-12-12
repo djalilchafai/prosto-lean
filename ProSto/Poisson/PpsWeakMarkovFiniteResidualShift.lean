@@ -36,7 +36,7 @@ theorem pps_conditional_finite_residual_vector_law
       Measure.pi (fun _ : Fin (n + 1) => ProbabilityTheory.expMeasure rate) := by
   classical
   let ν : Fin (n + 1) → Measure ℝ := ppsSurvivalConditionedWaitLaws rate r n
-  letI : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
+  let : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
   have hzero (i : Fin (n + 1)) :
       (ν i).map (fun x : ℝ => if i = 0 then x - r else x) =
@@ -55,7 +55,7 @@ theorem pps_conditional_finite_residual_vector_law
     intro i
     rw [hzero i]
     infer_instance
-  letI : ∀ i, SigmaFinite ((ν i).map
+  let : ∀ i, SigmaFinite ((ν i).map
       (fun x : ℝ => if i = 0 then x - r else x)) := hsigma
   change (Measure.pi ν).map
       (fun (x : Fin (n + 1) → ℝ) => fun (i : Fin (n + 1)) =>

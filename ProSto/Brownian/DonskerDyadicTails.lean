@@ -74,7 +74,7 @@ theorem donsker_bad_dyadic_tail_bound {Ω : Type*} [MeasurableSpace Ω]
     _ ≤ ∑' m : ℕ, P {ω | ∃ i : Fin (2^(J+m)),
         donskerDyadicRatio^(J+m) ≤ kolconDyadicEdge F (J+m) i ω} := measure_iUnion_le _
     _ ≤ ∑' m : ℕ, c*donskerDyadicTailRatio^(J+m) :=
-      ENNReal.tsum_le_tsum (fun m => donsker_bad_dyadic_level_bound P F c hm hbound (J+m))
+      tsum_le_tsum (fun m => donsker_bad_dyadic_level_bound P F c hm hbound (J+m))
     _ = _ := by
       simp_rw [pow_add, ← mul_assoc]
       rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]

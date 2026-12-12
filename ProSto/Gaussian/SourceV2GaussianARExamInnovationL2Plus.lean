@@ -37,7 +37,7 @@ theorem gaussian_ar_exam_innovation_bounded_L2plus
   refine ⟨∫⁻ x, ‖x‖ₑ ^ (2+δ) ∂(gaussianReal 0 1), ?_, fun n => le_of_eq ?_⟩
   · have h := memLp_id_gaussianReal (μ := 0) (v := 1) (2+δ).toNNReal
     have hp : ((2+δ).toNNReal : ℝ≥0∞) ≠ 0 := by simp; linarith
-    have := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp ENNReal.coe_ne_top h.eLpNorm_lt_top
+    have := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp ENNReal.coe_ne_top h.eLpNorm_lt_top
     simpa [Real.coe_toNNReal _ (by linarith : (0:ℝ) ≤ 2+δ)] using this
   · exact (hl n).lintegral_comp (f := fun x : ℝ => ‖x‖ₑ ^ (2+δ))
       (by fun_prop)
@@ -60,7 +60,7 @@ theorem gaussian_ar_exam_innovation_sq_UI_of_L2plus
     obtain ⟨C, hC, hbd⟩ := hb
     refine ⟨C, hC, fun n => le_trans (le_of_eq ?_) (hbd n)⟩
     refine lintegral_congr fun ω => ?_
-    rw [enorm_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+    rw [eNorm_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
     congr 1; push_cast; ring
   have hui := (ProSto.Basics.sourceUIDefinition_iff_isUniformlyIntegrable P _).1 hsrc
   exact ⟨hb, hsrc, hui, (ProSto.Basics.source_ui_iff_uniformIntegrable_one P _ hmsq).1 hui⟩

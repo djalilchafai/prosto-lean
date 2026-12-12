@@ -87,7 +87,7 @@ lemma lli_exponential_maximal_complete {Ω : Type*} [mΩ : MeasurableSpace Ω]
   have hevent : {ω | β ≤ pathSupremum (B := Y) t ω} =ᵐ[P] A := by
     filter_upwards [hYc, hB.toIsPreBrownianReal.eval_zero_ae_eq_zero] with ω hc hz
     have hY0 : Y 0 ω = 0 := by simp [Y, lliBrownianDrift, hz]
-    exact propext (brownian_hit_le_iff_sup_of_zero Y β hβ.le ω t hc hY0).symm
+    exact (brownian_hit_le_iff_sup_of_zero Y β hβ.le ω t hc hY0).symm
   rw [measure_congr hevent]
   exact hmeasure
 

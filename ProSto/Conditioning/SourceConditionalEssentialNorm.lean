@@ -16,7 +16,7 @@ def sourceEssentialNormInput {Ω : Type*} {mΩ : MeasurableSpace Ω}
  theorem sourceEssentialNormInput_measurable {Ω : Type*} {mΩ : MeasurableSpace Ω}
     (P : Measure Ω) (Y : Ω → ℝ) (hY : AEStronglyMeasurable[mΩ] Y P) :
     Measurable (sourceEssentialNormInput P Y hY) :=
-  hY.stronglyMeasurable_mk.measurable.enorm
+  hY.stronglyMeasurable_mk.measurable.eNorm
 
  theorem sourceEssentialNormInput_ae_eq {Ω : Type*} {mΩ : MeasurableSpace Ω}
     (P : Measure Ω) (Y : Ω → ℝ) (hY : AEStronglyMeasurable[mΩ] Y P) :
@@ -36,7 +36,7 @@ def sourceConditionalEssentialNorm {Ω : Type*} [mΩ : MeasurableSpace Ω]
       (fun ω => ‖Y ω‖ₑ) ≤ᵐ[P] sourceConditionalEssentialNorm (mΩ := mΩ) P B hB Y hY ∧
       ∀ C : Ω → ℝ≥0∞, Measurable[B] C → (fun ω => ‖Y ω‖ₑ) ≤ᵐ[P] C →
         sourceConditionalEssentialNorm (mΩ := mΩ) P B hB Y hY ≤ᵐ[P] C := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨hm,hbound,hmin⟩ := sourceConditionalEssentialSupremum_properties P B hB
     (sourceEssentialNormInput P Y hY) (sourceEssentialNormInput_measurable P Y hY)
   have he := sourceEssentialNormInput_ae_eq P Y hY
@@ -48,7 +48,7 @@ def sourceConditionalEssentialNorm {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (he : Y =ᵐ[P] Z) :
     sourceConditionalEssentialNorm (mΩ := mΩ) P B hB Y hY =ᵐ[P]
       sourceConditionalEssentialNorm (mΩ := mΩ) P B hB Z hZ := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have heN : (fun ω => ‖Y ω‖ₑ) =ᵐ[P] (fun ω => ‖Z ω‖ₑ) :=
     he.mono fun ω h => congrArg (fun x : ℝ => ‖x‖ₑ) h
   exact sourceConditionalEssentialSupremum_congr_ae P B hB
@@ -61,7 +61,7 @@ def sourceConditionalEssentialNorm {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P] (B : MeasurableSpace Ω) (hB : B ≤ mΩ)
     (Y : Ω → ℝ) (hY : MemLp Y ∞ P) :
     ∀ᵐ ω ∂P, sourceConditionalEssentialNorm (mΩ := mΩ) P B hB Y hY.aestronglyMeasurable ω < ∞ := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hb := (sourceConditionalEssentialNorm_properties P B hB Y hY.aestronglyMeasurable).2.2
     (fun _ => eLpNormEssSup Y P) measurable_const ae_le_eLpNormEssSup
   have ht : eLpNormEssSup Y P < ∞ := by simpa only [eLpNorm_exponent_top hY.aestronglyMeasurable] using hY.eLpNorm_lt_top
@@ -71,7 +71,7 @@ def sourceConditionalEssentialNorm {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P] (B : MeasurableSpace Ω) (hB : B ≤ mΩ)
     (Y : Ω → ℝ) (hY : AEStronglyMeasurable[mΩ] Y P) :
     Measurable[B] (fun ω => (sourceConditionalEssentialNorm (mΩ := mΩ) P B hB Y hY ω).toReal) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourceConditionalEssentialNorm_properties P B hB Y hY).1.ennreal_toReal
 
 end ProSto.Conditioning

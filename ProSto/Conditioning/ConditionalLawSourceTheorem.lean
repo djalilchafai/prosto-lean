@@ -46,7 +46,8 @@ theorem conditionalLaw_source_theorem
   · intro K' hMark' hJoint'
     let : IsMarkovKernel K' := hMark'
     have hu := loicond_standardBorel_unique
-      (P.map (fun ω => (Y ω, X ω))) K K' (by rwa [hMarg]) (by rwa [hMarg])
+      (P.map (fun ω => (Y ω, X ω))) K K' (by rw [hMarg]; exact hJoint)
+      (by rw [hMarg]; exact hJoint')
     rwa [hMarg] at hu
   · intro φ hφ
     exact conditionalKernel_original_condLExp P X Y hX hY K hJoint φ hφ

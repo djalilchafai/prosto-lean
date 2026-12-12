@@ -37,7 +37,7 @@ theorem snellBackwardValue_eq_before
     snellBackwardValue μ ℱ X N n =
       fun ω => max (X n ω) (μ[snellBackwardValue μ ℱ X N (n + 1) | ℱ n] ω) := by
   funext ω
-  rw [snellBackwardValue.eq_1, dif_pos hn]
+  rw [snellBackwardValue.eq_1, dite_eq_left hn]
 
 /-- At and after the terminal time, the constant extension equals `X_N`. -/
 theorem snellBackwardValue_eq_after
@@ -46,7 +46,7 @@ theorem snellBackwardValue_eq_after
     (hn : N ≤ n) :
     snellBackwardValue μ ℱ X N n = fun ω => X N ω := by
   funext ω
-  rw [snellBackwardValue.eq_1, dif_neg (by omega)]
+  rw [snellBackwardValue.eq_1, dite_eq_right (by omega)]
 
 /-- The recursively defined process majorizes each payoff through the finite
 horizon, as asserted in item (i) of the source theorem. -/

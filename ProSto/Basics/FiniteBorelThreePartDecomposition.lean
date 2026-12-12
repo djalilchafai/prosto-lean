@@ -34,7 +34,7 @@ theorem finiteBorelAtoms_atomic_expansion (μ : Measure ℝ) [IsFiniteMeasure μ
     μ.restrict (finiteBorelAtoms μ) = Measure.sum
       (fun a : finiteBorelAtoms μ => μ {a.val} • Measure.dirac a.val) := by
   let A := finiteBorelAtoms μ
-  letI : Countable A := (finiteBorelAtoms_countable μ).to_subtype
+  let : Countable A := (finiteBorelAtoms_countable μ).to_subtype
   have hA : (⋃ a : A, ({a.val}:Set ℝ))=A := by ext x; simp
   change μ.restrict A = _
   calc

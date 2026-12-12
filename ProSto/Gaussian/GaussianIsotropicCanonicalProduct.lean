@@ -23,7 +23,7 @@ theorem gaussianIsotropic_canonical_product (n : ℕ) (v : ℝ≥0) :
     multivariateGaussian 0 ((v:ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ))=
       maxwellGaussianProductEuclidean n v := by
   have hp := maxwellGaussianProductEuclidean_parameters n v
-  letI := hp.1
+  let := hp.1
   apply IsGaussian.ext
   · change (∫ x, x ∂multivariateGaussian 0 ((v:ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ)))=
       (∫ x, x ∂maxwellGaussianProductEuclidean n v)

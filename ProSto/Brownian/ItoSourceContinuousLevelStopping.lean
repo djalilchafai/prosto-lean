@@ -22,13 +22,13 @@ theorem itoSource_levelHit_isStoppingTime_of_continuous
   have hUc (ω : Ω) : Continuous (fun s => U s ω) := (hc ω).comp (continuous_id.min continuous_const)
   have he : {ω | brownianLevelHittingTime M a ω ≤ t}={ω | brownianLevelHittingTime U a ω ≤ t} := by
     ext ω
-    rw [mem_setOf_eq,mem_setOf_eq,brownianLevelHittingTime_le_iff M a ω t (hc ω),
+    rw [mem_ofPred_eq,mem_ofPred_eq,brownianLevelHittingTime_le_iff M a ω t (hc ω),
       brownianLevelHittingTime_le_iff U a ω t (hUc ω)]
     constructor <;> rintro ⟨s,hs,he⟩ <;> refine ⟨s,hs,?_⟩
     · simpa only [U,min_eq_left hs] using he
     · simpa only [U,min_eq_left hs] using he
   rw [he]
-  letI : MeasurableSpace Ω := F t
+  let : MeasurableSpace Ω := F t
   exact (source_levelHit_measurable_of_continuous U hU hUc a) measurableSet_Iic
 
 lemma itoSource_monotone_levelHit_cap_bound {Ω : Type*}

@@ -84,7 +84,7 @@ theorem sourceAbsorption_closed_systems (K : E → E → ℝ≥0∞)
   · intro x
     by_cases hx : x ∈ F
     · simp only [hx, ite_true, zero_add, hmF x hx]
-      apply ENNReal.tsum_eq_zero.mpr
+      apply tsum_eq_zero_iff.mpr
       intro y
       by_cases hy : y ∈ F
       · rw [hmF y hy, mul_zero]
@@ -98,7 +98,7 @@ mean cause no additional integrability premise. -/
 theorem sourceAbsorption_real_row (K : E → E → ℝ≥0∞) (m : E → ℝ≥0∞) (x : E)
     (hs : (∑' y, K x y * m y) ≠ ⊤) :
     (∑' y, K x y * m y).toReal = ∑' y, (K x y).toReal * (m y).toReal := by
-  rw [ENNReal.tsum_toReal_eq (ENNReal.ne_top_of_tsum_ne_top hs)]
+  rw [ENNReal.tsum_toReal_eq (ne_top_of_tsum_ne_top hs)]
   simp only [ENNReal.toReal_mul]
 
 /-- Literal real generator equations wherever the corresponding extended

@@ -28,7 +28,7 @@ theorem stableLevySmallJumpSeries_joint_fourier (α p : ℝ)
     (∫ z : StableLevyBandSeriesSample,∏ j : Fin k,Complex.exp ((((stableLevySmallJumpSeries α p z (u j.succ)-
       stableLevySmallJumpSeries α p z (u j.castSucc))*θ j : ℝ) : ℂ)*Complex.I) ∂stableLevyBandSeriesInput α p) =
       ∏ j : Fin k,Complex.exp ((((u j.succ : ℝ)-(u j.castSucc : ℝ) : ℝ) : ℂ)*stableLevySmallJumpExponent α p (θ j)) := by
-  haveI := stableLevyBandSeriesInput_probability α p hα hp0 hp1
+  have := stableLevyBandSeriesInput_probability α p hα hp0 hp1
   let Q := stableLevyBandSeriesInput α p
   let F : ℕ → StableLevyBandSeriesSample → ℂ := fun N z => ∏ j : Fin k,Complex.exp ((((stableLevyBandRawPartialSum α p N z (u j.succ)-
       stableLevyBandRawPartialSum α p N z (u j.castSucc))*θ j : ℝ) : ℂ)*Complex.I)
@@ -48,7 +48,7 @@ theorem stableLevySmallJumpSeries_joint_fourier (α p : ℝ)
     simp [Complex.norm_prod,Complex.norm_exp]
   have hl : ∀ᵐ z ∂Q,Tendsto (fun N => F N z) atTop (𝓝 (G z)) := by
     filter_upwards [stableLevyBandRawPartialSum_tendsto_ae α p hα hα2 hp0 hp1] with z hz
-    apply tendsto_finset_prod
+    apply tendsto_finsetProd
     intro j hj
     have hc := Complex.continuous_ofReal.continuousAt.tendsto.comp (((hz (u j.succ)).sub (hz (u j.castSucc))).mul_const (θ j))
     exact Complex.continuous_exp.continuousAt.tendsto.comp (hc.mul_const Complex.I)
@@ -56,7 +56,7 @@ theorem stableLevySmallJumpSeries_joint_fourier (α p : ℝ)
   have hR : Tendsto (fun N => ∏ j : Fin k,Complex.exp ((((u j.succ : ℝ)-(u j.castSucc : ℝ) : ℝ) : ℂ)*
       stableLevyBandCharacteristicExponent α p (stableLevyDyadicRadius N) (1/2) (θ j))) atTop
       (𝓝 (∏ j : Fin k,Complex.exp ((((u j.succ : ℝ)-(u j.castSucc : ℝ) : ℝ) : ℂ)*stableLevySmallJumpExponent α p (θ j)))) := by
-    apply tendsto_finset_prod
+    apply tendsto_finsetProd
     intro j hj
     exact Complex.continuous_exp.continuousAt.tendsto.comp
       ((stableLevySmallJumpExponent_dyadic_limit α p (θ j) hα hα2 hp0 hp1).const_mul _)

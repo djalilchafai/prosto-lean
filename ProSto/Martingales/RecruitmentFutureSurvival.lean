@@ -20,9 +20,9 @@ theorem recruitment_nonrecord_probability
     have hh := (recruitment_relative_rank_marginal_law P μ Z hZ hl hi j).measureReal_eq (p := fun x => x=0)
       (measurableSet_eq_fun measurable_id measurable_const)
     change P.real {ω | recruitmentRelativeRank Z j ω=0} =
-      ((PMF.uniformOfFintype (Fin (j.val+1))).toMeasure {0}).toReal at hh
-    simpa [Measure.real, Set.mem_singleton_iff, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _),
-      PMF.uniformOfFintype_apply, ENNReal.toReal_inv, ENNReal.toReal_natCast, ENNReal.toReal_add, ENNReal.toReal_one, Fintype.card_fin,
+      ((Measure.uniformOfFinset (Finset.univ : Finset (Fin (j.val+1)))) {0}).toReal at hh
+    simpa [Measure.real, Set.mem_singleton_iff, Measure.uniformOfFinset_apply_singleton_of_mem,
+      ENNReal.toReal_inv, ENNReal.toReal_natCast, ENNReal.toReal_add, ENNReal.toReal_one, Fintype.card_fin,
       Nat.cast_add, Nat.cast_one, one_div] using hh
   have hc := measureReal_compl (μ := P) (s := {ω | recruitmentRelativeRank Z j ω=0})
     (measurableSet_eq_fun (recruitmentRelativeRank_measurable Z hZ j) measurable_const)

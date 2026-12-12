@@ -130,17 +130,17 @@ theorem finite_clock_winner_section_lintegral
         ∂expMeasure (rates z) := by
   let μ : Fin (n + 1) → Measure ℝ := fun i => expMeasure (rates i)
   let α : Fin (n + 1) → Type := fun _ => ℝ
-  letI : ∀ i, IsProbabilityMeasure (μ i) := fun i =>
+  let : ∀ i, IsProbabilityMeasure (μ i) := fun i =>
     ProbabilityTheory.isProbabilityMeasure_expMeasure (hRates i)
-  letI : ∀ i, SigmaFinite (μ i) := fun i => inferInstance
-  letI : SFinite (Measure.pi fun j : Fin n => μ (z.succAbove j)) := inferInstance
+  let : ∀ i, SigmaFinite (μ i) := fun i => inferInstance
+  let : SFinite (Measure.pi fun j : Fin n => μ (z.succAbove j)) := inferInstance
   let S : Set (ℝ × (Fin n → ℝ)) :=
     {p | t ≤ p.1 ∧ ∀ j : Fin n, p.1 < p.2 j}
   have hS : MeasurableSet S := by
     have hT : MeasurableSet {p : ℝ × (Fin n → ℝ) | t ≤ p.1} := by
       exact measurableSet_le measurable_const measurable_fst
     have hQ : MeasurableSet {p : ℝ × (Fin n → ℝ) | ∀ j : Fin n, p.1 < p.2 j} := by
-      rw [Set.setOf_forall]
+      rw [ofPred_forall]
       exact MeasurableSet.iInter fun j =>
         measurableSet_lt measurable_fst ((measurable_pi_apply j).comp measurable_snd)
     change MeasurableSet
@@ -198,7 +198,7 @@ theorem finite_clock_winner_event_eq_section_lintegral
         ∏ j : Fin n, expMeasure (rates (z.succAbove j)) (Ioi x) else 0)
         ∂expMeasure (rates z) := by
   let μ : Fin (n + 1) → Measure ℝ := fun i => expMeasure (rates i)
-  letI : ∀ i, IsProbabilityMeasure (μ i) := fun i =>
+  let : ∀ i, IsProbabilityMeasure (μ i) := fun i =>
     ProbabilityTheory.isProbabilityMeasure_expMeasure (hRates i)
   have hJoint : HasLaw (fun ω i => V i ω) (Measure.pi μ) P :=
     hIndep.hasLaw_pi hLaw
@@ -208,7 +208,7 @@ theorem finite_clock_winner_event_eq_section_lintegral
       exact measurableSet_le measurable_const ((measurable_pi_apply z))
     have hRest : MeasurableSet
         {v : Fin (n + 1) → ℝ | ∀ j : Fin n, v z < v (z.succAbove j)} := by
-      rw [Set.setOf_forall]
+      rw [ofPred_forall]
       exact MeasurableSet.iInter fun j =>
         measurableSet_lt (measurable_pi_apply z) (measurable_pi_apply (z.succAbove j))
     change MeasurableSet
@@ -273,7 +273,7 @@ theorem finite_clock_section_lintegral_eq_ofReal
     by_cases htx : t ≤ x
     · have hx : 0 ≤ x := le_trans ht htx
       rw [hpdf x]
-      simp only [if_pos hx, q, if_pos htx, f, if_pos htx]
+      simp only [ite_eq_left hx, q, ite_eq_left htx, f, ite_eq_left htx]
       rw [← ENNReal.ofReal_mul'
         (show 0 ≤ Real.exp (-(∑ j, otherRates j) * x) from by positivity)]
       apply congrArg ENNReal.ofReal
@@ -417,7 +417,7 @@ theorem measurableSet_finiteStrictWinnerEvent {n : ℕ} {Ω : Type*}
     (hMeas : ∀ i, Measurable (V i)) (z : Fin (n + 1)) :
     MeasurableSet (finiteStrictWinnerEvent V z) := by
   change MeasurableSet {ω | ∀ z', z' ≠ z → V z ω < V z' ω}
-  rw [Set.setOf_forall]
+  rw [ofPred_forall]
   exact MeasurableSet.iInter fun z' => by
     by_cases hz' : z' = z
     · simp [hz']
@@ -469,7 +469,6 @@ theorem finite_strict_winner_probability
   have hEvent : finiteStrictWinnerEvent V z =ᵐ[P]
       {ω | 0 ≤ V z ω ∧ ∀ j : Fin n, V z ω < V (z.succAbove j) ω} := by
     filter_upwards [hNonneg] with ω hω
-    apply propext
     constructor
     · intro hw
       refine ⟨hω, ?_⟩
@@ -609,7 +608,6 @@ theorem finite_clock_minimum_eq_clock_ae
   filter_upwards [hAttained, hNonneg] with ω hA hN
   rcases hA with ⟨w, hProp, hwUnique⟩
   rcases hProp with ⟨hw, hwmin⟩
-  apply propext
   constructor
   · intro hEq
     have hMinReal : indexedClockMinimumReal V ω = V w ω := by
@@ -664,14 +662,14 @@ theorem finite_clocks_all_above_probability
     P {ω | ∀ i, t < V i ω} =
       ENNReal.ofReal (Real.exp (-t * ∑ i, rates i)) := by
   let μ : Fin (n + 1) → Measure ℝ := fun i => expMeasure (rates i)
-  letI : ∀ i, IsProbabilityMeasure (μ i) := fun i =>
+  let : ∀ i, IsProbabilityMeasure (μ i) := fun i =>
     ProbabilityTheory.isProbabilityMeasure_expMeasure (hRates i)
-  letI : ∀ i, SigmaFinite (μ i) := fun i => inferInstance
+  let : ∀ i, SigmaFinite (μ i) := fun i => inferInstance
   have hJoint : HasLaw (fun ω i => V i ω) (Measure.pi μ) P := hIndep.hasLaw_pi hLaw
   let S : Set (Fin (n + 1) → ℝ) := {v | ∀ i, t < v i}
   have hS : MeasurableSet S := by
     change MeasurableSet {v : Fin (n + 1) → ℝ | ∀ i, t < v i}
-    rw [Set.setOf_forall]
+    rw [ofPred_forall]
     exact MeasurableSet.iInter fun i => measurableSet_lt measurable_const (measurable_pi_apply i)
   have hPre : {ω | ∀ i, t < V i ω} = (fun ω i => V i ω) ⁻¹' S := by
     ext ω
@@ -712,7 +710,7 @@ theorem finite_clock_minimumReal_hasLaw
     intro i
     exact exponential_law_nonnegative_ae P (V i) (rates i) (hLaw i)
   let ν : Measure ℝ := P.map (indexedClockMinimumReal V)
-  letI : IsProbabilityMeasure ν := by
+  let : IsProbabilityMeasure ν := by
     dsimp [ν]
     infer_instance
   have hPre (t : ℝ) : (indexedClockMinimumReal V) ⁻¹' Ici t =
@@ -720,7 +718,7 @@ theorem finite_clock_minimumReal_hasLaw
     ext ω
     simp [mem_Ici]
   have hIci (t : ℝ) : ν (Ici t) = expMeasure total (Ici t) := by
-    letI : IsProbabilityMeasure (expMeasure total) :=
+    let : IsProbabilityMeasure (expMeasure total) :=
       ProbabilityTheory.isProbabilityMeasure_expMeasure htotal
     rw [Measure.map_apply_of_aemeasurable hMMeas.aemeasurable measurableSet_Ici]
     rw [hPre]
@@ -744,7 +742,6 @@ theorem finite_clock_minimumReal_hasLaw
           unfold indexedClockMinimumReal
           rw [hz.2]
           exact ENNReal.toReal_ofReal (hN z)
-        apply propext
         constructor
         · intro htMin
           exact Set.mem_iUnion.2 ⟨z, by
@@ -859,13 +856,13 @@ atom (which is zero). -/
 theorem expMeasure_Ici_formula (rate t : ℝ) (hrate : 0 < rate) :
     expMeasure rate (Ici t) =
       if 0 ≤ t then ENNReal.ofReal (Real.exp (-rate * t)) else 1 := by
-  letI : IsProbabilityMeasure (expMeasure rate) :=
+  let : IsProbabilityMeasure (expMeasure rate) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
   by_cases ht : 0 ≤ t
   · have hUnion : Ici t = Ioi t ∪ {t} := by
       ext x
       simp [mem_Ici, mem_Ioi]
-    rw [if_pos ht, hUnion]
+    rw [ite_eq_left ht, hUnion]
     calc
       expMeasure rate (Ioi t ∪ {t}) =
           expMeasure rate (Ioi t) + expMeasure rate {t} :=
@@ -895,7 +892,7 @@ theorem expMeasure_Ici_formula (rate t : ℝ) (hrate : 0 < rate) :
     have hComplement : Ici t = (Iio t)ᶜ := by
       ext x
       simp [mem_Ici, mem_Iio]
-    rw [if_neg ht, hComplement, measure_compl measurableSet_Iio
+    rw [ite_eq_right ht, hComplement, measure_compl measurableSet_Iio
       (measure_ne_top (expMeasure rate) (Iio t)), hIiot, measure_univ]
     simp
 
@@ -936,7 +933,6 @@ theorem finite_clock_minimum_restrict_winner_map
       {ω | t ≤ V z ω ∧ ω ∈ finiteStrictWinnerEvent V z} := by
     have hLiteral := finite_clock_minimum_eq_clock_ae P rates hRates V hLaw hMeas hIndep z
     filter_upwards [hLiteral] with ω hEq
-    apply propext
     rw [finiteClockWinnerIndex_eq_some_iff]
     constructor
     · rintro ⟨ht, hz⟩
@@ -962,11 +958,11 @@ theorem finite_clock_minimum_restrict_winner_map
   let fiber : Set Ω := {ω | finiteClockWinnerIndex V ω = some z}
   have hMapFinite : IsFiniteMeasure ((P.restrict fiber).map (indexedClockMinimumReal V)) :=
     inferInstance
-  letI : IsFiniteMeasure ((P.restrict fiber).map (indexedClockMinimumReal V)) := hMapFinite
+  let : IsFiniteMeasure ((P.restrict fiber).map (indexedClockMinimumReal V)) := hMapFinite
   apply Measure.ext_of_Ici
   intro t
   rw [Measure.map_apply_of_aemeasurable hMMeas.aemeasurable measurableSet_Ici,
-    Measure.smul_apply, smul_eq_mul]
+    smul_apply, smul_eq_mul]
   rw [Measure.restrict_apply (hMMeas measurableSet_Ici)]
   have hLeftSet :
       (indexedClockMinimumReal V) ⁻¹' Ici t ∩ fiber =
@@ -976,7 +972,7 @@ theorem finite_clock_minimum_restrict_winner_map
     simp [fiber, Set.mem_preimage]
   rw [hLeftSet]
   by_cases ht : 0 ≤ t
-  · rw [hTail t ht, expMeasure_Ici_formula total t htotal, if_pos ht]
+  · rw [hTail t ht, expMeasure_Ici_formula total t htotal, ite_eq_left ht]
     calc
       ENNReal.ofReal (Real.exp (-total * t) * (rates z / total)) =
           ENNReal.ofReal ((rates z / total) * Real.exp (-total * t)) := by
@@ -989,12 +985,12 @@ theorem finite_clock_minimum_restrict_winner_map
     have hEvent : {ω | t ≤ indexedClockMinimumReal V ω ∧
         finiteClockWinnerIndex V ω = some z} = fiber := by
       ext ω
-      simp only [Set.mem_setOf_eq, fiber]
+      simp only [mem_ofPred_eq, fiber]
       constructor
       · exact And.right
       · intro hz
         exact ⟨le_trans (le_of_lt ht') (hMinNonneg ω), hz⟩
-    rw [hEvent, expMeasure_Ici_formula total t htotal, if_neg ht]
+    rw [hEvent, expMeasure_Ici_formula total t htotal, ite_eq_right ht]
     simpa [fiber, hFiberEq, smul_eq_mul] using
       finite_strict_winner_probability P rates hRates V hLaw hIndep z
 
@@ -1038,7 +1034,7 @@ theorem finite_clock_minimum_measurable_set_winner_atom_factorization
     rw [Measure.map_apply_of_aemeasurable hMMeas.aemeasurable hA,
       Measure.restrict_apply (hMMeas hA)]
   rw [hLeft, finite_clock_minimum_restrict_winner_map P rates hRates V hLaw hMeas hIndep z,
-    Measure.smul_apply, smul_eq_mul, ← hMinLaw.map_eq,
+    smul_apply, smul_eq_mul, ← hMinLaw.map_eq,
     Measure.map_apply_of_aemeasurable hMMeas.aemeasurable hA, hAtom]
   ring
 
@@ -1075,7 +1071,7 @@ theorem finite_clock_minimumReal_indep_winnerIndex
   have hFiberDisjoint : Pairwise (fun a b => Disjoint (indexFiber a) (indexFiber b)) := by
     intro a b hab
     by_cases ha : a ∈ B <;> by_cases hb : b ∈ B
-    · simp only [indexFiber, ha, hb, if_pos]
+    · simp only [indexFiber, ha, hb, ite_eq_left]
       apply Set.disjoint_left.2
       intro ω hωa hωb
       exact hab (hωa.symm.trans hωb)
@@ -1129,7 +1125,7 @@ theorem finite_clock_minimumReal_indep_winnerIndex
           simp
         by_cases ha : none ∈ B
         · have hFiberNull : P (indexFiber none) = 0 := by
-            simp only [indexFiber, if_pos ha]
+            simp only [indexFiber, ite_eq_left ha]
             have hPre : (finiteClockWinnerIndex V) ⁻¹' {none} =
                 {ω | finiteClockWinnerIndex V ω = none} := by
               ext ω
@@ -1446,9 +1442,9 @@ theorem finite_indexedClockMinimum_indep_winnerIndex
   let e := finiteClockEquivFinSucc E
   let ratesFin : Fin (Fintype.card E - 1 + 1) → ℝ := fun i => rates (e.symm i)
   let VFin : Fin (Fintype.card E - 1 + 1) → Ω → ℝ := fun i => V (e.symm i)
-  letI : MeasurableSpace (Option (Fin (Fintype.card E - 1 + 1))) := ⊤
-  letI : DiscreteMeasurableSpace (Option (Fin (Fintype.card E - 1 + 1))) := ⟨fun _ => trivial⟩
-  letI : MeasurableSingletonClass (Option (Fin (Fintype.card E - 1 + 1))) := inferInstance
+  let : MeasurableSpace (Option (Fin (Fintype.card E - 1 + 1))) := ⊤
+  let : DiscreteMeasurableSpace (Option (Fin (Fintype.card E - 1 + 1))) := ⟨fun _ => trivial⟩
+  let : MeasurableSingletonClass (Option (Fin (Fintype.card E - 1 + 1))) := inferInstance
   have hRatesFin : ∀ i, 0 < ratesFin i := fun i => hRates (e.symm i)
   have hLawFin : ∀ i, HasLaw (VFin i) (expMeasure (ratesFin i)) P := fun i => hLaw (e.symm i)
   have hMeasFin : ∀ i, Measurable (VFin i) := fun i => hMeas (e.symm i)

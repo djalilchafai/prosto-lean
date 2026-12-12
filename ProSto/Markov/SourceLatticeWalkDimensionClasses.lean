@@ -73,7 +73,7 @@ private theorem lattice_parity (d : ℕ) (hd : 0 < d) (n : ℕ) (x y : Fin d →
     subst h; simp
   | succ n ih =>
     change (∑' z, _ * _) ≠ 0 at h
-    obtain ⟨z, hz⟩ := (ENNReal.tsum_eq_zero.not).mp h |> not_forall.mp
+    obtain ⟨z, hz⟩ := (tsum_eq_zero_iff.not).mp h |> not_forall.mp
     have h1 : countableKernelPower _ n x z ≠ 0 := left_ne_zero_of_mul hz
     have h2 : latticeWalkStepKernel d hd z {y} ≠ 0 := right_ne_zero_of_mul hz
     rw [latticeWalkStepKernel_displacement, latticeStepUniformLaw_atom] at h2

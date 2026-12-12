@@ -69,7 +69,7 @@ theorem source_poisson_example_transition (C : SourceCtmcOriginalConstruction Ω
         (fun n => x + n) ∧
     ∀ y, (C.transitionKernel t x y).toReal =
       Real.exp (-(t * lam)) * (if x ≤ y then (t * lam) ^ (y - x) / ((y - x).factorial : ℝ) else 0) := by
-  letI := C.chain.probability
+  let := C.chain.probability
   have hlam : 0 < lam := hrate x ▸ C.rate_pos x
   set r : ℝ≥0 := ⟨t * lam, mul_nonneg t.prop hlam.le⟩ with hr_def
   let Z : ℕ → Ω → ℕ := fun k ω => C.chain.trajectory ω k
@@ -92,7 +92,7 @@ theorem source_poisson_example_transition (C : SourceCtmcOriginalConstruction Ω
   have hFm : MeasurableSet F := (measurableSet_singleton x).preimage (hZ 0)
   have hGF : G =ᵐ[C.chain.measure] F := by
     filter_upwards [C.path_zero_ae] with ω hω
-    change (C.path ω 0 = x) = (C.chain.trajectory ω 0 = x)
+    change (C.path ω 0 = x) ↔ (C.chain.trajectory ω 0 = x)
     rw [hω]
   have hPF : C.chain.measure F ≠ 0 := by
     rw [← measure_congr hGF]; change C.chain.measure {ω | C.path ω 0 = x} ≠ 0
@@ -119,7 +119,6 @@ theorem source_poisson_example_transition (C : SourceCtmcOriginalConstruction Ω
     have hI : F ∩ (fun ω => C.path ω t) ⁻¹' B =ᵐ[C.chain.measure]
         F ∩ N ⁻¹' ((fun n => x + n) ⁻¹' B) := by
       filter_upwards [hpath] with ω hω
-      apply propext
       constructor
       · rintro ⟨h0, h1⟩; exact ⟨h0, by simpa [hω h0] using h1⟩
       · rintro ⟨h0, h1⟩; exact ⟨h0, by simpa [hω h0] using h1⟩
@@ -168,7 +167,7 @@ theorem source_poisson_example_nonexplosion_iid (C : SourceCtmcOriginalConstruct
       (Measure.pi (fun _ : Fin m => expMeasure lam)) C.chain.measure) ∧
     (∀ m : ℕ, iIndepFun (fun (i : Fin m) ω => T (i+1) ω - T i ω) C.chain.measure) := by
   intro Z T
-  letI := C.chain.probability
+  let := C.chain.probability
   have hlam : 0 < lam := hrate 0 ▸ C.rate_pos 0
   have hZ (k : ℕ) : Measurable (Z k) := (measurable_pi_apply k).comp C.chain.measurable_trajectory
   have hgen := (source_poisson_example_generator C hK lam hrate).1
@@ -189,18 +188,19 @@ theorem source_poisson_example_nonexplosion_iid (C : SourceCtmcOriginalConstruct
     have hpart : sourceCtmcWaitVector (m := m) Z C.waits ⁻¹' B =
         ⋃ z, sourceCtmcWaitVector (m := m) Z C.waits ⁻¹' B ∩ H z := by
       ext ω; simp [H]
-    rw [Measure.map_apply hVm hB, hpart, measure_iUnion (fun a b hab => Set.disjoint_left.2
+    rw [Measure.map_apply hVm hB, hpart, measure_iUnion
+      (f := fun z => sourceCtmcWaitVector (m := m) Z C.waits ⁻¹' B ∩ H z) (fun a b hab => Set.disjoint_left.2
       fun ω ha hb => hab (ha.2.symm.trans hb.2)) (fun z => (hVm hB).inter (hHm z))]
     have hz (z : Fin m → ℕ) : C.chain.measure (sourceCtmcWaitVector (m := m) Z C.waits ⁻¹' B ∩ H z) =
         C.chain.measure (H z) * Measure.pi (fun _ : Fin m => expMeasure lam) B := by
       have h := sourceCtmc_history_wait_restricted_law C.chain.measure Z hZ C.waits C.measurable_waits
         C.rate C.wait_law C.independent_waits C.independent_chain_waits z
       have h2 := congrArg (fun μ : Measure (Fin m → ℝ) => μ B) h
-      simp only [Measure.map_apply hVm hB, Measure.restrict_apply (hVm hB), Measure.smul_apply,
+      simp only [Measure.map_apply hVm hB, Measure.restrict_apply (hVm hB), smul_apply,
         smul_eq_mul, hrate] at h2
       exact h2
     simp_rw [hz]
-    rw [ENNReal.tsum_mul_right, ← measure_iUnion (fun a b hab => Set.disjoint_left.2
+    rw [ENNReal.tsum_mul_right, ← measure_iUnion (f := H) (fun a b hab => Set.disjoint_left.2
       fun ω ha hb => hab (ha.symm.trans hb)) hHm]
     have : (⋃ z, H z) = Set.univ := by ext ω; simp [H]
     rw [this, measure_univ, one_mul]
@@ -208,7 +208,7 @@ theorem source_poisson_example_nonexplosion_iid (C : SourceCtmcOriginalConstruct
   · exact (source_nonexplosion_recurrent_or_bounded_or_finite C.chain C.waits C.measurable_waits
       C.rate C.rate_pos C.wait_law C.independent_waits C.independent_chain_waits
       (Or.inr (Or.inl ⟨lam, fun s => (hrate s).le⟩))).1
-  · haveI : IsProbabilityMeasure (expMeasure lam) := isProbabilityMeasure_expMeasure hlam
+  · have : IsProbabilityMeasure (expMeasure lam) := isProbabilityMeasure_expMeasure hlam
     exact nonExplosion_iIndepFun_of_jointLaw C.chain.measure _ (fun _ => expMeasure lam)
       (fun _ => inferInstance) (hlawm m)
 

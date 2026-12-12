@@ -95,7 +95,7 @@ theorem source_mean_metric_convergence (X : ℕ → Ω → ℝ) (Y : Ω → ℝ)
   have hp0 : 0<p := by linarith
   have : Fact (1 ≤ ENNReal.ofReal p) := ⟨by simpa using ENNReal.ofReal_le_ofReal hp⟩
   rw [← tendsto_iff_dist_tendsto_zero,Lp.tendsto_Lp_iff_tendsto_eLpNorm'']
-  simp only [SourceMeanOrderConverges,eLpNorm_eq_lintegral_rpow_enorm_toReal
+  simp only [SourceMeanOrderConverges,eLpNorm_eq_lintegral_rpow_eNorm_toReal
     (by simpa using hp0 : ENNReal.ofReal p≠0) ENNReal.ofReal_ne_top ((hm _).sub hy).aestronglyMeasurable,
     ENNReal.toReal_ofReal hp0.le]
   rfl

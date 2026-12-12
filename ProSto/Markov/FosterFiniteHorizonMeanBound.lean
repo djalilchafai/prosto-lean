@@ -27,7 +27,7 @@ theorem foster_finiteMeanHitting_le (K : E → E → ℝ≥0∞) (F : Set E)
     · rw [finiteMeanHittingRecurrence_step K F n x hx]
       apply le_trans _ (hW x hx)
       apply add_le_add le_rfl
-      exact ENNReal.tsum_le_tsum fun y =>
+      exact tsum_le_tsum fun y =>
         mul_le_mul_of_nonneg_left (ih y) bot_le
 
 /-- The actual zero-entrance expectation is bounded by the source potential. -/

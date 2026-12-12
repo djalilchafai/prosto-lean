@@ -22,15 +22,15 @@ theorem iidRealLIL_restricted_pair_law {Ω U V : Type*} [mΩ : MeasurableSpace �
     (hZi : Indep (MeasurableSpace.comap Z inferInstance) m₁ P)
     (hZm : Measurable[m₂] Z) (E : Set Ω) (hE : MeasurableSet[m₁] E) :
     @Measure.map Ω (U × V) mΩ inferInstance (fun ω => (X ω, Z ω)) (P.restrict E) = P E • μ.prod ν := by
-  haveI : IsFiniteMeasure (P E • μ) := by
+  have : IsFiniteMeasure (P E • μ) := by
     constructor
-    simpa only [Measure.smul_apply, measure_univ, smul_eq_mul, mul_one] using measure_lt_top P E
+    simpa only [smul_apply, measure_univ, smul_eq_mul, mul_one] using measure_lt_top P E
   rw [← Measure.prod_smul_left]
   symm
   apply Measure.prod_eq
   intro A D hA hD
   rw [Measure.map_apply (hX.prodMk hZ) (hA.prod hD), Measure.restrict_apply
-    ((hA.prod hD).preimage (hX.prodMk hZ)), Measure.smul_apply, smul_eq_mul]
+    ((hA.prod hD).preimage (hX.prodMk hZ)), smul_apply, smul_eq_mul]
   have he : (fun ω => (X ω, Z ω)) ⁻¹' (A ×ˢ D) ∩ E = X ⁻¹' A ∩ (Z ⁻¹' D ∩ E) := by
     ext ω
     simp only [mem_inter_iff, mem_preimage, mem_prod]

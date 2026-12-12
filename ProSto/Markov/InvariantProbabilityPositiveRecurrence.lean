@@ -37,12 +37,12 @@ theorem finiteInvariantMeasure_transientSet_zero [DecidableEq E]
     (Measure.sum (fun z => μ z • Measure.dirac z))
       {y | canonicalReturnProbability K hK y y < 1} = 0 := by
   rw [Measure.sum_apply _ (Set.to_countable _).measurableSet]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply tsum_eq_zero_iff.mpr
   intro z
   by_cases hz : canonicalReturnProbability K hK z z < 1
   · rw [finiteInvariantWeight_zero_at_transient K hK μ hμ hfinite z hz]
     simp
-  · simp [Measure.smul_apply, Measure.dirac_apply, hz]
+  · simp [smul_apply, Measure.dirac_apply, hz]
 
 /-- Recurrence in the final source assertion is derived from invariance,
 finite total mass and irreducibility, using the transient DCT argument. -/

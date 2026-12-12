@@ -29,7 +29,7 @@ theorem boundedMartingaleCltScale_tendsto (v : ℝ) (hv : 0<v) :
 
 theorem boundedMartingaleCltScale_sq (v : ℝ) (hv : 0≤v) (n : ℕ) (hn : n≠0) :
     (boundedMartingaleCltScale v n)^2=(n : ℝ)*v := by
-  simp only [boundedMartingaleCltScale,if_neg hn,mul_pow,Real.sq_sqrt (Nat.cast_nonneg n),Real.sq_sqrt hv]
+  simp only [boundedMartingaleCltScale,ite_eq_right hn,mul_pow,Real.sq_sqrt (Nat.cast_nonneg n),Real.sq_sqrt hv]
 
 theorem boundedMartingaleClt_normalized_bracket (P : Measure Ω) [IsProbabilityMeasure P]
     (ℱ : Filtration ℕ ‹MeasurableSpace Ω›) (M : ℕ → Ω → ℝ) (v : ℝ) (hv : 0<v)

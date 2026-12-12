@@ -51,7 +51,7 @@ structure SourceLocalizedQuadraticClockFamily {Ω : Type*} [mΩ : MeasurableSpac
         IsSourceContinuousLocalMartingale (continuousLocalCompletedAugmentedFiltration P F) P.completion X ∧
         (∀ ω, Continuous (fun t => X t ω)) ∧ (∀ ω, X 0 ω=0) ∧
         ∀ᵐ ω : NullMeasurableSpace Ω P ∂P.completion, ∀ t, M t ω-M 0 ω=X t ω := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   obtain ⟨X,hx,hxc,hx0,he,L,hm,hb⟩ := continuousLocal_completed_bounded_localization P F M hM
   let C := continuousLocal_localizedClockFamily (continuousLocalCompletedAugmentedFiltration_complete P F)
     X hxc L hm (fun n => Eventually.of_forall (fun ω t => hb n t ω))

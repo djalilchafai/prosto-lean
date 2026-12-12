@@ -85,7 +85,7 @@ theorem countable_exponential_section_lintegral_eq_ofReal
     by_cases htx : t ≤ x
     · have hx : 0 ≤ x := le_trans ht htx
       rw [hpdf x]
-      simp only [if_pos hx, q, if_pos htx, f, if_pos htx]
+      simp only [ite_eq_left hx, q, ite_eq_left htx, f, ite_eq_left htx]
       rw [← ENNReal.ofReal_mul'
         (show 0 ≤ Real.exp (-(∑' i, otherRates i) * x) from by positivity)]
       apply congrArg ENNReal.ofReal

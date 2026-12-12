@@ -2,6 +2,7 @@ import ProSto.Markov.SourceMarkovProcessLawTransfer
 import ProSto.Markov.PositiveEdgeEmpiricalFrequencies
 import Mathlib.Probability.Distributions.Uniform
 import Mathlib.Combinatorics.SimpleGraph.Finite
+import ProSto.Basics.UniformPMF
 
 /-! The random walk with a uniform transition law on graph neighbors,
 `ch-markov.tex` lines 460–463. -/
@@ -15,12 +16,13 @@ variable {V : Type*} (G : SimpleGraph V) [∀ x, Fintype (G.neighborSet x)]
 
 /-- The uniform row at a vertex of positive finite degree. -/
 noncomputable def graphNeighborWalkRow (h : ∀ x, ¬ G.IsIsolated x) (x : V) : PMF V :=
-  PMF.uniformOfFinset (G.neighborFinset x) ((G.neighborFinset_nonempty x).mpr (h x))
+  uniformPMF (G.neighborFinset x) ((G.neighborFinset_nonempty x).mpr (h x))
 
 theorem graphNeighborWalkRow_entry [DecidableRel G.Adj] (h : ∀ x, ¬ G.IsIsolated x) (x y : V) :
     graphNeighborWalkRow G h x y = if G.Adj x y then (G.degree x : ℝ≥0∞)⁻¹ else 0 := by
   classical
   unfold graphNeighborWalkRow
+  rw [uniformPMF_apply]
   by_cases ha : G.Adj x y <;> simp [G.mem_neighborFinset, ha]
 
 /-- Construct a primitive homogeneous Markov chain for every initial law.

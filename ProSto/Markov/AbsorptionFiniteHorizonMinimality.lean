@@ -56,7 +56,7 @@ theorem finiteHorizon_hittingProbability_le_solution
       · rw [haF x hx]
         rw [p.onTarget (n + 1) x hx]
       · rw [p.step n x hx, haStep x hx]
-        exact ENNReal.tsum_le_tsum fun y =>
+        exact tsum_le_tsum fun y =>
           by
             gcongr
             exact ih y

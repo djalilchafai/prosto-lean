@@ -69,17 +69,17 @@ theorem sourceRecurrentClassMeasure_probability (K : E → E → ℝ≥0∞)
     (hK : ∀ z,∑' y,K z y=1) (q : sourceRecurrentClassIndex K hK) :
     IsProbabilityMeasure (sourceRecurrentClassMeasure K hK q) := by
   constructor
-  simpa [sourceRecurrentClassMeasure,Measure.sum_apply,Measure.smul_apply] using
+  simpa [sourceRecurrentClassMeasure,Measure.sum_apply,smul_apply] using
     (sourceRecurrentClassLaw_properties K hK q).2.1
 
 theorem sourceRecurrentClassMeasure_support (K : E → E → ℝ≥0∞)
     (hK : ∀ z,∑' y,K z y=1) (q : sourceRecurrentClassIndex K hK) :
     sourceRecurrentClassMeasure K hK q (sourceRecurrentClassSet K hK q)ᶜ=0 := by
   rw [sourceRecurrentClassMeasure,Measure.sum_apply _ (Set.to_countable _).measurableSet]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply tsum_eq_zero_iff.mpr
   intro y
   by_cases hy : y∈sourceRecurrentClassSet K hK q
-  · simp [Measure.smul_apply,Measure.dirac_apply,hy]
+  · simp [smul_apply,Measure.dirac_apply,hy]
   · simp [(sourceRecurrentClassLaw_properties K hK q).2.2 y hy]
 
 end ProSto.Markov

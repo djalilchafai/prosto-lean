@@ -14,11 +14,11 @@ namespace ProSto.Conditioning
     (hX : Integrable X P) (hXZ : Integrable (fun ω => X ω*Z ω) P) :
     sourceSignedConditionalCandidate P B hB (fun ω => X ω*Z ω) hXZ =ᵐ[P]
       fun ω => Z ω*sourceSignedConditionalCandidate P B hB X hX ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let Zp := fun ω => max (Z ω) 0
   let Zn := fun ω => max (-Z ω) 0
-  have hmp : Measurable[B] Zp := by letI : MeasurableSpace Ω := B; exact hZ.max measurable_const
-  have hmn : Measurable[B] Zn := by letI : MeasurableSpace Ω := B; exact hZ.neg.max measurable_const
+  have hmp : Measurable[B] Zp := by let : MeasurableSpace Ω := B; exact hZ.max measurable_const
+  have hmn : Measurable[B] Zn := by let : MeasurableSpace Ω := B; exact hZ.neg.max measurable_const
   have hmZ := hZ.mono hB le_rfl
   have hpZ : Integrable (fun ω => X ω*Zp ω) P :=
     sourceMultiplier_product_posPart_integrable P X Z hmX hmZ hXZ
@@ -47,7 +47,7 @@ namespace ProSto.Conditioning
     (hXZ : Integrable (fun ω => X ω*Z ω) P) :
     sourceSignedConditionalCandidate P B hB (fun ω => X ω*Z ω) hXZ =ᵐ[P]
       fun ω => Z ω*sourceSignedConditionalCandidate P B hB X hX ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let f := hX.aestronglyMeasurable.mk X
   have hmf : Measurable f := hX.aestronglyMeasurable.stronglyMeasurable_mk.measurable
   have he : X =ᵐ[P] f := hX.aestronglyMeasurable.ae_eq_mk
@@ -67,7 +67,7 @@ namespace ProSto.Conditioning
     (hZ : Measurable[B] Z) (hX : Integrable X P)
     (hXZ : Integrable (fun ω => X ω*Z ω) P) :
     Integrable (fun ω => Z ω*sourceSignedConditionalCandidate P B hB X hX ω) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourceSignedCandidate_properties P B hB _ hXZ).2.1.congr
     (sourceSignedCandidate_multiplier_pullout P B hB X Z hZ hX hXZ)
 

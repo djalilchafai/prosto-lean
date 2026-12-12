@@ -45,7 +45,7 @@ lemma continuousLocal_simpleLeftSum_continuous {Ω : Type*} (M : ℝ≥0 → Ω 
     (a : ℕ → ℝ≥0) (N : ℕ) (ω : Ω) (hc : Continuous (fun t => M t ω)) :
     Continuous (fun t => continuousLocal_simpleLeftSum M a N t ω) := by
   unfold continuousLocal_simpleLeftSum
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro i hi
   exact continuous_const.mul ((hc.comp (continuous_id.min continuous_const)).sub
     (hc.comp (continuous_id.min continuous_const)))

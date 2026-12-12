@@ -49,9 +49,9 @@ theorem nonExplosion_clockPrefix_laplace_conditioning
       ∫ ω, f ω ∂μ = ∫ ω, g ω ∂μ := by
   classical
   dsimp
-  letI instPath : MeasurableSpace (Fin (n + 1) → S) := MeasurableSpace.pi
-  letI instClocks : MeasurableSpace (S × ℕ → ℝ) := MeasurableSpace.pi
-  letI instHist : MeasurableSpace (nonExplosionClockHistorySpace S n) :=
+  let instPath : MeasurableSpace (Fin (n + 1) → S) := MeasurableSpace.pi
+  let instClocks : MeasurableSpace (S × ℕ → ℝ) := MeasurableSpace.pi
+  let instHist : MeasurableSpace (nonExplosionClockHistorySpace S n) :=
     @Prod.instMeasurableSpace _ _ instPath instClocks
   let μ : @Measure (nonExplosionClockHistorySpace S n) instHist :=
     nonExplosionHistoryClockMeasure pathLaw rate
@@ -67,16 +67,16 @@ theorem nonExplosion_clockPrefix_laplace_conditioning
   let g : nonExplosionClockHistorySpace S n → ℝ := fun ω =>
     ∏ k : Fin (n + 1), (1 + θ / rate (ω.1 k))⁻¹
 
-  letI : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
+  let : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
     fun q => isProbabilityMeasure_expMeasure (hrate q.1)
   let μC := nonExplosionClockProductMeasure rate
-  haveI : IsProbabilityMeasure μC :=
+  have : IsProbabilityMeasure μC :=
     ⟨by simp [μC, nonExplosionClockProductMeasure, Measure.infinitePi_eq_pi]⟩
   have hμprob : μ Set.univ = 1 := by
     rw [show μ = pathLaw.prod μC by rfl,
       ← Set.univ_prod_univ, Measure.prod_prod]
     simp
-  haveI : IsProbabilityMeasure μ := ⟨hμprob⟩
+  have : IsProbabilityMeasure μ := ⟨hμprob⟩
 
   have hm : m ≤ instHist := by
     change MeasurableSpace.comap
@@ -138,7 +138,7 @@ theorem nonExplosion_clockPrefix_laplace_conditioning
       exact hz
     have hConditional := nonExplosion_pathClockWaitVector_conditional_law
       (S := S) (n := n) pathLaw rate hrate z hAtom
-    letI : ∀ j : Fin (n + 1), IsProbabilityMeasure (expMeasure (rate (z j))) :=
+    let : ∀ j : Fin (n + 1), IsProbabilityMeasure (expMeasure (rate (z j))) :=
       fun j => isProbabilityMeasure_expMeasure (hrate (z j))
     have hEvalLaw : HasLaw (fun x : Fin (n + 1) → ℝ => x k)
         (expMeasure (rate (z k)))

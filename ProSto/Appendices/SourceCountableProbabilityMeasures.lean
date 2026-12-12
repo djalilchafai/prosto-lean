@@ -48,7 +48,7 @@ theorem sourceProbabilityMeasure_eq (μ : Measure E) [IsProbabilityMeasure μ] :
   apply Measure.ext_of_singleton
   intro x
   rw [countableProbabilityMeasure, Measure.sum_apply _ (measurableSet_singleton x)]
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
   rw [tsum_eq_single x]
   · simp [sourceProbabilityMass, ENNReal.ofReal_toReal (measure_ne_top μ {x})]
   · intro y hy

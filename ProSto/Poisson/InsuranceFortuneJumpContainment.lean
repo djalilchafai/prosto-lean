@@ -17,7 +17,7 @@ theorem insuranceCount_leftLimit_at_arrival (w : ℕ → ℝ)
   have hstep : sourcePoissonArrival w n < (T:ℝ) :=
     sourcePoissonArrival_strictMono w hw (Nat.lt_succ_self n)
   have hU : ∀ᶠ u : ℝ≥0 in 𝓝 T, sourcePoissonArrival w n < (u:ℝ) :=
-    continuous_subtype_val.continuousAt.preimage_mem_nhds (Ioi_mem_nhds hstep)
+    continuous_subtypeVal.continuousAt.preimage_mem_nhds (Ioi_mem_nhds hstep)
   apply tendsto_const_nhds.congr'
   filter_upwards [nhdsWithin_le_nhds hU,self_mem_nhdsWithin] with u hu' hut
   symm
@@ -93,7 +93,7 @@ theorem insuranceFortune_continuousAt_off_arrivals (w X : ℕ → ℝ) (c p : �
       exact hoff k he.symm
   have hU : ∀ᶠ u : ℝ≥0 in 𝓝 t,
       sourcePoissonArrival w n < (u:ℝ) ∧ (u:ℝ)<sourcePoissonArrival w (n+1) :=
-    continuous_subtype_val.continuousAt.preimage_mem_nhds (Ioo_mem_nhds hs hb.2)
+    continuous_subtypeVal.continuousAt.preimage_mem_nhds (Ioo_mem_nhds hs hb.2)
   have he : insuranceRuinFortune w X c p =ᶠ[𝓝 t]
       (fun u : ℝ≥0 => c+p*(u:ℝ)-∑ i ∈ Finset.range n,X i) := by
     filter_upwards [hU] with u hu'

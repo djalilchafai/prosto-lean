@@ -44,7 +44,7 @@ theorem source_discreteObservation_fiber_positive_ae
   have hZmeas : MeasurableSet Z := hZcount.measurableSet
   have hPreimage : Y ⁻¹' Z = ⋃ z : Z, {ω | Y ω = z.1} := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_iUnion, Z]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_iUnion, Z]
     constructor
     · rintro ⟨hrange, hzero⟩
       exact ⟨⟨Y ω, hrange, hzero⟩, rfl⟩
@@ -54,7 +54,7 @@ theorem source_discreteObservation_fiber_positive_ae
       exact z.property
   have hPreimageNull : P (Y ⁻¹' Z) = 0 := by
     rw [hPreimage]
-    letI : Countable Z := hZcount.to_subtype
+    let : Countable Z := hZcount.to_subtype
     apply measure_iUnion_null
     intro z
     exact z.property.2
@@ -81,12 +81,12 @@ theorem source_discreteObservation_fiberAverageSum_eq
     sourceDiscreteObservationFiberAverageSum P Y X y =
       sourceDiscreteObservationFiberAverage P Y X y := by
   classical
-  letI : Countable (Set.range Y) := hCount.to_subtype
+  let : Countable (Set.range Y) := hCount.to_subtype
   have hyRange : y ∈ Set.range Y := by
     by_contra h
     have hFiber : {ω | Y ω = y} = ∅ := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       intro hω
       exact h ⟨ω, hω⟩
     rw [hFiber, measure_empty] at hy
@@ -163,7 +163,7 @@ theorem source_discreteObservation_conditionalExpectation_formula
     have hCandidate : discreteConditionalCandidate P B X ω =
         (∫ z in A, X z ∂P) / P.real A := by
       rw [hAtom]
-      rw [discreteAtomAverage, if_pos hden, hCell]
+      rw [discreteAtomAverage, ite_eq_left hden, hCell]
     calc
       h y = h (Y ω) := by rw [hω]
       _ = discreteConditionalCandidate P B X ω := hFactor ω

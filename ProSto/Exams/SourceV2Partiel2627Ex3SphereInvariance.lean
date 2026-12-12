@@ -401,8 +401,8 @@ theorem charFun_act {n : ℕ} {ν : Measure (Rn n)} [IsFiniteMeasure ν]
     _ = charFun ν t := by
       rw [charFun_apply, integral_map (measurable_act O).aemeasurable (by fun_prop),
         charFun_apply]
-      congr 1
-      funext x
+      refine integral_congr_ae (ae_of_all _ fun x => ?_)
+      try dsimp only
       rw [inner_act_act hO]
 
 theorem smul_dir_self {n : ℕ} {s : Rn n} (hs : s ≠ 0) : ‖s‖ • dir s = s := by
@@ -442,9 +442,9 @@ theorem integral_expInner_fst {n : ℕ} (r : ℝ) (ν₁ ν₂ : Measure (Rn n))
     [IsFiniteMeasure ν₂] :
     ∫ p, expInner r p ∂(ν₁.prod ν₂) = ∫ u, charFun ν₂ (r • u) ∂ν₁ := by
   rw [integral_prod _ (integrable_expInner r ν₁ ν₂)]
-  congr 1; funext u
+  refine integral_congr_ae (ae_of_all _ fun u => ?_); try dsimp only
   rw [charFun_apply]
-  congr 1; funext x
+  refine integral_congr_ae (ae_of_all _ fun x => ?_); try dsimp only
   rw [expInner, real_inner_smul_right, real_inner_comm]
 
 /-- Conditioning on the second coordinate (Fubini). -/
@@ -452,9 +452,9 @@ theorem integral_expInner_snd {n : ℕ} (r : ℝ) (ν₁ ν₂ : Measure (Rn n))
     [IsFiniteMeasure ν₂] :
     ∫ p, expInner r p ∂(ν₁.prod ν₂) = ∫ x, charFun ν₁ (r • x) ∂ν₂ := by
   rw [integral_prod_symm _ (integrable_expInner r ν₁ ν₂)]
-  congr 1; funext x
+  refine integral_congr_ae (ae_of_all _ fun x => ?_); try dsimp only
   rw [charFun_apply]
-  congr 1; funext u
+  refine integral_congr_ae (ae_of_all _ fun u => ?_); try dsimp only
   rw [expInner, real_inner_smul_right]
 
 theorem integral_charFun_sphere {n : ℕ} (ν ν' : Measure (Rn n)) [IsFiniteMeasure ν]
@@ -722,12 +722,12 @@ def twoPoint (p : ℝ) : Measure (Rn 1) :=
 theorem twoPoint_isProbability {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
     IsProbabilityMeasure (twoPoint p) := by
   constructor
-  simp only [twoPoint, Measure.add_apply, Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
+  simp only [twoPoint, add_apply, smul_apply, measure_univ, smul_eq_mul, mul_one]
   rw [← ENNReal.ofReal_add hp0 (by linarith)]
   simp
 
 theorem twoPoint_apply_e₁ (p : ℝ) : twoPoint p {e₁ 1} = ENNReal.ofReal p := by
-  simp [twoPoint, Measure.add_apply, Measure.smul_apply,
+  simp [twoPoint, add_apply, smul_apply,
     Measure.dirac_apply' _ (measurableSet_singleton _), e₁_ne_neg.symm]
 
 theorem twoPoint_ae_mem (p : ℝ) : ∀ᵐ x ∂twoPoint p, x ∈ unitSphere 1 := by
@@ -763,7 +763,7 @@ theorem unifSphere_one_eq : unifSphere 1 = (1 / 2 : ℝ≥0∞) • (Measure.dir
 
 theorem unifSphere_one_apply_e₁ : unifSphere 1 {e₁ 1} = 1 / 2 := by
   rw [unifSphere_one_eq]
-  simp [Measure.add_apply, Measure.smul_apply,
+  simp [add_apply, smul_apply,
     Measure.dirac_apply' _ (measurableSet_singleton _), e₁_ne_neg.symm]
 
 theorem twoPoint_eq_unif_iff {p : ℝ} (hp0 : 0 ≤ p) :
@@ -807,7 +807,7 @@ theorem dim_one_rotation_answer :
       have hm := h (-1) neg_one_mem_orthMat_one
       have hv := congrArg (fun μ : Measure (Rn 1) => μ {e₁ 1}) hm
       rw [twoPoint_map_act, twoPoint_apply_e₁] at hv
-      simp [act_dim_one, Measure.add_apply, Measure.smul_apply,
+      simp [act_dim_one, add_apply, smul_apply,
         Measure.dirac_apply' _ (measurableSet_singleton _),
         e₁_ne_neg.symm] at hv
       have := (ENNReal.ofReal_eq_ofReal_iff (by linarith) hp0).mp hv
@@ -925,7 +925,7 @@ theorem polar_formula (n : ℕ) [NeZero n] (F : Rn n → ℝ≥0∞) (hF : Measu
     intro r
     have hm : Measurable (fun θ : Rn n => F (r • θ)) := by fun_prop
     rw [unifSphere, ProSto.Gaussian.sphereGaussianUnitSurfaceLaw, lintegral_smul_measure,
-      lintegral_map hm measurable_subtype_coe, smul_eq_mul, ← mul_assoc, ← sphereArea,
+      lintegral_map hm measurable_subtypeVal, smul_eq_mul, ← mul_assoc, ← sphereArea,
       ENNReal.mul_inv_cancel (sphereArea_pos n) (sphereArea_lt_top n), one_mul]
   calc ∫⁻ x, F x ∂volume
       = ∫⁻ x : ({0}ᶜ : Set (Rn n)), F x ∂((volume : Measure (Rn n)).comap (↑)) := by

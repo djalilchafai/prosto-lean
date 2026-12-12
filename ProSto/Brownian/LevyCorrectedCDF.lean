@@ -19,7 +19,7 @@ def levyCorrectedCDF (a t : ℝ) : ℝ :=
   else if t≤0 then 0 else 2*(1-cdf (gaussianReal 0 1) (|a|/Real.sqrt t))
 
 theorem levyGaussian_nonzero_ae : ∀ᵐ x ∂gaussianReal 0 1, x ≠ (0 : ℝ) := by
-  letI : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
+  let : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
   apply ae_iff.mpr
   simpa using (measure_singleton (μ := gaussianReal 0 1) (0 : ℝ))
 
@@ -29,7 +29,6 @@ theorem levyGaussianInverseLaw_cdf_positive (a t : ℝ) (ha : a≠0) (ht : 0<t) 
   have he : (levyInverseSquare a) ⁻¹' Iic t =ᵐ[gaussianReal 0 1]
       {x : ℝ | |a|/Real.sqrt t ≤ |x|} := by
     filter_upwards [levyGaussian_nonzero_ae] with x hx
-    apply propext
     change a^2/x^2 ≤ t ↔ |a|/Real.sqrt t ≤ |x|
     have hh := bmdens_inverse_square_threshold |a| x t (abs_nonneg a) ht hx
     rw [sq_abs] at hh
@@ -42,7 +41,6 @@ theorem levyGaussianInverseLaw_cdf_nonpositive (a t : ℝ) (ha : a≠0) (ht : t�
     cdf (levyGaussianInverseLaw a) t = 0 := by
   have he : (levyInverseSquare a) ⁻¹' Iic t =ᵐ[gaussianReal 0 1] ∅ := by
     filter_upwards [levyGaussian_nonzero_ae] with x hx
-    apply propext
     change (a^2/x^2 ≤ t) ↔ False
     exact iff_false_intro (not_le_of_gt (ht.trans_lt (div_pos (sq_pos_of_ne_zero ha) (sq_pos_of_ne_zero hx))))
   rw [cdf_eq_real, levyGaussianInverseLaw, map_measureReal_apply (by unfold levyInverseSquare; fun_prop) measurableSet_Iic,

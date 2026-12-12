@@ -54,8 +54,7 @@ theorem sourceCtmc_actual_finite_run_exponential_law (S : SourceMarkovProcess Ω
   rw [hm]
   rw [← mul_smul]
   apply congrArg (fun M : Measure (Fin r → ℝ) => c • M)
-  congr 1
-  funext j
+  refine congrArg Measure.pi (funext fun j => ?_)
   rw [sourceCtmcGenerator_exit_rate rate S.transition S.transition_row_sum]
 
 end ProSto.Poisson

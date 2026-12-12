@@ -113,10 +113,10 @@ def sourceRightWalkProcess (ν η : G → ℝ≥0∞) (hν : ∑' g, ν g = 1) (
       simp only [Set.mem_ofPred_eq, b]
       constructor
       · intro h i hi
-        rw [dif_pos (Nat.lt_succ_of_le hi)]; exact h ⟨i, Nat.lt_succ_of_le hi⟩
+        rw [dite_eq_left (Nat.lt_succ_of_le hi)]; exact h ⟨i, Nat.lt_succ_of_le hi⟩
       · intro h i
         have := h i.val (Nat.le_of_lt_succ i.isLt)
-        rwa [dif_pos i.isLt] at this
+        rwa [dite_eq_left i.isLt] at this
     have hB : {q : G × (ℕ → G) | (∀ i : Fin (n+1), sourceRightWalk q i.val = a i) ∧
         sourceRightWalk q (n+1) = y} = {q | ∀ i, i ≤ n+1 → sourceRightWalk q i = b i} := by
       ext q
@@ -124,15 +124,15 @@ def sourceRightWalkProcess (ν η : G → ℝ≥0∞) (hν : ∑' g, ν g = 1) (
       constructor
       · rintro ⟨h, hy⟩ i hi
         rcases Nat.lt_or_ge i (n+1) with hlt | hge
-        · rw [dif_pos hlt]; exact h ⟨i, hlt⟩
+        · rw [dite_eq_left hlt]; exact h ⟨i, hlt⟩
         · have : i = n+1 := le_antisymm hi hge
-          subst this; rw [dif_neg (lt_irrefl _)]; exact hy
+          subst this; rw [dite_eq_right (lt_irrefl _)]; exact hy
       · intro h
         refine ⟨fun i => ?_, ?_⟩
         · have := h i.val (Nat.le_succ_of_le (Nat.le_of_lt_succ i.isLt))
-          rwa [dif_pos i.isLt] at this
+          rwa [dite_eq_left i.isLt] at this
         · have := h (n+1) le_rfl
-          rwa [dif_neg (lt_irrefl _)] at this
+          rwa [dite_eq_right (lt_irrefl _)] at this
     change ((sourceDiscreteMeasure ν).prod (Measure.infinitePi (fun _ : ℕ => sourceDiscreteMeasure η)))
         {q | ∀ i : Fin (n+1), sourceRightWalk q i.val = a i} ≠ 0 at hpos
     change ((sourceDiscreteMeasure ν).prod (Measure.infinitePi (fun _ : ℕ => sourceDiscreteMeasure η)))

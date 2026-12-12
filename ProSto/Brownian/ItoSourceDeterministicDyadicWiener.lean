@@ -22,7 +22,7 @@ def sourceItoDeterministicDyadicWiener (T : ℝ≥0) (m : ℕ) (c : ℕ → ℝ)
 
 lemma sourceItoWienerTime_ae_ne (τ : ℕ → ℝ≥0) :
     ∀ᵐ r ∂sourceWienerTimeMeasure, ∀ i : ℕ, r≠(τ i : ℝ) := by
-  letI : NullSingletonClass sourceWienerTimeMeasure := by
+  let : NullSingletonClass sourceWienerTimeMeasure := by
     unfold sourceWienerTimeMeasure
     infer_instance
   exact ae_all_iff.mpr (fun i => sourceWienerTimeMeasure.ae_ne (τ i : ℝ))

@@ -32,6 +32,6 @@ theorem gram_image_eq {n : ℕ} (A K : Matrix (Fin n) (Fin n) ℝ)
   rw [Matrix.range_toLin', Matrix.range_toLin'] at hle ⊢
   symm
   apply Submodule.eq_of_le_of_finrank_eq hle
-  rw [← Matrix.rank_eq_finrank_span_cols, ← Matrix.rank_eq_finrank_span_cols, hrank]
+  rw [Matrix.finrank_span_range_col, Matrix.finrank_span_range_col, hrank]
 
 end ProSto.Gaussian

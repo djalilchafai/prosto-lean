@@ -39,7 +39,7 @@ theorem canonical_positiveSetHit_after_stopping_ae
       S.measure H • (canonicalSourceLawFrom K hK y).measure at hmap
     have hm : (S.measure.restrict H) ((constructCmRandomTimeShift T y) ⁻¹' Bᶜ)=0 := by
       rw [← Measure.map_apply (measurable_constructCmRandomTimeShift T hT y) hB.compl,
-        hmap,Measure.smul_apply,hBy,smul_zero]
+        hmap,smul_apply,hBy,smul_zero]
     have hb : ∀ᵐ ω ∂S.measure.restrict H,constructCmRandomTimeShift T y ω∈B :=
       ae_iff.mpr hm
     have hi := (ae_restrict_iff' hH).mp hb
@@ -75,7 +75,7 @@ theorem canonical_successiveSetReturns_finite_ae
       ∃ t,actualSuccessiveSetReturn F k ω=some t ∧ ω t∈F := by
     induction k with
     | zero =>
-      letI := (canonicalSourceLawFrom K hK root).probability
+      let := (canonicalSourceLawFrom K hK root).probability
       have hzero : ∀ᵐ ω ∂(canonicalSourceLawFrom K hK root).measure,ω 0=root.val := by
         apply (mem_ae_iff_prob_eq_one
           ((measurableSet_singleton root.val).preimage (measurable_pi_apply 0))).mpr

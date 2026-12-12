@@ -41,7 +41,7 @@ theorem iidRealLIL_array_step_measurable_next_past {Ω : Type*} [MeasurableSpace
   let T := iidRealLILArrayTimes Q G B n
   let U := iidRealLILArrayTimes Q G B (n+1)
   let BP : ℝ≥0 → S → ℝ := fun t z => B t z.1
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hT : IsStoppingTime F T := fun t =>
     iidRealLILPrefixCompletedFiltration_mono Q G B hm (Nat.le_succ n) t _
       (iidRealLILArrayTimes_stopping Q G B hB hm n t)

@@ -79,7 +79,7 @@ theorem isTightFamily_iff_hasCompactSublevelPotential
       exact (hKcompact n).isClosed.isOpen_compl.measurableSet
     have hφMeas : Measurable φ := by
       change Measurable (fun x => ∑' n, term n x)
-      exact Measurable.ennreal_tsum hTermMeas
+      exact Measurable.tsum hTermMeas
     have hTermLsc (n : ℕ) : LowerSemicontinuous (term n) := by
       change LowerSemicontinuous
         ((K n)ᶜ.indicator (fun _ => (1 : ℝ≥0∞)))
@@ -104,7 +104,7 @@ theorem isTightFamily_iff_hasCompactSublevelPotential
             exact hterm k hk
           rw [hsum]
           simp
-        _ ≤ ∑' k, term k x := ENNReal.sum_le_tsum (Finset.range (n + 1))
+        _ ≤ ∑' k, term k x := sum_le_tsum (Finset.range (n + 1))
     /- The source's explicit sublevel identity: the integer-level sublevel
     is exactly the corresponding finite union of compact sets. -/
     have hφLevel (n : ℕ) : {x | φ x ≤ n} = K n := by
@@ -153,7 +153,7 @@ theorem isTightFamily_iff_hasCompactSublevelPotential
           congr 1
           funext n
           exact lintegral_indicator_one (hKcompact n).isClosed.isOpen_compl.measurableSet
-        _ ≤ ∑' n, tightnessError n := ENNReal.tsum_le_tsum fun n => by
+        _ ≤ ∑' n, tightnessError n := tsum_le_tsum fun n => by
           exact (measure_mono (compl_subset_compl.mpr (hK0sub n))).trans (hTail₀ n i)
         _ = 1 := tightnessError_tsum
     exact ⟨φ, hφMeas, hφSublevel, 1, ENNReal.one_ne_top, fun i => hIntegral i⟩

@@ -23,7 +23,7 @@ private theorem restricted_joint_product {Ω E V : Type*} (G : MeasurableSpace �
   apply Measure.ext_prod
   intro S V hS hV
   have h := congrArg (fun ν : Measure _ => ν V) (hLaw (x ⁻¹' S ∩ A) ((hx hS).inter hA))
-  rw [Measure.map_apply hy hV,Measure.restrict_apply (hy hV),Measure.smul_apply,smul_eq_mul] at h
+  rw [Measure.map_apply hy hV,Measure.restrict_apply (hy hV),smul_apply,smul_eq_mul] at h
   rw [Measure.map_apply (hx'.prodMk hy) (hS.prod hV),Measure.restrict_apply ((hx'.prodMk hy) (hS.prod hV)),
     Measure.prod_prod,Measure.map_apply hx' hS,Measure.restrict_apply (hx' hS)]
   simp only [mk_preimage_prod]

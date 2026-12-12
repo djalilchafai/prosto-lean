@@ -268,8 +268,6 @@ theorem intrinsicVolume_flat_eq_volume : intrinsicVolume D D = (volume : Measure
   intro c A hA _
   simp only [coordinateDensity, flat_chartDensity_eq_one, ENNReal.ofReal_one]
   simp
-  change volume A = volume (id '' A)
-  rw [image_id]
 end Flat
 
 end ProSto.Conditioning.IntrinsicRiemannian

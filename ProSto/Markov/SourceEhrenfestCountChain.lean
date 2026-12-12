@@ -11,13 +11,20 @@ open scoped ENNReal
 
 namespace ProSto.Markov
 
+private instance uniformOfFinset_univ_fin_probability (n : ℕ) [NeZero n] :
+    IsProbabilityMeasure (Measure.uniformOfFinset (Finset.univ : Finset (Fin n))) := by
+  constructor
+  rw [Measure.uniformOfFinset_apply]
+  simp
+  exact ENNReal.div_self (by simp [NeZero.ne n]) (by simp)
+
 variable {Ω : Type*} [MeasurableSpace Ω] {d : ℕ} [NeZero d]
 local notation "Config" => Finset (Fin d)
 local notation "CountState" => Fin (d+1)
 
 /-- Distribution of the labeled configuration after one uniform move. -/
 noncomputable def ehrenfestConfigurationRow (A : Config) : Measure Config :=
-  (PMF.uniformOfFintype (Fin d)).toMeasure.map (ehrenfestMove A)
+  (Measure.uniformOfFinset (Finset.univ : Finset (Fin d))).map (ehrenfestMove A)
 
 private theorem configuration_probability (A : Config) : IsProbabilityMeasure (ehrenfestConfigurationRow A) := by
   constructor

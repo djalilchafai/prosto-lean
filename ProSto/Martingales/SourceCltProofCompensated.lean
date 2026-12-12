@@ -65,16 +65,15 @@ theorem source_clt_step_identity
   obtain ⟨-, hstep⟩ := martingaleClt_compensated_step_identity P ℱ X hXs hX2 hmean n C t hV k hk
   rw [integral_sub (martingaleCltCompensatedExponential_integrable P ℱ X hXs n C t hV (k+1) hk)
     (martingaleCltCompensatedExponential_integrable P ℱ X hXs n C t hV k hk.le), hstep]
-  congr 1
-  funext ω
+  refine integral_congr_ae (ae_of_all _ fun ω => ?_)
+  beta_reduce
   rw [martingaleCltCompensatedExponential_prev P ℱ X t k ω]
   simp only [martingaleCltCompensatedError, sourceCltQ]
   set Z := martingaleCltPredictableExponential P ℱ X t k ω
   set v := martingaleCltConditionalVariance P ℱ X k ω
   set r := martingaleCltConditionalRemainder P ℱ X t k ω
   have hinv : Complex.exp (-((t^2/2*v : ℝ) : ℂ)) * Complex.exp (((t^2/2)*v : ℝ)) = 1 := by
-    rw [← Complex.exp_add]
-    simp
+    rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
   push_cast at hinv ⊢
   linear_combination (-(Z * (1 - (t:ℂ)^2/2*v + r))) * hinv
 

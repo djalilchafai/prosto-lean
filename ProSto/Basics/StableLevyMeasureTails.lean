@@ -41,7 +41,7 @@ theorem stableLevyJumpMeasure_positive_tail (α p r : ℝ)
     ext x
     change r < -x ↔ x < -r
     constructor <;> intro h <;> linarith
-  rw [stableLevyJumpMeasure,Measure.add_apply,
+  rw [stableLevyJumpMeasure,add_apply,
     Measure.map_apply measurable_neg measurableSet_Ioi,he,
     stableLevyPositiveMeasure_tail α p r hα hp hr,
     stableLevyPositiveMeasure_negative_tail_zero α (1-p) r hr.le,add_zero]
@@ -53,7 +53,7 @@ theorem stableLevyJumpMeasure_negative_tail (α p r : ℝ)
     ext x
     change -x < -r ↔ r < x
     constructor <;> intro h <;> linarith
-  rw [stableLevyJumpMeasure,Measure.add_apply,
+  rw [stableLevyJumpMeasure,add_apply,
     Measure.map_apply measurable_neg measurableSet_Iio,he,
     stableLevyPositiveMeasure_tail α (1-p) r hα (sub_nonneg.mpr hp) hr,
     stableLevyPositiveMeasure_negative_tail_zero α p r hr.le,zero_add]
@@ -63,7 +63,7 @@ theorem stableLevyJumpMeasure_absolute_tail (α p r : ℝ)
     stableLevyJumpMeasure α p {x : ℝ | r < |x|} = ENNReal.ofReal (r^(-α)) := by
   have he : {x : ℝ | r < |x|} = Ioi r ∪ Iio (-r) := by
     ext x
-    simp only [mem_setOf_eq,mem_union,mem_Ioi,mem_Iio]
+    simp only [mem_ofPred_eq,mem_union,mem_Ioi,mem_Iio]
     rw [lt_abs]
     constructor <;> intro h <;> rcases h with h | h
     · exact Or.inl h
@@ -89,7 +89,7 @@ theorem stableLevyJumpMeasure_singleton (α p x : ℝ) :
   have he : (fun y : ℝ => -y) ⁻¹' {x} = {-x} := by
     ext y
     simp
-  rw [stableLevyJumpMeasure,Measure.add_apply,
+  rw [stableLevyJumpMeasure,add_apply,
     Measure.map_apply measurable_neg (measurableSet_singleton x),he,
     stableLevyPositiveMeasure_singleton,stableLevyPositiveMeasure_singleton,add_zero]
 

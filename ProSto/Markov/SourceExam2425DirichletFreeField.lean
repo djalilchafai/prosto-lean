@@ -402,7 +402,7 @@ theorem source_exam2425_dirichlet_free_field_covariance (K : E → E → ℝ≥0
   have hprob : IsProbabilityMeasure (ENNReal.ofReal S⁻¹ • W) := hgauss ▸ inferInstance
   have hc0 : ENNReal.ofReal S⁻¹ * W Set.univ = 1 := by
     have := hprob.measure_univ
-    rw [Measure.smul_apply, smul_eq_mul] at this
+    rw [smul_apply, smul_eq_mul] at this
     exact this
   have hW0 : W Set.univ ≠ 0 := fun h => by rw [h, mul_zero] at hc0; exact zero_ne_one hc0
   have hWt : W Set.univ ≠ ⊤ := fun h => by
@@ -414,7 +414,7 @@ theorem source_exam2425_dirichlet_free_field_covariance (K : E → E → ℝ≥0
   · rw [exam2425_energy_enum K D hD hB μ e φ φ hφ hφ]
   · have hc1 : c * W Set.univ = 1 := by
       have := hc.measure_univ
-      rw [Measure.smul_apply, smul_eq_mul] at this
+      rw [smul_apply, smul_eq_mul] at this
       exact this
     have hcc : c = ENNReal.ofReal S⁻¹ :=
       (ENNReal.mul_left_inj hW0 hWt).mp (hc1.trans hc0.symm)

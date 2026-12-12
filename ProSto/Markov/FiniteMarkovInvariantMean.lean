@@ -21,7 +21,7 @@ theorem finiteMarkovMean_apply (μ : Measure E) (f : E → ℝ) :
 
 theorem finiteMarkovMean_const (μ : Measure E) (hμ : IsProbabilityMeasure μ) (c : ℝ) :
     finiteMarkovMean μ (fun _ => c)=c := by
-  letI := hμ
+  let := hμ
   have hh : (∑ x,(μ {x}).toReal)=1 := by
     simpa only [ProSto.Appendices.sourceProbabilityMass,tsum_fintype] using (ProSto.Appendices.sourceProbabilityMass_hasSum μ).tsum_eq
   rw [finiteMarkovMean_apply,← Finset.mul_sum,hh,mul_one]
@@ -30,7 +30,7 @@ theorem finiteMarkovMean_operator (K : E → E → ℝ)
     (hK : ∀ x y,0≤K x y) (μ : Measure E) (hμ : IsProbabilityMeasure μ)
     (hInv : InvariantENNWeight (realKernelENN K) (fun x => μ {x})) (g : E → ℝ) :
     finiteMarkovMean μ (finiteMarkovOperator K g)=finiteMarkovMean μ g := by
-  letI := hμ
+  let := hμ
   have hi (y : E) : (∑ x,K x y*(μ {x}).toReal)=(μ {y}).toReal := by
     have hh := congrArg ENNReal.toReal (hInv y)
     change (∑' x,ENNReal.ofReal (K x y)*μ {x}).toReal=(μ {y}).toReal at hh

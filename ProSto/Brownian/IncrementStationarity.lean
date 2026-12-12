@@ -30,7 +30,7 @@ theorem increment_has_gaussian_law_of_min_covariance
     (i : Fin n) :
     HasLaw (fun ω => B (time i.succ) ω - B (time i.castSucc) ω)
       (gaussianReal 0 (time i.succ - time i.castSucc).toNNReal) P := by
-  letI : IsProbabilityMeasure P := hValues.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hValues.isProbabilityMeasure
   let dB : Fin n → Ω → ℝ := fun j ω =>
     B (time j.succ) ω - B (time j.castSucc) ω
   have hIncGaussian : HasGaussianLaw (fun ω j => dB j ω) P := by

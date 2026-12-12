@@ -25,13 +25,13 @@ theorem stableLevyCenteredCompoundPath_zero (μ : Measure ℝ) (rate : ℝ) (ω 
 theorem stableLevyCenteredCompoundPath_memLp (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (rate : ℝ) (hr : 0 < rate) (b : ℝ≥0) (hb : ∀ᵐ x : ℝ ∂μ, |x| ≤ (b : ℝ)) (t : ℝ≥0) :
     MemLp (fun ω => stableLevyCenteredCompoundPath μ rate ω t) 2 (stableLevyCompoundPathInput μ rate) := by
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   exact (stableLevyCompoundPath_memLp_two_bounded_marks μ rate hr b hb t).sub (memLp_const _)
 
 theorem stableLevyCenteredCompoundPath_mean (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (rate : ℝ) (hr : 0 < rate) (b : ℝ≥0) (hb : ∀ᵐ x : ℝ ∂μ, |x| ≤ (b : ℝ)) (t : ℝ≥0) :
     (∫ ω,stableLevyCenteredCompoundPath μ rate ω t ∂stableLevyCompoundPathInput μ rate) = 0 := by
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   change (∫ ω,stableLevyCompoundPath ω t-rate*(t : ℝ)*(∫ x : ℝ,x ∂μ) ∂stableLevyCompoundPathInput μ rate) = 0
   rw [integral_sub
     ((stableLevyCompoundPath_memLp_two_bounded_marks μ rate hr b hb t).integrable (by norm_num)) (integrable_const _),

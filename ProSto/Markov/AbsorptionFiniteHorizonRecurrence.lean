@@ -69,7 +69,7 @@ theorem finiteHittingRecurrence_le_one
         calc
           (∑' y, K x y * finiteHittingRecurrence K F n y) ≤
               ∑' y, K x y * 1 :=
-            ENNReal.tsum_le_tsum fun y => by
+            tsum_le_tsum fun y => by
               exact mul_le_mul_of_nonneg_left (ih y) (by positivity)
           _ = 1 := by simpa using hKrow x
 

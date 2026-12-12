@@ -23,7 +23,7 @@ theorem gaussian_source_absolute_moment_continuous (d : ℕ) (q : ℝ) (hq : 1 �
   let A (a : GaussianParameters d) :=
     toEuclideanCLM (𝕜 := ℝ) (CFC.sqrt a.2.1)
   have hs : Continuous (fun a : GaussianParameters d => CFC.sqrt a.2.1) :=
-    CFC.continuousOn_sqrt.comp_continuous (continuous_subtype_val.comp continuous_snd)
+    CFC.continuousOn_sqrt.comp_continuous (continuous_subtypeVal.comp continuous_snd)
       (fun a => a.2.2.nonneg)
   have hA : Continuous A := by
     change Continuous ((toEuclideanCLM (𝕜 := ℝ)) ∘ (fun a : GaussianParameters d => CFC.sqrt a.2.1))

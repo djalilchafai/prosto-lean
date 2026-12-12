@@ -40,7 +40,7 @@ theorem source_marginal_convolution_hasSum (S : SourceMarkovProcess Ω E) (n m :
     rw [hsum]
     exact measure_ne_top _ _
   have hreal := (ENNReal.summable_toReal hfinite).hasSum
-  rw [← ENNReal.tsum_toReal_eq (ENNReal.ne_top_of_tsum_ne_top hfinite), hsum] at hreal
+  rw [← ENNReal.tsum_toReal_eq (ne_top_of_tsum_ne_top hfinite), hsum] at hreal
   simpa only [ENNReal.toReal_mul, Measure.real_def, law] using hreal
 
 /-- The forward difference of the atom masses is their row action on

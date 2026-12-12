@@ -127,8 +127,8 @@ theorem source_positive_compact_volume_normalization
   refine ⟨hp,hf,?_⟩
   intro A
   change (μ.normalize : Measure T) A = _
-  rw [μ.toMeasure_normalize_eq_of_nonzero hne, Measure.smul_apply]
-  simp only [ENNReal.smul_def, smul_eq_mul, ENNReal.coe_inv (μ.mass_nonzero_iff.mpr hne),hmass]
+  rw [μ.toMeasure_normalize_eq_of_ne_zero hne, smul_apply]
+  simp only [ENNReal.smul_def, smul_eq_mul, ENNReal.coe_inv (μ.mass_ne_zero_iff.mpr hne),hmass]
   rfl
 
 end ProSto.Conditioning

@@ -30,7 +30,7 @@ theorem galtonWatson_arrayLaw_probability (μ : Measure ℕ) [IsProbabilityMeasu
     IsProbabilityMeasure (galtonWatsonOffspringArrayLaw μ) := by
   change IsProbabilityMeasure (Measure.infinitePi
     (fun _ : ℕ => galtonWatsonOffspringRowLaw μ))
-  letI : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
+  let : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
     galtonWatson_rowLaw_probability μ
   infer_instance
 
@@ -39,7 +39,7 @@ array law; each row itself has the iid product law μ^ℕ. -/
 theorem galtonWatson_rows_iid (μ : Measure ℕ) [IsProbabilityMeasure μ] :
     iIndepFun (fun n (ω : GaltonWatsonOffspringArray) => ω n)
       (galtonWatsonOffspringArrayLaw μ) := by
-  letI : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
+  let : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
     galtonWatson_rowLaw_probability μ
   exact iIndepFun_infinitePi (fun _ => measurable_id)
 

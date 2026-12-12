@@ -171,7 +171,6 @@ theorem exponential_fraction_probability
         expMeasure rate (⋃ n : ℕ, Icc (n : ℝ) ((n : ℝ) + u)) := by
     apply measure_congr
     filter_upwards [expMeasure_nonnegative_ae rate] with x hx
-    apply propext
     have hmem : x ∈ (⋃ n : ℕ, Icc (n : ℝ) ((n : ℝ) + u)) ↔
         0 ≤ x ∧ x - (Nat.floor x : ℝ) ≤ u := by
       rw [floor_cell_union_fraction_event u hu hu_one]
@@ -190,10 +189,10 @@ theorem exponential_fraction_probability
           expMeasure rate (Icc (n : ℝ) ((n : ℝ) + u)) := by
       apply measure_congr
       filter_upwards [expMeasure_nonnegative_ae rate] with x hx
-      exact propext (floor_fraction_event_iff_interval x u n hx hu hu_one)
+      exact (floor_fraction_event_iff_interval x u n hx hu hu_one)
     rw [← hevent, hjoint]
     rw [show Real.exp (-rate * (n : ℝ)) = Real.exp (-rate) ^ n by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring]
   have hsum : Summable (fun n : ℕ => q ^ n * c) := by
@@ -245,7 +244,6 @@ theorem exponential_floor_probability
   have hevent : μ {ω | Nat.floor (Y ω) = n} = μ (Y ⁻¹' Ico (n : ℝ) ((n : ℝ) + 1)) := by
     apply measure_congr
     filter_upwards [hY_nonnegative_ae] with ω hω
-    apply propext
     simpa only [Set.mem_preimage] using
       (floor_eq_iff_Ico_nonneg (Y ω) n hω)
   calc

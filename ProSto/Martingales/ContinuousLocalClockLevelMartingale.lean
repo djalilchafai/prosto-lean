@@ -54,7 +54,7 @@ lemma continuousLocal_doubleLevel_setIntegral_limit
     (fun m => (hfg m).aestronglyMeasurable.restrict) hg1 hui hlim
   have hl1 : Tendsto (fun m => ∫⁻ ω, ‖f m ω-g ω‖ₑ ∂P.restrict E) atTop (𝓝 0) := by
     have he (m : ℕ) : eLpNorm (f m-g) 1 (P.restrict E)=∫⁻ ω, ‖f m ω-g ω‖ₑ ∂P.restrict E :=
-      eLpNorm_one_eq_lintegral_enorm ((hfg m).aestronglyMeasurable.restrict.sub hg1.aestronglyMeasurable)
+      eLpNorm_one_eq_lintegral_eNorm ((hfg m).aestronglyMeasurable.restrict.sub hg1.aestronglyMeasurable)
     simpa only [he] using hlp
   exact tendsto_integral_of_L1 g hg1.aestronglyMeasurable
     (Eventually.of_forall (fun m => ((hfg m).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)).integrableOn)) hl1

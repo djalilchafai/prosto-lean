@@ -82,7 +82,7 @@ theorem generalProcess_map_eq_constructCm_of_markovCondition
       ProSto.Poisson.nonExplosionConstructCmPathLaw ν hν P hP default := by
   classical
   let pathLaw : Measure (ℕ → E) := Measure.map X μ
-  haveI : IsProbabilityMeasure pathLaw := by
+  have : IsProbabilityMeasure pathLaw := by
     dsimp [pathLaw]
     infer_instance
   let L : SourceHomogeneousMarkovPathLaw (E := E) := {

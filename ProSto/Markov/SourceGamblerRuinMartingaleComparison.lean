@@ -44,8 +44,8 @@ private theorem fairRuin_average (y : ℕ) (hy : 0 < y) (f : ℕ → ℝ) :
       fairRuinCoin • Measure.dirac (y+1) + fairRuinCoin • Measure.dirac (y-1) := by
     apply Measure.ext_of_singleton
     intro z
-    rw [source_transitionRowMeasure_singleton, Measure.add_apply]
-    simp [ruinWalkKernel,hy.ne',hhalf,Measure.smul_apply,
+    rw [source_transitionRowMeasure_singleton, add_apply]
+    simp [ruinWalkKernel,hy.ne',hhalf,smul_apply,
       Set.indicator_apply,eq_comm]
   rw [he, integral_add_measure ((integrable_dirac (by simp)).smul_measure ENNReal.ofReal_ne_top)
     ((integrable_dirac (by simp)).smul_measure ENNReal.ofReal_ne_top)]

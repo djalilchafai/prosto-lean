@@ -142,7 +142,7 @@ theorem source_upcrossing_counts_def (x : ℕ → ℝ) {a b : ℝ} (hab : a < b)
     · have : sourceT x a b (k + 1) < ⊤ := h.2 hk
       simp [hk, this]
     · have : ¬ sourceT x a b (k + 1) < ⊤ := fun h' => hk (h.1 h')
-      simp only [hk, this, if_false]
+      simp only [hk, this, ite_false]
 
 /-- `N_n` only depends on the terms `x_0, …, x_n`. -/
 theorem sourceUpcrossingsAt_eq_of_prefix (x y : ℕ → ℝ) {a b : ℝ} (hab : a < b) (n : ℕ)
@@ -243,16 +243,16 @@ private theorem chain_freeze_iff (x : ℕ → ℝ) {a b : ℝ} (hab : a < b) (n 
       · rintro ⟨i, j, hs, hij, hi, hj, ht⟩
         have hjn : j ≤ n := by
           by_contra hc
-          simp only [sourceFreezeAfter, if_neg hc] at hj
+          simp only [sourceFreezeAfter, ite_eq_right hc] at hj
           linarith
         have hin : i ≤ n := by omega
-        simp only [sourceFreezeAfter, if_pos hin, if_pos hjn] at hi hj
+        simp only [sourceFreezeAfter, ite_eq_left hin, ite_eq_left hjn] at hi hj
         exact ⟨i, j, hs, hij, hjn, hi, hj, ht⟩
       · rintro ⟨i, j, hs, hij, hjn, hi, hj, ht⟩
         have hin : i ≤ n := by omega
         refine ⟨i, j, hs, hij, ?_, ?_, ht⟩
-        · simpa [sourceFreezeAfter, if_pos hin] using hi
-        · simpa [sourceFreezeAfter, if_pos hjn] using hj
+        · simpa [sourceFreezeAfter, ite_eq_left hin] using hi
+        · simpa [sourceFreezeAfter, ite_eq_left hjn] using hj
 
 private theorem sourceT_le_iff_clip (x : ℕ → ℝ) (a b : ℝ) (n k : ℕ) :
     (∃ t, (upcrossingFirstPassageState x a b k).2 = some t ∧ t ≤ n) ↔
@@ -275,7 +275,7 @@ private theorem freeze_finite_le (x : ℕ → ℝ) {a b : ℝ} (hab : a < b) (n 
       · rename_i m _
         have hb := (firstIndexAfter_spec h).2
         by_contra hc
-        simp only [sourceFreezeAfter, if_neg hc] at hb
+        simp only [sourceFreezeAfter, ite_eq_right hc] at hb
         linarith
 
 /-- Source lines 2130–2135: `{T_k ≤ n}` is the union over

@@ -22,7 +22,7 @@ theorem sourceDiscreteObservationCode_eq_iff {Ω : Type*} (Y : Ω → ℝ)
     (hY : (Set.range Y).Countable) (ω ω' : Ω) :
     sourceDiscreteObservationCode Y hY ω = sourceDiscreteObservationCode Y hY ω' ↔
       Y ω = Y ω' := by
-  letI : Encodable (Set.range Y) := hY.toEncodable
+  let : Encodable (Set.range Y) := hY.toEncodable
   constructor
   · intro h
     exact congrArg Subtype.val (Encodable.encode_injective h)
@@ -71,8 +71,8 @@ theorem sourceDiscreteObservationCell_measurable {Ω : Type*} (Y : Ω → ℝ)
     (hY : (Set.range Y).Countable) (n : ℕ) :
     MeasurableSet[MeasurableSpace.comap Y inferInstance]
       (sourceDiscreteObservationCell Y hY n) := by
-  letI : Encodable (Set.range Y) := hY.toEncodable
-  letI : Countable (Set.range Y) := hY.to_subtype
+  let : Encodable (Set.range Y) := hY.toEncodable
+  let : Countable (Set.range Y) := hY.to_subtype
   have he : sourceDiscreteObservationCell Y hY n =
       ⋃ v : Set.range Y, ⋃ (_ : Encodable.encode v = n), Y ⁻¹' {v.val} := by
     ext ω

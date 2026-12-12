@@ -51,7 +51,7 @@ theorem stableLevyDyadicBandProcess_eventually_uniform_bound (α p : ℝ)
   have hs : Summable (fun j => C*(stableLevyDyadicRadius j)^((2-α)/2)) :=
     (stableLevyDyadicRadius_rpow_summable _ (by linarith)).mul_left C
   have ht : ∑' j,stableLevyBandSeriesInput α p (bad j) ≠ ∞ :=
-    ne_of_lt ((ENNReal.tsum_le_tsum hbound).trans_lt hs.tsum_ofReal_lt_top)
+    ne_of_lt ((tsum_le_tsum hbound).trans_lt hs.tsum_ofReal_lt_top)
   filter_upwards [ae_finite_setOfPred_mem ht] with z hz
   obtain ⟨N,hN⟩ := hz.bddAbove
   refine ⟨N+1,fun j hj t ht => ?_⟩

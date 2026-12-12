@@ -102,7 +102,7 @@ theorem sourceProbabilityMassSet_measure_recovers_mass
     sourceProbabilityMass (countableProbabilityMeasure f) x = f x := by
   change (countableProbabilityMeasure f {x}).toReal = f x
   rw [countableProbabilityMeasure, Measure.sum_apply _ (measurableSet_singleton x)]
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
   rw [tsum_eq_single x]
   · simp [ENNReal.toReal_ofReal (hf.1 x)]
   · intro y hy

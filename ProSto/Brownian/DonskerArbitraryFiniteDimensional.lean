@@ -46,7 +46,7 @@ theorem donsker_arbitrary_finite_dimensional_limit {Ω Ω' ι : Type*}
   have hu : StrictMono u := fun i j hij => e.strictMono hij
   have hu0 : u 0=0 := by
     have hh := hu.monotone (Fin.zero_le (e.symm ⟨0,Finset.mem_insert_self _ _⟩))
-    simpa only [u,e.apply_symm_apply,zero_le,le_zero_iff] using hh
+    simpa only [u,e.apply_symm_apply,zero_le,nonpos_iff_eq_zero] using hh
   have ht (i : ι) : t i ∈ S := Finset.mem_insert_of_mem
     (Finset.mem_image.mpr ⟨i,Finset.mem_univ i,rfl⟩)
   let r : ι → Fin (k+1) := fun i => e.symm ⟨t i,ht i⟩

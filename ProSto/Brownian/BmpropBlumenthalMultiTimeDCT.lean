@@ -41,7 +41,7 @@ theorem bmprop_multiTime_test_integral_factorization_of_shifted_independence
     ∫ ω in A, f (fun i => B (times i) ω) ∂P =
       (P A).toReal * ∫ ω, f (fun i => B (times i) ω) ∂P := by
   let hPre := hB.toIsPreBrownianReal
-  haveI : IsProbabilityMeasure P := hPre.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hPre.isGaussianProcess.isProbabilityMeasure
   let χA : Ω → ℝ := A.indicator (fun _ => (1 : ℝ))
   let X : ℕ → Ω → Fin k → ℝ := fun n ω i => B (times i) ω - B (ε n) ω
   let X₀ : Ω → Fin k → ℝ := fun ω i => B (times i) ω

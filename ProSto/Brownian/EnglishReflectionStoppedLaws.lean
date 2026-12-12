@@ -24,7 +24,7 @@ private theorem completed_stopped_future {Ω : Type*} [mΩ : MeasurableSpace Ω]
   have he : Measurable e := Measurable.of_eval (fun r => (measurable_pi_apply 0).comp (measurable_pi_apply r))
   have hmV : Measurable (fun ω r => V r ω) := Measurable.of_eval (fun r => Measurable.of_eval (fun _ => hm r))
   have hf : ∀ᵐ ω ∂P, T ω < ∞ := (brownianLevelHittingTime_finite_ae hB hm).mono (fun _ h => (h a).1)
-  have hE : {ω | T ω < ∞} =ᵐ[P] univ := hf.mono (fun _ h => propext ⟨fun _ => trivial,fun _ => h⟩)
+  have hE : {ω | T ω < ∞} =ᵐ[P] univ := hf.mono (fun _ h => ⟨fun _ => trivial,fun _ => h⟩)
   have hp : P {ω | T ω < ∞} = 1 := by rw [measure_congr hE, measure_univ]
   have hc : cond P {ω | T ω < ∞} = P := by
     rw [ProbabilityTheory.cond,hp,inv_one,one_smul,Measure.restrict_congr_set hE,Measure.restrict_univ]

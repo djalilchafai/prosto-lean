@@ -17,7 +17,7 @@ def stableLevyOriginalPoissonizationInput {Ω : Type*} [MeasurableSpace Ω]
 theorem stableLevyOriginalPoissonizationInput_probability {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P] (r : ℝ) (hr : 0 < r) :
     IsProbabilityMeasure (stableLevyOriginalPoissonizationInput P r) := by
-  haveI := sourcePoissonGoodClockLaw_probability r hr
+  have := sourcePoissonGoodClockLaw_probability r hr
   unfold stableLevyOriginalPoissonizationInput
   infer_instance
 
@@ -62,7 +62,7 @@ theorem stableLevyOriginalPoissonizationMap_measurePreserving {Ω : Type*} [Meas
     MeasurePreserving (stableLevyOriginalPoissonizationMap X a ε n)
       (stableLevyOriginalPoissonizationInput P r)
       (stableLevyCompoundPathInput (stableLevyOriginalLargeTransformLaw μ a ε n) r) := by
-  haveI := sourcePoissonGoodClockLaw_probability r hr
+  have := sourcePoissonGoodClockLaw_probability r hr
   exact (MeasurePreserving.id (sourcePoissonGoodClockLaw r)).prod
     (stableLevyOriginalLargeMarkArray_measurePreserving P X hm μ hi hl a ε n)
 

@@ -135,7 +135,7 @@ noncomputable section
  theorem cadlagJump_clocks_ne_after_jump (t : ℝ≥0) (ht : 1≤t) (ω : CadlagJumpSample) :
     cadlagJumpRightClock t ω≠cadlagJumpPredictableClock t ω := by
   rw [cadlagJumpRightClock_step,cadlagJumpPredictableClock_step]
-  simp only [if_pos ht]
+  simp only [ite_eq_left ht]
   fin_cases ω <;> norm_num [cadlagJumpVariable]
 
 end

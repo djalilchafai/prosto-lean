@@ -97,7 +97,7 @@ def uniformNonnegativeDyadics : Set ℝ :=
   Set.range (fun p : ℕ × ℕ => (p.2:ℝ)/(2:ℝ)^p.1)
 
 theorem uniformUnitLaw_dyadics_null : uniformUnitLaw uniformNonnegativeDyadics=0 := by
-  letI : NullSingletonClass uniformUnitLaw := ⟨uniformUnitLaw_singleton⟩
+  let : NullSingletonClass uniformUnitLaw := ⟨uniformUnitLaw_singleton⟩
   exact (Set.countable_range _).measure_zero _
 
 /- The closed-interval choice assigns 1 to the all-one sequence, and hence
@@ -127,7 +127,7 @@ theorem fairBitsValue_uniformClosedBinaryDigits (x : ℝ) (hx : x ∈ Icc (0:ℝ
     fairBitsValue (uniformClosedBinaryDigits x)=x := by
   by_cases he : x=1
   · simp [uniformClosedBinaryDigits,he,fairBitsValue_one]
-  · rw [uniformClosedBinaryDigits,if_neg he]
+  · rw [uniformClosedBinaryDigits,ite_eq_right he]
     exact fairBitsValue_uniformBinaryDigits x ⟨hx.1,lt_of_le_of_ne hx.2 he⟩
 
 theorem uniformClosedBinaryDigits_zero : uniformClosedBinaryDigits 0=(fun _ => 0) := by

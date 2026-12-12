@@ -35,8 +35,8 @@ theorem stableLevyCompound_drifted_J1_distribution (T : ℝ≥0) (hT : 0 < T)
     TendstoInDistribution (fun n => stableLevyCompoundDriftedJ1Trajectory (d n) T) atTop
       (stableLevyCompoundDriftedJ1Trajectory e T)
       (fun n => stableLevyCompoundPathInput (μ n) (r n)) (stableLevyCompoundPathInput ν s) := by
-  haveI (n : ℕ) := stableLevyCompoundPathInput_probability (μ n) (r n) (hr n)
-  haveI := stableLevyCompoundPathInput_probability ν s hs
+  have (n : ℕ) := stableLevyCompoundPathInput_probability (μ n) (r n) (hr n)
+  have := stableLevyCompoundPathInput_probability ν s hs
   have hh := stableLevy_distribution_pair_deterministic _ _ _ _
     (stableLevyCompound_J1_distribution T hT μ ν r hr s hs hμ hrlim)
     (fun n => -d n*(T : ℝ)) (-e*(T : ℝ)) (hd.neg.mul_const _)

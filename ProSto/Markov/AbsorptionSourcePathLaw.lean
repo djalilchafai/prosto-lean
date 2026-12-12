@@ -70,7 +70,7 @@ theorem absorptionSource_markov_conditional (K : E → E → ℝ≥0∞)
   have hs : homogeneousStepKernel K n b {y}=K (a (Fin.last n)) y := by
     change transitionRowMeasure K (a (Fin.last n)) {y}=K (a (Fin.last n)) y
     rw [transitionRowMeasure, Measure.sum_apply _ (measurableSet_singleton y)]
-    simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+    simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
     rw [tsum_eq_single y]
     · simp
     · intro z hz

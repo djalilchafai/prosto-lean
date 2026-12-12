@@ -74,7 +74,7 @@ theorem sourceJointDensityConditionalMeanValue_eq_conditionalRowMean_ae
       sourceJointDensityConditionalRow_integrable_ae f hf hFirst]
     with y hyM hRow
   have hrowMean := sourceJointDensityConditionalRow_mean f hf y hyM.1 hyM.2 hRow
-  simp only [sourceJointDensityConditionalMeanValue, if_pos hyM]
+  simp only [sourceJointDensityConditionalMeanValue, ite_eq_left hyM]
   rw [sourceJointDensityFirstMoment]
   rw [hrowMean]
   rw [div_eq_mul_inv]

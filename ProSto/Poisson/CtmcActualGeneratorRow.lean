@@ -25,7 +25,7 @@ theorem sourceCtmcGenerator_diagonal_zero_iff (rate : E → ℝ) (hr : ∀ x, 0 
     sourceCtmcGenerator rate K x x = 0 ↔ K x x = 1 := by
   have hle : K x x ≤ 1 := by rw [← hK x]; exact ENNReal.le_tsum x
   have htop := ne_top_of_le_ne_top ENNReal.one_ne_top hle
-  simp only [sourceCtmcGenerator, if_true]
+  simp only [sourceCtmcGenerator, ite_true]
   constructor
   · intro h
     have hreal : (K x x).toReal = 1 := by

@@ -89,7 +89,7 @@ theorem discrete_jump_joint_conditional_law (S : SourceMarkovProcess Ω E) (n m 
     rw [eq]
     exact MeasurableSet.iUnion fun t => (measurableSet_generalPathStoppingFiber _ _ T ht t).inter
       (sourceMarkovProcess_coordinate_measurable S t (measurableSet_singleton _))
-  refine ⟨measure_congr (ae_cond_of_forall_mem hH (fun ω hω => propext (discrete_jump_joint_event_iff S n m hm x y hxy ω hω))), ?_⟩
+  refine ⟨measure_congr (ae_cond_of_forall_mem hH (fun ω hω => (discrete_jump_joint_event_iff S n m hm x y hxy ω hω))), ?_⟩
   cases m with
   | zero => omega
   | succ d =>

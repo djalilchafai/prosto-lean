@@ -31,7 +31,7 @@ instance poissonUniformIntervalLaw_atomless (t : ℝ) :
   constructor
   intro x
   have hz : volume ({x} ∩ Ioo 0 t) = 0 := measure_mono_null Set.inter_subset_left (measure_singleton x)
-  simp [poissonUniformIntervalLaw, ProbabilityTheory.cond, Measure.smul_apply,
+  simp [poissonUniformIntervalLaw, ProbabilityTheory.cond, smul_apply,
     Measure.restrict_apply (measurableSet_singleton x), hz]
 
 def poissonUniformOrderStatisticLaw (n : ℕ) (t : ℝ) : Measure (Fin n → ℝ) :=
@@ -44,11 +44,11 @@ theorem poisson_uniform_product_density (n : ℕ) (t : ℝ) (ht : 0 < t) :
   classical
   apply Measure.pi_eq
   intro s hs
-  rw [Measure.smul_apply, Measure.restrict_apply (MeasurableSet.univ_pi hs)]
+  rw [smul_apply, Measure.restrict_apply (MeasurableSet.univ_pi hs)]
   have he : (Set.univ.pi s) ∩ Set.univ.pi (fun _ : Fin n => Ioo 0 t) =
       Set.univ.pi (fun i => s i ∩ Ioo 0 t) := by ext w; simp; aesop
   rw [he, volume_pi, Measure.pi_pi]
-  simp only [poissonUniformIntervalLaw, ProbabilityTheory.cond, Measure.smul_apply,
+  simp only [poissonUniformIntervalLaw, ProbabilityTheory.cond, smul_apply,
     Measure.restrict_apply (hs _), Real.volume_Ioo, sub_zero]
   simp only [smul_eq_mul]
   rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]

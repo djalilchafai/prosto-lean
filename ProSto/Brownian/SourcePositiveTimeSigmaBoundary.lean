@@ -39,7 +39,7 @@ theorem positive_observations_ae_generate_all {Ω : Type*} [MeasurableSpace Ω]
   rintro A ⟨S,hS,rfl⟩
   refine ⟨_,⟨_,fillInitialZero_measurable hS,rfl⟩,?_⟩
   filter_upwards [hz] with ω h
-  change ((fun t => B t ω) ∈ S) = (fillInitialZero _ ∈ S)
+  change ((fun t => B t ω) ∈ S) ↔ (fillInitialZero _ ∈ S)
   rw [fillInitialZero_path B ω h]
 
 theorem brownian_positive_observation_field_counterexample :

@@ -36,7 +36,9 @@ theorem stableLevyFirstExitEvent_measurable {Ω : Type*} [MeasurableSpace Ω]
     MeasurableSet[simpleWalkIncrementFiltration X hm j] (stableLevyFirstExitEvent X R j) := by
   let F := simpleWalkIncrementFiltration X hm
   have ha : StronglyAdapted F (stableLevyPartialSum X) := stableLevyPartialSum_stronglyAdapted X hm
-  letI : MeasurableSpace Ω := F j
+  let : MeasurableSpace Ω := F j
+  change MeasurableSet ({ω | R < |stableLevyPartialSum X j ω|} ∩
+    {ω | ∀ i, i < j → |stableLevyPartialSum X i ω| ≤ R})
   apply MeasurableSet.inter
   · exact measurableSet_lt measurable_const (ha j).measurable.abs
   · change MeasurableSet {ω | ∀ i, i < j → |stableLevyPartialSum X i ω| ≤ R}

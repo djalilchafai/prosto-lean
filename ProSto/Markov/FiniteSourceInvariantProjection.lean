@@ -49,7 +49,7 @@ theorem finite_source_class_projection_invariant [Finite E] (K : E → E → ℝ
         simp [sourceInvariantClassProjection,hz,hzμ]
   · rw [show sourceInvariantClassProjection (sourceCommunicationClass K x) μ y=0 by
       simp [sourceInvariantClassProjection,hy]]
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro z
     by_cases hz : z∈sourceCommunicationClass K x
     · simp [sourceRecurrentClass_row_support K hK x hx z hz y hy]
@@ -73,7 +73,7 @@ theorem finite_source_class_projection_proportional [Finite E] (K : E → E → 
       · simpa [ν,sourceInvariantClassProjection,hz] using hf z
       · simp [ν,sourceInvariantClassProjection,hz])
   by_cases ha : a=0
-  · have hz : ν y=0 := ENNReal.tsum_eq_zero.mp ha y
+  · have hz : ν y=0 := tsum_eq_zero_iff.mp ha y
     change ν y=a*_
     rw [ha,hz,zero_mul]
   · have hnormInv : InvariantENNWeight K (fun z => ν z/a) := by

@@ -75,14 +75,14 @@ theorem uniform_return_moment_implies_polynomial_mixing (K : E → E → ℝ) (h
   have bound (x : E) := firstMoment_le_uniform Q rows k hk x
   have fin := finite_of_uniform μ M hM fun x => (ENNReal.inv_le_inv.mpr (bound x)).trans_eq (kac x).2.symm
   refine ⟨fin,?_⟩
-  letI := Fintype.ofFinite E
+  let := Fintype.ofFinite E
   obtain ⟨r,hp,ρ,hρ,hρ',_,rates⟩ := cv_aper_exp_fini_full_source_theorem K hn hr hi z aper
   intro ν hν d
   have speed : Tendsto (fun n : ℕ => (n:ℝ)^k*d n) atTop (𝓝 0) := by
     apply squeeze_zero _ _ (poly_geometric r k hp hρ.le hρ')
     · intro n
       apply mul_nonneg (by positivity)
-      letI := sourceKernelLawMeasure_probability Q rows ν hν n
+      let := sourceKernelLawMeasure_probability Q rows ν hν n
       change 0 ≤ sourceTotalVariation (sourceKernelLawMeasure Q ν n) μ
       rw [sourceTotalVariation_attained]
       exact abs_nonneg _

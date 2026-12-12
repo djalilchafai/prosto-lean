@@ -22,7 +22,7 @@ theorem source_transitionRowMeasure_singleton (K : E → E → ℝ≥0∞) (x y 
     transitionRowMeasure K x {y} = K x y := by
   classical
   rw [transitionRowMeasure, Measure.sum_apply _ (measurableSet_singleton y)]
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
   rw [tsum_eq_single y]
   · simp
   · intro z hz

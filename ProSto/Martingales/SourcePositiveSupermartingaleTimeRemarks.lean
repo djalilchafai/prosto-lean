@@ -82,7 +82,7 @@ theorem source_continuous_explosion_threshold_bounded :
   have hle : ∀ R : ℝ, sInf {s | 0 ≤ s ∧ s < 1 ∧ R < a s} ≤ 1 := by
     intro R
     obtain ⟨s, hs⟩ := hne R
-    exact (csInf_le ⟨0, fun x hx => hx.1⟩ hs).trans hs.2.1.le
+    exact (csInf_le (s := {s | 0 ≤ s ∧ s < 1 ∧ R < a s}) ⟨0, fun x hx => hx.1⟩ hs).trans hs.2.1.le
   refine ⟨hne, hle, fun h => ?_⟩
   obtain ⟨R, hR⟩ := (h.eventually (eventually_gt_atTop (1 : ℝ))).exists
   exact absurd (hle R) (not_le.mpr hR)

@@ -49,7 +49,7 @@ theorem sourceWienerLp_eq_zero_of_interval_orthogonal (f : SourceWienerHilbert)
     apply hx
     · simpa only [uIcc_of_le (Nat.cast_nonneg N),NNReal.coe_natCast] using hxN
     · simp [uIcc_of_le (Nat.cast_nonneg N)]
-  letI : NullSingletonClass sourceWienerTimeMeasure := by
+  let : NullSingletonClass sourceWienerTimeMeasure := by
     change NullSingletonClass ((volume : Measure ℝ).restrict (Ici 0))
     infer_instance
   have hpos : ∀ᵐ x ∂sourceWienerTimeMeasure,0 < x := by
@@ -75,7 +75,7 @@ theorem sourceWienerLp_eq_zero_of_interval_orthogonal (f : SourceWienerHilbert)
 theorem sourceWienerStepIntegrand_dense : DenseRange sourceWienerStepIntegrand := by
   let K : Submodule ℝ SourceWienerHilbert :=
     (Submodule.span ℝ (Set.range sourceWienerTimeVector)).topologicalClosure
-  letI : CompleteSpace K := (Submodule.isClosed_topologicalClosure _).completeSpace_coe
+  let : CompleteSpace K := (Submodule.isClosed_topologicalClosure _).completeSpace_coe
   have htop : K = ⊤ := by
     apply (Submodule.orthogonal_eq_bot_iff (K := K)).mp
     apply le_antisymm _ bot_le

@@ -51,7 +51,7 @@ theorem mh_diagonal_completion_stochastic_row
     unfold mhOffDiagonalRowSum
     calc
       (∑' y : α, if y = x then 0 else P x y) ≤ ∑' y : α, R x y :=
-        ENNReal.tsum_le_tsum fun y => by
+        tsum_le_tsum fun y => by
           by_cases hy : y = x
           · simp [hy]
           · simpa [hy] using hP x y hy
@@ -64,7 +64,7 @@ theorem mh_diagonal_completion_stochastic_row
     (∑' y : α, mhCompletedTransition P x y) =
         mhCompletedTransition P x x +
           ∑' y : α, if y = x then 0 else mhCompletedTransition P x y :=
-      ENNReal.tsum_eq_add_tsum_ite (f := fun y => mhCompletedTransition P x y) x
+      tsum_eq_add_tsum_ite (f := fun y => mhCompletedTransition P x y) x
     _ = mhDiagonalCompletion P x + mhOffDiagonalRowSum P x := by
       congr 1
       · simp [mhCompletedTransition]

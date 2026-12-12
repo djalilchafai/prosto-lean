@@ -25,7 +25,6 @@ private theorem closed_set_occupancy_limit (S : SourceMarkovProcess Ω E) (C : S
   have eq (n : ℕ) : S.measure (B n) = S.measure {ω | S.trajectory ω n ∈ C} := by
     apply measure_congr
     filter_upwards [sourceMarkov_closedSet_absorbing_source S C hc] with ω hω
-    apply propext
     constructor
     · rintro ⟨j,hj,hC⟩
       simpa only [Nat.add_sub_of_le hj] using hω j (n-j) hC
@@ -43,8 +42,8 @@ theorem finite_recurrent_class_capture_weights [Finite E] (S : SourceMarkovProce
       (∑' q, α q)=1 := by
   classical
   intro K hr R α
-  letI := S.probability
-  letI := Fintype.ofFinite (sourceRecurrentClassIndex K hr)
+  let := S.probability
+  let := Fintype.ofFinite (sourceRecurrentClassIndex K hr)
   have closed (q : sourceRecurrentClassIndex K hr) : sourceKernelClassClosed K hr (sourceRecurrentClassSet K hr q) := by
     rw [sourceRecurrentClassSet_eq_class];exact sourceRecurrentClass_closed _ _ _ (sourceRecurrentClassRepresentative_recurrent _ _ _)
   have lim (q : sourceRecurrentClassIndex K hr) := closed_set_occupancy_limit S _ (closed q)

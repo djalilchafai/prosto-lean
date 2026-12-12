@@ -27,7 +27,7 @@ theorem iidRealLIL_past_event_after_stop {Ω : Type*} [mΩ : MeasurableSpace Ω]
   · have he : (A ∩ {ω | (s : ℝ≥0∞) < T ω}) ∩
         {ω | min (T ω) (u : ℝ≥0∞) ≤ (r : ℝ≥0∞)} = ∅ := by
       ext ω
-      simp only [mem_inter_iff, mem_setOf_eq, mem_empty_iff_false, iff_false]
+      simp only [mem_inter_iff, mem_ofPred_eq, mem_empty_iff_false, iff_false]
       rintro ⟨⟨_, hTs⟩, hmin⟩
       rcases min_le_iff.mp hmin with ht | hu
       · exact (not_lt_of_ge ht) (lt_trans (ENNReal.coe_lt_coe.mpr (lt_of_not_ge hsr)) hTs)
@@ -71,7 +71,7 @@ theorem iidRealLIL_stopped_martingale {Ω : Type*} [mΩ : MeasurableSpace Ω]
       exact (not_lt_of_ge hC.2) hE.2
     have hAeq : A = C ∪ E := by
       ext ω
-      simp only [C, E, mem_union, mem_inter_iff, mem_setOf_eq]
+      simp only [C, E, mem_union, mem_inter_iff, mem_ofPred_eq]
       by_cases h : T ω ≤ (s : ℝ≥0∞)
       · simp [h, not_lt_of_ge h]
       · simp [h, lt_of_not_ge h]

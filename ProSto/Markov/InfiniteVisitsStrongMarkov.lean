@@ -73,7 +73,7 @@ theorem pathVisitCount_eq_timeZero_add_afterZero
   let g : ℕ → ℝ≥0∞ := fun n => if ω n = y then 1 else 0
   change (∑' n : ℕ, g n) = (if ω 0 = y then 1 else 0) +
     ∑' n : ℕ, if ω (n + 1) = y then 1 else 0
-  have hsplit := ENNReal.tsum_eq_add_tsum_ite (f := g) 0
+  have hsplit := tsum_eq_add_tsum_ite (f := g) 0
   calc
     (∑' n : ℕ, g n) = g 0 + ∑' n : ℕ,
         @ite ℝ≥0∞ (n = 0) (Classical.propDecidable (n = 0)) 0 (g n) := hsplit

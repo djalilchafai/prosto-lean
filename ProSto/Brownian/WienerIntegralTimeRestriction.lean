@@ -10,7 +10,7 @@ noncomputable section
 namespace ProSto.Brownian
 
 def sourceWienerRestrict (s : Set ℝ) (hs : MeasurableSet s) (f : SourceWienerHilbert) : SourceWienerHilbert :=
-  ((Lp.memLp f).indicator hs).toLp (s.indicator f)
+  ((Lp.memLp f).indicator hs.nullMeasurableSet).toLp (s.indicator f)
 
 theorem sourceWienerRestrict_ae (s : Set ℝ) (hs : MeasurableSet s) (f : SourceWienerHilbert) :
     sourceWienerRestrict s hs f =ᵐ[sourceWienerTimeMeasure] s.indicator f := MemLp.coeFn_toLp _

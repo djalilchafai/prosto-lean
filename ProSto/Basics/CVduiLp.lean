@@ -25,7 +25,7 @@ theorem abs_sub_rpow_le {x y : ℝ} {p : ℝ} (hp : 0 ≤ p) :
   have htri : ‖x - y‖₊ ≤ ‖x‖₊ + ‖y‖₊ := by
     calc
       ‖x - y‖₊ = ‖x + -y‖₊ := by rw [sub_eq_add_neg]
-      _ ≤ ‖x‖₊ + ‖-y‖₊ := nnnorm_add_le _ _
+      _ ≤ ‖x‖₊ + ‖-y‖₊ := nnNorm_add_le _ _
       _ = ‖x‖₊ + ‖y‖₊ := by simp
   have hcast : (‖x - y‖₊ : ENNReal) ≤ (‖x‖₊ : ENNReal) + (‖y‖₊ : ENNReal) := by
     exact_mod_cast htri

@@ -24,7 +24,7 @@ theorem gibbs_two_stage_sampler (μ : Measure (Fin d → F)) [IsProbabilityMeasu
           P.map (fun ω => Function.update x (I ω) (T ω)) = actual := by
   classical
   intro κ actual update
-  letI : IsMarkovKernel κ := ⟨fun i => (gibbs_original_conditional_coordinate μ positive μ id measurable_id
+  let : IsMarkovKernel κ := ⟨fun i => (gibbs_original_conditional_coordinate μ positive μ id measurable_id
     (by simp) i x).2.2.1⟩
   have mup : Measurable update := measurable_of_countable _
   have full : (index ⊗ₘ κ).map update = actual := by
@@ -33,7 +33,7 @@ theorem gibbs_two_stage_sampler (μ : Measure (Fin d → F)) [IsProbabilityMeasu
     change _ = (Measure.sum _) B
     rw [Measure.sum_apply _ mb]
     apply tsum_congr; intro i
-    rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply (measurable_of_countable (Function.update x i)) mb,mul_comm]
+    rw [smul_apply,smul_eq_mul,Measure.map_apply (measurable_of_countable (Function.update x i)) mb,mul_comm]
     rfl
   refine ⟨inferInstance,?_,full,?_,?_⟩
   · exact Measure.fst_compProd index κ

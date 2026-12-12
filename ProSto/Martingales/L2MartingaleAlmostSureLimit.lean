@@ -57,7 +57,7 @@ theorem martingale_ae_tendsto_pathwiseLimit
   have hCauchy := ae_cauchySeq_of_tailOscillation_lintegral_tendsto_zero
     μ M hMeas hOsc
   filter_upwards [hCauchy] with ω hω
-  simpa only [martingalePathwiseLimit, dif_pos hω] using
+  simpa only [martingalePathwiseLimit, dite_eq_left hω] using
     Classical.choose_spec (cauchySeq_tendsto_of_complete hω)
 
 /-- Uniqueness in measure identifies the pathwise limit with any other limit

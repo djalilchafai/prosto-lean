@@ -26,7 +26,7 @@ theorem iidRealLILClockIndex_bounds (τ : ℕ → ℝ≥0) (h0 : τ 0 = 0)
     exact (not_lt_of_ge (show (0 : ℝ≥0) ≤ t from bot_le)) hh
   have hpos : 0 < Nat.find hex := Nat.pos_of_ne_zero hn
   have hsucc : Nat.find hex - 1 + 1 = Nat.find hex := Nat.sub_add_cancel hpos
-  rw [iidRealLILClockIndex, dif_pos hex, hsucc]
+  rw [iidRealLILClockIndex, dite_eq_left hex, hsucc]
   exact ⟨le_of_not_gt (Nat.find_min hex (Nat.sub_lt hpos (by decide))), Nat.find_spec hex⟩
 
 theorem iidRealLILClockIndex_tendsto (τ : ℕ → ℝ≥0) (h0 : τ 0 = 0)

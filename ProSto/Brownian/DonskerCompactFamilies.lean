@@ -19,7 +19,7 @@ def donskerCompactFamily (M : ℕ → ℝ) (δ : ℕ → ℕ → ℝ) : Set C(�
 
 theorem donskerPathConstraints_closed (M : ℕ → ℝ) (δ : ℕ → ℕ → ℝ) :
     IsClosed {f : ℝ≥0 → ℝ | donskerPathConstraints M δ f} := by
-  simp only [donskerPathConstraints, setOf_forall, setOf_and]
+  simp only [donskerPathConstraints, ofPred_forall, ofPred_and]
   apply isClosed_iInter
   intro R
   apply IsClosed.inter

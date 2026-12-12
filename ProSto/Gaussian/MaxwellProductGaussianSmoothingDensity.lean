@@ -32,8 +32,8 @@ theorem maxwellStandardGaussianNormalizer_pos :
 theorem maxwell_standard_gaussianPDF_kernel (x : ℝ) :
     gaussianPDF 0 1 x = ENNReal.ofReal
       (maxwellStandardGaussianNormalizer * maxwellGaussianKernel x) := by
-  unfold gaussianPDF
-  congr 1
+  rw [gaussianPDF]
+  refine congrArg ENNReal.ofReal ?_
   simp [gaussianPDFReal_def, maxwellStandardGaussianNormalizer,
     maxwellGaussianKernel, Real.norm_eq_abs, sq_abs]
 
@@ -111,13 +111,12 @@ theorem maxwell_product_standard_gaussian_density_log_potentials
     congr 1
     simpa only [one_mul] using maxwell_product_gaussian_smoothing_factorization μ 1 x
   have hkcont : Continuous k := by
-    simp_rw [show k = fun x => maxwellStandardGaussianNormalizer ^ n *
-      ∏ i, maxwellCoordinateGaussianSmoothing (μ i) 1 (x i) from funext hK]
-    apply continuous_const.mul
-    apply continuous_finsetProd
-    intro i hi
-    exact (maxwellCoordinateGaussianSmoothing_contDiff (μ i) 1).continuous.comp
-      (continuous_apply i)
+    have hc : Continuous (fun x : Fin n → ℝ => maxwellStandardGaussianNormalizer ^ n *
+        ∏ i, maxwellCoordinateGaussianSmoothing (μ i) 1 (x i)) := by
+      have hci : ∀ i, Continuous (maxwellCoordinateGaussianSmoothing (μ i) 1) := fun i =>
+        (maxwellCoordinateGaussianSmoothing_contDiff (μ i) 1).continuous
+      fun_prop
+    exact hc.congr (fun x => (hK x).symm)
   have hkpos : ∀ x, 0 < k x := by
     intro x
     rw [hK]

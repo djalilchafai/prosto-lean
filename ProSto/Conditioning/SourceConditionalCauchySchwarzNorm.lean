@@ -22,7 +22,7 @@ lemma sourceCauchySchwarz_sqrt_bound (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
       (hX.integrable_mul hY).abs ω)^2) ≤ᵐ[μ]
       fun ω => sourceSignedConditionalCandidate μ B hB (fun ω => (X ω)^2) hX.integrable_sq ω *
         sourceSignedConditionalCandidate μ B hB (fun ω => (Y ω)^2) hY.integrable_sq ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hXa : MemLp (fun ω => |X ω|) 2 μ := by simpa only [Real.norm_eq_abs] using hX.norm
   have hYa : MemLp (fun ω => |Y ω|) 2 μ := by simpa only [Real.norm_eq_abs] using hY.norm
   have hp := sourceSignedCandidate_congr_ae μ B hB (fun ω => |X ω| * |Y ω|)
@@ -44,7 +44,7 @@ lemma sourceCauchySchwarz_sqrt_bound (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
       (hX.integrable_mul hY) ω|) ≤ᵐ[μ]
       fun ω => Real.sqrt (sourceSignedConditionalCandidate μ B hB (fun ω => (X ω)^2) hX.integrable_sq ω) *
         Real.sqrt (sourceSignedConditionalCandidate μ B hB (fun ω => (Y ω)^2) hY.integrable_sq ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   filter_upwards [sourceSignedCandidate_cauchySchwarz μ B hB X Y hX hY,
     sourceSignedCandidate_nonneg μ B hB (fun ω => (X ω)^2) hX.integrable_sq
       (Eventually.of_forall fun ω => sq_nonneg _),
@@ -59,7 +59,7 @@ lemma sourceCauchySchwarz_sqrt_bound (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     sourceSignedConditionalCandidate μ B hB (fun ω => |X ω*Y ω|) (hX.integrable_mul hY).abs ≤ᵐ[μ]
       fun ω => Real.sqrt (sourceSignedConditionalCandidate μ B hB (fun ω => (X ω)^2) hX.integrable_sq ω) *
         Real.sqrt (sourceSignedConditionalCandidate μ B hB (fun ω => (Y ω)^2) hY.integrable_sq ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   filter_upwards [sourceSignedCandidate_cauchySchwarz_abs_product μ B hB X Y hX hY,
     sourceSignedCandidate_nonneg μ B hB (fun ω => (X ω)^2) hX.integrable_sq
       (Eventually.of_forall fun ω => sq_nonneg _),
@@ -75,7 +75,7 @@ lemma sourceCauchySchwarz_sqrt_bound (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
       sourceSignedConditionalCandidate μ B hB (fun ω => (Y ω)^2) hY.integrable_sq ω=0) →
       sourceSignedConditionalCandidate μ B hB (fun ω => X ω*Y ω) (hX.integrable_mul hY) ω=0 ∧
       sourceSignedConditionalCandidate μ B hB (fun ω => |X ω*Y ω|) (hX.integrable_mul hY).abs ω=0 := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   filter_upwards [sourceSignedCandidate_cauchySchwarz μ B hB X Y hX hY,
     sourceSignedCandidate_cauchySchwarz_abs_product μ B hB X Y hX hY] with ω hh ha
   intro hz

@@ -34,7 +34,7 @@ theorem reversible_jensen_tonelli_calculation (μ : Measure E) (K : E → E → 
   · apply tsum_congr; intro x; apply tsum_congr; intro y
     calc K x y*u y*μ {x} = (μ {x}*K x y)*u y := by ac_rfl
          _ = _ := by rw [rev.2.2 x y]; ac_rfl
-  · rw [ENNReal.tsum_comm]
+  · rw [tsum_comm]
     apply tsum_congr; intro y
     rw [←ENNReal.tsum_mul_left]
     exact tsum_congr fun x => by ac_rfl

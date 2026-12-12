@@ -122,7 +122,6 @@ theorem ppsCountAtomProbability_add_eq_finite_convolution_of_ae_add
     exact hne (hωk.1.symm.trans hωl.1)
   have hUnionAE : {ω | N ω (t + ε) = m} =ᵐ[μ] ⋃ k ∈ I, A k := by
     filter_upwards [hAdd] with ω hAddω
-    apply propext
     simp only [Set.mem_iUnion]
     constructor
     · intro hω

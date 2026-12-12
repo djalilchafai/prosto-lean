@@ -47,7 +47,7 @@ lemma sourcePositiveOriginalAEMultiplierSimple_iSup {Ω : Type*}
     (Z : Ω → ℝ≥0∞) (hZ : AEStronglyMeasurable[B] Z P) (ω : Ω) :
     (⨆ n, sourcePositiveOriginalAEMultiplierSimple (mΩ:=mΩ) P B Z hZ n ω) =
       sourcePositiveOriginalAEMultiplierVersion (mΩ:=mΩ) P B Z hZ ω := by
-  letI : MeasurableSpace Ω := B
+  let : MeasurableSpace Ω := B
   exact SimpleFunc.iSup_eapprox_apply hZ.stronglyMeasurable_mk.measurable ω
 
 lemma sourcePositiveOriginalAEMultiplierSimple_tendsto {Ω : Type*}
@@ -55,7 +55,7 @@ lemma sourcePositiveOriginalAEMultiplierSimple_tendsto {Ω : Type*}
     (Z : Ω → ℝ≥0∞) (hZ : AEStronglyMeasurable[B] Z P) (ω : Ω) :
     Tendsto (fun n => sourcePositiveOriginalAEMultiplierSimple (mΩ:=mΩ) P B Z hZ n ω) atTop
       (𝓝 (sourcePositiveOriginalAEMultiplierVersion (mΩ:=mΩ) P B Z hZ ω)) := by
-  letI : MeasurableSpace Ω := B
+  let : MeasurableSpace Ω := B
   exact SimpleFunc.tendsto_eapprox hZ.stronglyMeasurable_mk.measurable ω
 
 lemma sourcePositiveOriginalAEMultiplierSimple_common_limit {Ω : Type*}
@@ -96,7 +96,7 @@ theorem sourcePositiveOriginalAEMultiplier_iff_measurable_version {Ω : Type*}
       sourcePositiveOriginalAEMultiplierVersion_ae_eq (mΩ:=mΩ) P B Z hZ⟩
   · rintro ⟨W,hW,he⟩
     have hs : StronglyMeasurable[B] W := by
-      letI : MeasurableSpace Ω := B
+      let : MeasurableSpace Ω := B
       exact hW.stronglyMeasurable
     exact hs.aestronglyMeasurable.congr he
 

@@ -30,12 +30,12 @@ theorem donsker_increment_fdd {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableS
   intro i
   have hst : u i.castSucc < u i.succ := hu (show i.castSucc < i.succ from Fin.castSucc_lt_succ)
   have hl := hB.toIsPreBrownianReal.hasLaw_sub (u i.succ) (u i.castSucc)
-  have htime : nndist (u i.succ : ℝ) (u i.castSucc : ℝ) = u i.succ - u i.castSucc := by
+  have htime : nnDist (u i.succ : ℝ) (u i.castSucc : ℝ) = u i.succ - u i.castSucc := by
     apply NNReal.eq
     have hR : (u i.castSucc : ℝ) ≤ (u i.succ : ℝ) := hst.le
-    rw [coe_nndist, Real.dist_eq, NNReal.coe_sub hst.le, abs_of_nonneg (sub_nonneg.mpr hR)]
+    rw [coe_nnDist, Real.dist_eq, NNReal.coe_sub hst.le, abs_of_nonneg (sub_nonneg.mpr hR)]
   change HasLaw (fun ω => B (u i.succ) ω - B (u i.castSucc) ω)
-    (gaussianReal 0 (nndist (u i.succ : ℝ) (u i.castSucc : ℝ))) Q at hl
+    (gaussianReal 0 (nnDist (u i.succ : ℝ) (u i.castSucc : ℝ))) Q at hl
   rw [htime] at hl
   exact ProSto.Markov.sourceDistribution_retarget_law P (gaussianReal 0 (u i.succ-u i.castSucc)) Q _ id
     (fun ω => B (u i.succ) ω - B (u i.castSucc) ω)

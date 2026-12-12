@@ -45,7 +45,7 @@ theorem cond_expProduct_eq_survivalConditionedProduct
   let μ : Measure (Fin (n + 1) → ℝ) :=
     Measure.pi (fun _ : Fin (n + 1) => ProbabilityTheory.expMeasure rate)
   let A : Set (Fin (n + 1) → ℝ) := {x | x 0 ∈ Ioi r}
-  letI : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
+  let : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
   have hpos : ProbabilityTheory.expMeasure rate (Ioi r) ≠ 0 := by
     rw [ProSto.Poisson.ExponentialMeasureMemoryless.expMeasure_tail_formula
@@ -69,7 +69,7 @@ theorem cond_expProduct_eq_survivalConditionedProduct
   have hcondProb : IsProbabilityMeasure
       (ProbabilityTheory.cond (ProbabilityTheory.expMeasure rate) (Ioi r)) :=
     ProbabilityTheory.cond_isProbabilityMeasure hpos
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (ProbabilityTheory.cond (ProbabilityTheory.expMeasure rate) (Ioi r)) := hcondProb
   have hSigma : ∀ i : Fin (n + 1), SigmaFinite (ppsSurvivalConditionedWaitLaws rate r n i) := by
     intro i
@@ -77,7 +77,7 @@ theorem cond_expProduct_eq_survivalConditionedProduct
     split_ifs
     · infer_instance
     · infer_instance
-  letI : ∀ i : Fin (n + 1), SigmaFinite (ppsSurvivalConditionedWaitLaws rate r n i) := hSigma
+  let : ∀ i : Fin (n + 1), SigmaFinite (ppsSurvivalConditionedWaitLaws rate r n i) := hSigma
   have hpi : Measure.pi (ppsSurvivalConditionedWaitLaws rate r n) =
       ProbabilityTheory.cond μ A := by
     apply Measure.pi_eq

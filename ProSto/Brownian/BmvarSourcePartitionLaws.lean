@@ -37,10 +37,10 @@ theorem bmvar_partition_increment_law {Ω : Type*} [MeasurableSpace Ω]
   have h := hB.toIsPreBrownianReal.hasLaw_sub (δ.point (i+1)).toNNReal (δ.point i).toNNReal
   have hi := δ.point_nonneg hu i
   have hj := δ.point_nonneg hu (i+1)
-  have he : nndist ((δ.point (i+1)).toNNReal : ℝ) ((δ.point i).toNNReal : ℝ) =
+  have he : nnDist ((δ.point (i+1)).toNNReal : ℝ) ((δ.point i).toNNReal : ℝ) =
       (δ.point (i+1)-δ.point i).toNNReal := by
     apply NNReal.eq
-    simp only [coe_nndist, Real.dist_eq, Real.coe_toNNReal _ hi, Real.coe_toNNReal _ hj,
+    simp only [coe_nnDist, Real.dist_eq, Real.coe_toNNReal _ hi, Real.coe_toNNReal _ hj,
       abs_of_nonneg (sub_nonneg.mpr (δ.point_monotone (Nat.le_succ i))),
       Real.coe_toNNReal _ (sub_nonneg.mpr (δ.point_monotone (Nat.le_succ i)))]
   convert h using 1

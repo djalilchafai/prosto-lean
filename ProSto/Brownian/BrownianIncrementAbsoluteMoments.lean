@@ -59,7 +59,7 @@ theorem preBrownian_increment_absolute_moment
   rw [gaussianReal_norm_rpow_moment _ p hp] at hh
   convert hh using 1
   · rfl
-  · simp only [coe_nndist, Real.dist_eq]
+  · simp only [coe_nnDist, Real.dist_eq]
     rfl
 
 end ProSto.Brownian

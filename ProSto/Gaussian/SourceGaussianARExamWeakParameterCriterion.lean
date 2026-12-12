@@ -26,9 +26,13 @@ private theorem gaussianWeakMeansBounded (m : ℕ → ℝ) (v : ℕ → ℝ≥0)
     (h : Tendsto (fun n => (gaussianReal (m n) (v n)).toProbabilityMeasure) atTop (𝓝 ν)) :
     ∃ R : ℝ, ∀ n, m n ∈ Icc (-R) R := by
   let μ n := gaussianReal (m n) (v n)
+  have hc : ∀ t, Tendsto (fun n => charFun (μ n) t) atTop (𝓝 (charFun (ν:Measure ℝ) t)) := by
+    intro t
+    have h' := ProbabilityMeasure.tendsto_iff_tendsto_charFun.mp h t
+    simp only [Measure.coe_toProbabilityMeasure] at h'
+    exact h'
   have ht : IsTightMeasureSet (Set.range μ) := isTightMeasureSet_of_tendsto_charFun
-    (by fun_prop : ContinuousAt (charFun (ν:Measure ℝ)) 0)
-    (ProbabilityMeasure.tendsto_iff_tendsto_charFun.mp h)
+    (by fun_prop : ContinuousAt (charFun (ν:Measure ℝ)) 0) hc
   obtain ⟨K,hK,hsmall⟩ := isTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp ht (1/4) (by norm_num)
   obtain ⟨R,_,hR⟩ := hK.isBounded.exists_pos_norm_le
   refine ⟨R,fun n => ?_⟩

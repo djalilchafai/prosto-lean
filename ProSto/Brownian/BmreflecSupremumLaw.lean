@@ -22,7 +22,7 @@ lemma brownian_positive_time_no_atom {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (t : ℝ≥0) (ht : 0 < t) (a : ℝ) : P {ω | B t ω = a} = 0 := by
   let : NullSingletonClass (gaussianReal 0 t) := nullSingletonClass_gaussianReal ht.ne'
   have hh := (hB.toIsPreBrownianReal.hasLaw_eval t).measure_eq (measurableSet_singleton a)
-  have hset : {ω | B t ω = a} = {ω | ({a} : Set ℝ) (B t ω)} := by ext ω; rfl
+  have hset : {ω | B t ω = a} = B t ⁻¹' ({a} : Set ℝ) := by ext ω; rfl
   rw [hset]
   exact hh.trans (measure_singleton a)
 
@@ -57,9 +57,8 @@ theorem bmreflec_supremum_abs_tails {Ω : Type*} [mΩ : MeasurableSpace Ω]
   have hsplit : {ω | a ≤ pathSupremum (B := B) t ω} =ᵐ[P] L ∪ R := by
     filter_upwards [hB.cont] with ω hc
     have hv := brownian_eval_le_pathSupremum B ω t hc
-    change (a ≤ pathSupremum (B := B) t ω) =
+    change (a ≤ pathSupremum (B := B) t ω) ↔
       ((a ≤ pathSupremum (B := B) t ω ∧ B t ω ≤ a) ∨ a < B t ω)
-    apply propext
     constructor
     · intro h
       by_cases hh : B t ω ≤ a
@@ -90,8 +89,7 @@ theorem bmreflec_supremum_abs_tails {Ω : Type*} [mΩ : MeasurableSpace Ω]
     simpa only [not_not] using brownian_positive_time_no_atom hB t ht a
   have habs : {ω | a ≤ |B t ω|} =ᵐ[P] N ∪ R := by
     filter_upwards [hne] with ω hω
-    change (a ≤ |B t ω|) = (B t ω ≤ -a ∨ a < B t ω)
-    apply propext
+    change (a ≤ |B t ω|) ↔ (B t ω ≤ -a ∨ a < B t ω)
     rw [le_abs]
     constructor
     · rintro (h | h)
@@ -131,5 +129,5 @@ theorem bmreflec_supremum_abs_law {Ω : Type*} [mΩ : MeasurableSpace Ω]
     have habs : ∀ ω, a ≤ |B t ω| := fun ω => (le_of_not_ge ha).trans (abs_nonneg _)
     apply measure_congr
     filter_upwards [hsup] with ω hω
-    exact propext (iff_of_true hω (habs ω))
+    exact iff_of_true hω (habs ω)
 end ProSto.Brownian

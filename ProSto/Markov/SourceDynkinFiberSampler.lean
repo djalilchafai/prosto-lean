@@ -21,7 +21,7 @@ private theorem fiber_mass_tsum (K : E → E → ℝ≥0∞) (x : E) (f : E → 
   apply tsum_congr
   intro y
   change (K x y • Measure.dirac y) B = B.indicator (K x) y
-  by_cases h : y ∈ B <;> simp [Measure.smul_apply,Measure.dirac_apply,h,Set.indicator]
+  by_cases h : y ∈ B <;> simp [smul_apply,Measure.dirac_apply,h,Set.indicator]
 
 /-- A single jointly measurable row sampler depending on the current state
 only through its image. The equality of update formulas holds pathwise. -/

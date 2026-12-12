@@ -47,8 +47,8 @@ theorem galtonWatson_normalized_population_isMartingale
   let P : Measure GaltonWatsonOffspringArray := galtonWatsonOffspringArrayLaw μ
   let ℱ := galtonWatsonPopulationHistoryFiltration
   let m := galtonWatsonOffspringMean μ
-  letI : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
-  letI : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
+  let : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
+  let : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
   have hm_ne : m ≠ 0 := ne_of_gt hm_pos
   have hZint (n : ℕ) : Integrable
       (fun ω : GaltonWatsonOffspringArray =>

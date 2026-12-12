@@ -15,7 +15,7 @@ namespace ProSto.Conditioning
     letI : MeasurableSpace Ω := mΩ
     sourceSignedConditionalCandidate P (B ⊔ C) (sup_le hB hC) X hX =ᵐ[P]
       sourceSignedConditionalCandidate P B hB X hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨hy,hi,ht⟩ := sourceSignedCandidate_properties P B hB X hX
   obtain ⟨hyg,hig,htg⟩ := sourceSignedCandidate_properties P (B ⊔ C) (sup_le hB hC) X hX
   apply sourceSignedConditional_unique P (B ⊔ C) (sup_le hB hC) X _ _ hyg

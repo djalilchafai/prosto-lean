@@ -72,8 +72,11 @@ theorem countable_metropolis_martingale_annealing (V : E → ℝ) (base : ℝ) (
   obtain ⟨P,law,hist⟩ := countable_epoch_path_realization ν Q mix
   have risk k : ((P : Measure (ℕ → E)).map (fun ω => ω (k+1))).real A ≤ 2*ε k := by
     rw [law]
-    letI := pm (β k) (atBase k)
-    have h := (countable_annealing_event_bound (ν (k+1)) (μ (β k)) A).trans (close k).le
+    let := pm (β k) (atBase k)
+    have h1 := countable_annealing_event_bound (ν (k+1)) (μ (β k)) A
+    have h2 := (close k).le
+    beta_reduce at h2
+    have h := h1.trans h2
     linarith [(abs_le.mp h).2,bad k]
   have sum : Summable (fun k => 2*ε k) := (summable_geometric_of_abs_lt_one
     (r := (1/2 : ℝ)) (by norm_num)).mul_left _

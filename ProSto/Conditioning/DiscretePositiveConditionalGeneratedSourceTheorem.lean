@@ -20,7 +20,6 @@ theorem discrete_generated_event_ae_subunion
   let I : Set ℕ := {n | some n ∈ J}
   refine ⟨I,?_⟩
   filter_upwards [discrete_system_complete_ae_cover μ B hB hD hMass] with ω hω
-  apply propext
   obtain ⟨n,hn⟩ := Set.mem_iUnion.mp hω
   have hi := (discreteAtomIndex_eq_some_iff B hD ω n).mpr hn
   have haω : ω ∈ A ↔ some n ∈ J := by

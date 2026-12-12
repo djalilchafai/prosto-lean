@@ -16,7 +16,7 @@ theorem finiteMarkovCompensated_martingale (S : SourceMarkovProcess Ω E)
     (K : E → E → ℝ) (hK : ∀ x y,0≤K x y) (hrow : ∀ x,∑' y,K x y=1)
     (htransition : S.transition=realKernelENN K) (g : E → ℝ) :
     Martingale (finiteMarkovCompensated S K g) (sourceMarkovProcessFiltration S) S.measure := by
-  letI := S.probability
+  let := S.probability
   have hf (n : ℕ) : Integrable g (sourceMarkovMarginalLaw S n) := by
     rw [sourceMarkovMarginalLaw_eq_actual]
     exact finiteMarkov_test_integrable _ g

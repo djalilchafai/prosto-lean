@@ -21,7 +21,7 @@ theorem sourceClosedSet_iff_canonical_absorbing_source
       ∀ x∈F, ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure,∀ n,ω n∈F := by
   constructor
   · intro hc x hx
-    letI := (canonicalSourceLawFrom K hK x).probability
+    let := (canonicalSourceLawFrom K hK x).probability
     have hinit : ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure,ω 0=x := by
       rw [ae_iff]
       apply (prob_compl_eq_zero_iff

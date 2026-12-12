@@ -77,7 +77,7 @@ theorem ctmc_weighted_term_succ (μ : E → ℝ≥0∞) (n : ℕ) {t : ℝ} (ht 
       ∫⁻ u in Ioc 0 t, ∑' z, (∑' x, μ x * ctmcMinTerm lam K n u x z) *
         ctmcLastWeight lam K z y (t - u) := by
   have hm : ∀ x, Measurable (fun u => ∑' z, ctmcMinTerm lam K n u x z *
-      ctmcLastWeight lam K z y (t - u)) := fun x => Measurable.ennreal_tsum fun z =>
+      ctmcLastWeight lam K z y (t - u)) := fun x => Measurable.tsum fun z =>
     (ctmcMinTerm_measurable lam K n x z).mul (ctmcLastWeight_shift_measurable lam K z y t)
   simp_rw [ctmcMinTerm_last lam K hlam n t ht, ← lintegral_const_mul _ (hm _)]
   rw [← lintegral_tsum (fun x => ((hm x).const_mul _).aemeasurable)]
@@ -99,7 +99,7 @@ theorem ctmc_weighted_kernel_forward (μ : E → ℝ≥0∞) {t : ℝ} (ht : 0 �
       ∫⁻ u in Ioc 0 t, ∑' z, (∑' x, μ x * ctmcMinKernel lam K u x z) *
         ctmcLastWeight lam K z y (t - u) := by
   have hm : ∀ x, Measurable (fun u => ∑' z, ctmcMinKernel lam K u x z *
-      ctmcLastWeight lam K z y (t - u)) := fun x => Measurable.ennreal_tsum fun z =>
+      ctmcLastWeight lam K z y (t - u)) := fun x => Measurable.tsum fun z =>
     (ctmcMinKernel_measurable lam K x z).mul (ctmcLastWeight_shift_measurable lam K z y t)
   simp_rw [ctmcMinKernel_forward_integral lam K hlam ht, mul_add]
   rw [ENNReal.tsum_add, ctmc_weighted_term_zero]
@@ -139,14 +139,14 @@ theorem ctmc_excessive_of_flux_le (μ : E → ℝ≥0∞)
       rw [Finset.sum_range_succ', ctmc_weighted_term_zero]
       simp_rw [ctmc_weighted_term_succ lam K hlam μ _ ht]
       have hmeas : ∀ n, Measurable (fun u => ∑' z, (∑' x, μ x * ctmcMinTerm lam K n u x z) *
-          ctmcLastWeight lam K z y (t - u)) := fun n => Measurable.ennreal_tsum fun z =>
-        (Measurable.ennreal_tsum fun x => measurable_const.mul
+          ctmcLastWeight lam K z y (t - u)) := fun n => Measurable.tsum fun z =>
+        (Measurable.tsum fun x => measurable_const.mul
           (ctmcMinTerm_measurable lam K n x z)).mul (ctmcLastWeight_shift_measurable lam K z y t)
-      rw [← lintegral_finset_sum _ (fun n _ => hmeas n)]
+      rw [← lintegral_finsetSum _ (fun n _ => hmeas n)]
       have hle : ∫⁻ u in Ioc 0 t, ∑ n ∈ Finset.range N, ∑' z,
           (∑' x, μ x * ctmcMinTerm lam K n u x z) * ctmcLastWeight lam K z y (t - u) ≤
           ∫⁻ u in Ioc 0 t, ∑' z, μ z * ctmcLastWeight lam K z y (t - u) := by
-        refine setLIntegral_mono (Measurable.ennreal_tsum fun z => measurable_const.mul
+        refine setLIntegral_mono (Measurable.tsum fun z => measurable_const.mul
           (ctmcLastWeight_shift_measurable lam K z y t)) fun u hu => ?_
         rw [← Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]
         refine ENNReal.tsum_le_tsum fun z => ?_

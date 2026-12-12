@@ -24,7 +24,7 @@ instance sourceProbabilityMeasureMetricSpace :
     MetricSpace (SourceProbabilityMeasure E) where
   dist μ ν := sourceTotalVariation μ.1 ν.1
   dist_self μ := by
-    letI := μ.2
+    let := μ.2
     have h := sourceMassL1_dist_eq_two_totalVariation μ.1 μ.1
     have hz : dist (sourceProbabilityMeasureToMassL1 μ.1)
         (sourceProbabilityMeasureToMassL1 μ.1) = 0 := dist_self _
@@ -32,8 +32,8 @@ instance sourceProbabilityMeasureMetricSpace :
     linarith
   eq_of_dist_eq_zero := by
     intro μ ν h
-    letI := μ.2
-    letI := ν.2
+    let := μ.2
+    let := ν.2
     have hmass := sourceMassL1_dist_eq_two_totalVariation μ.1 ν.1
     have hz : dist (sourceProbabilityMeasureToMassL1 μ.1)
         (sourceProbabilityMeasureToMassL1 ν.1) = 0 := by
@@ -51,8 +51,8 @@ instance sourceProbabilityMeasureMetricSpace :
         exact congrFun hfun x
       _ = ν.1 := by exact sourceProbabilityMeasure_eq ν.1
   dist_comm μ ν := by
-    letI := μ.2
-    letI := ν.2
+    let := μ.2
+    let := ν.2
     have h₁ := sourceMassL1_dist_eq_two_totalVariation μ.1 ν.1
     have h₂ := sourceMassL1_dist_eq_two_totalVariation ν.1 μ.1
     have hd := dist_comm (sourceProbabilityMeasureToMassL1 μ.1)
@@ -60,9 +60,9 @@ instance sourceProbabilityMeasureMetricSpace :
     rw [h₁, h₂] at hd
     linarith
   dist_triangle μ ν ρ := by
-    letI := μ.2
-    letI := ν.2
-    letI := ρ.2
+    let := μ.2
+    let := ν.2
+    let := ρ.2
     have h₁ := sourceMassL1_dist_eq_two_totalVariation μ.1 ρ.1
     have h₂ := sourceMassL1_dist_eq_two_totalVariation μ.1 ν.1
     have h₃ := sourceMassL1_dist_eq_two_totalVariation ν.1 ρ.1

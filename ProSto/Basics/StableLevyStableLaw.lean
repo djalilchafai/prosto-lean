@@ -56,7 +56,7 @@ theorem stableLevy_weighted_copies_hasLaw {Ω : Type*} [MeasurableSpace Ω]
     stableLevyContinuousExponentLaw_characteristic α p (b*t) hα hα2 hp0 hp1,
     stableLevyContinuousExponentLaw_characteristic α p (c*t) hα hα2 hp0 hp1,
     ← Complex.exp_add,← Complex.exp_add]
-  congr 1
+  refine congrArg Complex.exp ?_
   have hA := stableLevy_exponent_scaling α p a t hα hα2 hp0 hp1 ha
   have hB := stableLevy_exponent_scaling α p b t hα hα2 hp0 hp1 hb
   have hC := stableLevy_exponent_scaling α p c t hα hα2 hp0 hp1

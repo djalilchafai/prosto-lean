@@ -32,7 +32,7 @@ namespace ProSto.Conditioning
       ∀ C : Set Ω, MeasurableSet[B] C →
         (∫ ω in C, sourceConditionalEventProbability (mΩ:=mΩ) P B hB A hA ω ∂P) =
           (P (C ∩ A)).toReal := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   unfold sourceConditionalEventProbability
   let I := A.indicator (fun _ => (1:ℝ))
   have hi := sourceEventIndicator_integrable P A hA
@@ -63,7 +63,7 @@ namespace ProSto.Conditioning
     sourceConditionalEventProbability (mΩ:=mΩ) P B hB {ω | x ≤ X ω}
       (nullMeasurableSet_le aemeasurable_const hX.aestronglyMeasurable.aemeasurable) ≤ᵐ[P]
       fun ω => sourceSignedConditionalCandidate P B hB X hX ω/x := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let A := {ω | x ≤ X ω}
   have hA : @NullMeasurableSet Ω mΩ A P :=
     nullMeasurableSet_le aemeasurable_const hX.aestronglyMeasurable.aemeasurable

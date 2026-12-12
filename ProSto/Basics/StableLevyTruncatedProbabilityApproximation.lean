@@ -32,7 +32,7 @@ theorem stableLevyTruncatedJumpLaw_recover_measure (α p ε : ℝ)
 theorem stableLevyTruncatedProbabilityApproximation_probability (α p ε : ℝ)
     (hα : 0 < α) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) :
     IsProbabilityMeasure (stableLevyTruncatedProbabilityApproximation α p ε) := by
-  letI := stableLevyTruncatedJumpLaw_probability α p ε hα hp0 hp1 hε
+  let := stableLevyTruncatedJumpLaw_probability α p ε hα hp0 hp1 hε
   unfold stableLevyTruncatedProbabilityApproximation
   infer_instance
 
@@ -40,7 +40,7 @@ theorem stableLevyTruncatedProbabilityApproximation_characteristic (α p ε t : 
     (hα : 0 < α) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) :
     charFun (stableLevyTruncatedProbabilityApproximation α p ε) t =
       Complex.exp (stableLevyTruncatedExponent α p ε t) := by
-  letI := stableLevyTruncatedJumpLaw_probability α p ε hα hp0 hp1 hε
+  let := stableLevyTruncatedJumpLaw_probability α p ε hα hp0 hp1 hε
   rw [stableLevyTruncatedProbabilityApproximation,
     stableLevyCenteredCompoundPoissonLaw_characteristic]
   congr 1

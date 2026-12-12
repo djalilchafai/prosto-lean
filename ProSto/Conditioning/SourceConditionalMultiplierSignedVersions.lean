@@ -14,7 +14,7 @@ namespace ProSto.Conditioning
     (hXZ : Integrable (fun ω => X ω*Z ω) P) :
     sourceSignedConditionalCandidate P B hB (fun ω => X ω*Z ω) hXZ =ᵐ[P]
       fun ω => Z ω*sourceSignedConditionalCandidate P B hB X hX ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let W := hZ.mk Z
   have hmW : Measurable[B] W := hZ.stronglyMeasurable_mk.measurable
   have he : Z =ᵐ[P] W := hZ.ae_eq_mk
@@ -32,7 +32,7 @@ namespace ProSto.Conditioning
     (hZ : AEStronglyMeasurable[B] Z P) (hX : Integrable X P)
     (hXZ : Integrable (fun ω => X ω*Z ω) P) :
     Integrable (fun ω => Z ω*sourceSignedConditionalCandidate P B hB X hX ω) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourceSignedCandidate_properties P B hB _ hXZ).2.1.congr
     (sourceSignedCandidate_multiplier_pullout_ae P B hB X Z hZ hX hXZ)
 

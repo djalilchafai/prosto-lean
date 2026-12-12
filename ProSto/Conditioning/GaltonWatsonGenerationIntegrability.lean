@@ -19,8 +19,8 @@ theorem galtonWatson_next_population_integrable_of_current
   let f : GaltonWatsonOffspringArray → ℝ :=
     fun ω => (galtonWatsonPopulation (n + 1) ω : ℝ)
   let m : ℝ := ∫ k : ℕ, (k : ℝ) ∂μ
-  letI : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
-  letI : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
+  let : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
+  let : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
   have hA : ∀ z, MeasurableSet (A z) := by
     intro z
     exact (galtonWatsonPopulation_measurable n) (measurableSet_singleton z)
@@ -100,8 +100,8 @@ theorem galtonWatson_next_population_mean_of_current
   let P : Measure GaltonWatsonOffspringArray := galtonWatsonOffspringArrayLaw μ
   let A : ℕ → Set GaltonWatsonOffspringArray :=
     fun z => {ω | galtonWatsonPopulation n ω = z}
-  letI : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
-  letI : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
+  let : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
+  let : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
   have hA : ∀ z, MeasurableSet (A z) := by
     intro z
     exact (galtonWatsonPopulation_measurable n) (measurableSet_singleton z)
@@ -163,7 +163,7 @@ theorem galtonWatson_population_integrable
     (hμ : Integrable (fun k : ℕ => (k : ℝ)) μ) :
     ∀ n, Integrable (fun ω : GaltonWatsonOffspringArray =>
       (galtonWatsonPopulation n ω : ℝ)) (galtonWatsonOffspringArrayLaw μ) := by
-  letI : IsProbabilityMeasure (galtonWatsonOffspringArrayLaw μ) :=
+  let : IsProbabilityMeasure (galtonWatsonOffspringArrayLaw μ) :=
     galtonWatson_arrayLaw_probability μ
   intro n
   induction n with

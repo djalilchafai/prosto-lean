@@ -20,9 +20,9 @@ theorem recruitment_record_probability
   have hh := (recruitment_relative_rank_marginal_law P μ Z hZ hl hi j).measureReal_eq
     (p := fun x => x=0) (measurableSet_eq_fun measurable_id measurable_const)
   change P.real {ω | recruitmentRelativeRank Z j ω=0} =
-    ((PMF.uniformOfFintype (Fin (j.val+1))).toMeasure {0}).toReal at hh
-  simpa [Measure.real, PMF.toMeasure_apply_singleton, PMF.uniformOfFintype_apply,
-    ENNReal.toReal_inv, ENNReal.toReal_natCast, ENNReal.toReal_add, ENNReal.toReal_one,
+    ((Measure.uniformOfFinset (Finset.univ : Finset (Fin (j.val+1)))) {0}).toReal at hh
+  simpa [Measure.real, Measure.uniformOfFinset_apply_singleton_of_mem (Finset.mem_univ _),
+    Finset.card_univ, ENNReal.toReal_inv, ENNReal.toReal_natCast, ENNReal.toReal_add, ENNReal.toReal_one,
     Fintype.card_fin, Nat.cast_add, Nat.cast_one, one_div] using hh
 
 theorem recruitmentRankSnellValue_decomposition {Ω : Type*} {N : ℕ}

@@ -51,14 +51,14 @@ theorem carac_L_actual_nonabsorbing_rows (S : SourceMarkovProcess Ω E)
   have hprob : IsProbabilityMeasure (sourceCtmcActualJumpConditionedMeasure S A n x) := by
     rw [hμ]
     exact sourceMarkovConditionedMeasure_probability S _ x hp
-  letI := hprob
+  let := hprob
   have hrowprob := sourceCtmcDiscreteExitMeasure_probability S.transition S.transition_row_sum x hx'
-  letI := hrowprob
+  let := hrowprob
   have hrate : 0 < - sourceCtmcGenerator rate S.transition x x := by
     rw [sourceCtmcGenerator_exit_rate rate S.transition S.transition_row_sum x]
     have hp0 := sourceCtmcExitSuccess_ne_zero S.transition S.transition_row_sum x hx'
     exact mul_pos (by exact_mod_cast (pos_iff_ne_zero.mpr hp0)) (hr x)
-  letI := isProbabilityMeasure_expMeasure hrate
+  let := isProbabilityMeasure_expMeasure hrate
   obtain ⟨hfinite,hpair⟩ := sourceCtmc_actual_holding_exit_conditional S A hA rate hr hlaw hi hZA hnonexplosion n x hx' hp
   rw [← hμ] at hfinite hpair
   rw [← sourceCtmcGenerator_exit_rate rate S.transition S.transition_row_sum x] at hpair

@@ -81,20 +81,20 @@ theorem doobSource_extended_memLp_iff_real
     (ENNReal.measurable_toReal.comp hE).aestronglyMeasurable
   constructor
   · intro hMem
-    have hMoment := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp0 ENNReal.ofReal_ne_top hMem
+    have hMoment := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp0 ENNReal.ofReal_ne_top hMem
     have hMoment' : (∫⁻ ω, E ω ^ p ∂μ) ≠ ∞ := by
-      simpa only [enorm_eq_self, ENNReal.toReal_ofReal hp.le] using hMoment.ne
+      simpa only [eNorm_eq_self, ENNReal.toReal_ofReal hp.le] using hMoment.ne
     have hFinitePow := ae_lt_top (hE.pow_const p) hMoment'
     have hFinite : ∀ᵐ ω ∂μ, E ω < ∞ :=
       hFinitePow.mono fun ω h => (ENNReal.rpow_lt_top_iff_of_pos hp).mp h
-    refine ⟨hFinite, hMem.mono'_enorm hRealMeas ?_⟩
+    refine ⟨hFinite, hMem.mono'_eNorm hRealMeas ?_⟩
     filter_upwards with ω
     rw [← ofReal_norm, Real.norm_of_nonneg ENNReal.toReal_nonneg]
     exact ENNReal.ofReal_toReal_le
   · rintro ⟨hFinite, hMem⟩
-    apply hMem.of_le_enorm hE.aestronglyMeasurable
+    apply hMem.of_le_eNorm hE.aestronglyMeasurable
     filter_upwards [hFinite] with ω hω
-    rw [enorm_eq_self, ← ofReal_norm, Real.norm_of_nonneg ENNReal.toReal_nonneg,
+    rw [eNorm_eq_self, ← ofReal_norm, Real.norm_of_nonneg ENNReal.toReal_nonneg,
       ENNReal.ofReal_toReal hω.ne]
 
 /-- Exact real representation of the absolute supremum. The finiteness

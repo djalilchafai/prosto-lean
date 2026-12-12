@@ -36,16 +36,16 @@ theorem sourceDominatedReference_independence_iff_kernel_eq_marginal_ae
   have hνX : IsProbabilityMeasure νX := by
     dsimp [νX, ρ]
     infer_instance
-  letI : IsProbabilityMeasure νY := hνY
-  letI : IsProbabilityMeasure νX := hνX
+  let : IsProbabilityMeasure νY := hνY
+  let : IsProbabilityMeasure νX := hνX
   have hK : IsMarkovKernel K := sourceDominatedReferenceMarkovKernel_isMarkovKernel f hf
   have hKX : IsMarkovKernel KX := by
     dsimp [KX]
     infer_instance
-  letI : IsMarkovKernel K := hK
-  letI : IsMarkovKernel KX := hKX
-  letI : IsFiniteKernel K := sourceDominatedReferenceMarkovKernel_isFiniteKernel f hf
-  letI : Countable rationalIicPiSystem := by
+  let : IsMarkovKernel K := hK
+  let : IsMarkovKernel KX := hKX
+  let : IsFiniteKernel K := sourceDominatedReferenceMarkovKernel_isFiniteKernel f hf
+  let : Countable rationalIicPiSystem := by
     unfold rationalIicPiSystem
     exact Set.countable_iUnion (fun r : ℚ => Set.countable_singleton (Set.Iic (r : ℝ)))
   have hComp : Measure.map Prod.swap ρ = νY ⊗ₘ K := by

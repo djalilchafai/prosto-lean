@@ -42,7 +42,7 @@ theorem finiteMeanHittingRecurrence_le_succ
         have hsum :
             (∑' y, K x y * finiteMeanHittingRecurrence K F n y) ≤
               ∑' y, K x y * finiteMeanHittingRecurrence K F (n + 1) y :=
-          ENNReal.tsum_le_tsum fun y =>
+          tsum_le_tsum fun y =>
             mul_le_mul_of_nonneg_left (ih y) (by positivity)
         simpa [add_comm] using add_le_add_left hsum (1 : ℝ≥0∞)
 

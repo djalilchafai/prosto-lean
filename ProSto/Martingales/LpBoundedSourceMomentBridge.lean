@@ -28,7 +28,7 @@ theorem lpBounded_norm_bound_of_moment_bound
   have hFinite : B ^ (1 / p) ≠ ∞ := ENNReal.rpow_ne_top_of_nonneg (by positivity) hBound.ne
   refine ⟨(B ^ (1 / p)).toNNReal, fun n => ?_⟩
   rw [ENNReal.coe_toNNReal hFinite,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr hp).ne'
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr hp).ne'
       ENNReal.ofReal_ne_top (hMeas n), ENNReal.toReal_ofReal hp.le]
   apply ENNReal.rpow_le_rpow _ (by positivity)
   calc

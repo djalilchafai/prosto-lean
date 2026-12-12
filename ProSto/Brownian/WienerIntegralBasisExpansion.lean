@@ -17,7 +17,7 @@ theorem sourceWienerBasis_iid (e : HilbertBasis ℕ ℝ SourceWienerHilbert) :
   · intro i j hij
     exact e.orthonormal.inner_eq_zero hij
   · intro n
-    simpa only [e.orthonormal.nnnorm_eq_one,one_pow] using sourceWienerVariable_law P B hB (e n)
+    simpa only [e.orthonormal.nnNorm_eq_one,one_pow] using sourceWienerVariable_law P B hB (e n)
 
 theorem sourceWienerBasis_Brownian_hasSum (e : HilbertBasis ℕ ℝ SourceWienerHilbert) (t : ℝ≥0) :
     HasSum (fun n => (∫ x in Ioc (0 : ℝ) t,(e n) x) • sourceWienerIntegral P B hB (e n))

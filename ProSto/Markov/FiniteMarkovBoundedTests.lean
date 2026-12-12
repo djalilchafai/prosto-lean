@@ -25,19 +25,19 @@ theorem finiteMarkov_test_integrable (μ : Measure E) [IsFiniteMeasure μ] (g : 
 
 theorem finiteMarkov_coordinate_memLp (S : SourceMarkovProcess Ω E) (g : E → ℝ) (n : ℕ) (p : ℝ≥0∞) :
     MemLp (fun ω => g (S.trajectory ω n)) p S.measure := by
-  letI := S.probability
+  let := S.probability
   obtain ⟨C,_,hC⟩ := finiteMarkov_test_bound g
   apply MemLp.of_bound ((measurable_of_countable g).comp (sourceMarkovProcess_coordinate_measurable S n)).aestronglyMeasurable C
   exact Filter.Eventually.of_forall fun ω => by simpa only [Real.norm_eq_abs,Function.comp_apply] using hC (S.trajectory ω n)
 
 theorem finiteMarkov_coordinate_integrable (S : SourceMarkovProcess Ω E) (g : E → ℝ) (n : ℕ) :
     Integrable (fun ω => g (S.trajectory ω n)) S.measure := by
-  letI := S.probability
+  let := S.probability
   exact (finiteMarkov_coordinate_memLp S g n 1).integrable (by norm_num)
 
 theorem finiteMarkovMean_eq_integral (μ : Measure E) (hμ : IsProbabilityMeasure μ) (g : E → ℝ) :
     finiteMarkovMean μ g=∫ x,g x ∂μ := by
-  letI := hμ
+  let := hμ
   obtain ⟨C,hC,hg⟩ := finiteMarkov_test_bound g
   rw [ProSto.Appendices.sourceProbabilityMeasure_integral μ g C hC hg]
   simp only [finiteMarkovMean_apply,ProSto.Appendices.countablePairing,
@@ -52,7 +52,7 @@ theorem finiteMarkov_transitionAverage_eq_operator (S : SourceMarkovProcess Ω E
     sourceMarkovTransitionAverage S g=finiteMarkovOperator K g := by
   ext x
   rw [sourceMarkovTransitionAverage,htransition]
-  haveI : IsProbabilityMeasure (transitionRowMeasure (realKernelENN K) x) :=
+  have : IsProbabilityMeasure (transitionRowMeasure (realKernelENN K) x) :=
     transitionRowMeasure_isProbability _ (sourcePeriodENN_rows K hK hrow) x
   rw [← finiteMarkovMean_eq_integral _ inferInstance g]
   simp only [finiteMarkovMean_apply,source_transitionRowMeasure_singleton,realKernelENN,

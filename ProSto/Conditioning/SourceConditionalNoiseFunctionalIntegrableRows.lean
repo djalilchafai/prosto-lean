@@ -16,7 +16,7 @@ theorem sourceNoiseFunctional_ofReal_toReal
     (fun ω => (sourcePositiveConditionalCandidate P B hB (fun ω => ENNReal.ofReal (u ω))
       (ENNReal.measurable_ofReal.comp hu) ω).toReal) =ᵐ[P]
       sourceSignedConditionalCandidate P B hB u hi := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hc := sourcePositiveCandidate_congr_ae P B hB
     (fun ω => ENNReal.ofReal (u ω)) (sourceIntegrableOfReal P u hi)
     (ENNReal.measurable_ofReal.comp hu) (sourceIntegrableOfReal_measurable P u hi)
@@ -35,7 +35,7 @@ theorem sourceNoiseFunctional_positive_row_finite
     (∀ᵐ ω ∂P, sourceConditionalNoisePositiveAverage P X (fun p => ENNReal.ofReal (f p)) (Y ω) < ∞) ∧
     ((fun ω => (sourceConditionalNoisePositiveAverage P X (fun p => ENNReal.ofReal (f p)) (Y ω)).toReal) =ᵐ[P]
       sourceSignedConditionalCandidate P B hB (fun ω => f (X ω,Y ω)) hi) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hu := hf.comp (hX.prodMk (hY.mono hB le_rfl))
   have he := sourceNoiseFunctional_positive_source P B hB X Y hX hY hIndep
     (fun p => ENNReal.ofReal (f p)) (ENNReal.measurable_ofReal.comp hf)

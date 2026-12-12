@@ -45,7 +45,7 @@ theorem sourceCtmc_divergence_probability (P : Measure Ω) [IsProbabilityMeasure
   have htc := measure_compl ht' (measure_ne_top P _)
   have hsc := measure_compl hs' (measure_ne_top P _)
   simp only [measure_univ] at htc hsc
-  simpa only [Set.compl_setOf, not_not] using htc.trans (hc.trans hsc.symm)
+  simpa only [compl_ofPred, not_not] using htc.trans (hc.trans hsc.symm)
 
 theorem sourceCtmc_nonexplosion_of_reciprocal_divergence
     (P : Measure Ω) [IsProbabilityMeasure P]

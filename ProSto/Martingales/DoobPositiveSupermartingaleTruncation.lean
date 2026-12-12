@@ -36,7 +36,7 @@ theorem doobPositiveDriftTruncationTime_le_iff
   classical
   unfold doobPositiveDriftTruncationTime
   by_cases hex : ∃ k, R < A (k + 1) ω
-  · simp only [dif_pos hex]
+  · simp only [dite_eq_left hex]
     constructor
     · intro hle
       have hle' : Nat.find hex ≤ n := by exact_mod_cast hle
@@ -45,7 +45,7 @@ theorem doobPositiveDriftTruncationTime_le_iff
     · rintro ⟨k, hk, hcross⟩
       have hfind : Nat.find hex ≤ k := Nat.find_min' hex hcross
       exact_mod_cast (le_trans hfind (Nat.le_of_lt_succ (Finset.mem_range.mp hk)))
-  · rw [dif_neg hex]
+  · rw [dite_eq_right hex]
     constructor
     · intro htop
       simp at htop
@@ -65,7 +65,7 @@ theorem doobPositiveDriftTruncationTime_isStoppingTime
   rw [show {ω | doobPositiveDriftTruncationTime A R ω ≤ n} =
       ⋃ k ∈ Finset.range (n + 1), {ω | R < A (k + 1) ω} by
         ext ω
-        simp only [Set.mem_iUnion, Finset.mem_range, Set.mem_setOf_eq]
+        simp only [Set.mem_iUnion, Finset.mem_range, Set.mem_ofPred_eq]
         simpa [Finset.mem_range] using
           (doobPositiveDriftTruncationTime_le_iff A R n ω)]
   apply MeasurableSet.iUnion

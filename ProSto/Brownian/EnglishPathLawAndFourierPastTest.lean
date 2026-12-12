@@ -45,7 +45,7 @@ theorem conditional_fourier_oscillatory_past_test
     (Z : Ω → ℝ) (hZ : Measurable[m] Z) (a : ℝ) (u : Fin d → ℝ) :
     ∫ ω, Complex.exp ((a*Z ω:ℝ)*Complex.I)*Complex.exp ((sourceBrownianDot u (D ω):ℂ)*Complex.I) ∂P =
     (∫ ω, Complex.exp ((a*Z ω:ℝ)*Complex.I) ∂P)*Complex.exp (-(((v:ℝ)*sourceBrownianFrequencySquare u/2:ℝ):ℂ)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨hl,hi⟩ := (gaussian_increment_independent_iff_conditional_fourier P m hm D hD v).mpr hc
   let Z' := fun ω => Complex.exp ((a*Z ω:ℝ)*Complex.I)
   let g := fun x : Fin d → ℝ => Complex.exp ((sourceBrownianDot u x:ℂ)*Complex.I)

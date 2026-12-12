@@ -24,8 +24,7 @@ theorem source_uniformIntegrable_of_integrable_dominator
     have hh : ‖Y i ω‖ ≤ ‖D ω‖ := hω.trans (le_abs_self (D ω))
     simpa only [ofReal_norm] using ENNReal.ofReal_le_ofReal hh
   refine ⟨hc.1.ae_mono hm he, ?_⟩
-  obtain ⟨C, hC⟩ := hc.2
-  exact ⟨C, fun i => (eLpNorm_mono_enorm_ae (hm i) (he i)).trans (hC i)⟩
+  exact lt_of_le_of_lt (iSup_mono fun i => eLpNorm_mono_eNorm_ae (hm i) (he i)) hc.2
 
 /-- The bounded-time finite-coordinate majorant is actually constructed. -/
 theorem source_bounded_stopping_integrable_dominator

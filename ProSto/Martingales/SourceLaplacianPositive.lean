@@ -92,13 +92,13 @@ theorem source_integration_by_parts_positive_laplacian (μ : Measure E) [μ.IsAd
     funext x; rw [hlap x, neg_mul, Finset.sum_mul]
     congr 1; exact Finset.sum_congr rfl fun i _ => mul_comm _ _
   have hI1 : Integrable (fun x => -(Δ f) x * f x) μ := by
-    rw [hlhs]; exact (integrable_finset_sum _ fun i _ => hint_i i).neg
+    rw [hlhs]; exact (integrable_finsetSum _ fun i _ => hint_i i).neg
   have hI2 : Integrable (fun x => ‖fderiv ℝ f x‖ ^ 2) μ := by
-    simp only [hnorm]; exact integrable_finset_sum _ fun i _ => hsq_i i
+    simp only [hnorm]; exact integrable_finsetSum _ fun i _ => hsq_i i
   have heq : ∫ x, -(Δ f) x * f x ∂μ = ∫ x, ‖fderiv ℝ f x‖ ^ 2 ∂μ := by
-    rw [hlhs, integral_neg, integral_finset_sum _ fun i _ => hint_i i]
+    rw [hlhs, integral_neg, integral_finsetSum _ fun i _ => hint_i i]
     simp only [hibp, hnorm]
-    rw [integral_finset_sum _ fun i _ => hsq_i i, Finset.sum_neg_distrib, neg_neg]
+    rw [integral_finsetSum _ fun i _ => hsq_i i, Finset.sum_neg_distrib, neg_neg]
   refine ⟨hI1, hI2, heq, ?_⟩
   rw [heq]; exact integral_nonneg fun x => sq_nonneg _
 

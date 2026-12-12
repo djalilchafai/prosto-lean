@@ -16,7 +16,7 @@ theorem sourceSignedCandidate_three_linear_combination
       fun ω => a*sourceSignedConditionalCandidate μ B hB f hf ω+
         b*sourceSignedConditionalCandidate μ B hB g hg ω+
         c*sourceSignedConditionalCandidate μ B hB h hh ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   filter_upwards [sourceSignedCandidate_add μ B hB (fun ω => a*f ω+b*g ω) (fun ω => c*h ω)
     ((hf.const_mul a).add (hg.const_mul b)) (hh.const_mul c),
     sourceSignedCandidate_linear_combination μ B hB f g hf hg a b,
@@ -31,7 +31,7 @@ theorem sourceSignedCandidate_quadratic_form_nonneg
       sourceSignedConditionalCandidate μ B hB (fun ω => (X ω)^2) hX.integrable_sq ω+
       (2*t)*sourceSignedConditionalCandidate μ B hB (fun ω => X ω*Y ω) (hX.integrable_mul hY) ω+
       t^2*sourceSignedConditionalCandidate μ B hB (fun ω => (Y ω)^2) hY.integrable_sq ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let f : Ω → ℝ := fun ω => 1*(X ω)^2+(2*t)*(X ω*Y ω)+t^2*(Y ω)^2
   have hi : Integrable f μ := ((hX.integrable_sq.const_mul 1).add
     ((hX.integrable_mul hY).const_mul (2*t))).add (hY.integrable_sq.const_mul (t^2))

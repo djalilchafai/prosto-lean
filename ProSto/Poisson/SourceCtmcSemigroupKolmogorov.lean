@@ -98,7 +98,7 @@ theorem ctmcUnifKernel_zero (K : E → E → ℝ≥0∞) (x y : E) :
 theorem ctmcUnifKernel_row_sum (K : E → E → ℝ≥0∞) (hK : ∀ z, ∑' y, K z y = 1) {r : ℝ}
     (hr : 0 ≤ r) (x : E) : ∑' y, ctmcUnifKernel K r x y = 1 := by
   unfold ctmcUnifKernel
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   simp_rw [ENNReal.tsum_mul_left, countableKernelPower_row_sum K hK, mul_one]
   rw [← ENNReal.ofReal_tsum_of_nonneg (ctmcUnifWeight_nonneg hr) (hasSum_ctmcUnifWeight r).summable,
     (hasSum_ctmcUnifWeight r).tsum_eq, ENNReal.ofReal_one]
@@ -121,9 +121,9 @@ theorem ctmcUnifKernel_add (K : E → E → ℝ≥0∞) {r s : ℝ} (hr : 0 ≤ 
       ∑' p : ℕ × ℕ, ENNReal.ofReal (ctmcUnifWeight r p.1) * ENNReal.ofReal (ctmcUnifWeight s p.2) *
         countableKernelPower K (p.1 + p.2) x y := by
     simp_rw [← ENNReal.tsum_mul_right, ← ENNReal.tsum_mul_left]
-    rw [ENNReal.tsum_prod', ENNReal.tsum_comm]
+    rw [tsum_prod', tsum_comm]
     apply tsum_congr; intro a
-    rw [ENNReal.tsum_comm]
+    rw [tsum_comm]
     apply tsum_congr; intro b
     rw [countableKernelPower_add, ← ENNReal.tsum_mul_left]
     apply tsum_congr; intro z
@@ -139,7 +139,7 @@ theorem ctmcUnifKernel_add (K : E → E → ℝ≥0∞) {r s : ℝ} (hr : 0 ≤ 
     rw [ENNReal.ofReal_mul (ctmcUnifWeight_nonneg hr _)]
   simp_rw [hL, Finset.sum_mul]
   rw [← Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.tsum_eq]
-  rw [ENNReal.tsum_sigma']
+  rw [tsum_sigma']
   apply tsum_congr; intro n
   rw [← Finset.sum_finset_coe, tsum_fintype]
   apply Finset.sum_congr rfl
@@ -267,7 +267,7 @@ theorem ctmcUnifKernel_shift_forward (K : E → E → ℝ≥0∞) (r : ℝ) (x y
       ∑' z, ctmcUnifKernel K r x z * K z y := by
   unfold ctmcUnifKernel
   simp_rw [← ENNReal.tsum_mul_right]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   apply tsum_congr; intro n
   change _ * countableKernelComp (countableKernelPower K n) K x y = _
   unfold countableKernelComp
@@ -290,7 +290,7 @@ theorem ctmcUnifKernel_shift_backward (K : E → E → ℝ≥0∞) (r : ℝ) (x 
       ∑' z, K x z * ctmcUnifKernel K r z y := by
   unfold ctmcUnifKernel
   simp_rw [← ENNReal.tsum_mul_left, countableKernelPower_succ_left, ← ENNReal.tsum_mul_left]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   apply tsum_congr; intro n
   apply tsum_congr; intro z; ring
 
@@ -770,7 +770,7 @@ theorem ctmc_transitionKernel_eq_of_path_law (C : SourceCtmcOriginalConstruction
 theorem ctmc_constant_rate_transitionKernel (D : SourceCtmcOriginalConstruction Ω E) (c : ℝ)
     (hconst : ∀ x, D.rate x = c) (t : ℝ≥0) (x y : E) (hx : D.chain.initialLaw x ≠ 0) :
     D.transitionKernel t x y = ctmcUnifKernel D.chain.transition (c * t) x y := by
-  letI := D.chain.probability
+  let := D.chain.probability
   have hc : 0 < c := hconst (Classical.choice (sourceCtmcOriginalConstruction_state_nonempty D)) ▸
     D.rate_pos _
   obtain ⟨hWk, hiW, -, -, hZN, hpath, -, -⟩ := source_gen_constant_rate_example D c hconst
@@ -876,7 +876,7 @@ theorem ctmc_harmonized_construction_exists (Q : E → E → ℝ)
       ENNReal.ofReal_one]
   obtain ⟨S, A, hSν, hSK, hAm, hAlaw, hAind, hSA, -⟩ :=
     source_ctmc_construction_from_rate_kernel K hK (fun _ => c) (fun _ => hc) ν hν
-  letI := S.probability
+  let := S.probability
   have hnonexp : ∀ᵐ ω ∂S.measure,
       nonExplosionTotalTime (sourceCtmcHolding (fun k ω => S.trajectory ω k) A) ω = ∞ := by
     have hZ : ∀ k, Measurable (fun ω => S.trajectory ω k) :=

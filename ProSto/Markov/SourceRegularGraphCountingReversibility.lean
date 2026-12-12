@@ -2,6 +2,7 @@ import ProSto.Markov.SourceReversibleMeasureTheorem
 import ProSto.Markov.SourceGraphNeighborWalk
 import ProSto.Markov.SourceLatticeWalkTransition
 import Mathlib.Topology.Instances.ZMod
+import ProSto.Basics.UniformPMF
 
 /-! Counting reversibility for regular undirected graph walks and their
 integer-lattice and discrete-torus examples. -/
@@ -61,10 +62,10 @@ theorem torus_simple_walk_count_reversible (r d : ℕ) [NeZero d] (positive : 0<
     refine Finset.mem_image.mpr ⟨-w,?_,?_⟩
     · simpa [mem_latticeStepDirections_iff] using hw
     · funext i; simp
-  let p := PMF.uniformOfFinset D nonempty
+  let p := uniformPMF D nonempty
   let K := fun x y : Fin r → ZMod d => p (y-x)
   have entries (x y) : K x y = if y-x∈D then (D.card : ℝ≥0∞)⁻¹ else 0 := by
-    by_cases h : y-x∈D <;> simp [K,p,PMF.uniformOfFinset_apply,h]
+    by_cases h : y-x∈D <;> simp [K,p,uniformPMF_apply,h]
   refine ⟨K,fun x => ?_,entries,(count_measure_invariant_reversible_criteria _).2.mpr ?_⟩
   · have h := (Equiv.addRight (-x)).tsum_eq (fun t => p t)
     simpa [K,sub_eq_add_neg] using h.trans p.tsum_coe

@@ -25,7 +25,7 @@ theorem sourceConvexArchive_extended_L2_companion
       (sourceConvexArchiveExtendedDispersion P X φ hφ=
         (∫⁻ ω,sourceConvexArchiveExtendedConditionalGap P B hB X hi φ hφ ω ∂P)+
           sourceConvexArchiveExtendedDispersion P (sourceSignedConditionalCandidate P B hB X hi) φ hφ) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   dsimp only
   exact ⟨sourceConvexExtended_conditional_gap_measurable P B hB X (hX.integrable (by norm_num)) φ hφ,
     sourceConvexExtended_unconditional_jensen P X (hX.integrable (by norm_num)) _ (sourceConvexExtended_remainder_convex φ hφ),
@@ -46,7 +46,7 @@ theorem sourceConvexArchive_extended_square_conditional_gap
     sourceConvexArchiveExtendedConditionalGap P B hB X (hX.integrable (by norm_num))
       (fun x => x^2) ((show Even (2:ℕ) from ⟨1,by norm_num⟩).convexOn_pow) =ᵐ[P]
       fun ω => ENNReal.ofReal (sourceConditionalVariance P B hB X hX ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourceConvexExtended_finite_conditional_gap P B hB X (hX.integrable (by norm_num)) _ _ hX.integrable_sq
 
 end ProSto.Conditioning

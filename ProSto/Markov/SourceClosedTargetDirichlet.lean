@@ -36,7 +36,7 @@ theorem closed_target_hitting_dirichlet_solution (K : E → E → ℝ≥0∞) (h
     (sourceDirichletExtend (D ∪ B) (fun z => (a z).toReal)) (fun z => (a z).toReal)
     (fun z hz => by
       change z ∈ D ∪ B at hz
-      simp only [sourceDirichletExtend,dif_pos hz])
+      simp only [sourceDirichletExtend,dite_eq_left hz])
   rw [he,integral_countable hint]
   simp only [Measure.real,source_transitionRowMeasure_singleton,smul_eq_mul]
   exact sub_eq_zero.mp (h.closed_probability_generator ((closedSet_iff_no_exit_edge K hK F).1 hc) x)
@@ -65,7 +65,7 @@ theorem archived_closed_target_dirichlet_comparison (K : E → E → ℝ≥0∞)
       · rw [finiteHittingRecurrence_onTarget K F _ x h]
         exact hb x (hx.resolve_left (fun hc => hc h))
       · rw [finiteHittingRecurrence_step K F _ x h]
-        refine (ENNReal.tsum_le_tsum (fun y => ?_)).trans (hs x h)
+        refine (tsum_le_tsum (fun y => ?_)).trans (hs x h)
         by_cases hy : y ∈ A
         · exact mul_le_mul_right (ih y hy) _
         · simp [sourceOuterBoundary_row_support K Fᶜ x h y hy]

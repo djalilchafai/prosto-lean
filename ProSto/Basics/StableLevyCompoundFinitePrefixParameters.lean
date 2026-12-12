@@ -21,7 +21,7 @@ theorem stableLevyCompoundFinitePrefixParameters_measurable (k : ℕ) (T : ℝ�
   · apply Measurable.of_eval
     intro j
     exact ((measurable_sourcePoissonArrival (j.val+1)).comp
-      (measurable_subtype_coe.comp measurable_fst)).div_const _
+      (measurable_subtypeVal.comp measurable_fst)).div_const _
   · apply Measurable.of_eval
     intro j
     exact (measurable_pi_apply j.val).comp measurable_snd
@@ -46,7 +46,7 @@ theorem stableLevyCompoundFinitePrefixParameters_good_ae (μ : Measure ℝ) [IsP
       StrictMono (stableLevyCompoundFinitePrefixParameters k T ω).1 ∧
       (∀ j,0 < (stableLevyCompoundFinitePrefixParameters k T ω).1 j) ∧
       (∀ j,(stableLevyCompoundFinitePrefixParameters k T ω).1 j ≠ 1) := by
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
   have ha := sourcePoisson_arrival_avoids_time (sourcePoissonGoodClockLaw rate)
     (fun j w => w.val j) rate hr (sourcePoissonGoodClockLaw_coordinate_law rate hr)
     (sourcePoissonGoodClockLaw_independent rate hr) (T : ℝ)

@@ -72,9 +72,9 @@ theorem generalProcess_stoppedShift_indepFun
     exact ne_of_lt (lt_of_le_of_lt hBound (by norm_num))
   have hμHUniv : μH Set.univ = 1 := by
     simp [μH, generalPathEndpointConditionedMeasure, H,
-      Measure.smul_apply, smul_eq_mul, Measure.restrict_apply,
+      smul_apply, smul_eq_mul, Measure.restrict_apply,
       ENNReal.inv_mul_cancel hPositive hTop]
-  haveI : IsProbabilityMeasure μH := ⟨hμHUniv⟩
+  have : IsProbabilityMeasure μH := ⟨hμHUniv⟩
   have hShift : Measurable shift := measurable_generalPathRandomTimeShift
     X hXcoord T hT default
   have hZAmbient : Measurable Z := by
@@ -92,17 +92,17 @@ theorem generalProcess_stoppedShift_indepFun
   let HA := generalPathStoppedAtEndpoint X T A x
   have hEvalA : μ ((shift ⁻¹' B) ∩ HA) = μ HA * source B := by
     have hEval := congrArg (fun ρ : Measure (ℕ → E) => ρ B) hImageA
-    rw [Measure.smul_apply, smul_eq_mul] at hEval
+    rw [smul_apply, smul_eq_mul] at hEval
     rw [Measure.map_apply hShift hB, Measure.restrict_apply (hB.preimage hShift)] at hEval
     simpa [HA, generalPathStoppedAtEndpoint, A, source] using hEval
   have hEvalUniv : μ ((shift ⁻¹' B) ∩ H) = μ H * source B := by
     have hEval := congrArg (fun ρ : Measure (ℕ → E) => ρ B) hImageUniv
-    rw [Measure.smul_apply, smul_eq_mul] at hEval
+    rw [smul_apply, smul_eq_mul] at hEval
     rw [Measure.map_apply hShift hB, Measure.restrict_apply (hB.preimage hShift)] at hEval
     simpa [H, generalPathStoppedAtEndpoint, source] using hEval
   have hμHJoint : μH ((shift ⁻¹' B) ∩ (Z ⁻¹' C)) =
       source B * (μ H)⁻¹ * μ HA := by
-    simp only [μH, generalPathEndpointConditionedMeasure, Measure.smul_apply,
+    simp only [μH, generalPathEndpointConditionedMeasure, smul_apply,
       smul_eq_mul]
     rw [Measure.restrict_apply ((hB.preimage hShift).inter (hZAmbient hC))]
     rw [show ((shift ⁻¹' B) ∩ Z ⁻¹' C) ∩ H =
@@ -113,7 +113,7 @@ theorem generalProcess_stoppedShift_indepFun
     simp [HA, generalPathStoppedAtEndpoint, div_eq_mul_inv,
       mul_assoc, mul_left_comm, mul_comm]
   have hμHShift : μH (shift ⁻¹' B) = source B := by
-    simp only [μH, generalPathEndpointConditionedMeasure, Measure.smul_apply,
+    simp only [μH, generalPathEndpointConditionedMeasure, smul_apply,
       smul_eq_mul]
     rw [Measure.restrict_apply (hB.preimage hShift)]
     rw [hEvalUniv]
@@ -122,7 +122,7 @@ theorem generalProcess_stoppedShift_indepFun
           ((μ H)⁻¹ * μ H) * source B := by rw [← mul_assoc]
       _ = source B := by rw [ENNReal.inv_mul_cancel hPositive hTop]; simp
   have hμHZ : μH (Z ⁻¹' C) = μ HA / μ H := by
-    simp only [μH, generalPathEndpointConditionedMeasure, Measure.smul_apply,
+    simp only [μH, generalPathEndpointConditionedMeasure, smul_apply,
       smul_eq_mul]
     rw [Measure.restrict_apply (hZAmbient hC)]
     simp [HA, A, generalPathStoppedAtEndpoint, H, div_eq_mul_inv,
@@ -182,9 +182,9 @@ theorem generalProcess_stoppedShift_integral_product
     exact ne_of_lt (lt_of_le_of_lt hBound (by norm_num))
   have hμHUniv : μH Set.univ = 1 := by
     simp [μH, generalPathEndpointConditionedMeasure, H,
-      Measure.smul_apply, smul_eq_mul, Measure.restrict_apply,
+      smul_apply, smul_eq_mul, Measure.restrict_apply,
       ENNReal.inv_mul_cancel hPositive hTop]
-  haveI : IsProbabilityMeasure μH := ⟨hμHUniv⟩
+  have : IsProbabilityMeasure μH := ⟨hμHUniv⟩
   have hShift : Measurable shift := measurable_generalPathRandomTimeShift
     X hXcoord T hT default
   have hZAmbient : Measurable Z := by
@@ -196,12 +196,12 @@ theorem generalProcess_stoppedShift_integral_product
   have hEvalH (B : Set (ℕ → E)) (hB : MeasurableSet B) :
       μ (shift ⁻¹' B ∩ H) = μ H * source B := by
     have hEval := congrArg (fun ρ : Measure (ℕ → E) => ρ B) hImageUniv
-    rw [Measure.smul_apply, smul_eq_mul] at hEval
+    rw [smul_apply, smul_eq_mul] at hEval
     rw [Measure.map_apply hShift hB, Measure.restrict_apply (hB.preimage hShift)] at hEval
     simpa [H, generalPathStoppedAtEndpoint, source] using hEval
   have hMapLaw : Measure.map shift μH = source := by
     ext B hB
-    simp only [μH, generalPathEndpointConditionedMeasure, Measure.smul_apply,
+    simp only [μH, generalPathEndpointConditionedMeasure, smul_apply,
       smul_eq_mul, Measure.map_apply hShift hB]
     rw [Measure.restrict_apply (hB.preimage hShift), hEvalH B hB]
     calc

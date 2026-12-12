@@ -52,7 +52,7 @@ theorem martingaleCltLocalized_prefix_le (v : ℕ → ℝ) (hv : ∀ k, 0 ≤ v 
       rw [Finset.sum_range_succ]
       change martingaleCltPrefix (martingaleCltLocalized v v C) n +
         martingaleCltLocalized v v C n ≤ C
-      rw [martingaleCltLocalized, if_neg hn, add_zero]
+      rw [martingaleCltLocalized, ite_eq_right hn, add_zero]
       exact ih
 
 /-- Every original summand agrees on the actual event of no variance overflow. -/

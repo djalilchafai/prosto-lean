@@ -14,7 +14,7 @@ theorem birthDeathKernel_column_action {p q r : ℕ → ℝ} (w : ℕ → ℝ≥
     ∑' x, birthDeathKernel p q r x y * w x =
       (if y = 0 then 0 else ENNReal.ofReal (p (y - 1)) * w (y - 1)) +
         ENNReal.ofReal (r y) * w y + ENNReal.ofReal (q (y + 1)) * w (y + 1) := by
-  simp only [birthDeathKernel, add_mul, ite_mul, zero_mul, ENNReal.tsum_add]
+  simp only [birthDeathKernel, add_mul, ite_mul, zero_mul, tsum_add]
   have e1 : (∑' x : ℕ, if y + 1 = x then ENNReal.ofReal (q x) * w x else 0) =
       ENNReal.ofReal (q (y + 1)) * w (y + 1) := by
     rw [tsum_eq_single (y + 1)]
@@ -56,7 +56,7 @@ theorem birthDeath_invariant_iff_flux {p q r : ℕ → ℝ} (h : BirthDeathParam
     induction x with
     | zero =>
       have c := hinv 0
-      rw [birthDeathKernel_column_action, if_pos rfl, zero_add] at c
+      rw [birthDeathKernel_column_action, ite_eq_left rfl, zero_add] at c
       conv_rhs at c => rw [hsplit 0]
       simp only [h.q_zero, ENNReal.ofReal_zero, zero_mul, zero_add] at c
       have := (ENNReal.add_right_inj (hfin _ 0)).1 c
@@ -64,7 +64,7 @@ theorem birthDeath_invariant_iff_flux {p q r : ℕ → ℝ} (h : BirthDeathParam
       exact this.symm
     | succ k ih =>
       have c := hinv (k + 1)
-      rw [birthDeathKernel_column_action, if_neg (by omega), Nat.add_sub_cancel] at c
+      rw [birthDeathKernel_column_action, ite_eq_right (by omega), Nat.add_sub_cancel] at c
       conv_rhs at c => rw [hsplit (k + 1)]
       rw [mul_comm (ENNReal.ofReal (p k)), ih, mul_comm (w (k + 1))] at c
       have := (ENNReal.add_right_inj (ENNReal.add_ne_top.2 ⟨hfin _ _, hfin _ _⟩)).1 c
@@ -73,12 +73,12 @@ theorem birthDeath_invariant_iff_flux {p q r : ℕ → ℝ} (h : BirthDeathParam
   · intro hflux y
     cases y with
     | zero =>
-      rw [birthDeathKernel_column_action, if_pos rfl, zero_add]
+      rw [birthDeathKernel_column_action, ite_eq_left rfl, zero_add]
       conv_rhs => rw [hsplit 0]
       simp only [h.q_zero, ENNReal.ofReal_zero, zero_mul, zero_add]
       rw [mul_comm (ENNReal.ofReal (q (0 + 1))), ← hflux 0, mul_comm (w 0)]
     | succ k =>
-      rw [birthDeathKernel_column_action, if_neg (by omega), Nat.add_sub_cancel]
+      rw [birthDeathKernel_column_action, ite_eq_right (by omega), Nat.add_sub_cancel]
       conv_rhs => rw [hsplit (k + 1)]
       rw [mul_comm (ENNReal.ofReal (p k)), hflux k, mul_comm (ENNReal.ofReal (q (k + 1 + 1))),
         ← hflux (k + 1)]
@@ -190,7 +190,7 @@ theorem birthDeath_positive_recurrence_criterion {p q r : ℕ → ℝ} (h : Birt
     simp only [K, birthDeathKernel_cases]
     have e1 : ¬ (i + 1 + 1 = i) := by omega
     have e2 : ¬ (i + 1 = i) := by omega
-    simp only [e1, e2, if_false, if_true]
+    simp only [e1, e2, ite_false, ite_true]
     rw [ENNReal.ofReal_div_of_pos (hq (i + 1) (by omega))]
   have hsum : (∑' n, birthDeathProductWeight K n) = ENNReal.ofReal (p 0) * ∑' n, ENNReal.ofReal (f n) := by
     simp_rw [hw]; exact ENNReal.tsum_mul_left

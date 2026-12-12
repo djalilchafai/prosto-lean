@@ -487,8 +487,8 @@ theorem partiel2526_alog_le_sum {C a : ℝ} (hC : 1 ≤ C) (ha : 0 ≤ a) :
           (fun b => b / ((n : ℝ) + 1) - C) a) := by
       rw [ENNReal.ofReal_sum_of_nonneg]
       · refine le_trans (le_of_eq (Finset.sum_congr rfl fun n hn => ?_))
-          (ENNReal.sum_le_tsum (Finset.range N))
-        simp only [Set.indicator, mem_ofPred_eq, if_pos (hterm n hn)]
+          (sum_le_tsum (Finset.range N))
+        simp only [Set.indicator, mem_ofPred_eq, ite_eq_left (hterm n hn)]
       · intro n hn
         have h := hterm n hn
         have hp : (0 : ℝ) < (n : ℝ) + 1 := by positivity
@@ -540,7 +540,7 @@ theorem source_partiel2526_logui_q2c (hm : ∀ k, Measurable (Z k))
       _ ≤ _ := mul_le_mul_right hT 2
   have hmeasT : Measurable fun ω => ∑' n : ℕ, ENNReal.ofReal
       ({ω | ((n : ℝ) + 1) * C ≤ |Z 0 ω|}.indicator (fun ω => |Z 0 ω| / ((n : ℝ) + 1) - C) ω) :=
-    Measurable.ennreal_tsum fun n => ((((hm 0).abs.div_const _).sub_const C).indicator
+    Measurable.tsum fun n => ((((hm 0).abs.div_const _).sub_const C).indicator
         (measurableSet_le measurable_const (hm 0).abs)).ennreal_ofReal
   have hbound : ∫⁻ ω, ENNReal.ofReal (|Z 0 ω| * log⁺ |Z 0 ω|) ∂μ ≤
       2 * ∫⁻ ω, logUISupZ Z ω ∂μ + ENNReal.ofReal ((1 + Real.log C) * ∫ ω, |Z 0 ω| ∂μ) := by
@@ -689,7 +689,7 @@ theorem source_partiel2526_logui_q2c_expand (hm : ∀ k, Measurable (Z k))
       have h2 : (⌊a / C⌋₊ : ℝ) ≤ a / C := Nat.floor_le (div_nonneg (abs_nonneg _) hCpos.le)
       exact (le_div_iff₀ hCpos).1 (h1.trans h2)
     rw [Finset.sum_congr rfl fun n hn => by
-      simp only [Set.indicator, mem_ofPred_eq, a] at hmem ⊢; rw [if_pos (hmem n hn)]]
+      simp only [Set.indicator, mem_ofPred_eq, a] at hmem ⊢; rw [ite_eq_left (hmem n hn)]]
     rw [← ENNReal.ofReal_sum_of_nonneg hnn]
     by_cases h1 : 1 ≤ a / C
     · simp [Set.indicator, a, h1]
@@ -775,8 +775,8 @@ theorem source_partiel2526_logui_q2c_chain (hm : ∀ k, Measurable (Z k))
         exact (le_div_iff₀ hCpos).1 (h1.trans h2)
       rw [ENNReal.ofReal_sum_of_nonneg fun n hn => by
         rw [sub_nonneg, le_div_iff₀ (hpos n)]; linarith [hmem n hn]]
-      refine le_trans (le_of_eq (Finset.sum_congr rfl fun n hn => ?_)) (ENNReal.sum_le_tsum _)
-      simp only [Set.indicator, mem_ofPred_eq, if_pos (hmem n hn)]
+      refine le_trans (le_of_eq (Finset.sum_congr rfl fun n hn => ?_)) (sum_le_tsum _)
+      simp only [Set.indicator, mem_ofPred_eq, ite_eq_left (hmem n hn)]
     · rw [Set.indicator_of_notMem h, ENNReal.ofReal_zero]; exact zero_le
   have hTle : ∫⁻ ω, T ω ∂μ ≤ 2 * ∫⁻ ω, logUISupZ Z ω ∂μ := by
     calc _ = 2 * (2⁻¹ * ∫⁻ ω, T ω ∂μ) := by

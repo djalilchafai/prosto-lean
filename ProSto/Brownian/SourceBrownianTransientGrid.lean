@@ -55,7 +55,7 @@ theorem brownian_three_coordinate_grid_escape
   have hs : Summable (fun k : ℕ => 64*(k : ℝ)^(-(9/8) : ℝ)) :=
     (Real.summable_nat_rpow.mpr (by norm_num : (-(9/8):ℝ) < -1)).mul_left 64
   have hsum : (∑' n : ℕ, P (A (n+1))) < ∞ := by
-    apply (ENNReal.tsum_le_tsum (fun n => bound (n+1) (Nat.succ_ne_zero n))).trans_lt
+    apply (tsum_le_tsum (fun n => bound (n+1) (Nat.succ_ne_zero n))).trans_lt
     exact ((summable_nat_add_iff 1).mpr hs).tsum_ofReal_ne_top.lt_top
   filter_upwards [ae_eventually_notMem hsum.ne] with ω hω
   rw [eventually_atTop] at hω ⊢

@@ -36,14 +36,14 @@ theorem closedMartingale_abs_integrals_bddAbove_of_uniformIntegrable
     (μ : Measure Ω) (M : ℕ → Ω → ℝ)
     (hInt : ∀ n, Integrable (M n) μ) (hUI : UniformIntegrable M 1 μ) :
     BddAbove (Set.range fun n => ∫ ω, |M n ω| ∂μ) := by
-  obtain ⟨C, hC⟩ := hUI.2
-  refine ⟨(C : ℝ), ?_⟩
+  have hlt := hUI.iSup_eLpNorm_lt
+  refine ⟨(⨆ i, eLpNorm (M i) 1 μ).toReal, ?_⟩
   rintro r ⟨n, rfl⟩
   have hNorm : ENNReal.ofReal (∫ ω, |M n ω| ∂μ) = eLpNorm (M n) 1 μ := by
-    rw [eLpNorm_one_eq_lintegral_enorm (hInt n).aestronglyMeasurable]
-    simpa [Real.norm_eq_abs] using ofReal_integral_norm_eq_lintegral_enorm (hInt n)
-  apply (ENNReal.ofReal_le_ofReal_iff C.property).mp
+    rw [eLpNorm_one_eq_lintegral_eNorm (hInt n).aestronglyMeasurable]
+    simpa [Real.norm_eq_abs] using ofReal_integral_norm_eq_lintegral_eNorm (hInt n)
+  refine (ENNReal.ofReal_le_iff_le_toReal hlt.ne).mp ?_
   rw [hNorm]
-  simpa using hC n
+  exact le_iSup (fun i => eLpNorm (M i) 1 μ) n
 
 end ProSto.Martingales

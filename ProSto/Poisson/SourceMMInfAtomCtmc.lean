@@ -123,7 +123,7 @@ theorem mma_residual_box (r : ι → ℝ) (hr : ∀ j, 0 < r j) (F s : Finset ι
   have hset : {w : ι → ℝ | (∀ j ∈ F, j ≠ i → w i < w j) ∧ w i ∈ B ∧
         ∀ j ∈ s, w j - (if j ∈ F then w i else 0) ∈ t j} = (fun w => (X w, Y w)) ⁻¹' S := by
     ext w
-    simp only [mem_setOf_eq, mem_preimage, S, G, X, Y, mem_inter_iff]
+    simp only [mem_ofPred_eq, mem_preimage, S, G, X, Y, mem_inter_iff]
     constructor
     · rintro ⟨h1, h2, h3⟩
       refine ⟨h2, fun j => ⟨?_, ?_⟩⟩
@@ -131,20 +131,21 @@ theorem mma_residual_box (r : ι → ℝ) (hr : ∀ j, 0 < r j) (F s : Finset ι
         · exact h1 j hj (Finset.ne_of_mem_erase j.2)
         · trivial
       · by_cases hj : (j : ι) ∈ s
-        · simp only [hj, if_true]; exact h3 j hj
-        · simp only [hj, if_false]; trivial
+        · simp only [hj, ite_true]; exact h3 j hj
+        · simp only [hj, ite_false]; trivial
     · rintro ⟨h2, h⟩
       refine ⟨fun j hj hji => ?_, h2, fun j hj => ?_⟩
       · have hk : j ∈ K' := Finset.mem_erase.2 ⟨hji, Finset.mem_union_left _ hj⟩
         have := (h ⟨j, hk⟩).1
-        simp only [hj, if_true] at this
+        simp only [hj, ite_true] at this
         exact this
       · have hji : j ≠ i := fun h => his (h ▸ hj)
         have hk : j ∈ K' := Finset.mem_erase.2 ⟨hji, Finset.mem_union_right _ hj⟩
         have := (h ⟨j, hk⟩).2
-        simp only [hj, if_true] at this
+        simp only [hj, ite_true] at this
         exact this
   have hSm : MeasurableSet S := by
+    change MeasurableSet ({p : ℝ × (K' → ℝ) | p.1 ∈ B} ∩ {p | ∀ j : K', p.2 j ∈ G p.1 j})
     refine (hB.preimage measurable_fst).inter ?_
     have : {p : ℝ × (K' → ℝ) | ∀ j : K', p.2 j ∈ G p.1 j} =
         ⋂ j : K', {p | p.2 j ∈ G p.1 j} := by ext p; simp
@@ -153,7 +154,7 @@ theorem mma_residual_box (r : ι → ℝ) (hr : ∀ j, 0 < r j) (F s : Finset ι
     refine MeasurableSet.iInter fun j => ?_
     have hc : Measurable (fun p : ℝ × (K' → ℝ) => p.2 j) :=
       (measurable_pi_apply j).comp measurable_snd
-    simp only [G, mem_inter_iff, setOf_and]
+    simp only [G, mem_inter_iff, ofPred_and]
     refine MeasurableSet.inter ?_ ?_
     · split_ifs
       · exact measurableSet_lt measurable_fst hc
@@ -179,7 +180,7 @@ theorem mma_residual_box (r : ι → ℝ) (hr : ∀ j, 0 < r j) (F s : Finset ι
         intro j
         simp only [G]
         by_cases hF : (j : ι) ∈ F <;> by_cases hs : (j : ι) ∈ s <;>
-          simp only [hF, hs, if_true, if_false, univ_inter, inter_univ, mul_one, one_mul]
+          simp only [hF, hs, ite_true, ite_false, univ_inter, inter_univ, mul_one, one_mul]
         · rw [mma_expMeasure_residual (hr j) hx (ht j)]; ring_nf
         · rw [ExponentialMeasureMemoryless.expMeasure_tail_formula _ (hr j) x hx]; ring_nf
         · simp only [sub_zero]; rfl
@@ -238,9 +239,10 @@ theorem mma_reidx_law (r : ι → ℝ) (hr : ∀ j, 0 < r j) (F : Finset ι) (i 
   let Φ : (ι → ℝ) → (ι → ℝ) := fun w x => w (σ x) - if σ x ∈ F then w i else 0
   have hΦ : Measurable Φ := measurable_pi_iff.2 fun x => by
     by_cases h : σ x ∈ F
-    · simp only [Φ, h, if_true]; exact (measurable_pi_apply _).sub (measurable_pi_apply _)
-    · simp only [Φ, h, if_false]; exact (measurable_pi_apply _).sub measurable_const
+    · simp only [Φ, h, ite_true]; exact (measurable_pi_apply _).sub (measurable_pi_apply _)
+    · simp only [Φ, h, ite_false]; exact (measurable_pi_apply _).sub measurable_const
   have hW : MeasurableSet W := by
+    change MeasurableSet ({w : ι → ℝ | ∀ j ∈ F, j ≠ i → w i < w j} ∩ {w | w i ∈ B})
     refine MeasurableSet.inter ?_ (hB.preimage (measurable_pi_apply i))
     have : {w : ι → ℝ | ∀ j ∈ F, j ≠ i → w i < w j} = ⋂ j ∈ F, {w | j ≠ i → w i < w j} := by
       ext w; simp
@@ -252,19 +254,19 @@ theorem mma_reidx_law (r : ι → ℝ) (hr : ∀ j, 0 < r j) (F : Finset ι) (i 
     · simp only [h, ne_eq, not_false_eq_true, true_implies]
       exact measurableSet_lt (measurable_pi_apply _) (measurable_pi_apply _)
   have hRpos : 0 < ∑ j ∈ F, r j := Finset.sum_pos (fun j _ => hr j) ⟨i, hiF⟩
-  haveI := isProbabilityMeasure_expMeasure hRpos
+  have := isProbabilityMeasure_expMeasure hRpos
   set a := ENNReal.ofReal (r i / ∑ j ∈ F, r j) * expMeasure (∑ j ∈ F, r j) B
   -- boxes
   have hbox : ∀ (s' : Finset ι) (t' : ι → Set ℝ), (∀ x, MeasurableSet (t' x)) →
       ρ (W ∩ Φ ⁻¹' (s' : Set ι).pi t') = a * ∏ x ∈ s', expMeasure (r x) (t' x) := by
     intro s' t' ht'
-    haveI : Nonempty ι := ⟨i⟩
+    have : Nonempty ι := ⟨i⟩
     let t : ι → Set ℝ := fun j => t' (Function.invFun σ j)
     have hinv : ∀ x, Function.invFun σ (σ x) = x := Function.leftInverse_invFun hσ
     have hset : W ∩ Φ ⁻¹' (s' : Set ι).pi t' = {w | (∀ j ∈ F, j ≠ i → w i < w j) ∧ w i ∈ B ∧
         ∀ j ∈ s'.map ⟨σ, hσ⟩, w j - (if j ∈ F then w i else 0) ∈ t j} := by
       ext w
-      simp only [W, Φ, t, mem_inter_iff, mem_setOf_eq, mem_preimage, mem_pi, Finset.mem_coe,
+      simp only [W, Φ, t, mem_inter_iff, mem_ofPred_eq, mem_preimage, mem_pi, Finset.mem_coe,
         Finset.mem_map, Function.Embedding.coeFn_mk, forall_exists_index, and_imp,
         forall_apply_eq_imp_iff₂, hinv]
       tauto
@@ -287,7 +289,7 @@ theorem mma_reidx_law (r : ι → ℝ) (hr : ∀ j, 0 < r j) (F : Finset ι) (i 
         refine ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)
       have : a⁻¹ • (ρ.restrict W).map Φ = ρ := by
         refine Measure.eq_infinitePi _ fun s' t' ht' => ?_
-        rw [Measure.smul_apply, Measure.map_apply hΦ (MeasurableSet.pi s'.countable_toSet
+        rw [smul_apply, Measure.map_apply hΦ (MeasurableSet.pi s'.countable_toSet
           fun x _ => ht' x), Measure.restrict_apply (hΦ (MeasurableSet.pi s'.countable_toSet
           fun x _ => ht' x)), inter_comm, hbox s' t' ht', smul_eq_mul, ← mul_assoc,
           ENNReal.inv_mul_cancel ha hat, one_mul]
@@ -295,11 +297,11 @@ theorem mma_reidx_law (r : ι → ℝ) (hr : ∀ j, 0 < r j) (F : Finset ι) (i 
             rw [smul_smul, ENNReal.mul_inv_cancel ha hat, one_smul]
         _ = a • ρ := by rw [this]
   have := congrArg (fun m => m A) hκ
-  simp only [Measure.smul_apply, smul_eq_mul] at this
+  simp only [smul_apply, smul_eq_mul] at this
   rw [Measure.map_apply hΦ hA, Measure.restrict_apply (hΦ hA)] at this
   rw [← this]
   congr 1
-  ext w; simp only [W, mem_inter_iff, mem_setOf_eq, mem_preimage, Φ]; tauto
+  ext w; simp only [W, mem_inter_iff, mem_ofPred_eq, mem_preimage, Φ]; tauto
 
 end Generic
 
@@ -419,11 +421,12 @@ theorem measurable_mmaDie (n : ℕ) : Measurable (mmaDie n) := by
   have : mmaDie n ⁻¹' {k} = {w | (n ≤ k + 1 ∨ w (mmaV k) = mmaT n w) ∧
       ∀ j < k, ¬ (n ≤ j + 1 ∨ w (mmaV j) = mmaT n w)} := by
     ext w
-    simp only [mem_preimage, mem_singleton_iff, mmaDie, mem_setOf_eq]
+    simp only [mem_preimage, mem_singleton_iff, mmaDie, mem_ofPred_eq]
     rw [Nat.find_eq_iff]
   rw [this]
   have hp : ∀ j, MeasurableSet {w : MmaIdx → ℝ | n ≤ j + 1 ∨ w (mmaV j) = mmaT n w} := fun j =>
     (MeasurableSet.const _).union (measurableSet_eq_fun (measurable_pi_apply _) (measurable_mmaT n))
+  rw [Set.ofPred_and]
   refine (hp k).inter ?_
   have : {w : MmaIdx → ℝ | ∀ j < k, ¬ (n ≤ j + 1 ∨ w (mmaV j) = mmaT n w)} =
       ⋂ j ∈ Finset.range k, {w | n ≤ j + 1 ∨ w (mmaV j) = mmaT n w}ᶜ := by
@@ -436,8 +439,8 @@ theorem measurable_mmaReidx (σ : MmaIdx → MmaIdx) (n : ℕ) : Measurable (mma
   measurable_pi_iff.2 fun x => by
     unfold mmaReidx
     by_cases h : σ x ∈ mmaLive n
-    · simp only [h, if_true]; exact (measurable_pi_apply _).sub (measurable_mmaT n)
-    · simp only [h, if_false]; exact (measurable_pi_apply _).sub measurable_const
+    · simp only [h, ite_true]; exact (measurable_pi_apply _).sub (measurable_mmaT n)
+    · simp only [h, ite_false]; exact (measurable_pi_apply _).sub measurable_const
 
 theorem measurable_mmaTheta (n : ℕ) : Measurable (mmaTheta n) := by
   have hs : MeasurableSet {w : MmaIdx → ℝ | mmaT n w = w (mmaE 0)} :=
@@ -494,7 +497,7 @@ theorem mma_ae_distinct {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) :
     ∀ᵐ w ∂(mmaLaw lam mu), ∀ a b : MmaIdx, a ≠ b → w a ≠ w b := by
   have hP : ∀ q, IsProbabilityMeasure (expMeasure (mmaRate lam mu q)) := fun q =>
     isProbabilityMeasure_expMeasure (mmaRate_pos hl hm q)
-  haveI : IsProbabilityMeasure (mmaLaw lam mu) := by unfold mmaLaw; infer_instance
+  have : IsProbabilityMeasure (mmaLaw lam mu) := by unfold mmaLaw; infer_instance
   have hI := iIndepFun_infinitePi (P := fun q => expMeasure (mmaRate lam mu q))
     (X := fun _ y => y) (fun _ => measurable_id)
   rw [ae_all_iff]; intro a; rw [ae_all_iff]; intro b
@@ -507,7 +510,7 @@ theorem mma_ae_distinct {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) :
       (hI.indepFun hab)
     rw [ae_iff]
     refine measure_mono_null (fun w hw => ?_) h0
-    simp only [mem_setOf_eq, not_forall, not_not] at hw
+    simp only [mem_ofPred_eq, not_forall, not_not] at hw
     exact hw.2
 
 theorem mma_ae_winner {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) (n : ℕ) :
@@ -547,12 +550,12 @@ theorem mma_one_step {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) (n m : ℕ) {B 
       if mmaSigDown i x ∈ mmaLive n then w (mmaV i) else 0) ∈ A}
   have hEU : E ∩ mmaWin n (mmaE 0) = if n + 1 = m then EU else ∅ := by
     ext w
-    simp only [E, EU, mem_inter_iff, mem_setOf_eq]
+    simp only [E, EU, mem_inter_iff, mem_ofPred_eq]
     constructor
     · rintro ⟨⟨h1, h2, h3⟩, hw⟩
       obtain ⟨hT, hN, hTh⟩ := mma_up_facts hw
       rw [hN] at h1
-      simp only [h1, if_true, mem_setOf_eq]
+      simp only [h1, ite_true, mem_ofPred_eq]
       rw [hT] at h2; rw [hTh] at h3
       refine ⟨hw, h2, ?_⟩
       have e : mmaReidx (mmaSigUp n) n w = fun x => w (mmaSigUp n x) -
@@ -570,12 +573,12 @@ theorem mma_one_step {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) (n m : ℕ) {B 
   have hED : ∀ i < n, E ∩ mmaWin n (mmaV i) = if n - 1 = m then ED i else ∅ := by
     intro i hi
     ext w
-    simp only [E, ED, mem_inter_iff, mem_setOf_eq]
+    simp only [E, ED, mem_inter_iff, mem_ofPred_eq]
     constructor
     · rintro ⟨⟨h1, h2, h3⟩, hw⟩
       obtain ⟨hT, hN, -, hTh⟩ := mma_down_facts hi hw
       rw [hN] at h1
-      simp only [h1, if_true, mem_setOf_eq]
+      simp only [h1, ite_true, mem_ofPred_eq]
       rw [hT] at h2; rw [hTh] at h3
       refine ⟨hw, h2, ?_⟩
       have e : mmaReidx (mmaSigDown i) n w = fun x => w (mmaSigDown i x) -
@@ -604,8 +607,8 @@ theorem mma_one_step {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) (n m : ℕ) {B 
       w (σ x) - if σ x ∈ mmaLive n then w q else 0) := fun σ q =>
     measurable_pi_iff.2 fun x => by
       by_cases h : σ x ∈ mmaLive n
-      · simp only [h, if_true]; exact (measurable_pi_apply _).sub (measurable_pi_apply _)
-      · simp only [h, if_false]; exact (measurable_pi_apply _).sub measurable_const
+      · simp only [h, ite_true]; exact (measurable_pi_apply _).sub (measurable_pi_apply _)
+      · simp only [h, ite_false]; exact (measurable_pi_apply _).sub measurable_const
   have hmU : MeasurableSet EU :=
     (measurableSet_mmaWin n (mmaE 0)).inter ((hB.preimage (measurable_pi_apply _)).inter
       (hA.preimage (hres (mmaSigUp n) (mmaE 0))))
@@ -664,7 +667,7 @@ theorem mma_one_step {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) (n m : ℕ) {B 
       if n - 1 = m then (n : ℝ≥0∞) * (ENNReal.ofReal (mu / R) * expMeasure R B * ρ A) else 0 := by
     split_ifs with h
     · rw [Finset.sum_congr rfl fun i hi => (show ρ (PD i) = _ by
-        simp only [PD, h, if_true]; exact hPD i (Finset.mem_range.1 hi)), Finset.sum_const,
+        simp only [PD, h, ite_true]; exact hPD i (Finset.mem_range.1 hi)), Finset.sum_const,
         Finset.card_range, nsmul_eq_mul]
     · simp [PD, h]
   rw [hsumD]
@@ -678,10 +681,10 @@ theorem mma_one_step {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) (n m : ℕ) {B 
     have h3 : ¬ (n + 1 + 1 = n) := by omega
     simp [h2, h3]
   · have h1' : ¬ (n + 1 = m) := fun h => h1 h.symm
-    simp only [h1, h1', if_false, zero_add]
+    simp only [h1, h1', ite_false, zero_add]
     by_cases h4 : m + 1 = n
     · have h5 : n - 1 = m := by omega
-      simp only [h4, h5, if_true]
+      simp only [h4, h5, ite_true]
       rw [← mul_assoc, ← mul_assoc, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity)]
       congr 3
       ring
@@ -768,7 +771,7 @@ theorem mma_prefix_law {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) (k : ℕ) :
           (fun j => B (j + 1))} else ∅ := by
       ext w
       split_ifs with h
-      · simp only [mmaPrefix, mmaSeq, mem_setOf_eq]
+      · simp only [mmaPrefix, mmaSeq, mem_ofPred_eq]
         constructor
         · intro H
           have h1 := H 1 (by omega)
@@ -782,7 +785,7 @@ theorem mma_prefix_law {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) (k : ℕ) :
           · exact ⟨h.symm ▸ rfl, h2⟩
           · simp only [mmaSeqAux]
             rw [h1]; exact H j (by omega)
-      · simp only [mmaPrefix, mmaSeq, mem_setOf_eq, mem_empty_iff_false, iff_false, not_forall]
+      · simp only [mmaPrefix, mmaSeq, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_forall]
         exact ⟨0, by omega, fun h' => h (by simpa [mmaSeqAux] using h'.1)⟩
     rw [hset]
     split_ifs with h
@@ -791,7 +794,7 @@ theorem mma_prefix_law {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) (k : ℕ) :
         Finset.prod_range_succ' (fun j => immigrationDeathKernel lam mu (z j) (z (j + 1))) k,
         Finset.prod_range_succ' (fun j => expMeasure (immigrationDeathRate lam mu (z j)) (B j))
           (k + 1)]
-      simp only [if_true, one_mul, h]
+      simp only [ite_true, one_mul, h]
       ring
     · simp
 
@@ -837,7 +840,7 @@ theorem mmaArr_finite {w : MmaIdx → ℝ} (hw : ∀ q, 0 < w q) (hu : ∀ x : �
     unfold mmaArr; rw [Finset.sum_range_succ _ (j + 1)]; linarith [hw (mmaE (j + 1))]
   refine (Set.finite_lt_nat N).subset fun j hj => ?_
   by_contra h
-  simp only [mem_setOf_eq, not_lt] at h
+  simp only [mem_ofPred_eq, not_lt] at h
   linarith [hmono h, hj.1]
 
 /-- Before the first jump time the count is `n`. -/
@@ -849,7 +852,7 @@ theorem mmaX_before {n : ℕ} {w : MmaIdx → ℝ} (hw : ∀ q, 0 < w q) {t : �
       ht.trans_le (Finset.inf'_le _ (mmaV_mem_live.2 (Finset.mem_range.1 hk)))
   have h2 : {j : ℕ | mmaArr w j ≤ t ∧ t < mmaArr w j + w (mmaL j)} = ∅ := by
     ext j
-    simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_and]
+    simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and]
     intro h
     have := mmaArr_ge hw j
     have := Finset.inf'_le w (mmaE_mem_live n)
@@ -875,23 +878,23 @@ theorem mmaX_shift_up {n : ℕ} {w : MmaIdx → ℝ} (hw : w ∈ mmaGood)
   set w' := mmaReidx (mmaSigUp n) n w
   have hV : ∀ k < n, w' (mmaV k) = w (mmaV k) - a := fun k hk => by
     have hσ : mmaSigUp n (mmaV k) = mmaV k := by simp [mmaSigUp, mmaV, hk]
-    rw [show w' (mmaV k) = _ from mmaReidx_apply _ _ _ _, hσ, if_pos (mmaV_mem_live.2 hk), hT]
+    rw [show w' (mmaV k) = _ from mmaReidx_apply _ _ _ _, hσ, ite_eq_left (mmaV_mem_live.2 hk), hT]
   have hVn : w' (mmaV n) = w (mmaL 0) := by
     have hσ : mmaSigUp n (mmaV n) = mmaL 0 := by simp [mmaSigUp, mmaV]
-    rw [show w' (mmaV n) = _ from mmaReidx_apply _ _ _ _, hσ, if_neg (mmaL_not_live n 0), sub_zero]
+    rw [show w' (mmaV n) = _ from mmaReidx_apply _ _ _ _, hσ, ite_eq_right (mmaL_not_live n 0), sub_zero]
   have hVgt : ∀ k, n < k → w' (mmaV k) = w (mmaV (k - 1)) := fun k hk => by
     have hσ : mmaSigUp n (mmaV k) = mmaV (k - 1) := by
       simp [mmaSigUp, mmaV, show ¬ k < n by omega, show k ≠ n by omega]
     rw [show w' (mmaV k) = _ from mmaReidx_apply _ _ _ _, hσ,
-      if_neg (by rw [mmaV_mem_live]; omega), sub_zero]
+      ite_eq_right (by rw [mmaV_mem_live]; omega), sub_zero]
   have hE : ∀ j, w' (mmaE j) = w (mmaE (j + 1)) := fun j => by
     simp only [w', mmaReidx_apply]
     show w (mmaE (j + 1)) - (if mmaE (j + 1) ∈ mmaLive n then mmaT n w else 0) = _
-    rw [if_neg (mmaE_succ_not_live n j), sub_zero]
+    rw [ite_eq_right (mmaE_succ_not_live n j), sub_zero]
   have hL : ∀ j, w' (mmaL j) = w (mmaL (j + 1)) := fun j => by
     simp only [w', mmaReidx_apply]
     show w (mmaL (j + 1)) - (if mmaL (j + 1) ∈ mmaLive n then mmaT n w else 0) = _
-    rw [if_neg (mmaL_not_live n _), sub_zero]
+    rw [ite_eq_right (mmaL_not_live n _), sub_zero]
   have hArr : ∀ j, mmaArr w (j + 1) = a + mmaArr w' j := fun j => by
     unfold mmaArr
     rw [Finset.sum_range_succ', add_comm]
@@ -917,12 +920,12 @@ theorem mmaX_shift_up {n : ℕ} {w : MmaIdx → ℝ} (hw : w ∈ mmaGood)
     ext j
     rcases j with _ | j
     · have h0 : mmaArr w 0 = a := by simp [mmaArr, a]
-      simp only [mem_setOf_eq, h0, mem_union, mem_image, Nat.succ_ne_zero, and_false,
+      simp only [mem_ofPred_eq, h0, mem_union, mem_image, Nat.succ_ne_zero, and_false,
         exists_false, or_false]
       split_ifs with h
       · simp only [mem_singleton_iff, iff_true]; constructor <;> linarith
       · simp only [mem_empty_iff_false, iff_false, not_and, not_lt]; intro; linarith
-    · simp only [mem_setOf_eq, hArr, mem_union, mem_image, Nat.succ_eq_add_one,
+    · simp only [mem_ofPred_eq, hArr, mem_union, mem_image, Nat.succ_eq_add_one,
         Nat.add_right_cancel_iff, exists_eq_right, S', hL]
       have : (j + 1) ∉ (if s < w (mmaL 0) then ({0} : Set ℕ) else ∅) := by split_ifs <;> simp
       simp only [this, false_or]
@@ -971,23 +974,23 @@ theorem mmaX_shift_down {n i : ℕ} (hi : i < n) {w : MmaIdx → ℝ} (hw : w �
   have hVlt : ∀ k < i, w' (mmaV k) = w (mmaV k) - a := fun k hk => by
     have hσ : mmaSigDown i (mmaV k) = mmaV k := by simp [mmaSigDown, mmaV, hk]
     rw [show w' (mmaV k) = _ from mmaReidx_apply _ _ _ _, hσ,
-      if_pos (mmaV_mem_live.2 (by omega)), hT]
+      ite_eq_left (mmaV_mem_live.2 (by omega)), hT]
   have hVge : ∀ k, i ≤ k → k + 1 < n → w' (mmaV k) = w (mmaV (k + 1)) - a := fun k hk hk' => by
     have hσ : mmaSigDown i (mmaV k) = mmaV (k + 1) := by
       simp [mmaSigDown, mmaV, show ¬ k < i by omega]
-    rw [show w' (mmaV k) = _ from mmaReidx_apply _ _ _ _, hσ, if_pos (mmaV_mem_live.2 hk'), hT]
+    rw [show w' (mmaV k) = _ from mmaReidx_apply _ _ _ _, hσ, ite_eq_left (mmaV_mem_live.2 hk'), hT]
   have hE0 : w' (mmaE 0) = w (mmaE 0) - a := by
     rw [show w' (mmaE 0) = _ from mmaReidx_apply _ _ _ _]
     show w (mmaE 0) - (if mmaE 0 ∈ mmaLive n then mmaT n w else 0) = _
-    rw [if_pos (mmaE_mem_live n), hT]
+    rw [ite_eq_left (mmaE_mem_live n), hT]
   have hE : ∀ j, w' (mmaE (j + 1)) = w (mmaE (j + 1)) := fun j => by
     rw [show w' (mmaE (j + 1)) = _ from mmaReidx_apply _ _ _ _]
     show w (mmaE (j + 1)) - (if mmaE (j + 1) ∈ mmaLive n then mmaT n w else 0) = _
-    rw [if_neg (mmaE_succ_not_live n j), sub_zero]
+    rw [ite_eq_right (mmaE_succ_not_live n j), sub_zero]
   have hL : ∀ j, w' (mmaL j) = w (mmaL j) := fun j => by
     rw [show w' (mmaL j) = _ from mmaReidx_apply _ _ _ _]
     show w (mmaL j) - (if mmaL j ∈ mmaLive n then mmaT n w else 0) = _
-    rw [if_neg (mmaL_not_live n j), sub_zero]
+    rw [ite_eq_right (mmaL_not_live n j), sub_zero]
   have hArr : ∀ j, mmaArr w' j = mmaArr w j - a := fun j => by
     unfold mmaArr
     rw [Finset.sum_range_succ', Finset.sum_range_succ' (fun i => w (mmaE i)), hE0]
@@ -1018,7 +1021,7 @@ theorem mmaX_shift_down {n i : ℕ} (hi : i < n) {w : MmaIdx → ℝ} (hw : w �
   have hS : {j : ℕ | mmaArr w j ≤ a + s ∧ a + s < mmaArr w j + w (mmaL j)} =
       {j : ℕ | mmaArr w' j ≤ s ∧ s < mmaArr w' j + w' (mmaL j)} := by
     ext j
-    simp only [mem_setOf_eq, hArr, hL]
+    simp only [mem_ofPred_eq, hArr, hL]
     constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
   rw [hF, hS]
 
@@ -1071,7 +1074,7 @@ theorem mma_good_ae {lam mu : ℝ} (hl : 0 < lam) (hm : 0 < mu) :
     mmaLaw lam mu mmaGoodᶜ = 0 := by
   have hP : ∀ q, IsProbabilityMeasure (expMeasure (mmaRate lam mu q)) := fun q =>
     isProbabilityMeasure_expMeasure (mmaRate_pos hl hm q)
-  haveI : IsProbabilityMeasure (mmaLaw lam mu) := by unfold mmaLaw; infer_instance
+  have : IsProbabilityMeasure (mmaLaw lam mu) := by unfold mmaLaw; infer_instance
   have hlaw : ∀ q, HasLaw (fun w : MmaIdx → ℝ => w q) (expMeasure (mmaRate lam mu q))
       (mmaLaw lam mu) := fun q =>
     ⟨(measurable_pi_apply q).aemeasurable, Measure.infinitePi_map_eval _ q⟩
@@ -1199,7 +1202,7 @@ theorem atomData_box [IsProbabilityMeasure P] (M : SourceMMInfModel P lam mu) (n
       ((fun ω => (M.N0 ω, fV ω)) ⁻¹' ({n} ×ˢ SV)) ∩
         ((fun ω => (fE ω, fL ω)) ⁻¹' (SE ×ˢ SL)) := by
     ext ω
-    simp only [mem_inter_iff, mem_setOf_eq, mem_preimage, mem_pi, Finset.mem_coe, mem_prod,
+    simp only [mem_inter_iff, mem_ofPred_eq, mem_preimage, mem_pi, Finset.mem_coe, mem_prod,
       mem_singleton_iff, SV, SE, SL, sV, sE, sL, Finset.mem_toLeft, Finset.mem_toRight, fV, fE, fL]
     constructor
     · rintro ⟨h0, h⟩
@@ -1254,11 +1257,11 @@ theorem atomData_law [IsProbabilityMeasure P] (M : SourceMMInfModel P lam mu) (h
   · have hpt : p ≠ ∞ := measure_ne_top _ _
     have heq : p⁻¹ • (P.restrict {ω | M.N0 ω = n}).map M.atomData = mmaLaw lam mu := by
       refine Measure.eq_infinitePi _ fun s t ht => ?_
-      rw [Measure.smul_apply, Measure.map_apply M.measurable_atomData
+      rw [smul_apply, Measure.map_apply M.measurable_atomData
         (MeasurableSet.pi s.countable_toSet fun q _ => ht q), Measure.restrict_apply
         (M.measurable_atomData (MeasurableSet.pi s.countable_toSet fun q _ => ht q)), inter_comm,
         atomData_box M n s t ht, smul_eq_mul, ← mul_assoc, ENNReal.inv_mul_cancel hp hpt, one_mul]
-    rw [← heq, Measure.smul_apply, Measure.map_apply M.measurable_atomData hA,
+    rw [← heq, smul_apply, Measure.map_apply M.measurable_atomData hA,
       Measure.restrict_apply (M.measurable_atomData hA), smul_eq_mul, ← mul_assoc,
       ENNReal.mul_inv_cancel hp hpt, one_mul, inter_comm]
 
@@ -1280,7 +1283,7 @@ theorem atomSeq_prefix_law [IsProbabilityMeasure P] (M : SourceMMInfModel P lam 
   have hset : {ω | ∀ j ≤ k, (M.atomSeq ω j).1 = z j ∧ (M.atomSeq ω j).2 ∈ B j} =
       {ω | M.N0 ω = z 0} ∩ M.atomData ⁻¹' mmaPrefix k (z 0) z B := by
     ext ω
-    simp only [mem_setOf_eq, mem_inter_iff, mem_preimage, mmaPrefix, atomSeq]
+    simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mmaPrefix, atomSeq]
     constructor
     · intro h
       have h0 : M.N0 ω = z 0 := (h 0 (Nat.zero_le _)).1
@@ -1312,9 +1315,9 @@ theorem good_iter_ae [IsProbabilityMeasure P] (M : SourceMMInfModel P lam mu) (h
   have hsub : {ω | ¬ ∀ k, (mmaIter k (M.N0 ω) (M.atomData ω)).2 ∈ mmaGood} ⊆
       ⋃ n, {ω | M.N0 ω = n} ∩ M.atomData ⁻¹' Bad n := by
     intro ω hω
-    simp only [mem_setOf_eq, not_forall] at hω
+    simp only [mem_ofPred_eq, not_forall] at hω
     obtain ⟨k, hk⟩ := hω
-    simp only [mem_iUnion, mem_inter_iff, mem_setOf_eq, mem_preimage, Bad]
+    simp only [mem_iUnion, mem_inter_iff, mem_ofPred_eq, mem_preimage, Bad]
     exact ⟨M.N0 ω, rfl, k, subset_toMeasurable _ _ hk⟩
   refine measure_mono_null hsub (measure_iUnion_null fun n => ?_)
   rw [atomData_law M hl hm n (hBad n), hBad0 n, mul_zero]
@@ -1350,7 +1353,7 @@ theorem source_mminf_atom_zero_state (M : SourceMMInfModel P lam mu) (ω : Ω) (
   have hT : ∀ w : MmaIdx → ℝ, mmaT 0 w = w (mmaE 0) := fun w =>
     le_antisymm (Finset.inf'_le _ (mmaE_mem_live 0))
       (Finset.le_inf' _ _ fun j hj => by simp [mmaLive] at hj; rw [hj])
-  simp only [SourceMMInfModel.atomSeq, mmaSeq, mmaSeqAux, h, hT, mmaNext, if_true]
+  simp only [SourceMMInfModel.atomSeq, mmaSeq, mmaSeqAux, h, hT, mmaNext, ite_true]
   exact ⟨rfl, trivial⟩
 
 /-- Lines 2143–2145, «Cette construction peut être renouvelée de manière indépendante après le

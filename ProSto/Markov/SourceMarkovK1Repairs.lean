@@ -412,7 +412,7 @@ theorem k1_sum_dirac_singleton {E : Type*} [MeasurableSpace E] [MeasurableSingle
     (c : E → ℝ≥0∞) (z : E) : (Measure.sum fun y => c y • Measure.dirac y) {z} = c z := by
   classical
   rw [Measure.sum_apply _ (measurableSet_singleton z)]
-  simp only [Measure.smul_apply, Measure.dirac_apply' _ (measurableSet_singleton z), smul_eq_mul]
+  simp only [smul_apply, Measure.dirac_apply' _ (measurableSet_singleton z), smul_eq_mul]
   rw [tsum_eq_single z]
   · simp
   · intro y hy; simp [Set.indicator, hy]

@@ -56,7 +56,7 @@ theorem multivariateGaussian_singular_support
   let S := {x : EuclideanSpace ℝ (Fin n) | x - m ∈ V}
   have hV : V ≠ ⊤ := euclidean_matrix_range_ne_top K hSing
   have hS : MeasurableSet S :=
-    V.closed_of_finiteDimensional.measurableSet.preimage (by fun_prop)
+    V.isClosed_of_finiteDimensional.measurableSet.preimage (by fun_prop)
   have hzero : volume S = 0 := by
     change volume ((fun x : EuclideanSpace ℝ (Fin n) => x + (-m)) ⁻¹' (V : Set _)) = 0
     rw [measure_preimage_add_right]

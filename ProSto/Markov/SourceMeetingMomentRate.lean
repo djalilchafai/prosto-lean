@@ -26,7 +26,7 @@ theorem meeting_time_moment_mixing_bounds (S : SourceMarkovProcess Ω E) (R : So
   intro P T ν₁ ν₂ d
   let := S.probability
   let := R.probability
-  letI : IsProbabilityMeasure P := by dsimp [P]; infer_instance
+  let : IsProbabilityMeasure P := by dsimp [P]; infer_instance
   have mT : Measurable T := (independentMeetingTime_isStoppingTime S R hk).measurable'
   have dist : d ≤ P {ω | (n:WithTop ℕ) < T ω} := by
     have h := ENNReal.ofReal_le_ofReal (original_meeting_supremum_bound S R hk n).2

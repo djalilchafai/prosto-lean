@@ -23,7 +23,7 @@ theorem marcinkiewiczGaussian_local_polynomial_modulus_isGaussian
     (hp : ∀ᶠ t : ℝ in 𝓝 0, Real.log ‖charFun μ t‖ = p.eval t) :
     IsGaussian μ := by
   let ν := marcinkiewiczGaussian_symmetrizedLaw μ
-  haveI : IsGaussian ν := by
+  have : IsGaussian ν := by
     apply marcinkiewiczGaussian_local_polynomial_charFun_isGaussian ν (Polynomial.C 2 * p)
     simpa only [Polynomial.eval_mul, Polynomial.eval_C] using
       marcinkiewiczGaussian_symmetrized_local_polynomial_charFun μ p hp

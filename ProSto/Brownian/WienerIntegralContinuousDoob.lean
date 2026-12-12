@@ -23,7 +23,7 @@ theorem sourceWienerCompactClip_eq (T : ℝ≥0) (t : Icc (0 : ℝ≥0) T) :
 
 theorem sourceWienerCompact_norm_sq_dense (T : ℝ≥0) (f : C(Icc (0 : ℝ≥0) T,ℝ)) :
     ENNReal.ofReal (‖f‖^2) = ⨆ q : ℚ,ENNReal.ofReal ((f (sourceWienerCompactClip T q))^2) := by
-  letI : Nonempty (Icc (0 : ℝ≥0) T) := ⟨⟨0,⟨le_rfl,by positivity⟩⟩⟩
+  let : Nonempty (Icc (0 : ℝ≥0) T) := ⟨⟨0,⟨le_rfl,by positivity⟩⟩⟩
   let F : ℝ → ℝ≥0∞ := fun x => ENNReal.ofReal ((f (sourceWienerCompactClip T x))^2)
   have hc : Continuous F := ENNReal.continuous_ofReal.comp
     ((f.continuous.comp (sourceWienerCompactClip_continuous T)).pow 2)

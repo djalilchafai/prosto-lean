@@ -27,7 +27,7 @@ theorem transitionRow_tsum_complement
     ∑' y, K x y * (1 - f y) = 1 - ∑' y, K x y * f y := by
   let μ := transitionRowMeasure K x
   have hμ : IsProbabilityMeasure μ := transitionRowMeasure_isProbability K hrow x
-  letI := hμ
+  let := hμ
   have hIntegral (g : E → ℝ≥0∞) :
       ∫⁻ y, g y ∂μ = ∑' y, K x y * g y := by
     simp [μ, transitionRowMeasure, MeasureTheory.lintegral_sum_measure]
@@ -68,7 +68,7 @@ theorem sum_tsum_transition_comm
   induction n with
   | zero => simp
   | succ n ih =>
-      rw [Finset.sum_range_succ, ih, ← ENNReal.tsum_add]
+      rw [Finset.sum_range_succ, ih, ← tsum_add]
       apply tsum_congr
       intro y
       rw [Finset.sum_range_succ]

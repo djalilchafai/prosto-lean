@@ -16,15 +16,17 @@ theorem iidRealLIL_identDistrib_nonnegative_div_nat_zero {Ω : Type*} [mΩ : Mea
     (hi : Integrable (Z 0) P) (hid : ∀ n, IdentDistrib (Z n) (Z 0) P P)
     (hn : ∀ n ω, 0 ≤ Z n ω) :
     ∀ᵐ ω ∂P, Tendsto (fun n => Z n ω / (n : ℝ)) atTop (𝓝 0) := by
-  letI : MeasureSpace Ω := { toMeasurableSpace := mΩ, volume := P }
+  let : MeasureSpace Ω := { toMeasurableSpace := mΩ, volume := P }
   have hBC (k : ℕ) : ∀ᵐ ω ∂P, ∀ᶠ n : ℕ in atTop, Z n ω * ((k : ℝ)+1) ≤ n := by
     have hsum : (∑' n : ℕ, P {ω | (n : ℝ) < Z n ω * ((k : ℝ)+1)}) < ∞ := by
       have he : (fun n : ℕ => P {ω | (n : ℝ) < Z n ω * ((k : ℝ)+1)}) =
           fun n : ℕ => P {ω | (n : ℝ) < Z 0 ω * ((k : ℝ)+1)} := by
         funext n
-        exact ((hid n).comp (show Measurable (fun x : ℝ => x * ((k : ℝ)+1)) by fun_prop)).measure_mem_eq measurableSet_Ioi
+        exact ((hid n).comp (show Measurable (fun x : ℝ => x * ((k : ℝ)+1)) by fun_prop)).measure_mem_eq (measurableSet_Ioi (a := (n : ℝ)))
       rw [he]
-      exact tsum_prob_mem_Ioi_lt_top (hi.mul_const _) (fun ω => mul_nonneg (hn 0 ω) (by positivity))
+      have hk : (0 : ℝ) ≤ (k : ℝ) + 1 := by positivity
+      exact tsum_prob_mem_Ioi_lt_top (X := fun ω => Z 0 ω * ((k : ℝ)+1)) (hi.mul_const _)
+        (fun ω => (mul_nonneg (hn 0 ω) hk : 0 ≤ Z 0 ω * ((k : ℝ)+1)))
     filter_upwards [ae_eventually_notMem hsum.ne] with ω hω
     filter_upwards [hω] with n hnot
     change ¬ (n : ℝ) < Z n ω * ((k : ℝ)+1) at hnot

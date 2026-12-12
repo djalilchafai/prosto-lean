@@ -73,7 +73,7 @@ lemma intervalFamily_completed_edist {d : ℕ} {B : ℝ≥0 → Ω → Fin d →
       2 ((volume : Measure ℝ).prod P)=
       eLpNorm (fun p : ℝ × Ω => a.integrand p-H (Real.toNNReal p.1) p.2) 2 (itoSourceTimeProbability P T) := by
     rw [itoSourceTimeProbability,Measure.restrict_prod_eq_prod_univ,
-      ← eLpNorm_indicator_eq_eLpNorm_restrict (measurableSet_Ioc.prod MeasurableSet.univ)]
+      ← eLpNorm_indicator_eq_eLpNorm_restrict (measurableSet_Ioc.prod MeasurableSet.univ).nullMeasurableSet]
     apply eLpNorm_congr_ae
     filter_upwards with p
     by_cases hp : p ∈ Ioc (0 : ℝ) (T : ℝ) ×ˢ (univ : Set Ω)

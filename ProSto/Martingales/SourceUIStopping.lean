@@ -86,7 +86,7 @@ theorem source_stopping_atom_measurable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 theorem source_stopping_top_atom_eq {Ω : Type*} (T : Ω → WithTop ℕ) :
     {ω | T ω = ⊤} = (⋃ n : ℕ, {ω | T ω = n})ᶜ := by
   ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_iUnion, not_exists]
+  simp only [Set.mem_ofPred_eq, Set.mem_compl_iff, Set.mem_iUnion, not_exists]
   cases T ω with
   | top => simp
   | coe k => simp only [WithTop.coe_ne_top, false_iff, not_forall, not_not]; exact ⟨k, rfl⟩
@@ -95,7 +95,7 @@ theorem source_stopping_atoms_disjoint {Ω : Type*} (T : Ω → WithTop ℕ) :
     Pairwise (Function.onFun Disjoint (fun n : ℕ => ({ω | T ω = (n : WithTop ℕ)} : Set Ω))) := by
   intro i j hij
   refine Set.disjoint_left.mpr fun ω h1 h2 => hij ?_
-  simp only [Set.mem_setOf_eq] at h1 h2
+  simp only [Set.mem_ofPred_eq] at h1 h2
   rw [h1] at h2
   exact_mod_cast h2
 
@@ -152,11 +152,11 @@ theorem source_stoppingUI_abs_decomposition
       refine lintegral_congr_ae ?_
       rw [EventuallyEq, ae_restrict_iff' hTop]
       filter_upwards with ω hω
-      simp only [stoppingUIValue, hω, if_true]
-  · refine add_le_add (ENNReal.tsum_le_tsum fun n => lintegral_mono_ae ?_) le_rfl
+      simp only [stoppingUIValue, hω, ite_true]
+  · refine add_le_add (tsum_le_tsum fun n => lintegral_mono_ae ?_) le_rfl
     filter_upwards [ae_restrict_of_ae (abs_condExp_ae_le_condExp_abs (μ := μ) (m := ℱ n) L)]
       with ω h
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     exact ENNReal.ofReal_le_ofReal h
   · rw [source_stopping_lintegral_atoms μ ℱ T hT (fun ω => ‖L ω‖ₑ)]
     congr 1
@@ -166,7 +166,7 @@ theorem source_stoppingUI_abs_decomposition
       setIntegral_condExp (ℱ.le n) hL.abs (hEn n),
       ofReal_integral_eq_lintegral_ofReal hL.abs.integrableOn
       (ae_restrict_of_ae (Eventually.of_forall fun ω => abs_nonneg (L ω)))]
-    simp only [Real.enorm_eq_ofReal_abs]
+    simp only [Real.eNorm_eq_ofReal_abs]
 
 theorem source_stopping_setIntegral_atoms {Ω : Type*} {mΩ : MeasurableSpace Ω}
     (μ : Measure Ω) (ℱ : Filtration ℕ mΩ) (T : Ω → WithTop ℕ) (hT : IsStoppingTime ℱ T)
@@ -179,7 +179,7 @@ theorem source_stopping_setIntegral_atoms {Ω : Type*} {mΩ : MeasurableSpace Ω
     rw [source_stopping_top_atom_eq]; exact (MeasurableSet.iUnion hE).compl
   have hsplit : A = (⋃ n : ℕ, A ∩ {ω | T ω = n}) ∪ (A ∩ {ω | T ω = ⊤}) := by
     ext ω
-    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · intro hω
       cases h : T ω with
@@ -189,7 +189,7 @@ theorem source_stopping_setIntegral_atoms {Ω : Type*} {mΩ : MeasurableSpace Ω
   have hdisj : Disjoint (⋃ n : ℕ, A ∩ {ω | T ω = n}) (A ∩ {ω | T ω = ⊤}) := by
     refine Set.disjoint_left.mpr fun ω h1 h2 => ?_
     obtain ⟨n, -, hn⟩ := Set.mem_iUnion.mp h1
-    simp only [Set.mem_setOf_eq] at hn
+    simp only [Set.mem_ofPred_eq] at hn
     have : T ω = ⊤ := h2.2
     rw [hn] at this
     exact WithTop.coe_ne_top this
@@ -244,7 +244,7 @@ theorem source_stoppingUI_setIntegral_decomposition
     · exact setIntegral_congr_ae hBm ((hClosed n).mono fun ω h _ => h.symm)
   · refine setIntegral_congr_ae (hAm.inter hTop) (Eventually.of_forall fun ω hω => ?_)
     have hω' : T ω = ⊤ := hω.2
-    simp only [stoppingUIValue, hω', if_true]
+    simp only [stoppingUIValue, hω', ite_true]
 
 /-- Source lines 2399–2400: `S ≤ T` gives `ℱ_S ⊆ ℱ_T`, whence
 `M_S = E(M_∞|ℱ_S) = E(E(M_∞|ℱ_T)|ℱ_S) = E(M_T|ℱ_S)`. -/

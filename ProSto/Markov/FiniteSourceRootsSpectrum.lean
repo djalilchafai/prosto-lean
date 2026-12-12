@@ -23,14 +23,14 @@ theorem finiteSource_roots_in_spectrum (K : E → E → ℝ)
     (hirr : RealKernelIrreducible K) (z : E)
     (ζ : ℂ) (hζ : ζ^(sourceKernelPeriod K z)=1) :
     ζ∈spectrum ℂ (finiteSourceComplexMatrix K) := by
-  letI : MeasurableSpace E := ⊤
-  letI : MeasurableSingletonClass E := ⟨fun _ => trivial⟩
+  let : MeasurableSpace E := ⊤
+  let : MeasurableSingletonClass E := ⟨fun _ => trivial⟩
   obtain ⟨π,hπ,_⟩ := (finite_irreducible_positiveRecurrent (realKernelENN K)
     (sourcePeriodENN_rows K hK hrow) (finiteSource_real_irreducible_enn K hK hrow hirr) z).2.2
   let μ : Measure E := Measure.sum fun x => π x • Measure.dirac x
   have hμ : IsProbabilityMeasure μ := by
     constructor
-    simp only [μ,Measure.sum_apply _ MeasurableSet.univ,Measure.smul_apply,measure_univ,smul_eq_mul,mul_one]
+    simp only [μ,Measure.sum_apply _ MeasurableSet.univ,smul_apply,measure_univ,smul_eq_mul,mul_one]
     exact hπ.2
   have hi : InvariantENNWeight (realKernelENN K) (fun x => μ {x}) := by
     simpa only [μ,Measure.sum_smul_dirac_singleton] using hπ.1
@@ -40,7 +40,7 @@ def finiteSourcePeriodRoot (d k : ℕ) : ℂ := Complex.exp (2*Real.pi*Complex.I
 
 theorem finiteSourcePeriodRoot_power (d k : ℕ) (hd : 0<d) :
     (finiteSourcePeriodRoot d k)^d=1 := by
-  rw [finiteSourcePeriodRoot,← Complex.exp_nat_mul]
+  rw [finiteSourcePeriodRoot,← Complex.exp_natCast_mul]
   have he : (d : ℂ)*(2*Real.pi*Complex.I*(k : ℂ)/(d : ℂ))=
       2*Real.pi*Complex.I*((d*k : ℕ) : ℂ)/(d : ℂ) := by push_cast; ring
   rw [he]

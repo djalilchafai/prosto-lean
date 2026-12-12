@@ -32,7 +32,7 @@ lemma stableUniversality_fourier_noAtoms (μ : Measure ℝ) [IsProbabilityMeasur
   constructor
   intro a
   let ν := μ.map (fun x : ℝ => x+(-a))
-  haveI : IsProbabilityMeasure ν := ⟨by
+  have : IsProbabilityMeasure ν := ⟨by
     change μ.map (fun x : ℝ => x+(-a)) Set.univ=1
     rw [Measure.map_apply (by fun_prop) MeasurableSet.univ]
     simp⟩

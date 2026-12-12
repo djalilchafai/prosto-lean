@@ -15,7 +15,7 @@ theorem singletonVisitCount_le_total (x : E) (ω : ℕ → E) (n : ℕ) :
   unfold singletonVisitCount pathVisitCount
   push_cast
   simpa only [Nat.cast_ite, Nat.cast_one, Nat.cast_zero] using
-    (ENNReal.sum_le_tsum (Finset.range n) (f := fun k => if ω k = x then (1 : ℝ≥0∞) else 0))
+    (sum_le_tsum (Finset.range n) (f := fun k => if ω k = x then (1 : ℝ≥0∞) else 0))
 
 /-- Finite total occupation implies zero asymptotic frequency on each path. -/
 theorem singletonVisitFrequency_zero_of_total_finite (x : E) (ω : ℕ → E)

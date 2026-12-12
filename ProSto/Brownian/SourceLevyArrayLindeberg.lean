@@ -40,7 +40,7 @@ theorem levy_array_lindeberg {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measur
         simpa only [min_self] using hh.min (tendsto_const_nhds (x := (1:ℝ))))
       filter_upwards [(hns.comp hms.tendsto_atTop).eventually hω] with n hn
       have hz : L (ns (ms n)) ω = 0 := Finset.sum_eq_zero fun k hk => by
-        exact if_neg (show ¬δ < |X (ns (ms n)) k ω| from not_lt.mpr (hn k (Finset.mem_range.mp hk)))
+        exact ite_eq_right (show ¬δ < |X (ns (ms n)) k ω| from not_lt.mpr (hn k (Finset.mem_range.mp hk)))
       simp [K,hz]
     have ht := tendsto_integral_of_dominated_convergence (μ := P) (fun _ => (1:ℝ))
       (fun n => (hKL (ns (ms n))).aestronglyMeasurable) (integrable_const _)

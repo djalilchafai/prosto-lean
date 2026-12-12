@@ -17,11 +17,11 @@ noncomputable def markovLawOperator (K : E → E → ℝ≥0∞) (n : ℕ) :
   map_add' μ ν := by
     apply Measure.ext_of_singleton
     intro y
-    simp only [sourceKernelLawMeasure_singleton, Measure.add_apply, add_mul, ENNReal.tsum_add]
+    simp only [sourceKernelLawMeasure_singleton, add_apply, add_mul, tsum_add]
   map_smul' c μ := by
     apply Measure.ext_of_singleton
     intro y
-    simp only [sourceKernelLawMeasure_singleton, Measure.smul_apply, smul_eq_mul,
+    simp only [sourceKernelLawMeasure_singleton, smul_apply, smul_eq_mul,
       mul_assoc, ENNReal.tsum_mul_left, RingHom.id_apply]
 
 /-- The identity at zero, the semigroup law and preservation of probability

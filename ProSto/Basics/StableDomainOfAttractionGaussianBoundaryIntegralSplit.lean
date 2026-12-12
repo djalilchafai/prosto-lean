@@ -22,7 +22,6 @@ theorem stableDomain_critical_split_integral (f : ℝ → ℝ)
       (∫ x in Icc 1 R, f x ∂paretoMeasure 1 2)+(∫ x in Ioi R, f x ∂paretoMeasure 1 2) := by
   have hs : Iic R =ᵐ[paretoMeasure 1 2] Icc (1 : ℝ) R := by
     filter_upwards [stableDomain_pareto_ae_one_le 2] with x hx
-    apply propext
     simp only [mem_Iic,mem_Icc]
     exact ⟨fun h => ⟨hx,h⟩,fun h => h.2⟩
   have he := integral_add_compl (μ := paretoMeasure 1 (2 : ℝ)) (s := Iic R) measurableSet_Iic hf

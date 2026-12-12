@@ -22,7 +22,7 @@ lemma wienerRecap_scalar_energy_law (f : SourceWienerHilbert) :
       (gaussianReal 0 (Real.toNNReal (∫ t, (f t)^2 ∂sourceWienerTimeMeasure))) P := by
   have hv : ‖f‖₊^2=Real.toNNReal (∫ t, (f t)^2 ∂sourceWienerTimeMeasure) := by
     apply NNReal.eq
-    rw [NNReal.coe_pow,coe_nnnorm,Real.coe_toNNReal _ (integral_nonneg (fun t => sq_nonneg (f t)))]
+    rw [NNReal.coe_pow,coe_nnNorm,Real.coe_toNNReal _ (integral_nonneg (fun t => sq_nonneg (f t)))]
     exact wienerRecap_scalar_norm_energy f
   rw [← hv]
   exact sourceWienerVariable_law P B hB f

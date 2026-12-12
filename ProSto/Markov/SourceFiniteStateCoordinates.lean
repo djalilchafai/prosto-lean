@@ -62,9 +62,9 @@ theorem finite_state_measure_and_tests (μ : Measure E) (hne : μ ≠ 0)
   have mass := congrArg (fun η : Measure E => η univ) (Measure.sum_smul_dirac μ)
   rw [Measure.sum_apply _ MeasurableSet.univ] at mass
   have total : μ univ = ∑' x : E, μ {x} := by
-    simpa only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one] using mass.symm
+    simpa only [smul_apply,smul_eq_mul,measure_univ,mul_one] using mass.symm
   have finite : μ univ < ⊤ := total ▸ finite_source_weight_total_lt_top _ hf
-  letI : IsFiniteMeasure μ := ⟨finite⟩
+  let : IsFiniteMeasure μ := ⟨finite⟩
   refine ⟨finite,⟨ENNReal.inv_mul_cancel (by simpa using hne) finite.ne⟩,?_⟩
   intro f
   have bound (x : E) : ‖f x‖ ≤ ∑ y : E, ‖f y‖ :=
@@ -90,8 +90,8 @@ theorem finite_state_invariant_and_harmonic (K : E → E → ℝ≥0∞) (hr : �
   refine ⟨?_,?_,?_⟩
   · change (∀ x, ∑' y, A x y * f y = f x) ↔ (fun x => ∑ y, A x y * f y) = f
     simp only [tsum_fintype, funext_iff]
-  · simp [LinearMap.mem_ker,Matrix.toLin'_apply,Matrix.sub_mulVec,sub_eq_zero]
+  · simp [LinearMap.mem_ker,Matrix.mulVecLin_apply,Matrix.sub_mulVec,sub_eq_zero]
   · intro h
-    simp [Module.End.hasEigenvector_iff,Module.End.mem_eigenspace_iff,Matrix.toLin'_apply,h]
+    simp [Module.End.hasEigenvector_iff,Module.End.mem_eigenspace_iff,Matrix.mulVecLin_apply,h]
 
 end ProSto.Markov

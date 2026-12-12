@@ -23,7 +23,7 @@ theorem discountedGreen_convergent [Countable E] [DecidableEq E] (K : E → E �
   have hfin := kernelLaplaceGreenPotentialStar_ne_top_of_stochastic K hK r hr x y
   refine ⟨fun n => ⟨zero_le, countableKernelPower_le_one K hK n x y⟩, lt_top_iff_ne_top.mpr hfin, ?_⟩
   unfold kernelLaplaceGreenPotentialStar at hfin ⊢
-  rw [ENNReal.tsum_toReal_eq (ENNReal.ne_top_of_tsum_ne_top hfin)]
+  rw [ENNReal.tsum_toReal_eq (ne_top_of_tsum_ne_top hfin)]
   simpa only [ENNReal.toReal_mul] using (ENNReal.summable_toReal hfin).hasSum
 
 private theorem discountedSeries_zeroLimit (a : ℕ → ℝ≥0∞) (time : ℕ → ℕ) :
@@ -31,7 +31,7 @@ private theorem discountedSeries_zeroLimit (a : ℕ → ℝ≥0∞) (time : ℕ 
     Tendsto (fun r => ∑' n, laplaceWeight r (time n) * a n) (𝓝[>] (0 : ℝ)) (𝓝 (∑' n, a n)) := by
   have hmono : Antitone (fun r => ∑' n, laplaceWeight r (time n) * a n) := by
     intro r s hrs
-    apply ENNReal.tsum_le_tsum
+    apply tsum_le_tsum
     intro n
     apply mul_le_mul_left
     apply ENNReal.ofReal_le_ofReal
@@ -49,10 +49,10 @@ private theorem discountedSeries_zeroLimit (a : ℕ → ℝ≥0∞) (time : ℕ 
       simpa using ENNReal.Tendsto.mul_const (b := a n) hw (Or.inl one_ne_zero)
     have hp := tendsto_finsetSum (Finset.range k) (fun n _ => hterm n)
     filter_upwards [hp.eventually_const_lt hk] with r hr
-    exact hr.trans_le (ENNReal.sum_le_tsum _)
+    exact hr.trans_le (sum_le_tsum _)
   · intro b hb
     filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)] with r hr
-    have h0 := hmono (le_of_lt hr)
+    have h0 := hmono (le_of_lt (Set.mem_Ioi.mp hr))
     exact h0.trans_lt (by simpa [laplaceWeight] using hb)
 
 variable [MeasurableSpace E] [MeasurableSingletonClass E] [Countable E] [DecidableEq E]

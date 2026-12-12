@@ -43,6 +43,6 @@ theorem stableLevy_varying_characteristic_powers (z : ℕ → ℂ) (m : ℕ → 
     hz1.eventually (isOpen_compl_singleton.mem_nhds (by simp))
   apply hexp.congr'
   filter_upwards [hnz] with n hn
-  simp only [Function.comp_def,Complex.exp_nat_mul,Complex.exp_log hn]
+  simp only [Function.comp_def,Complex.exp_natCast_mul,Complex.exp_log hn]
 
 end ProSto.Basics

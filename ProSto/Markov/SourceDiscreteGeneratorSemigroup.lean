@@ -96,7 +96,7 @@ theorem discrete_jump_expected_change_count {Ω E : Type*} [MeasurableSpace Ω] 
       rw [← cover, measure_iUnion disD mD]
       calc
         q = ∑' x, q * S.measure (A x) := by rw [ENNReal.tsum_mul_left,total,mul_one]
-        _ ≤ _ := ENNReal.tsum_le_tsum fun x => by
+        _ ≤ _ := tsum_le_tsum fun x => by
           rw [show S.measure (D x) = _ from sourceMarkovProcess_adjacent_joint S k x x]
           exact mul_le_mul_left (hq x) _
     change S.measure {ω | S.trajectory ω (k+1) = S.trajectory ω k}ᶜ ≤ _
@@ -131,7 +131,7 @@ theorem discrete_generator_semigroup_forward_difference {E : Type*} [DecidableEq
     rw [he]
     exact ne_top_of_le_ne_top ENNReal.one_ne_top (countableKernelPower_le_one K hK (n+1) x y)
   have hr := (ENNReal.summable_toReal hf).hasSum
-  rw [← ENNReal.tsum_toReal_eq (ENNReal.ne_top_of_tsum_ne_top hf)] at hr
+  rw [← ENNReal.tsum_toReal_eq (ne_top_of_tsum_ne_top hf)] at hr
   change HasSum _ (countableKernelComp K (countableKernelPower K n) x y).toReal at hr
   rw [he] at hr
   have idrow := hasSum_ite_eq' x (countableKernelPower K n x y).toReal

@@ -91,7 +91,7 @@ private lemma armMean (x : ℤ) (n : ℕ) :
 
 private lemma armNeighbors (x : ℤ) : 0 < armKernel x (x-1) ∧
     0 < armKernel x (x+1) ∧ 0 < armKernel x x := by
-  simp only [armKernel,armRow,Measure.smul_apply,smul_eq_mul,Measure.add_apply,
+  simp only [armKernel,armRow,smul_apply,smul_eq_mul,add_apply,
     Measure.dirac_apply_of_mem (mem_singleton _)]
   simp [pos_iff_ne_zero]
 

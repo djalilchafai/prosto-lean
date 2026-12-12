@@ -56,7 +56,7 @@ theorem source_stopped_value_le_extended_variation {Ω : Type*} (X : ℕ → Ω 
         _ = _ := hq
         _ ≤ _ := min_le_right _ _
       simp [d,g,hlt]
-    _ ≤ _ := ENNReal.sum_le_tsum _
+    _ ≤ _ := sum_le_tsum _
 
 theorem source_stopping_variation_conditional_series {Ω : Type*} {m : MeasurableSpace Ω}
     (P : Measure Ω) [IsProbabilityMeasure P] (F : Filtration ℕ m) (X : ℕ → Ω → ℝ)

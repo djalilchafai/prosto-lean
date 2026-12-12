@@ -37,7 +37,7 @@ theorem sourceKernel_randomization_jointLaw
           if y ∈ B then K y A else 0 := by
       intro y
       by_cases hy : y ∈ B
-      · rw [if_pos hy]
+      · rw [ite_eq_left hy]
         have hpre : (fun u : I => (y, ψ (y, u))) ⁻¹' (B ×ˢ A) =
             (fun u => ψ (y, u)) ⁻¹' A := by
           ext u
@@ -48,7 +48,7 @@ theorem sourceKernel_randomization_jointLaw
               (volume.map (fun u => ψ (y, u))) A :=
             (Measure.map_apply (hψ.comp measurable_prodMk_left) hA).symm
           _ = K y A := congrArg (fun m : Measure E => m A) (hRep y)
-      · rw [if_neg hy]
+      · rw [ite_eq_right hy]
         have hpre : (fun u : I => (y, ψ (y, u))) ⁻¹' (B ×ˢ A) = ∅ := by
           ext u
           simp [hy]
@@ -72,11 +72,11 @@ theorem sourceKernel_randomization_jointLaw
     intro s hs
     rcases Set.mem_image2.mp hs with ⟨B, hB, A, hA, rfl⟩
     exact hRect B A hB hA
-  haveI : IsFiniteMeasure (ν ⊗ₘ K) := by
+  have : IsFiniteMeasure (ν ⊗ₘ K) := by
     refine ⟨?_⟩
     rw [Measure.compProd_apply_univ]
     simp
-  haveI : IsFiniteMeasure ((ν.prod volume).map T) := by
+  have : IsFiniteMeasure ((ν.prod volume).map T) := by
     refine ⟨?_⟩
     rw [hUniv]
     exact measure_lt_top _ _
@@ -101,7 +101,7 @@ theorem sourceNoiseOutsourcing
         ((P.map Y).prod volume).map (fun p => (ψ p, p.1)) := by
   obtain ⟨K, hK, hJoint, _, _, _, _⟩ :=
     conditionalLaw_source_theorem P X Y hX hY
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   obtain ⟨g, hg, hRep⟩ :=
     ProbabilityTheory.Kernel.exists_measurable_map_eq_unitInterval K
   let ψ : F × I → E := fun p => g p.1 p.2

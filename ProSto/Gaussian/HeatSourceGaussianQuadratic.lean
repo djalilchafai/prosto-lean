@@ -62,8 +62,8 @@ theorem sourceHeatGaussian_quadratic_integral (n : ℕ)
     calc B z z = B (∑ i,inner ℝ (b i) z • b i) (∑ j,inner ℝ (b j) z • b j) := by
            rw [b.sum_repr' z]
          _ = _ := by
-           simp only [map_sum,map_smul,ContinuousLinearMap.sum_apply,
-             ContinuousLinearMap.smul_apply,smul_eq_mul]
+           simp only [map_sum,map_smul,sum_apply,
+             smul_apply,smul_eq_mul]
            simp_rw [Finset.mul_sum]
            congr 1
            ext i

@@ -105,7 +105,7 @@ theorem ergodic_epoch_and_inverse_count_limits (S : SourceMarkovProcess Ω E) (x
   · simp only [L,hm,ite_true] at hT ⊢
     exact tendsto_atTop_mono' atTop hlow
       ((hT.comp hprev).atTop_mul_pos (show (0 : ℝ) < 1 by norm_num) (returnCount_predecessor_ratio N hN))
-  · simp only [L,if_neg hm] at hT ⊢
+  · simp only [L,ite_eq_right hm] at hT ⊢
     have hl := (hT.comp hprev).mul (returnCount_predecessor_ratio N hN)
     rw [mul_one] at hl
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hl (hT.comp hN) hlow ?_

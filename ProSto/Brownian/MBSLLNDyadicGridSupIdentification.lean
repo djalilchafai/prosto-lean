@@ -41,7 +41,7 @@ theorem dyadicRationalBlockSup_ae_eq_iSup_grid
     dsimp [F]
     have hratio : Continuous (fun x : Set.Icc ((2 : ℝ) ^ n) ((2 : ℝ) ^ (n + 1)) =>
         dyadicBlockRatioPath B n ω x.1) :=
-      (continuous_dyadicBlockRatioPath B n ω hPath).comp continuous_subtype_val
+      (continuous_dyadicBlockRatioPath B n ω hPath).comp continuous_subtypeVal
     exact ENNReal.continuous_ofReal.comp (hratio.pow 2)
   have hGrid_le : ∀ m,
       dyadicGridBlockSup hB.toIsPreBrownianReal n m ω ≤

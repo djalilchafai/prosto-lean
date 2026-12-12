@@ -25,7 +25,7 @@ private theorem sourceGaussianARPrefix_measurable_history (d : ℕ) (θ : ℝ)
     (y₀ : SourceGaussianARState d) (n : ℕ) :
     Measurable[sourceGaussianARFiltration d θ y₀ n]
       (sourceGaussianARPrefix d θ y₀ n) := by
-  letI : MeasurableSpace (SourceGaussianARPath d) :=
+  let : MeasurableSpace (SourceGaussianARPath d) :=
     sourceGaussianARFiltration d θ y₀ n
   apply measurable_pi_iff.mpr
   intro i

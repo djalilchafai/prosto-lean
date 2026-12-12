@@ -39,7 +39,7 @@ theorem standardGaussianAbsMoment_integrable (p : ℝ) (hp : 0 < p) :
 private theorem measurable_abs_rpow (p : ℝ) (hp : 0 ≤ p) (c : ℝ) :
     Measurable (fun x : ℝ => |x / c| ^ p) := by
   have hbase : Measurable (fun x : ℝ => ‖x / c‖₊) :=
-    measurable_nnnorm.comp (measurable_id.div_const c)
+    measurable_nnNorm.comp (measurable_id.div_const c)
   have hrpow : Measurable (fun x : ℝ => ‖x / c‖₊ ^ p) :=
     (NNReal.continuous_rpow_const hp).measurable.comp hbase
   have hcast : Measurable (fun x : ℝ => ((‖x / c‖₊ ^ p : ℝ≥0) : ℝ)) :=
@@ -47,7 +47,7 @@ private theorem measurable_abs_rpow (p : ℝ) (hp : 0 ≤ p) (c : ℝ) :
   have hEq : (fun x : ℝ => |x / c| ^ p) =
       fun x => ((‖x / c‖₊ ^ p : ℝ≥0) : ℝ) := by
     funext x
-    rw [NNReal.coe_rpow, coe_nnnorm, Real.norm_eq_abs, abs_div]
+    rw [NNReal.coe_rpow, coe_nnNorm, Real.norm_eq_abs, abs_div]
   rw [hEq]
   exact hcast
 
@@ -74,7 +74,7 @@ theorem brownian_ratio_rpow_moment
     ∫ ω, |B t ω / (t : ℝ)| ^ p ∂P =
       standardGaussianAbsMoment p / (t : ℝ) ^ (p / 2) := by
   let hPre := hB.toIsPreBrownianReal
-  letI : IsProbabilityMeasure P := hPre.isGaussianProcess.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hPre.isGaussianProcess.isProbabilityMeasure
   have htpos : 0 < (t : ℝ) := by exact_mod_cast (pos_iff_ne_zero.mpr ht)
   have hLaw : HasLaw (B t) (gaussianReal 0 t) P := hPre.hasLaw_eval t
   have hOneLaw : HasLaw (B 1) (gaussianReal 0 1) P := hPre.hasLaw_eval 1

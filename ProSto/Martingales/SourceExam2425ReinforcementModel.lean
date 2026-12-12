@@ -127,7 +127,7 @@ include hr
 theorem reinfStep_measurable : Measurable (fun z : (Bool × ℝ × ℝ) × I => reinfStep r z.1 z.2) := by
   unfold reinfStep
   refine Measurable.ite ?_ ?_ ?_
-  · exact measurableSet_le (measurable_subtype_coe.comp measurable_snd)
+  · exact measurableSet_le (measurable_subtypeVal.comp measurable_snd)
       ((measurable_fst.comp (measurable_snd.comp measurable_fst)).div
         ((measurable_fst.comp (measurable_snd.comp measurable_fst)).add
           (measurable_snd.comp (measurable_snd.comp measurable_fst))))
@@ -207,7 +207,7 @@ theorem reinf_measure_inter_le (hlaw : ∀ n, HasLaw (U (n + 1)) volume P) (n : 
   let T : Set ((ℝ × ℝ) × I) := {p | p.1.2 = 1 ∧ (p.2 : ℝ) ≤ p.1.1}
   have hT : MeasurableSet T :=
     (measurableSet_eq_fun (measurable_snd.comp measurable_fst) measurable_const).inter
-      (measurableSet_le (measurable_subtype_coe.comp measurable_snd)
+      (measurableSet_le (measurable_subtypeVal.comp measurable_snd)
         (measurable_fst.comp measurable_fst))
   have hpre : s ∩ {ω | (U (n + 1) ω : ℝ) ≤ Y ω} = (fun ω => (Z ω, U (n + 1) ω)) ⁻¹' T := by
     ext ω
@@ -240,7 +240,7 @@ theorem reinf_condExp_indicator_le (hlaw : ∀ n, HasLaw (U (n + 1)) volume P) (
     (integrable_const (1 : ℝ)).mono' hYm.aestronglyMeasurable
       (ae_of_all _ fun ω => by rw [Real.norm_of_nonneg (h01 ω).1]; exact (h01 ω).2)
   have hset : MeasurableSet {ω | (U (n + 1) ω : ℝ) ≤ Y ω} :=
-    measurableSet_le (measurable_subtype_coe.comp (hU (n + 1))) hYm
+    measurableSet_le (measurable_subtypeVal.comp (hU (n + 1))) hYm
   have hfun : (fun ω => if (U (n + 1) ω : ℝ) ≤ Y ω then (1 : ℝ) else 0) =
       {ω | (U (n + 1) ω : ℝ) ≤ Y ω}.indicator (fun _ => 1) := by
     funext ω; simp [Set.indicator_apply]

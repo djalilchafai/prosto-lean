@@ -28,7 +28,7 @@ theorem sourceMarkovProcess_past_next_joint (S : SourceMarkovProcess Ω E)
   have hh := congrArg (fun ν : Measure (ℕ → E) => ν C)
     (sourceMarkov_unnormalized_stopped_image S T hT x A hAT)
   have hm := measurable_generalPathRandomTimeShift S.trajectory (sourceMarkovProcess_coordinate_measurable S) T hT x
-  rw [Measure.map_apply hm hC, Measure.restrict_apply (hm hC), Measure.smul_apply, smul_eq_mul] at hh
+  rw [Measure.map_apply hm hC, Measure.restrict_apply (hm hC), smul_apply, smul_eq_mul] at hh
   have he : generalPathStoppedAtEndpoint S.trajectory T A x = {ω | ω∈A ∧ S.trajectory ω n=x} := by
     ext ω
     simp [generalPathStoppedAtEndpoint, generalPathFiniteStoppedEndpoint, T]

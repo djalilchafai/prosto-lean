@@ -22,7 +22,7 @@ theorem stableLevy_right_limit_closed_control (u : ℕ → ℝ≥0) (hu : DenseR
     (x : ℕ → ℝ) (s b : ℝ≥0) (hsb : s < b) (y c ε : ℝ)
     (hy : Tendsto x (stableLevyRightTimeFilter u s) (𝓝 y))
     (hbound : ∀ i, s < u i → u i < b → |x i-c| ≤ ε) : |y-c| ≤ ε := by
-  letI := stableLevy_dense_right_time_filter_neBot u hu s
+  let := stableLevy_dense_right_time_filter_neBot u hu s
   have hev : ∀ᶠ i in stableLevyRightTimeFilter u s, s < u i ∧ u i < b :=
     (tendsto_comap : Tendsto u (stableLevyRightTimeFilter u s) (𝓝[Ioi s] s)).eventually (Ioo_mem_nhdsGT hsb)
   have hc : IsClosed {v : ℝ | |v-c| ≤ ε} :=

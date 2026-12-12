@@ -18,8 +18,8 @@ theorem source_conditional_fourier_restricted_law
     (A : Set Ω) (hA : MeasurableSet[m] A) :
     letI : MeasurableSpace Ω := mΩ
     (P.restrict A).map D=P A • sourceBrownianGaussian d v := by
-  letI : MeasurableSpace Ω := mΩ
-  haveI : IsFiniteMeasure (P A • sourceBrownianGaussian d v) :=
+  let : MeasurableSpace Ω := mΩ
+  have : IsFiniteMeasure (P A • sourceBrownianGaussian d v) :=
     Measure.smul_finite _ (measure_ne_top P A)
   apply Measure.ext_of_charFunDual
   funext L
@@ -51,7 +51,7 @@ theorem source_conditional_fourier_law_independent
         fun _ => Complex.exp (-(((v : ℝ)*sourceBrownianFrequencySquare freq/2 : ℝ) : ℂ))) :
     letI : MeasurableSpace Ω := mΩ
     HasLaw D (sourceBrownianGaussian d v) P ∧ Indep (MeasurableSpace.comap D inferInstance) m P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact source_law_independent_of_restricted_images P m D hD _
     (source_conditional_fourier_restricted_law P m hm D hD v hCE)
 

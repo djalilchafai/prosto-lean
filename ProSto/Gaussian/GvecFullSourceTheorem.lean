@@ -31,7 +31,7 @@ theorem gvec_full_source_theorem
     ⟨(hF n).aemeasurable,gaussianScalarTests_isGaussian (hG n)⟩
   have hc := gvec_L2_parameters F f (fun n => (hFn n).memLp_two) hf2 hconv
   have hflaw := gvec_hasGaussianLaw_limit F f hF hf hFn hf2 hconv
-  letI := hflaw.isGaussian_map
+  let := hflaw.isGaussian_map
   have hpar := gvec_gaussian_actual_law f hf hflaw
   refine ⟨hc.1,hc.2,gaussianScalarTests_of_isGaussian _,hpar.1,hpar.2,?_⟩
   intro p hp

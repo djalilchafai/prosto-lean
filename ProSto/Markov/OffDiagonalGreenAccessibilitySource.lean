@@ -19,7 +19,7 @@ theorem offDiagonal_accessibility_iff_green_pos_source
     sourceKernelLeads K x y ↔ 0<kernelGreenPotential K x y := by
   constructor
   · rintro ⟨n,hn,hp⟩
-    exact hp.trans_le (ENNReal.le_tsum (f := fun n => countableKernelPower K n x y) n)
+    exact hp.trans_le (le_tsum (f := fun n => countableKernelPower K n x y) n)
   · intro hp
     by_contra hnone
     have hz (n : ℕ) : countableKernelPower K n x y=0 := by

@@ -45,7 +45,7 @@ theorem poissonBus_backward_mean
       intro u hu
       change P.real {ω | u ≤ poissonBusBackward t (fun i => E i ω)}=Real.exp (-rate*u)
       rw [measureReal_def,poissonBus_backward_upper_tail P E hE rate hr hlaw hind t ht u,
-        poissonBus_backward_law_Ici,if_pos hu.2,poissonBus_exp_Ici rate u hr,if_pos hu.1.le,
+        poissonBus_backward_law_Ici,ite_eq_left hu.2,poissonBus_exp_Ici rate u hr,ite_eq_left hu.1.le,
         ENNReal.toReal_ofReal (Real.exp_nonneg _)]
     _ = _ := poissonBus_tail_integral rate t hr ht
 

@@ -233,15 +233,15 @@ theorem source_pps_infinitesimal_bernoulli_comparison
     intro t ε
     by_cases h : 0 ≤ t ∧ 0 ≤ ε
     · have he : delta t ε = fun ω => N ω (t+ε) - N ω t := by
-        funext ω; simp only [delta, if_pos h]
+        funext ω; simp only [delta, ite_eq_left h]
       rw [he]
       exact (hN _ (add_nonneg h.1 h.2)).sub (hN _ h.1)
     · have he : delta t ε = fun _ => 0 := by
-        funext ω; simp only [delta, if_neg h]
+        funext ω; simp only [delta, ite_eq_right h]
       rw [he]; exact measurable_const
   have heq : ∀ t ε : ℝ, 0 ≤ t → 0 < ε → delta t ε = fun ω => N ω (t+ε) - N ω t := by
     intro t ε ht hε
-    funext ω; simp only [delta, if_pos (And.intro ht hε.le)]
+    funext ω; simp only [delta, ite_eq_left (And.intro ht hε.le)]
   have hb : PpsIncrementFirstOrderBounds P delta rate := by
     obtain ⟨h0, h1⟩ := hIII.2
     refine ⟨fun η hη => ?_, fun η hη => ?_⟩

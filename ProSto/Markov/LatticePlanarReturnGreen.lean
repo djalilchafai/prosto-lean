@@ -21,7 +21,7 @@ private theorem symmetric_step (n : ℕ) (j : ℤ) :
     split_ifs <;> first | omega | simp_all
   change (∑' z, q n z*symmetricIntegerWalkKernel z j) = _
   simp_rw [e,mul_add,mul_ite,mul_zero]
-  rw [ENNReal.tsum_add]
+  rw [tsum_add]
   simp [add_mul]
 
 private theorem planar_coordinates (n : ℕ) (x y : Plane) :

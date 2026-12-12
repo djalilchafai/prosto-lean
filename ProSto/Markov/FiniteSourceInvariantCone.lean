@@ -48,7 +48,7 @@ theorem finite_source_invariant_projection_sum [Finite E] (K : E → E → ℝ�
       (ne_of_lt (finite_source_weight_total_lt_top μ hf)) y
       ((sourceStateTransient_iff_not_recurrent K hK y).mpr hy)
     rw [hz]
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro q
     have hnot : y∉sourceRecurrentClassSet K hK q := fun h =>
       hy ((sourceRecurrent_iff_mem_indexClass K hK y).mpr ⟨q,h⟩)
@@ -88,7 +88,7 @@ theorem finite_source_invariant_real_coefficients [Finite E] (K : E → E → �
   obtain ⟨y,hy⟩ := hn
   have hz : μ y=0 := by
     rw [he]
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro q
     rw [ENNReal.ofReal_eq_zero.mpr (hnone q),zero_mul]
   exact (ne_of_gt hy) hz
@@ -101,7 +101,7 @@ theorem sourceRecurrentClassCombination_invariant [Finite E] (K : E → E → �
   intro y
   unfold sourceRecurrentClassCombination
   simp_rw [← ENNReal.tsum_mul_left]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   apply tsum_congr
   intro q
   calc
@@ -118,7 +118,7 @@ theorem sourceRecurrentClassCombination_total [Finite E] (K : E → E → ℝ≥
     (hK : ∀ z,∑' y,K z y=1) (a : sourceRecurrentClassIndex K hK → ℝ) :
     (∑' y,sourceRecurrentClassCombination K hK a y)=∑' q,ENNReal.ofReal (a q) := by
   unfold sourceRecurrentClassCombination
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   apply tsum_congr
   intro q
   rw [ENNReal.tsum_mul_left,(sourceRecurrentClassLaw_properties K hK q).2.1,mul_one]
@@ -151,7 +151,7 @@ theorem sourceRecurrentClassCombination_source_measure [Finite E] (K : E → E �
   · have htotal : (∑' y,sourceRecurrentClassCombination K hK a y)≠⊤ := by
       rw [sourceRecurrentClassCombination_total]
       exact ne_of_lt (finite_source_weight_total_lt_top (fun q => ENNReal.ofReal (a q)) (by simp))
-    exact ENNReal.ne_top_of_tsum_ne_top htotal
+    exact ne_top_of_tsum_ne_top htotal
   · obtain ⟨q,hq⟩ := hn
     obtain ⟨y,hy⟩ := (probabilityENNWeight_finite_nonzero (sourceRecurrentClassLaw K hK q)
       (sourceRecurrentClassLaw_properties K hK q).2.1).2
@@ -159,6 +159,6 @@ theorem sourceRecurrentClassCombination_source_measure [Finite E] (K : E → E �
     have hp : 0<ENNReal.ofReal (a q)*sourceRecurrentClassLaw K hK q y :=
       ENNReal.mul_pos (ne_of_gt (ENNReal.ofReal_pos.mpr hq)) (ne_of_gt hy)
     change 0<∑' r,ENNReal.ofReal (a r)*sourceRecurrentClassLaw K hK r y
-    exact hp.trans_le (ENNReal.le_tsum (f:=fun r => ENNReal.ofReal (a r)*sourceRecurrentClassLaw K hK r y) q)
+    exact hp.trans_le (le_tsum (f:=fun r => ENNReal.ofReal (a r)*sourceRecurrentClassLaw K hK r y) q)
 
 end ProSto.Markov

@@ -94,10 +94,10 @@ theorem standardGaussianDensityReal_integrable (n : ℕ) :
     rw [lintegral_congr_ae]
     · exact hmass
     · filter_upwards [] with z
-      simp [Real.enorm_eq_ofReal
+      simp [Real.eNorm_eq_ofReal
         (standardGaussianDensityReal_nonneg n z)]
   have hfinite : HasFiniteIntegral (standardGaussianDensityReal n) := by
-    rw [hasFiniteIntegral_iff_enorm, hnorm]
+    rw [hasFiniteIntegral_iff_eNorm, hnorm]
     norm_num
   exact ⟨(by fun_prop [standardGaussianDensityReal]), hfinite⟩
 

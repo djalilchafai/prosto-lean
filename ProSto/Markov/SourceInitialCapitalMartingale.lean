@@ -95,7 +95,7 @@ private theorem coin_prefix_pos (b : ℕ → Fin 2) :
   apply Finset.prod_ne_zero_iff.mpr
   intro j _
   generalize b j = v
-  fin_cases v <;> norm_num [fairBitLaw,Measure.add_apply,Measure.dirac_apply]
+  fin_cases v <;> norm_num [fairBitLaw,add_apply,Measure.dirac_apply]
 
 private theorem coin_not_markov : ¬ IsMarkovOnHistories fairBitSequenceLaw
     (initialCapitalRecursion coinStream) := by

@@ -15,13 +15,13 @@ theorem stableLevyCompoundPath_joint_fourier (μ : Measure ℝ) [IsProbabilityMe
     (∫ ω, ∏ j : Fin k, Complex.exp ((((stableLevyCompoundPath ω (u j.succ)-
         stableLevyCompoundPath ω (u j.castSucc))*θ j : ℝ) : ℂ)*Complex.I) ∂stableLevyCompoundPathInput μ rate) =
       ∏ j : Fin k, Complex.exp (((Real.toNNReal (rate*((u j.succ : ℝ)-(u j.castSucc : ℝ)))) : ℂ)*(charFun μ (θ j)-1)) := by
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   let Q := stableLevyCompoundPathInput μ rate
   let C : StableLevyCompoundPathSample → (Fin (k+1) → ℕ) := fun ω i => sourcePoissonCount ω.1.val (u i)
   let N : Fin k → StableLevyCompoundPathSample → ℕ := fun j ω => C ω j.succ-C ω j.castSucc
   have hC : Measurable C := measurable_pi_iff.mpr (fun i => (measurable_sourcePoissonCount _).comp
-    (measurable_subtype_coe.comp measurable_fst))
+    (measurable_subtypeVal.comp measurable_fst))
   have hN (j : Fin k) : Measurable (N j) :=
     ((measurable_pi_apply j.succ).comp hC).sub ((measurable_pi_apply j.castSucc).comp hC)
   have hCE := stableLevyCompoundPath_conditional_fourier μ rate hr u hu θ

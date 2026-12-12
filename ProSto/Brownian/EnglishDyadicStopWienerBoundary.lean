@@ -61,7 +61,7 @@ theorem english_dyadic_stop_series_exceptional_counterexample :
     have hD : MeasurableSet[F 0] D := h 0
     have hF : F 0 ≤ MeasurableSpace.comap (B 0) inferInstance := by
       change (⨆ j ≤ (0:ℝ≥0), MeasurableSpace.comap (B j) _) ≤ _
-      exact iSup₂_le fun j hj => (le_zero_iff.mp hj) ▸ le_rfl
+      exact iSup₂_le fun j hj => (nonpos_iff_eq_zero.mp hj) ▸ le_rfl
     obtain ⟨U,_,hU⟩ := hF D hD
     have hz : z ∈ D := (english_dyadic_stop_series_infinite T n z hzT).1.le
     have hv : v ∉ D := by

@@ -27,8 +27,8 @@ theorem stableLevyOriginalLargeTransformLaw_mixture (μ : Measure ℝ) [IsProbab
   have hS : MeasurableSet {x : ℝ | ε < |x|} := by measurability
   ext s hs
   rw [stableLevyOriginalLargeTransformLaw,Measure.map_apply
-    (stableLevyOriginalLargeTransform_measurable a ε n) hs,Measure.add_apply,
-    Measure.smul_apply,smul_eq_mul]
+    (stableLevyOriginalLargeTransform_measurable a ε n) hs,add_apply,
+    smul_apply,smul_eq_mul]
   change μ ((stableLevyOriginalLargeTransform a ε n) ⁻¹' s) =
     μ Aᶜ*Measure.dirac 0 s+((μ.map (fun x => x/a n)).restrict {x : ℝ | ε < |x|}) s
   rw [Measure.restrict_apply hs,Measure.map_apply (by fun_prop : Measurable (fun x : ℝ => x/a n)) (hs.inter hS)]

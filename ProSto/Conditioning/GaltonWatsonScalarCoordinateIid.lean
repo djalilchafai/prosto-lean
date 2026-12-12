@@ -20,7 +20,7 @@ theorem galtonWatson_scalar_coordinates_iid
         (fun p : ℕ × ℕ =>
           fun ω : GaltonWatsonOffspringArray => ω p.1 p.2)
         (galtonWatsonOffspringArrayLaw μ) := by
-  haveI : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
+  have : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
     galtonWatson_rowLaw_probability μ
   constructor
   · intro p

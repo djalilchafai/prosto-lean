@@ -18,7 +18,7 @@ theorem stableLevyTruncatedJumpLaw_real_cdf (α p ε x : ℝ)
     (hα : 0 < α) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) :
     (stableLevyTruncatedJumpLaw α p ε).real (Iic x) =
       (ε^(-α))⁻¹*stableDomainRestrictedLimitCdf α p ε x := by
-  rw [measureReal_def,stableLevyTruncatedJumpLaw,Measure.smul_apply,smul_eq_mul,
+  rw [measureReal_def,stableLevyTruncatedJumpLaw,smul_apply,smul_eq_mul,
     ENNReal.toReal_mul,ENNReal.toReal_inv,
     stableLevyTruncatedJumpMeasure_mass α p ε hα hp0 hp1 hε,
     ENNReal.toReal_ofReal (rpow_pos_of_pos hε _).le]

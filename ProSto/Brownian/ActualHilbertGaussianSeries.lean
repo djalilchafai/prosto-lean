@@ -46,7 +46,7 @@ theorem actualHilbertGaussianVariable_law (f : H) :
     preBrownianSequenceBasis preBrownianNormalProduct_independent (actualHilbertSequenceEmbedding H f)
   change HasLaw (actualHilbertGaussianVariable H f)
     (gaussianReal 0 (‖actualHilbertSequenceEmbedding H f‖₊^2)) preBrownianNormalProduct at hh
-  simpa only [LinearIsometry.nnnorm_map] using hh
+  simpa only [LinearIsometry.nnNorm_map] using hh
 
 theorem actualHilbertGaussianVariable_gaussianProcess {T : Type*} (f : T → H) :
     IsGaussianProcess (fun t => actualHilbertGaussianVariable H (f t)) preBrownianNormalProduct :=

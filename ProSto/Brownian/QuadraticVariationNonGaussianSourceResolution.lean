@@ -54,7 +54,7 @@ theorem qvCompensatedPoisson_time_one_notGaussian :
   have hl : HasLaw (qvCompensatedPoisson 1) (gaussianReal 0 1) qvPoissonProbability := ⟨hG.aemeasurable,hmap⟩
   have hz : qvPoissonProbability {ω | qvCompensatedPoisson 1 ω=(-1:ℝ)}=0 := by
     rw [hl.measure_eq (p := fun x : ℝ => x=(-1:ℝ)) (measurableSet_singleton _)]
-    haveI : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
+    have : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
     exact measure_singleton _
   have hs : {ω | qvCompensatedPoisson 1 ω=(-1:ℝ)} = {ω | qvPoissonCount 1 ω=0} := by
     ext ω

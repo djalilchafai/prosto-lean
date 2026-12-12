@@ -30,11 +30,10 @@ private theorem trace_endpoint_integral (K : E → E → ℝ≥0∞) (hK : ∀ z
     filter_upwards [canonical_successiveSetReturns_finite_ae K hK F hmean x] with w hw
     obtain ⟨t,ht,htF⟩ := hw k
     have ht' : T w = (t : WithTop ℕ) := by simp [T,actualSuccessiveSetReturnTime,ht]
-    change (w ∈ A ∧ actualFiniteSetTraceInF F x w k = y) =
+    change (w ∈ A ∧ actualFiniteSetTraceInF F x w k = y) ↔
       (w ∈ A ∧ w ∈ ⋃ u : ℕ, {z | T z = (u : WithTop ℕ) ∧ z u = y.val})
     simp only [actualFiniteSetTraceInF_of_finite F x w k t ht htF, Set.mem_iUnion,
-      Set.mem_setOf_eq,ht',Subtype.ext_iff]
-    apply propext
+      Set.mem_ofPred_eq,ht',Subtype.ext_iff]
     constructor
     · rintro ⟨ha,hy⟩
       exact ⟨ha,t,rfl,hy⟩
@@ -104,8 +103,8 @@ theorem finite_set_trace_attained_maximum_bound [DecidableEq E] (K : E → E →
       m b * actualFiniteSetTraceMeanReturn K hK F x < ⊤ := by
   classical
   intro P m q
-  letI := hF.fintype
-  letI : Nonempty F := ⟨x⟩
+  let := hF.fintype
+  let : Nonempty F := ⟨x⟩
   obtain ⟨b,_,hmax⟩ := Finset.univ.exists_max_image m Finset.univ_nonempty
   have hdom (y : F) := hmax y (Finset.mem_univ y)
   have hsum : q = actualFiniteSetTraceMeanReturn K hK F x :=

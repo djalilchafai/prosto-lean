@@ -26,7 +26,7 @@ namespace ProSto.Poisson
   have hm : @Measurable Ω (ℕ → ℝ)
       (⨆ i ∈ Ici n, MeasurableSpace.comap (Z i) inferInstance) _
       (insuranceRuinLadderTail Z n) := by
-    letI : MeasurableSpace Ω := ⨆ i ∈ Ici n, MeasurableSpace.comap (Z i) inferInstance
+    let : MeasurableSpace Ω := ⨆ i ∈ Ici n, MeasurableSpace.comap (Z i) inferInstance
     apply measurable_pi_iff.mpr
     intro k
     apply Measurable.of_comap_le

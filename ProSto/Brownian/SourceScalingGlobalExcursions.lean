@@ -91,13 +91,11 @@ theorem IsFrenchSourceBrownian.scaling_global_excursions
   · convert hp using 1
     apply measure_congr
     filter_upwards [hX.cont] with ω hc
-    apply propext
     rw [bmpropFiniteHorizonSupEvent_iff_exists_time _ ω hc]
     simp [bmpropGlobalSupremum, lt_sSup_iff, X]
   · convert hn using 1
     apply measure_congr
     filter_upwards [hX.neg.cont] with ω hc
-    apply propext
     rw [bmpropFiniteHorizonSupEvent_iff_exists_time _ ω hc]
     simp [bmpropGlobalInfimum, sInf_lt_iff, X, lt_neg]
     constructor <;> rintro ⟨t, ht⟩ <;> refine ⟨t, ?_⟩

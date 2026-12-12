@@ -12,7 +12,7 @@ theorem sourceHolder_product_integrable
     (p q : ℝ) (hpq : p.HolderConjugate q)
     (hX : MemLp X (ENNReal.ofReal p) μ) (hY : MemLp Y (ENNReal.ofReal q) μ) :
     Integrable (fun ω => X ω*Y ω) μ := by
-  letI : ENNReal.HolderConjugate (ENNReal.ofReal p) (ENNReal.ofReal q) := hpq.ennrealOfReal
+  let : ENNReal.HolderConjugate (ENNReal.ofReal p) (ENNReal.ofReal q) := hpq.ennrealOfReal
   exact hX.integrable_mul hY
 
 theorem sourceHolder_power_integrable

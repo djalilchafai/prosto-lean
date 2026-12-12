@@ -48,7 +48,7 @@ private theorem scalar_unit_oscillations_eventually_small
   have hs : Summable (fun k : ℕ => C*(1/(k : ℝ)^2)) :=
     (Real.summable_one_div_nat_pow.mpr (by decide : 1<2)).mul_left C
   have hsum : (∑' n : ℕ, P (A (n+1))) < ∞ := by
-    apply (ENNReal.tsum_le_tsum (fun n => bound (n+1) (Nat.succ_ne_zero n))).trans_lt
+    apply (tsum_le_tsum (fun n => bound (n+1) (Nat.succ_ne_zero n))).trans_lt
     exact ((summable_nat_add_iff 1).mpr hs).tsum_ofReal_ne_top.lt_top
   filter_upwards [ae_eventually_notMem hsum.ne,hX.cont] with ω hω hc
   rw [eventually_atTop] at hω ⊢

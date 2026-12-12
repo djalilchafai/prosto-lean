@@ -46,7 +46,7 @@ theorem jointRationalHalfLineDensity_mono_ae
   let νr : Measure F := jointRationalHalfLineSubmeasure ρ r
   let νs : Measure F := jointRationalHalfLineSubmeasure ρ s
   have hνr_le_νs : νr ≤ νs := jointRationalHalfLineSubmeasure_mono ρ hrs
-  letI : IsFiniteMeasure ν := by
+  let : IsFiniteMeasure ν := by
     dsimp [ν, jointFirstMarginal]
     infer_instance
   have hνr_density := exists_jointRationalHalfLineDensity ρ r

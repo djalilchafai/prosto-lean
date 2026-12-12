@@ -128,7 +128,7 @@ theorem reflected_queue_drift_limsup (p : ℝ≥0) (hp : 0 < p) (h1 : p < 1) :
   have mass : (p : ℝ≥0∞) + ((1-p : ℝ≥0) : ℝ≥0∞) = 1 := by exact_mod_cast add_tsub_cancel_of_le h1.le
   have row (x) : naturalWalkRowMean K x = (p : ℝ≥0∞) * (x+1 : ℕ) +
       ((1-p : ℝ≥0) : ℝ≥0∞) * (x-1 : ℕ) := by
-    cases x <;> simp [naturalWalkRowMean,K,reflectedWalkKernel,add_mul,ite_mul,ENNReal.tsum_add]
+    cases x <;> simp [naturalWalkRowMean,K,reflectedWalkKernel,add_mul,ite_mul,tsum_add]
   have hpq : ((1-p : ℝ≥0) : ℝ) = 1 - (p : ℝ) := by rw [NNReal.coe_sub h1.le]; rfl
   have htail (x : ℕ) (hx : 0 < x) : naturalWalkRowDrift K x = 2*(p : ℝ)-1 := by
     obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hx.ne'
@@ -148,7 +148,7 @@ theorem reflected_queue_drift_limsup (p : ℝ≥0) (hp : 0 < p) (h1 : p < 1) :
     intro y
     rw [Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _),
       source_transitionRowMeasure_singleton]
-    cases x <;> simp [input,singleServerQueueNext,K,reflectedWalkKernel,Measure.add_apply,
+    cases x <;> simp [input,singleServerQueueNext,K,reflectedWalkKernel,add_apply,
       smul_eq_mul,Set.indicator,eq_comm]
   · intro x
     rw [row]

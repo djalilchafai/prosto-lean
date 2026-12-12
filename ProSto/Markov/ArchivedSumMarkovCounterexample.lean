@@ -85,7 +85,7 @@ theorem archived_sum_markov_counterexample :
       change (S 2 ω = 2) ↔ _
       fin_cases ω <;> norm_num [S,X,Y,frozenBit,alternatingBit,bitValue]
     have mass (b : Fin 2) : fairBitLaw {b} = 1/2 := by
-      fin_cases b <;> norm_num [fairBitLaw,Measure.add_apply,Measure.dirac_apply]
+      fin_cases b <;> norm_num [fairBitLaw,add_apply,Measure.dirac_apply]
     intro h
     have p1 : 0 < fairBitLaw (H (-2)) := by rw [hneg,mass]; norm_num
     have p2 : 0 < fairBitLaw (H 2) := by rw [hpos,mass]; norm_num

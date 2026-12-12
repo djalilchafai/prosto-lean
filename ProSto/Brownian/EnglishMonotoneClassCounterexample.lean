@@ -25,7 +25,7 @@ lemma law_apply (s : Set (Fin 4)) : law s =
     (1 / 4 : ℝ≥0∞) * (if (1 : Fin 4) ∈ s then 1 else 0) +
     (1 / 4 : ℝ≥0∞) * (if (2 : Fin 4) ∈ s then 1 else 0) +
     (1 / 4 : ℝ≥0∞) * (if (3 : Fin 4) ∈ s then 1 else 0) := by
-  simp [law, Fin.sum_univ_succ, Measure.smul_apply, Measure.dirac_apply,
+  simp [law, Fin.sum_univ_succ, smul_apply, Measure.dirac_apply,
     MeasurableSet.of_discrete, Set.indicator_apply, add_assoc]
 
 instance : IsProbabilityMeasure law := ⟨by
@@ -68,7 +68,7 @@ lemma sum_not_independent : ¬ IndepFun (fun i => left i + right i) parity law :
 
 lemma parity_indicator : parity = event.indicator (fun _ => (1 : ℝ)) := by
   funext i
-  simp only [event, mem_setOf_eq, Set.indicator_apply, parity]
+  simp only [event, mem_ofPred_eq, Set.indicator_apply, parity]
   split_ifs <;> norm_num at *
 
 /-- All three variables are bounded and measurable; the fixed comparison

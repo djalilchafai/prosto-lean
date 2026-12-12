@@ -41,7 +41,7 @@ theorem sourceCtmcMarkCut_measurable (t : ℝ≥0) : Measurable (sourceCtmcMarkC
       (t : ℝ≥0∞) < sourceCtmcMarkTime (z k)} :=
     measurableSet_lt measurable_const (sourceCtmcMarkTime_measurable.comp (measurable_pi_apply k))
   have hE : MeasurableSet {z : ℕ → (E × ℝ) ⊕ Unit | ∃ k,(t : ℝ≥0∞) < sourceCtmcMarkTime (z k)} := by
-    simp only [setOf_exists]
+    simp only [ofPred_exists]
     exact MeasurableSet.iUnion hm
   have he : {z : ℕ → (E × ℝ) ⊕ Unit | sourceCtmcMarkBeyond t z n} =
       {z | ∃ k,(t : ℝ≥0∞) < sourceCtmcMarkTime (z k)}ᶜ ∪

@@ -38,9 +38,9 @@ noncomputable section
   mono' := by
     intro n m hnm
     by_cases hn : n=0
-    · simp only [hn,if_pos rfl]; exact bot_le
+    · simp only [hn,ite_eq_left rfl]; exact bot_le
     · have hm : m≠0 := fun hm => hn (Nat.eq_zero_of_le_zero (hm ▸ hnm))
-      simp only [if_neg hn,if_neg hm]
+      simp only [ite_eq_right hn,ite_eq_right hm]
       exact le_rfl
   le' := by intro n; split_ifs <;> simp
  def cadlagJumpDiscreteProcess (n : ℕ) : CadlagJumpSample → ℝ := if n=0 then (fun _ => 0) else cadlagJumpVariable
@@ -51,7 +51,7 @@ noncomputable section
   · subst n
     exact stronglyMeasurable_const
   · change StronglyMeasurable[if n=0 then ⊥ else inferInstance] (cadlagJumpDiscreteProcess n)
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
     exact (measurable_of_countable _).stronglyMeasurable
 
  theorem cadlagJumpDiscreteProcess_martingale : Martingale cadlagJumpDiscreteProcess cadlagJumpDiscreteFiltration cadlagJumpProbability := by
@@ -64,12 +64,12 @@ noncomputable section
       change cadlagJumpProbability[(fun _ : CadlagJumpSample => (0 : ℝ)) | (⊥ : MeasurableSpace CadlagJumpSample)] =ᵐ[cadlagJumpProbability] (fun _ => 0)
       simp [condExp_bot]
     · change cadlagJumpProbability[cadlagJumpDiscreteProcess t | (⊥ : MeasurableSpace CadlagJumpSample)] =ᵐ[cadlagJumpProbability] cadlagJumpDiscreteProcess 0
-      simp only [cadlagJumpDiscreteProcess,if_neg ht,if_pos rfl]
+      simp only [cadlagJumpDiscreteProcess,ite_eq_right ht,ite_eq_left rfl]
       rw [condExp_bot,cadlagJumpVariable_mean]
       exact EventuallyEq.rfl
   · have ht : t≠0 := fun ht => hs (Nat.eq_zero_of_le_zero (ht ▸ hst))
     change cadlagJumpProbability[cadlagJumpDiscreteProcess t | if s=0 then ⊥ else inferInstance] =ᵐ[cadlagJumpProbability] cadlagJumpDiscreteProcess s
-    simp only [cadlagJumpDiscreteProcess,if_neg hs,if_neg ht]
+    simp only [cadlagJumpDiscreteProcess,ite_eq_right hs,ite_eq_right ht]
     rw [condExp_of_stronglyMeasurable le_rfl (measurable_of_countable cadlagJumpVariable).stronglyMeasurable
       (cadlagJumpVariable_integrable _)]
 
@@ -77,7 +77,7 @@ noncomputable section
   apply MemLp.of_bound (measurable_of_countable _).aestronglyMeasurable 2
   apply Eventually.of_forall
   intro ω
-  by_cases hn : n=0 <;> simp only [cadlagJumpDiscreteProcess,hn,if_pos,if_false]
+  by_cases hn : n=0 <;> simp only [cadlagJumpDiscreteProcess,hn,ite_eq_left,ite_false]
   · norm_num
   · exact cadlagJumpVariable_bound ω
 

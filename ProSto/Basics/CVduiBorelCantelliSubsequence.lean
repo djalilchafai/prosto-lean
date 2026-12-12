@@ -101,7 +101,7 @@ theorem exists_strictMono_subsequence_tendsto_ae_of_tendsto_probability
     exact le_trans (bcIndex_ge_raw μ Xn X hprob k) (le_rfl)
   have hsum : (∑' k, μ (E k)) ≤ 1 := by
     calc
-      (∑' k, μ (E k)) ≤ ∑' k, bcError k := ENNReal.tsum_le_tsum hbound
+      (∑' k, μ (E k)) ≤ ∑' k, bcError k := tsum_le_tsum hbound
       _ = 1 := bcError_sum
   have hsum_ne_top : (∑' k, μ (E k)) ≠ ∞ := ne_of_lt (hsum.trans_lt (by simp))
   have hfinite : ∀ᵐ ω ∂μ, {k | ω ∈ E k}.Finite :=

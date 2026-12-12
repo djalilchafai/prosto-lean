@@ -48,7 +48,7 @@ theorem cv_aper_exp_fini_full_source_theorem (K : E → E → ℝ)
   have ht := finiteKernel_geometric_quotient_tendsto ρ hρ0.le hρ1 r hr
   refine ⟨r,hr,ρ,hρ0,hρ1,ht,?_⟩
   intro μ hμ hInv
-  letI := hμ
+  let := hμ
   have hb (ν : Measure E) (hν : IsProbabilityMeasure ν) (n : ℕ) :
       ProSto.Appendices.sourceTotalVariation (sourceKernelLawMeasure (realKernelENN K) ν n) μ≤ρ^(n/r) :=
     (finiteKernel_positive_block_all_times K hK hrow r ε hε0.le hε1 hmin μ hμ hInv ν hν z n).trans
@@ -59,7 +59,7 @@ theorem cv_aper_exp_fini_full_source_theorem (K : E → E → ℝ)
     rw [← sourceKernelLawMeasure_dirac_row]
     exact hb (Measure.dirac x) inferInstance n
   have hn (n : ℕ) : 0≤finiteKernelWorstRowTotalVariation K μ z n := by
-    haveI : IsProbabilityMeasure (transitionRowMeasure (countableKernelPower (realKernelENN K) n) z) :=
+    have : IsProbabilityMeasure (transitionRowMeasure (countableKernelPower (realKernelENN K) n) z) :=
       transitionRowMeasure_isProbability _ (sourceKernelPower_row_sum _ (sourcePeriodENN_rows K hK hrow) n) z
     apply le_trans _ (Finset.le_sup' (fun x => ProSto.Appendices.sourceTotalVariation
       (transitionRowMeasure (countableKernelPower (realKernelENN K) n) x) μ) (Finset.mem_univ z))
@@ -81,8 +81,8 @@ theorem sourceMarkov_cv_aper_exp_fini_full_source_theorem
         (Measure.map (fun ω => S.trajectory ω n) S.measure) μ≤ρ^(n/r)) ∧
       Tendsto (fun n => ProSto.Appendices.sourceTotalVariation
         (Measure.map (fun ω => S.trajectory ω n) S.measure) μ) atTop (𝓝 0) := by
-  letI := S.probability
-  letI := hμ
+  let := S.probability
+  let := hμ
   obtain ⟨r,hr,ρ,hρ0,hρ1,ht,h⟩ := cv_aper_exp_fini_full_source_theorem K hK hrow hirr z haper
   have hb (n : ℕ) : ProSto.Appendices.sourceTotalVariation
       (Measure.map (fun ω => S.trajectory ω n) S.measure) μ≤ρ^(n/r) := by

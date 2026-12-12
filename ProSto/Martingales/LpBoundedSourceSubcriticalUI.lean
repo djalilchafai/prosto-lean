@@ -60,12 +60,12 @@ theorem lpSource_subcritical_power_UI
   have hmul : r * (p / r) = p := by field_simp
   let A : ℕ → Ω → ℝ≥0 := fun n ω => ‖M n ω‖₊ ^ r
   have hAmeas (n : ℕ) : Measurable (A n) :=
-    (NNReal.continuous_rpow_const hr0.le).measurable.comp (hMeas n).nnnorm
+    (NNReal.continuous_rpow_const hr0.le).measurable.comp (hMeas n).nnNorm
   have hPotentialEq (n : ℕ) (ω : Ω) : ((A n ω ^ (p / r) : ℝ≥0) : ℝ≥0∞) =
       ENNReal.ofReal (|M n ω| ^ p) := by
     dsimp only [A]
     rw [← NNReal.rpow_mul, hmul]
-    rw [ENNReal.coe_rpow_of_nonneg _ hp0.le, ← enorm_eq_nnnorm, ← ofReal_norm, Real.norm_eq_abs,
+    rw [ENNReal.coe_rpow_of_nonneg _ hp0.le, ← eNorm_eq_nnNorm, ← ofReal_norm, Real.norm_eq_abs,
       ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) hp0.le]
   have hBoundA : (⨆ n, ∫⁻ ω, ENNReal.ofReal ((|M n ω| ^ r) ^ (p / r)) ∂μ) < ∞ := by
     simpa only [← Real.rpow_mul (abs_nonneg _), hmul] using hBound

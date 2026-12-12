@@ -84,7 +84,7 @@ theorem finite_history_explosion_laplace_prefix
   have hnorm : (μ H)⁻¹ * μ H = 1 := ENNReal.inv_mul_cancel hHp hHtop
   have hprob : ν Set.univ = 1 := by
     change finiteHistoryMeasure μ H Set.univ = 1
-    simp [finiteHistoryMeasure, Measure.smul_apply, hnorm]
+    simp [finiteHistoryMeasure, smul_apply, hnorm]
   letI : IsProbabilityMeasure ν := ⟨hprob⟩
   let F : Fin (n + 1) → Ω → ℝ := fun i ω => Real.exp (-θ * U i ω)
   have hUmeas (i : Fin (n + 1)) : AEMeasurable (U i) ν := (hLaw i).aemeasurable

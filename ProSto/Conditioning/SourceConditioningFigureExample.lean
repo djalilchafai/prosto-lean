@@ -24,13 +24,13 @@ noncomputable def sourceConditioningFigureLaw : Measure (Fin 15) :=
 noncomputable instance sourceConditioningFigureLaw_probability :
     IsProbabilityMeasure sourceConditioningFigureLaw where
   measure_univ := by
-    simp [sourceConditioningFigureLaw, Measure.smul_apply, Measure.count_apply]
+    simp [sourceConditioningFigureLaw, smul_apply, Measure.count_apply]
     exact ENNReal.inv_mul_cancel (by norm_num) (by norm_num)
 
 /-- Every point in the drawing has probability `1/15`. -/
 theorem sourceConditioningFigureLaw_singleton (i : Fin 15) :
     sourceConditioningFigureLaw {i} = 1 / 15 := by
-  rw [sourceConditioningFigureLaw, Measure.smul_apply,
+  rw [sourceConditioningFigureLaw, smul_apply,
     Measure.count_apply (by measurability)]
   simp [Set.encard_eq_coe_toFinset_card, div_eq_mul_inv, mul_comm]
 
@@ -46,7 +46,7 @@ theorem sourceConditioningFigure_y4_probability :
     sourceConditioningFigureLaw
       {i : Fin 15 | sourceConditioningFigureY i = 4} = 4 / 15 := by
   rw [sourceConditioningFigure_y4_fiber, sourceConditioningFigureLaw,
-    Measure.smul_apply, Measure.count_apply (by measurability)]
+    smul_apply, Measure.count_apply (by measurability)]
   norm_num [Set.encard_eq_coe_toFinset_card, div_eq_mul_inv, mul_comm]
 
 /-- The conditional mean of the horizontal coordinate on the drawn `y=4`

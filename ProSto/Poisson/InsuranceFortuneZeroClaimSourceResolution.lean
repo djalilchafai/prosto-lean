@@ -34,14 +34,14 @@ theorem missingFirstFortuneJump_nullMeasurable : NullMeasurableSet {ω | missing
   have hm : MeasurableSet {ω | C 0 ω=0} := measurableSet_eq_fun (C_measurable 0) measurable_const
   apply hm.nullMeasurableSet.congr
   filter_upwards [missingFirstFortuneJump_iff_zero_claim] with ω hw
-  exact propext hw.symm
+  exact hw.symm
 
 theorem missingFirstFortuneJump_probability :
     P {ω | missingFirstFortuneJump ω}=ENNReal.ofReal (1-q) := by
   rw [← zero_claim_atom_probability]
   apply measure_congr
   filter_upwards [missingFirstFortuneJump_iff_zero_claim] with ω hw
-  exact propext hw
+  exact hw
 
 theorem missingFirstFortuneJump_positive_probability : 0<P {ω | missingFirstFortuneJump ω} := by
   rw [missingFirstFortuneJump_probability]

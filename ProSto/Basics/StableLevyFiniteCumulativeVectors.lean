@@ -20,7 +20,7 @@ def stableLevyBlockIndices {k : ℕ} (a b : Fin (k+1)) : Finset (Fin k) :=
 theorem stableLevyCumulativeVector_continuous (k : ℕ) : Continuous (@stableLevyCumulativeVector k) := by
   apply continuous_pi
   intro j
-  exact continuous_finset_sum _ (fun i _ => continuous_apply i)
+  exact continuous_finsetSum _ (fun i _ => continuous_apply i)
 
 theorem stableLevyCumulativeVector_zero {k : ℕ} (z : Fin k → ℝ) :
     stableLevyCumulativeVector z 0 = 0 := by

@@ -97,12 +97,12 @@ theorem bdGen_canonical (b d : ℕ → ℝ) (hb : ∀ n, 0 < b n) (hd : ∀ n, 0
   have hne := (hpos n).ne'
   by_cases h1 : m + 1 = n
   · subst h1
-    simp only [show m ≠ m + 1 by omega, show m ≠ m + 1 + 1 by omega, if_false, sub_zero, if_true]
+    simp only [show m ≠ m + 1 by omega, show m ≠ m + 1 + 1 by omega, ite_false, sub_zero, ite_true]
     rw [ENNReal.toReal_ofReal (div_nonneg (hd _) (hpos _).le)]
     field_simp
   · by_cases h3 : m = n + 1
     · subst h3
-      simp only [show n + 1 + 1 ≠ n by omega, show n + 1 ≠ n by omega, if_false, sub_zero, if_true]
+      simp only [show n + 1 + 1 ≠ n by omega, show n + 1 ≠ n by omega, ite_false, sub_zero, ite_true]
       rw [ENNReal.toReal_ofReal (div_nonneg (hb n).le (hpos n).le)]
       field_simp
     · by_cases h2 : m = n
@@ -158,7 +158,7 @@ theorem source_immigrationDeath_generator (lam mu : ℝ) (hl : 0 < lam) (hm : 0 
   refine ⟨?_, fun n m => rfl, fun f n => ?_, fun n hn => ?_⟩
   · exact bdGen_canonical (fun _ => lam) (fun n : ℕ => n * mu) (fun _ => hl) (fun n => by positivity)
   · exact bdGen_hasSum_apply _ _ (by simp) f n
-  · unfold immigrationDeathGenerator bdGen; rw [if_pos (by omega)]
+  · unfold immigrationDeathGenerator bdGen; rw [ite_eq_left (by omega)]
 
 /-- Line 2163: the extreme case `μ = 0` is the Poisson process of intensity
 `λ`: `Q(x,x+1) = λ = -Q(x,x)`, `P(x,x+1) = 1`. -/

@@ -54,7 +54,7 @@ theorem convergence_modes_mean_without_ae :
   have he := (mem_ae_iff_prob_eq_one (MeasurableSet.measurableSet_limsup hm)).mpr
     (measure_limsup_eq_one hm hs hsum)
   refine ⟨P,X,inferInstance,fun n => measurable_const.indicator (hm n),
-    fun n _ => (memLp_const _).indicator (hm n),?_,?_⟩
+    fun n _ => (memLp_const _).indicator (hm n).nullMeasurableSet,?_,?_⟩
   · intro p hp
     have heq (n : ℕ) : (∫⁻ ω, (‖X n ω - (0 : (ℕ → ℕ) → ℝ) ω‖₊ : ℝ≥0∞)^p ∂P) = P (S n) := by
       have hfn : (fun ω => (‖X n ω - (0 : (ℕ → ℕ) → ℝ) ω‖₊ : ℝ≥0∞)^p) =
@@ -87,7 +87,7 @@ theorem convergence_modes_ae_without_mean :
   let X := fun n => (S n).indicator (fun _ => a n)
   let : IsProbabilityMeasure P := ⟨by simp [P,Real.volume_Ioc]⟩
   have hm (n : ℕ) : Measurable (X n) := measurable_const.indicator measurableSet_Ioc
-  refine ⟨P,X,inferInstance,hm,fun _ _ => (memLp_const _).indicator measurableSet_Ioc,?_,?_⟩
+  refine ⟨P,X,inferInstance,hm,fun _ _ => (memLp_const _).indicator measurableSet_Ioc.nullMeasurableSet,?_,?_⟩
   · intro x
     apply Tendsto.congr' (f₁ := fun _ => 0) _ tendsto_const_nhds
     by_cases hx : 0 < x

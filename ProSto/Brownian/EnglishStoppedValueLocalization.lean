@@ -115,7 +115,7 @@ theorem english_stopped_value_measurable_complete {Ω V : Type*} [mΩ : Measurab
   intro C hC
   have hm : MeasurableSet[sourcePoissonStoppingSigma F T hT] (g ⁻¹' C) := hC.preimage hg.measurable
   have hset : sourceBrownianStoppedValue B T ⁻¹' C =ᵐ[P] g ⁻¹' C :=
-    he.mono fun _ hω => propext (by simp only [mem_preimage,hω])
+    he.preimage C
   refine ⟨(hm.1.nullMeasurableSet.congr hset.symm).measurable_of_complete,fun t => ?_⟩
   exact brownian_completed_event_of_ae P F hF t (hm.2 t) (hset.inter .rfl)
 

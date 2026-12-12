@@ -175,7 +175,7 @@ theorem source_singleton_valleePoussin_potential
     simpa using hmom
   refine ⟨hUI, φ, hm, hmono, hconv, hsuper, hmom', ?_⟩
   have hfm : AEMeasurable (fun ω => (φ ‖X ω‖₊ : ℝ≥0∞)) μ :=
-    (hm.comp_aemeasurable hX.aemeasurable.nnnorm).coe_nnreal_ennreal
+    (hm.comp_aemeasurable hX.aemeasurable.nnNorm).coe_nnreal_ennreal
   have h := integrable_toReal_of_lintegral_ne_top hfm
     (lt_of_le_of_lt hmom' ENNReal.one_lt_top).ne
   simpa using h
@@ -218,7 +218,7 @@ theorem source_condExp_valleePoussin_jensen_chain
   · apply lintegral_mono_ae
     filter_upwards [abs_condExp_ae_le_condExp_abs (μ := μ) (m := G i) X] with ω h
     refine ENNReal.coe_le_coe.mpr (hmono ?_)
-    rw [← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs, Real.coe_toNNReal']
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs, Real.coe_toNNReal']
     exact le_trans h (le_max_left _ _)
   · let φ' : ℝ → ℝ := fun x => (φ x.toNNReal : ℝ)
     have hcomp : φ' ∘ (fun ω => |X ω|) = fun ω => (φ ‖X ω‖₊ : ℝ) := by

@@ -378,7 +378,7 @@ theorem tendsto_abel_ennreal (q : ℕ → ℝ≥0∞) (hq : ∀ n, q n ≤ 1) :
       ENNReal.ofReal_toReal (hqt n)]
   refine Tendsto.congr' (EventuallyEq.symm heq) ?_
   have hmono : Monotone f := fun a b hab =>
-    ENNReal.tsum_le_tsum fun n => by gcongr
+    tsum_le_tsum fun n => by gcongr
   have hlim := hmono.tendsto_nhdsLT 1
   convert hlim using 2
   apply le_antisymm
@@ -393,11 +393,11 @@ theorem tendsto_abel_ennreal (q : ℕ → ℝ≥0∞) (hq : ∀ n, q n ≤ 1) :
       simpa using this
     refine le_of_tendsto ht ?_
     filter_upwards [self_mem_nhdsWithin] with ρ hρ
-    exact (ENNReal.sum_le_tsum _).trans
+    exact (sum_le_tsum _).trans
       (le_csSup (hmono.map_bddAbove bddAbove_Iio) ⟨ρ, hρ, rfl⟩)
   · refine csSup_le (Set.Nonempty.image _ ⟨0, by norm_num⟩) ?_
     rintro _ ⟨ρ, hρ, rfl⟩
-    refine ENNReal.tsum_le_tsum fun n => ?_
+    refine tsum_le_tsum fun n => ?_
     calc ENNReal.ofReal ρ ^ n * q n ≤ 1 * q n := by
           gcongr; exact pow_le_one₀ (zero_le) (ENNReal.ofReal_le_one.mpr hρ.le)
       _ = q n := one_mul _
@@ -555,7 +555,8 @@ theorem ofReal_series_eq_lintegral (ρ : ℝ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) 
     exact_mod_cast this
   have hd' : (0 : ℝ) < d := by exact_mod_cast hd
   have hcont : Continuous h := by
-    refine continuous_const.div (continuous_finsetSum _ fun k _ => by fun_prop) fun x => ?_
+    refine continuous_const.div (continuous_finsetSum (f := fun k (x : Fin d → ℝ) => 1 - ρ * Real.cos (2 * Real.pi * x k))
+      Finset.univ fun k _ => by fun_prop) fun x => ?_
     exact (greenDen_pos d hd ρ hρ0 hρ1 x).ne'
   have hbound (x : Fin d → ℝ) : ‖h x‖ ≤ 1 / (1 - ρ) := by
     have hpos := greenDen_pos d hd ρ hρ0 hρ1 x

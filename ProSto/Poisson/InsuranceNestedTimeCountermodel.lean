@@ -70,7 +70,7 @@ theorem literal_nested_time_failure_nullMeasurable :
   filter_upwards [firstArrival_actual_count] with ω hc
   simp only [insuranceRuinFortune,insuranceNestedTimeLiteralRhs,
     hc,Nat.cast_one,Finset.sum_range_one]
-  exact propext (by constructor <;> intro hh he <;> apply hh <;> linarith)
+  exact (by constructor <;> intro hh he <;> apply hh <;> linarith)
 
 /-- On an explicit positive-probability source event, N_(T₁)=1 but N₁=0. -/
 theorem nested_time_failure_on_first_wait :

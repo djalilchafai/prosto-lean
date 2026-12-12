@@ -13,7 +13,7 @@ def twoStateInvariantMeasureFamily (p₀ p₁ c : ℝ) : Measure (Fin 2) :=
 
 private theorem switch_atoms (p₀ p₁ c : ℝ) (hc : 0 ≤ c) (h₀ : 0 ≤ p₀) (h₁ : 0 ≤ p₁) :
     ((twoStateInvariantMeasureFamily p₀ p₁ c) {0}).toReal = c*p₁ ∧ ((twoStateInvariantMeasureFamily p₀ p₁ c) {1}).toReal = c*p₀ := by
-  simp [twoStateInvariantMeasureFamily,Measure.add_apply,Measure.smul_apply,Measure.dirac_apply,ENNReal.toReal_ofReal,hc,h₀,h₁]
+  simp [twoStateInvariantMeasureFamily,add_apply,smul_apply,Measure.dirac_apply,ENNReal.toReal_ofReal,hc,h₀,h₁]
 
 private theorem two_atom_total (μ : Measure (Fin 2)) : μ univ = μ {0}+μ {1} := by
   have hu : (univ : Set (Fin 2)) = {0} ∪ {1} := by ext x; fin_cases x <;> simp
@@ -47,7 +47,7 @@ theorem two_state_invariant_balance (p₀ p₁ : ℝ) (h₀ : p₀ ∈ Icc 0 1) 
   refine eqv.trans ?_
   change ((∀ x, 0 ≤ v x) ∧ Module.End.HasEigenvector _ 1 v) ↔ _
   have hp : ∀ x, 0 ≤ v x := fun _ => ENNReal.toReal_nonneg
-  simp only [Module.End.hasEigenvector_iff,Module.End.mem_eigenspace_iff,one_smul,Matrix.toLin'_apply]
+  simp only [Module.End.hasEigenvector_iff,Module.End.mem_eigenspace_iff,one_smul,Matrix.mulVecLin_apply]
   constructor
   · rintro ⟨_,hh,_⟩
     have e := congrFun hh 0
@@ -88,7 +88,7 @@ theorem two_state_all_invariant_measures (p₀ p₁ : ℝ) (h₀ : p₀ ∈ Icc 
     rw [two_atom_total,ENNReal.toReal_add (hf _) (hf _)]
   have finite (c : ℝ) (i : Fin 2) : twoStateInvariantMeasureFamily p₀ p₁ c {i} ≠ ⊤ := by
     unfold twoStateInvariantMeasureFamily
-    fin_cases i <;> simp [Measure.add_apply,Measure.smul_apply,Measure.dirac_apply] <;> exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
+    fin_cases i <;> simp [add_apply,smul_apply,Measure.dirac_apply] <;> exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
   have classify (μ : Measure (Fin 2)) (hm : μ ≠ 0) (hf : ∀ x : Fin 2, μ {x} ≠ ⊤) :
       chapterInvariantMeasure K μ ↔ ∃ c : ℝ, 0 < c ∧ μ = twoStateInvariantMeasureFamily p₀ p₁ c := by
     rw [two_state_invariant_balance _ _ h₀ h₁ μ hm hf]

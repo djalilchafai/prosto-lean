@@ -38,7 +38,7 @@ theorem stableLevyPositiveMeasure_homogeneity (α p c : ℝ) (hc : 0 < c) :
     funext (stableLevyPositiveDensity_scale_inverse α p c · hc)
   rw [he]
   ext s hs
-  rw [withDensity_apply _ hs,Measure.smul_apply,smul_eq_mul,
+  rw [withDensity_apply _ hs,smul_apply,smul_eq_mul,
     withDensity_apply _ hs,
     lintegral_const_mul _ (stableLevyPositiveDensity_measurable α p)]
 

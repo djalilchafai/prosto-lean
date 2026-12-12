@@ -9,10 +9,10 @@ noncomputable section
 namespace ProSto.Brownian
 
 def donskerHorizonPath (R : ℝ≥0) (w : C(ℝ≥0, ℝ)) : C(Icc (0 : ℝ≥0) R, ℝ) :=
-  w.comp ⟨Subtype.val, continuous_subtype_val⟩
+  w.comp ⟨Subtype.val, continuous_subtypeVal⟩
 
 theorem donskerHorizonPath_continuous (R : ℝ≥0) : Continuous (donskerHorizonPath R) := by
-  exact ContinuousMap.continuous_precomp ⟨Subtype.val, continuous_subtype_val⟩
+  exact ContinuousMap.continuous_precomp ⟨Subtype.val, continuous_subtypeVal⟩
 
 def donskerHorizonWalk {Ω : Type*} (X : ℕ → Ω → ℝ) (v : ℝ) (n : ℕ)
     (R : ℝ≥0) (ω : Ω) : C(Icc (0 : ℝ≥0) R, ℝ) := donskerHorizonPath R (donskerPath X v n ω)

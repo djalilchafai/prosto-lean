@@ -30,7 +30,7 @@ theorem source_gaussian_random_walk_grid {Ω Ω' : Type*} [MeasurableSpace Ω] [
     convert hh using 1
     congr 1
     apply NNReal.eq
-    rw [coe_nndist,Real.dist_eq,hd]
+    rw [coe_nnDist,Real.dist_eq,hd]
     change (d : ℝ) = |((u i.val : ℝ) + (d : ℝ)) - (u i.val : ℝ)|
     rw [add_sub_cancel_left]
     exact (abs_of_nonneg (show 0 ≤ (d : ℝ) from d.property)).symm

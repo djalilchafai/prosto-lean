@@ -52,14 +52,14 @@ theorem stableLevy_tendstoInDistribution_ae_continuous_comp
       exact (ae_map_iff h.aemeasurable_limit (by
         exact (IsGδ.setOfPred_continuousAt f).measurableSet)).mpr hc
     have ht := stableLevy_probability_map_tendsto_of_ae_continuousAt
-      (fun n => ⟨(P n).map (X n),inferInstance⟩) ⟨Q.map Y,inferInstance⟩ h.tendsto f hf hcae
+      (fun n => ((P n).map (X n)).toProbabilityMeasure) (Q.map Y).toProbabilityMeasure h.tendsto f hf hcae
     have he (n : ℕ) :
-        ProbabilityMeasure.map (⟨(P n).map (X n),inferInstance⟩ : ProbabilityMeasure E) f =
-        ⟨(P n).map (f ∘ X n),inferInstance⟩ := by
+        ProbabilityMeasure.map (((P n).map (X n)).toProbabilityMeasure : ProbabilityMeasure E) f =
+        ((P n).map (f ∘ X n)).toProbabilityMeasure := by
       apply Subtype.ext
       exact AEMeasurable.map_map_of_aemeasurable hf.aemeasurable (h.forall_aemeasurable n)
-    have he' : ProbabilityMeasure.map (⟨Q.map Y,inferInstance⟩ : ProbabilityMeasure E) f =
-        ⟨Q.map (f ∘ Y),inferInstance⟩ := by
+    have he' : ProbabilityMeasure.map ((Q.map Y).toProbabilityMeasure : ProbabilityMeasure E) f =
+        (Q.map (f ∘ Y)).toProbabilityMeasure := by
       apply Subtype.ext
       exact AEMeasurable.map_map_of_aemeasurable hf.aemeasurable h.aemeasurable_limit
     simpa only [he,he'] using ht

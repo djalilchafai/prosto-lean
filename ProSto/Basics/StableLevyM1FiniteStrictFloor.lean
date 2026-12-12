@@ -42,7 +42,7 @@ theorem stableLevyM1FiniteCutPath_apply (K : Finset StableLevyJ1Time) (h0 : 0 �
 theorem stableLevyM1FiniteCutPath_left_value (K : Finset StableLevyJ1Time) (h0 : 0 ∈ K)
     (f : StableLevyJ1Time → ℝ) (t : StableLevyJ1Time) (ht : 0 < t) :
     stableLevyM1LeftValue (stableLevyM1FiniteCutPath K h0 f) t = f (stableLevyM1StrictCutFloor K h0 t ht) := by
-  haveI : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,ht⟩
+  have : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,ht⟩
   apply leftLim_eq_of_tendsto
   apply tendsto_const_nhds.congr'
   have hn : ∀ᶠ s in 𝓝[<] t,stableLevyM1StrictCutFloor K h0 t ht < s :=

@@ -125,7 +125,7 @@ theorem source_transition_kernel_iff (P : E → E → ℝ) :
       simpa [ENNReal.toReal_ofReal (hnn _)] using this
     refine ⟨fun y => ⟨hnn y, ?_⟩, ?_⟩
     · have : ENNReal.ofReal (P x y) ≤ 1 :=
-        (ENNReal.le_tsum (f := fun y => ENNReal.ofReal (P x y)) y).trans hsum.le
+        (le_tsum (f := fun y => ENNReal.ofReal (P x y)) y).trans hsum.le
       exact (ENNReal.ofReal_le_one).mp this
     · have ht : ∑' y, P x y = 1 := by
         have := ENNReal.tsum_toReal_eq (f := fun y => ENNReal.ofReal (P x y))
@@ -145,7 +145,7 @@ theorem source_transition_kernel_row_atom (P : E → E → ℝ) (x y : E) :
     (Measure.sum fun z => ENNReal.ofReal (P x z) • Measure.dirac z) {y} = ENNReal.ofReal (P x y) := by
   classical
   rw [Measure.sum_apply _ (measurableSet_singleton y)]
-  simp only [Measure.smul_apply, Measure.dirac_apply' _ (measurableSet_singleton y),
+  simp only [smul_apply, Measure.dirac_apply' _ (measurableSet_singleton y),
     smul_eq_mul]
   rw [tsum_eq_single y]
   · simp

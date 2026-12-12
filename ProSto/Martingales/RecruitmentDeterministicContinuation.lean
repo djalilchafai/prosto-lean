@@ -17,11 +17,11 @@ theorem recruitmentContinuation_eq_before (N n : ℕ) (hn : n<N) :
     recruitmentContinuation N n =
       (max ((n+1 : ℝ)/N) (recruitmentContinuation N (n+1)) +
         n * recruitmentContinuation N (n+1))/(n+1) := by
-  rw [recruitmentContinuation.eq_1, if_pos hn]
+  rw [recruitmentContinuation.eq_1, ite_eq_left hn]
 
 theorem recruitmentContinuation_eq_after (N n : ℕ) (hn : N≤n) :
     recruitmentContinuation N n=0 := by
-  rw [recruitmentContinuation.eq_1, if_neg (Nat.not_lt.mpr hn)]
+  rw [recruitmentContinuation.eq_1, ite_eq_right (Nat.not_lt.mpr hn)]
 
 theorem recruitmentContinuation_nonnegative (N n : ℕ) : 0≤recruitmentContinuation N n := by
   by_cases hn : n<N

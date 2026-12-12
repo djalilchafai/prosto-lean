@@ -31,7 +31,7 @@ theorem positive_path_to_anchor (x y : E) :
     ∃ p : SourceCyclePath (sourceCycleRealKernel K) x y, 0 < p.length := by
   have edge : ∃ z, 0 < K x z := by
     by_contra! h
-    have hzero := ENNReal.tsum_eq_zero.mpr fun z => le_antisymm (h z) bot_le
+    have hzero := tsum_eq_zero_iff.mpr fun z => le_antisymm (h z) bot_le
     rw [rows] at hzero
     exact one_ne_zero hzero
   obtain ⟨z,hz⟩ := edge

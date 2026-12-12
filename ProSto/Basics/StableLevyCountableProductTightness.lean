@@ -38,7 +38,7 @@ theorem stableLevy_countable_product_tight (S : Set (Measure (ℕ → ℝ)))
       funext i
       rw [Measure.map_apply (measurable_pi_apply i) (hK i).measurableSet.compl]
     _ ≤ ∑' i : ℕ, ε*(2⁻¹ : ℝ≥0∞)^(i+1) :=
-      ENNReal.tsum_le_tsum (fun i => hbound i _ ⟨ν,hν,rfl⟩)
+      tsum_le_tsum (fun i => hbound i _ ⟨ν,hν,rfl⟩)
     _ = ε := hw
 
 end ProSto.Basics

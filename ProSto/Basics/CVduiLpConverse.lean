@@ -31,11 +31,11 @@ private theorem powered_limit_moment_le_liminf
     change Measurable (fun ω => ((‖Xn (φ k) ω‖₊ : ENNReal) ^ p))
     exact (ENNReal.continuous_rpow_const (y := p)).measurable.comp
       (ENNReal.continuous_coe.measurable.comp
-        (continuous_nnnorm.measurable.comp (hXnmeas (φ k))))
+        (continuous_nnNorm.measurable.comp (hXnmeas (φ k))))
   have hpoint : ∀ᵐ ω ∂μ, Tendsto (fun k => f k ω) atTop (𝓝 (g ω)) := by
     filter_upwards [hlim] with ω hω
     have hnorm : Tendsto (fun k => ‖Xn (φ k) ω‖₊) atTop (𝓝 ‖X ω‖₊) :=
-      (continuous_nnnorm.tendsto (X ω)).comp hω
+      (continuous_nnNorm.tendsto (X ω)).comp hω
     have hcoe : Tendsto (fun k => (‖Xn (φ k) ω‖₊ : ENNReal)) atTop
         (𝓝 (‖X ω‖₊ : ENNReal)) :=
       (ENNReal.continuous_coe.tendsto ‖X ω‖₊).comp hnorm
@@ -97,7 +97,7 @@ theorem finite_moment_and_error_moments_tendsto_zero
   let E : ℕ → Ω → NNReal := fun n ω => D n ω ^ p
   have hDmeas : ∀ n, Measurable (D n) := by
     intro n
-    exact measurable_nnnorm.comp ((hXnmeas n).sub hXmeas)
+    exact measurable_nnNorm.comp ((hXnmeas n).sub hXmeas)
   have hEmeas : ∀ n, Measurable (E n) := by
     intro n
     exact (NNReal.continuous_rpow_const (le_trans (by norm_num) hp)).measurable.comp (hDmeas n)

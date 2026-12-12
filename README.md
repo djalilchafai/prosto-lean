@@ -1,7 +1,7 @@
 # Processus stochastiques : un cours de M1 formalisé en Lean
 
 [![CI](https://github.com/djalilchafai/prosto-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/djalilchafai/prosto-lean/actions/workflows/ci.yml)
-[![Lean](https://img.shields.io/badge/Lean-v4.35.0--rc2-blue)](https://lean-lang.org/)
+[![Lean](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue)](https://lean-lang.org/)
 [![Code: Apache 2.0](https://img.shields.io/badge/code-Apache%202.0-green)](LICENSE)
 [![Texte: CC BY 4.0](https://img.shields.io/badge/texte-CC%20BY%204.0-lightgrey)](tex/LICENSE)
 

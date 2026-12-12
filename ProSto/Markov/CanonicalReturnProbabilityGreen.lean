@@ -85,7 +85,7 @@ theorem canonicalGreen_incoming_finite_of_returnProbability_lt_one [DecidableEq 
     (fun z => (canonicalSourceLawFrom K hK z).probability) actualFirstReturn_isFirstHitFamily
     (canonicalSourceLawFrom_strongMarkovAtActualFirstHit K hK) y x hdiag
   have hsplit : kernelGreenPotential K x y = countableKernelPower K 0 x y +
-      kernelGreenPotentialStar K x y := tsum_eq_zero_add' ENNReal.summable
+      kernelGreenPotentialStar K x y := tsum_eq_zero_add' CompleteLattice.summable
   rw [hsplit]
   apply ENNReal.add_ne_top.mpr
   refine ⟨?_, hstar⟩

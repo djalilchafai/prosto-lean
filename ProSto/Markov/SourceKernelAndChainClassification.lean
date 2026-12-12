@@ -16,7 +16,7 @@ omit [DecidableEq E] in
 private theorem exists_positive_atom_of_sum_one {f : E → ℝ≥0∞} (h : ∑' y, f y = 1) :
     ∃ y, 0 < f y := by
   by_contra! hn
-  have hz := ENNReal.tsum_eq_zero.mpr (fun y => le_antisymm (hn y) bot_le)
+  have hz := tsum_eq_zero_iff.mpr (fun y => le_antisymm (hn y) bot_le)
   exact zero_ne_one (hz.symm.trans h)
 
 include hK in

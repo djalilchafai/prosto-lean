@@ -24,7 +24,7 @@ namespace ProSto.Conditioning
         sourceConditionalLpNorm (mΩ:=mΩ) P B hB (fun ω => X ω*Y ω) hXY.aestronglyMeasurable r ω < ∞ ∧
         sourceConditionalLpNorm (mΩ:=mΩ) P B hB X hX.aestronglyMeasurable p ω < ∞ ∧
         sourceConditionalLpNorm (mΩ:=mΩ) P B hB Y hY.aestronglyMeasurable q ω < ∞) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hXY := sourceGeneralHolder_product_memLp P X Y p q r heq hX hY
   refine ⟨hXY,sourceConditionalLpNorm_holder P B hB X Y hX.aestronglyMeasurable hY.aestronglyMeasurable
     p q r hp hq hr heq,?_⟩

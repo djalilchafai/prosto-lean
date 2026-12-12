@@ -27,7 +27,7 @@ space; its permanent-residence condition is a countable intersection. -/
 theorem measurableSet_sourcePathCapturedByRecurrentClass_source
     (K : E → E → ℝ≥0∞) (hK : ∀ z, ∑' w, K z w=1) :
     MeasurableSet {ω : ℕ → E | sourcePathCapturedByRecurrentClass K hK ω} := by
-  simp only [sourcePathCapturedByRecurrentClass,Set.setOf_exists,Set.setOf_and,Set.setOf_forall]
+  simp only [sourcePathCapturedByRecurrentClass,ofPred_exists,ofPred_and,ofPred_forall]
   apply MeasurableSet.iUnion
   intro n
   apply MeasurableSet.inter
@@ -95,7 +95,7 @@ theorem sourceMarkov_capture_probability_eq_recurrentHit_source
       S.measure {ω | ∃ n : ℕ,sourceStateRecurrent S.transition S.transition_row_sum (S.trajectory ω n)} := by
   apply measure_congr
   filter_upwards [sourceMarkov_capture_alternative_source S] with ω hω
-  exact propext hω.1
+  exact hω.1
 
 /-- The same actual-path alternatives for any canonical stochastic chain and
 starting state. No recurrence or transience assumption on that start is needed. -/

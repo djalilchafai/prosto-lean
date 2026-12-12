@@ -54,7 +54,7 @@ theorem normalized_measure_dominates_killed_prefix (K : E → E → ℝ≥0∞)
   refine ⟨fun y => ?_,fun n y hy => ?_,canonicalReturnOccupation_le_normalized_invariant K hr x _ hm.2.2 hx⟩
   · calc
       μ {y} = ∑' z, μ {z} * K z y := by simpa only [mul_comm] using (hm.2.2 y).symm
-      _ = _ := ENNReal.summable.tsum_eq_add_tsum_ite' (f := fun z => μ {z} * K z y) x
+      _ = _ := CompleteLattice.summable.tsum_eq_add_tsum_ite' (f := fun z => μ {z} * K z y) x
   · have h := killedOccupation_prefix_le_invariant K x _ (actualReturnKilledMarginal_zero K hr x)
       (actualReturnKilledMarginal_succ K hr x) _ hm.2.2 hx (n+1) y
     simpa only [Fin.sum_univ_succ,Fin.val_zero,actualReturnKilledMarginal_zero,ite_eq_right hy,

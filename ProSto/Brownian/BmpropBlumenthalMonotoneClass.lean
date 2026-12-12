@@ -44,7 +44,7 @@ theorem bmprop_F0plus_indep_positive_process
   let hStrong : ∀ t, StronglyMeasurable (B t) := fun t =>
     (hadapt t).stronglyMeasurable
   let hPre := hB.toIsPreBrownianReal
-  letI : IsProbabilityMeasure P := hPre.isGaussianProcess.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hPre.isGaussianProcess.isProbabilityMeasure
   let F : MeasureTheory.Filtration ℝ≥0 ‹MeasurableSpace Ω› :=
     MeasureTheory.Filtration.natural B hStrong
   have hAmbient : bmpropF0plus F ≤ ‹MeasurableSpace Ω› :=
@@ -66,7 +66,7 @@ theorem bmprop_F0plus_indep_positive_process
     have hεIPos (n : ℕ) : 0 < εI n := by
       by_cases hI : I.Nonempty
       · have hm : 0 < (I.min' hI).1 := (I.min' hI).2
-        simp only [εI, dif_pos hI]
+        simp only [εI, dite_eq_left hI]
         exact lt_min (hεPos n) (div_pos hm (by norm_num))
       · simpa [εI, hI] using hεPos n
     have hεIle (n : ℕ) : (εI n : ℝ) ≤ (ε n : ℝ) := by
@@ -83,7 +83,7 @@ theorem bmprop_F0plus_indep_positive_process
         have hhalf : (I.min' hI).1 / 2 < (I.min' hI).1 :=
           div_lt_self hm (by norm_num)
         have hsmall : εI n ≤ (I.min' hI).1 / 2 := by
-          simp only [εI, dif_pos hI]
+          simp only [εI, dite_eq_left hI]
           exact min_le_right _ _
         exact (hsmall.trans_lt hhalf).trans_le hmin
       · exact (hI ⟨e.symm i, (e.symm i).2⟩).elim

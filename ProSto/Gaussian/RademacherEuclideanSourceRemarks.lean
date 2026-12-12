@@ -37,7 +37,7 @@ theorem euclideanOne_measure_product (ν : Measure (EuclideanSpace ℝ (Fin 1)))
     ∃ μ : Fin 1 → Measure ℝ, (∀ i, IsProbabilityMeasure (μ i)) ∧
       ν = (Measure.pi μ).map (WithLp.toLp 2) := by
   let μ := ν.map (fun x => x 0)
-  letI : IsProbabilityMeasure μ := by dsimp [μ]; infer_instance
+  let : IsProbabilityMeasure μ := by dsimp [μ]; infer_instance
   refine ⟨fun _ => μ,fun _ => inferInstance, ?_⟩
   rw [← euclideanOne_scalar_product μ]
   dsimp [μ]
@@ -92,7 +92,7 @@ theorem rademacherSourceEuclideanLaw_zero :
 theorem rademacherSourceEuclideanLaw_not_gaussian (σ : ℝ) (hσ : σ ≠ 0) :
     ¬ IsGaussian (rademacherSourceEuclideanLaw σ) := by
   intro hg
-  letI := hg
+  let := hg
   have hc : HasGaussianLaw (fun x : EuclideanSpace ℝ (Fin 1) => x 0)
       (rademacherSourceEuclideanLaw σ) :=
     (IsGaussian.hasGaussianLaw_id (μ := rademacherSourceEuclideanLaw σ)).map_fun

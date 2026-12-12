@@ -27,7 +27,7 @@ lemma sourceCauchySchwarz_of_rational_quadratic (a b c : ℝ)
       (hX.integrable_mul hY) ω)^2) ≤ᵐ[μ]
       fun ω => sourceSignedConditionalCandidate μ B hB (fun ω => (X ω)^2) hX.integrable_sq ω *
         sourceSignedConditionalCandidate μ B hB (fun ω => (Y ω)^2) hY.integrable_sq ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hq (q : ℚ) := sourceSignedCandidate_quadratic_form_nonneg μ B hB X Y hX hY (q:ℝ)
   filter_upwards [ae_all_iff.mpr hq] with ω hω
   exact sourceCauchySchwarz_of_rational_quadratic _ _ _ hω

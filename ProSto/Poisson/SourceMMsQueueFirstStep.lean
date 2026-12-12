@@ -26,8 +26,8 @@ theorem mmsBusyNat_cast (s : ℕ∞) (n : ℕ) : (mmsBusyNat s n : ℝ) = mmsBus
 theorem mmsBusyNat_le (s : ℕ∞) (n : ℕ) : mmsBusyNat s n ≤ n := by
   unfold mmsBusyNat
   have h : min s (n : ℕ∞) ≤ n := min_le_right _ _
-  have hne : min s (n : ℕ∞) ≠ ⊤ := ne_top_of_le_ne_top (ENat.coe_ne_top n) h
-  have := ENat.toNat_le_toNat h (ENat.coe_ne_top n)
+  have hne : min s (n : ℕ∞) ≠ ⊤ := ne_top_of_le_ne_top (ENat.natCast_ne_top n) h
+  have := ENat.toNat_le_toNat h (ENat.natCast_ne_top n)
   simpa using this
 
 /-- Queue length up to the first event: `n + 1_{A ≤ t} - #{k : V_k ≤ t}`. -/
@@ -56,12 +56,12 @@ theorem mms_first_step_pathwise {Ω : Type*} (n : ℕ) {c : ℕ} (hc : 1 ≤ c) 
   refine ⟨fun t ht => ?_, fun hTA => ?_, fun hTW => ?_⟩
   · have h1 : t < A ω := lt_of_lt_of_le ht (min_le_left _ _)
     have h2 : t < W := lt_of_lt_of_le ht (min_le_right _ _)
-    unfold mmsQueueCount; rw [if_neg (not_le.2 h1), hnone t h2]; simp
+    unfold mmsQueueCount; rw [ite_eq_right (not_le.2 h1), hnone t h2]; simp
   · have hAW' : A ω < W := lt_of_le_of_ne (by rw [← hTA]; exact min_le_right _ _) hAW
-    rw [hTA]; unfold mmsQueueCount; rw [if_pos le_rfl, hnone _ hAW']; simp
+    rw [hTA]; unfold mmsQueueCount; rw [ite_eq_left le_rfl, hnone _ hAW']; simp
   · have hWA : W < A ω := lt_of_le_of_ne (by rw [← hTW]; exact min_le_left _ _) (Ne.symm hAW)
     rw [hTW]; unfold mmsQueueCount
-    rw [if_neg (not_le.2 hWA)]
+    rw [ite_eq_right (not_le.2 hWA)]
     have hfil : Finset.univ.filter (fun k => V k ω ≤ W) = {k0} := by
       ext k
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
@@ -129,8 +129,8 @@ theorem source_mms_queue_first_step {Ω : Type*} [MeasurableSpace Ω] (P : Measu
       intro ω hω
       obtain ⟨k, -, hk⟩ := Finset.exists_mem_eq_inf' (Finset.univ_nonempty_iff.2 ⟨⟨0, hc⟩⟩)
         (fun k => V k ω)
-      simp only [mem_setOf_eq, sourceImmigrationW] at hω
-      simp only [mem_iUnion, mem_setOf_eq]
+      simp only [mem_ofPred_eq, sourceImmigrationW] at hω
+      simp only [mem_iUnion, mem_ofPred_eq]
       exact ⟨k, by simpa [U, hk] using hω⟩
     have h0 : P {ω | A ω = sourceImmigrationW hc V ω} = 0 :=
       measure_mono_null hsub (measure_iUnion_null fun j =>
@@ -152,7 +152,7 @@ theorem source_mms_queue_first_step_idle {Ω : Type*} [MeasurableSpace Ω] (P : 
       mmsQueueCount n A (Fin.elim0 : Fin 0 → Ω → ℝ) (A ω) ω = n + 1 := by
   have hb : mmsBusy s n = 0 := by rw [← mmsBusyNat_cast, h0]; simp
   refine ⟨by simpa [hb] using hA, by simp [hb, hl.ne'], fun ω => ⟨fun t ht => ?_, ?_⟩⟩
-  · unfold mmsQueueCount; rw [if_neg (not_le.2 ht)]; simp
+  · unfold mmsQueueCount; rw [ite_eq_right (not_le.2 ht)]; simp
   · unfold mmsQueueCount; simp
 
 end ProSto.Poisson

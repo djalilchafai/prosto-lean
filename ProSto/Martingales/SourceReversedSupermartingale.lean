@@ -57,7 +57,7 @@ theorem source_reversed_supermartingale_convergence
   -- the tails `A_n = ∑_{k ≥ n} D_k`, first in `[0,∞]`
   set Abar : ℕ → Ω → ℝ≥0∞ := fun n ω => ∑' k, ENNReal.ofReal (D (k + n) ω) with hAbar
   have hAbar_meas : ∀ n, Measurable[G n] (Abar n) := fun n =>
-    Measurable.ennreal_tsum fun k => ENNReal.measurable_ofReal.comp
+    @Measurable.tsum _ _ _ (G n) _ _ _ _ _ _ _ _ _ _ _ _ fun k => ENNReal.measurable_ofReal.comp
       (((hDmeas (k + n)).mono (hG (by omega : n ≤ k + n + 1))).measurable)
   have hAbar_meas' : ∀ n, Measurable (Abar n) := fun n => (hAbar_meas n).mono (hGle n) le_rfl
   have hfin0 : (∫⁻ ω, Abar 0 ω ∂μ) ≠ ∞ := by
@@ -78,11 +78,11 @@ theorem source_reversed_supermartingale_convergence
   have hAbar_fin : ∀ᵐ ω ∂μ, Abar 0 ω ≠ ∞ :=
     (ae_lt_top (hAbar_meas' 0) hfin0).mono fun ω h => h.ne
   have hAbar_le : ∀ n ω, Abar n ω ≤ Abar 0 ω := fun n ω => by
-    have h := ENNReal.tsum_comp_le_tsum_of_injective (f := fun k : ℕ => k + n)
+    have h := tsum_comp_le_tsum_of_injective (f := fun k : ℕ => k + n)
       (add_left_injective n) (fun j => ENNReal.ofReal (D j ω))
     simpa only [hAbar, add_zero] using h
   have hAbar_rec : ∀ n ω, Abar n ω = ENNReal.ofReal (D n ω) + Abar (n + 1) ω := fun n ω => by
-    have h := tsum_eq_zero_add' (f := fun k => ENNReal.ofReal (D (k + n) ω)) ENNReal.summable
+    have h := tsum_eq_zero_add' (f := fun k => ENNReal.ofReal (D (k + n) ω)) CompleteLattice.summable
     simp only [zero_add] at h
     simp only [hAbar]
     rw [h]
@@ -134,10 +134,10 @@ theorem source_reversed_supermartingale_convergence
   have hAL1 : Tendsto (fun n => eLpNorm (A n) 1 μ) atTop (𝓝 0) := by
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hLA
       (fun _ => zero_le) fun n => ?_
-    rw [eLpNorm_one_eq_lintegral_enorm]
+    rw [eLpNorm_one_eq_lintegral_eNorm]
     refine lintegral_mono fun ω => ?_
     simp only [hA]
-    rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg ENNReal.toReal_nonneg]
+    rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg ENNReal.toReal_nonneg]
     exact ENNReal.ofReal_toReal_le
     exact (hAint n).aestronglyMeasurable
   refine ⟨L, hL, ?_, ?_⟩

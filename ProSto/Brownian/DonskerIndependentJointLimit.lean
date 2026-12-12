@@ -28,6 +28,6 @@ theorem donsker_independent_joint_limit {Ω Ω' ι : Type*}
   · intro t
     simp only [(iIndepFun_iff_charFun_pi (hm _)).mp (hi _),
       (iIndepFun_iff_charFun_pi hYm).mp hY]
-    exact tendsto_finset_prod _ (fun i _ => (hlim i).tendsto_charFun (t i))
+    exact tendsto_finsetProd _ (fun i _ => (hlim i).tendsto_charFun (t i))
 
 end ProSto.Brownian

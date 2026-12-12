@@ -33,9 +33,9 @@ theorem source_conditionalExpectation_rnDerivative
       Z =ᵐ[P] P⁻[X|B]) ∧
     (¬ Measurable[B] X →
       P⁻[X|B] = ((P.withDensity X).trim hB).rnDeriv (P.trim hB)) := by
-  letI : IsProbabilityMeasure (P.trim hB) := ⟨by
+  let : IsProbabilityMeasure (P.trim hB) := ⟨by
     rw [trim_measurableSet_eq hB MeasurableSet.univ, measure_univ]⟩
-  letI : SigmaFinite (P.trim hB) := inferInstance
+  let : SigmaFinite (P.trim hB) := inferInstance
   have hMeas : Measurable[B] (P⁻[X|B]) := measurable_condLExp B P X
   have hTotal : ∫⁻ ω, P⁻[X|B] ω ∂P = ∫⁻ ω, X ω ∂P :=
     lintegral_condLExp hB P X

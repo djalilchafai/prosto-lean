@@ -27,7 +27,7 @@ theorem darmoisSkitovich_actual_form_log_polynomial {n : ℕ} {Ω : Type*}
       =ᶠ[𝓝 (0,0)] (fun z => F z.1+G z.2) :=
     darmoisSkitovich_actual_local_log_equation P X hm hi a b hab
   have hD := darmoisSkitovich_directional_isolation a b ha hb hd f F G he
-  letI : IsProbabilityMeasure (P.map (X 0)) :=
+  let : IsProbabilityMeasure (P.map (X 0)) :=
     (Measure.isProbabilityMeasure_map_iff (hm 0)).mpr inferInstance
   exact darmoisSkitovich_logModulus_polynomial_of_local_differences (P.map (X 0)) (n+1) hD
 

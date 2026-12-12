@@ -38,9 +38,9 @@ theorem iidRealLIL_array_target_law_clock_mean {Ω : Type*} [MeasurableSpace Ω]
       Integrable (fun z => (iidRealLILArrayStep Q G B n z).2) (iidRealLILAuxiliaryProduct Q G).completion ∧
       (∫ z, (iidRealLILArrayStep Q G B n z).2 ∂(iidRealLILAuxiliaryProduct Q G).completion) = Var[id; ν] := by
   let G := iidRealLILIntervalMixture ν (iidRealLILCommonMagnitudeMean ν)
-  letI : IsProbabilityMeasure G := (iidRealLILIntervalMixture_centered_construction ν hL2 hc hv).2.1
+  let : IsProbabilityMeasure G := (iidRealLILIntervalMixture_centered_construction ν hL2 hc hv).2.1
   let P := iidRealLILAuxiliaryProduct Q G
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hM := iidRealLIL_step_law_moments ν hL2 hc hv
   dsimp only
   intro n

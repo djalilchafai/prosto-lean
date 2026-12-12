@@ -22,7 +22,7 @@ theorem iidRealLILArrayTimes_stopping {Ω : Type*} [MeasurableSpace Ω]
     (B : ℝ≥0 → Ω → ℝ) (hB : IsBrownianReal B Q) (hm : ∀ t, Measurable (B t)) (n : ℕ) :
     IsStoppingTime (iidRealLILPrefixCompletedFiltration Q G B hm n) (iidRealLILArrayTimes Q G B n) := by
   let P := iidRealLILAuxiliaryProduct Q G
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hFB (k : ℕ) := iidRealLILPrefixCompleted_filtered_Brownian Q G B hB hm k
   have hBc := iidRealLILPrefixCompleted_isBrownian Q G B hB
   induction n with
@@ -45,7 +45,7 @@ theorem iidRealLILArrayTimes_finite {Ω : Type*} [MeasurableSpace Ω]
     (B : ℝ≥0 → Ω → ℝ) (hB : IsBrownianReal B Q) (hm : ∀ t, Measurable (B t)) :
     ∀ᵐ z ∂(iidRealLILAuxiliaryProduct Q G).completion, ∀ n, iidRealLILArrayTimes Q G B n z < ∞ := by
   let P := iidRealLILAuxiliaryProduct Q G
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hFB (k : ℕ) := iidRealLILPrefixCompleted_filtered_Brownian Q G B hB hm k
   have hBc := iidRealLILPrefixCompleted_isBrownian Q G B hB
   apply ae_all_iff.mpr

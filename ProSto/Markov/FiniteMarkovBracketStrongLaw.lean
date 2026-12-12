@@ -28,7 +28,7 @@ theorem finiteMarkov_bracket_strongLaw (S : SourceMarkovProcess Ω E)
     ∀ᵐ ω ∂S.measure,Tendsto (fun n =>
       ProSto.Martingales.obliqueBracket (sourceMarkovProcessFiltration S) S.measure
         (finiteMarkovCompensated S K g) n ω/(n : ℝ)) atTop (𝓝 (finiteMarkovPoissonVariance K μ g)) := by
-  letI := hμ
+  let := hμ
   have hi := finiteMarkov_actual_irreducible S K hK hrow htransition hirr
   have hInvS : InvariantENNWeight S.transition (fun x => μ {x}) := by rw [htransition]; exact hInv
   have hp := irreducible_invariantProbability_positiveRecurrent S.transition S.transition_row_sum

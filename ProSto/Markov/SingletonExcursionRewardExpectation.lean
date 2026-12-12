@@ -30,7 +30,7 @@ theorem nonnegativeFirstExcursionReward_eq_stateOccupation (x : E) (f : E → �
       ∑' y : E, ENNReal.ofReal (f y) * visitsBeforeReturn (fun n ω => ω n) (actualFirstReturn x) y ω := by
   unfold nonnegativeFirstExcursionReward visitsBeforeReturn
   simp_rw [← ENNReal.tsum_mul_left]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   apply tsum_congr
   intro n
   by_cases hn : beforeReturnTime (actualFirstReturn x) n ω

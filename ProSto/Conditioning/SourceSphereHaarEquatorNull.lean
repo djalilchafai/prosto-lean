@@ -19,7 +19,7 @@ theorem euclideanSphere_coordinateEquator_toSphere_null
   let E := EuclideanSpace ℝ ι
   have hs : MeasurableSet {x : Metric.sphere (0 : E) 1 | x.1.ofLp i = 0} :=
     (isClosed_eq ((continuous_apply i).comp (PiLp.continuous_ofLp 2 (fun _ : ι => ℝ)) |>.comp
-      continuous_subtype_val) continuous_const).measurableSet
+      continuous_subtypeVal) continuous_const).measurableSet
   rw [Measure.toSphere_apply' (μ := (volume : Measure E)) hs]
   have hcone : Ioo (0 : ℝ) 1 • (Subtype.val ''
       {x : Metric.sphere (0 : E) 1 | x.1.ofLp i = 0}) ⊆
@@ -116,7 +116,7 @@ noncomputable def sourceSphere3Equator : Set (Metric.sphere (0 : SourceSphere3) 
 
 theorem sourceSphere3Equator_measurable :
     MeasurableSet sourceSphere3Equator := by
-  exact (isClosed_eq ((continuous_apply 2).comp (PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)) |>.comp continuous_subtype_val) continuous_const).measurableSet
+  exact (isClosed_eq ((continuous_apply 2).comp (PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)) |>.comp continuous_subtypeVal) continuous_const).measurableSet
 
 theorem sourceSphere3_equator_has_zero_toSphere_measure :
     ((volume : Measure SourceSphere3).toSphere) sourceSphere3Equator = 0 := by
@@ -132,7 +132,7 @@ theorem sourceSphere3LatitudeBand_isOpen (ε : ℝ) :
   change IsOpen ((fun x : Metric.sphere (0 : SourceSphere3) 1 => |x.1.ofLp 2|) ⁻¹' Iio ε)
   have ho : IsOpen (Iio ε : Set ℝ) := isOpen_Iio
   exact IsOpen.preimage
-    (continuous_abs.comp ((continuous_apply 2).comp (PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)) |>.comp continuous_subtype_val)) ho
+    (continuous_abs.comp ((continuous_apply 2).comp (PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)) |>.comp continuous_subtypeVal)) ho
 
 theorem sourceSphere3LatitudeBand_nonempty (ε : ℝ) (hε : 0 < ε) :
     (sourceSphere3LatitudeBand ε).Nonempty := by
@@ -157,6 +157,12 @@ def sourceSphere3PositiveHalf : Set (Metric.sphere (0 : SourceSphere3) 1) :=
 def sourceSphere3NegativeHalf : Set (Metric.sphere (0 : SourceSphere3) 1) :=
   {x | x.1.ofLp 0 < 0}
 
+private theorem sourceSphere3PositiveHalf_isOpen : IsOpen sourceSphere3PositiveHalf := by
+  change IsOpen ((fun x : Metric.sphere (0 : SourceSphere3) 1 => x.1.ofLp 0) ⁻¹' Ioi 0)
+  exact isOpen_Ioi.preimage
+    ((continuous_apply 0).comp ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp
+      continuous_subtypeVal))
+
 def sourceSphere3ZeroMeridian : Set (Metric.sphere (0 : SourceSphere3) 1) :=
   {x | x.1.ofLp 0 = 0}
 
@@ -166,9 +172,9 @@ theorem sourceSphere3_antipode_latitude_halves_equal (ε : ℝ) :
     ((volume : Measure SourceSphere3).toSphere)
       (sourceSphere3LatitudeBand ε ∩ sourceSphere3NegativeHalf) := by
   have hcoord : Continuous (fun x : Metric.sphere (0 : SourceSphere3) 1 => x.1.ofLp 0) :=
-    (continuous_apply 0).comp ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtype_val)
+    (continuous_apply 0).comp ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtypeVal)
   have hs : IsOpen (sourceSphere3LatitudeBand ε ∩ sourceSphere3PositiveHalf) :=
-    (sourceSphere3LatitudeBand_isOpen ε).inter (isOpen_Ioi.preimage hcoord)
+    (sourceSphere3LatitudeBand_isOpen ε).inter sourceSphere3PositiveHalf_isOpen
   have hpre : sourceSphereAntipode ⁻¹'
       (sourceSphere3LatitudeBand ε ∩ sourceSphere3PositiveHalf) =
       sourceSphere3LatitudeBand ε ∩ sourceSphere3NegativeHalf := by
@@ -233,8 +239,8 @@ theorem sourceSphere3_latitudeBand_measure_eq_two_mul_positiveHalf (ε : ℝ) :
       change x.1.ofLp 0 < 0 at hn
       linarith
   have hcoord : Continuous (fun x : Metric.sphere (0 : SourceSphere3) 1 => x.1.ofLp 0) :=
-    (continuous_apply 0).comp ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtype_val)
-  have hposOpen : IsOpen sourceSphere3PositiveHalf := isOpen_Ioi.preimage hcoord
+    (continuous_apply 0).comp ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtypeVal)
+  have hposOpen : IsOpen sourceSphere3PositiveHalf := sourceSphere3PositiveHalf_isOpen
   have hnegOpen : IsOpen sourceSphere3NegativeHalf := isOpen_Iio.preimage hcoord
   have hmeasA : MeasurableSet A :=
     ((sourceSphere3LatitudeBand_isOpen ε).inter hposOpen).measurableSet
@@ -242,7 +248,7 @@ theorem sourceSphere3_latitudeBand_measure_eq_two_mul_positiveHalf (ε : ℝ) :
   have hmeasZ : MeasurableSet Z := by
     exact (sourceSphere3LatitudeBand_isOpen ε).measurableSet.inter
       (isClosed_eq ((continuous_apply 0).comp (PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)) |>.comp
-        continuous_subtype_val) continuous_const).measurableSet
+        continuous_subtypeVal) continuous_const).measurableSet
   have hdecomp := sourceSphere3_latitudeBand_decomposition ε
   have hsymm : μ A = μ B := by
     exact sourceSphere3_antipode_latitude_halves_equal ε
@@ -282,7 +288,7 @@ theorem sourceSphere3_latitudeBand_conditional_half (ε : ℝ) (hε : 0 < ε) :
 
 noncomputable def sourceSphere3LatitudeRadius (n : ℕ) : ℝ := 1 / ((n : ℝ) + 2)
 
-def sourceSphere3LatitudeBandAt (n : ℕ) : Set (Metric.sphere (0 : SourceSphere3) 1) :=
+noncomputable def sourceSphere3LatitudeBandAt (n : ℕ) : Set (Metric.sphere (0 : SourceSphere3) 1) :=
   sourceSphere3LatitudeBand (sourceSphere3LatitudeRadius n)
 
 theorem sourceSphere3LatitudeRadius_tendsto_zero :
@@ -300,7 +306,7 @@ theorem sourceSphere3LatitudeBandAt_has_positive_measure (n : ℕ) :
   dsimp [sourceSphere3LatitudeRadius]
   positivity
 
-def sourceSphere3LongitudeDependentBandAt (n : ℕ) : Set (Metric.sphere (0 : SourceSphere3) 1) :=
+noncomputable def sourceSphere3LongitudeDependentBandAt (n : ℕ) : Set (Metric.sphere (0 : SourceSphere3) 1) :=
   (sourceSphere3LatitudeBandAt n ∩ sourceSphere3PositiveHalf) ∪
     (sourceSphere3LatitudeBand (sourceSphere3LatitudeRadius n / 2) ∩
       sourceSphere3NegativeHalf)
@@ -308,8 +314,8 @@ def sourceSphere3LongitudeDependentBandAt (n : ℕ) : Set (Metric.sphere (0 : So
 theorem sourceSphere3LongitudeDependentBandAt_isOpen (n : ℕ) :
     IsOpen (sourceSphere3LongitudeDependentBandAt n) := by
   have hcoord : Continuous (fun x : Metric.sphere (0 : SourceSphere3) 1 => x.1.ofLp 0) :=
-    (continuous_apply 0).comp ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtype_val)
-  have hpos : IsOpen sourceSphere3PositiveHalf := isOpen_Ioi.preimage hcoord
+    (continuous_apply 0).comp ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtypeVal)
+  have hpos : IsOpen sourceSphere3PositiveHalf := sourceSphere3PositiveHalf_isOpen
   have hneg : IsOpen sourceSphere3NegativeHalf := isOpen_Iio.preimage hcoord
   exact ((sourceSphere3LatitudeBand_isOpen _).inter hpos).union
     ((sourceSphere3LatitudeBand_isOpen _).inter hneg)
@@ -379,7 +385,7 @@ theorem sourceSphere3LongitudeDependentBandAt_measure_eq_sum (n : ℕ) :
   have hmeasB : MeasurableSet B :=
     ((sourceSphere3LatitudeBand_isOpen _).inter
       (isOpen_Iio.preimage ((continuous_apply 0).comp
-        ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtype_val)))).measurableSet
+        ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtypeVal)))).measurableSet
   have hsymm := sourceSphere3_antipode_latitude_halves_equal
     (sourceSphere3LatitudeRadius n / 2)
   calc
@@ -454,9 +460,7 @@ theorem sourceSphere3_latitudePositiveHalf_has_positive_measure (ε : ℝ)
   have hp : p ∈ sourceSphere3LatitudeBand ε ∩ sourceSphere3PositiveHalf := by
     simp [sourceSphere3LatitudeBand, sourceSphere3PositiveHalf, p, x, hε]
   have hopen : IsOpen (sourceSphere3LatitudeBand ε ∩ sourceSphere3PositiveHalf) := by
-    exact (sourceSphere3LatitudeBand_isOpen ε).inter
-      (isOpen_Ioi.preimage ((continuous_apply 0).comp
-        ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtype_val)))
+    exact (sourceSphere3LatitudeBand_isOpen ε).inter sourceSphere3PositiveHalf_isOpen
   exact pos_iff_ne_zero.mpr <| Measure.IsOpenPosMeasure.open_pos _ hopen ⟨p, hp⟩
 
 theorem sourceSphere3LongitudeDependentBandAt_conditional_ratio_bounds (n : ℕ) :
@@ -539,6 +543,6 @@ theorem sourceSphere3LatitudeBandAt_shrinks_to_equator (ε : ℝ) (hε : 0 < ε)
     sourceSphere3LatitudeRadius_tendsto_zero.eventually (Iio_mem_nhds hε)
   filter_upwards [hsmall] with n hn
   intro x hx
-  simpa [sourceSphere3LatitudeBandAt, sourceSphere3LatitudeBand] using lt_trans hx hn
+  exact lt_trans hx hn
 
 end ProSto.Conditioning

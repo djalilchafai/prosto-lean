@@ -46,10 +46,10 @@ theorem sourceSignedCandidate_uniform_integrable_convergence
   have he (n : ℕ) : X n =ᵐ[μ] V n := (hXm n).ae_eq_mk
   have hU := (sourceUniformIntegrable_congr_ae μ X V he).mp hUI
   obtain ⟨C,hC,hCb⟩ := ((ProSto.Basics.uniformAbsoluteContinuity_iff_source_tails μ
-    (fun n ω => ‖V n ω‖₊) (fun n => measurable_nnnorm.comp (hVm n))).mpr hU).1
+    (fun n ω => ‖V n ω‖₊) (fun n => measurable_nnNorm.comp (hVm n))).mpr hU).1
   have hV (n : ℕ) : Integrable (V n) μ := by
-    refine ⟨(hVm n).aestronglyMeasurable,hasFiniteIntegral_iff_enorm.mpr ?_⟩
-    simpa only [enorm_eq_nnnorm] using (hCb n).trans_lt hC
+    refine ⟨(hVm n).aestronglyMeasurable,hasFiniteIntegral_iff_eNorm.mpr ?_⟩
+    simpa only [eNorm_eq_nnNorm] using (hCb n).trans_lt hC
   have hZm : AEStronglyMeasurable Z μ := hProb.aestronglyMeasurable hXm
   let W := hZm.mk Z
   have hWm : Measurable W := hZm.stronglyMeasurable_mk.measurable

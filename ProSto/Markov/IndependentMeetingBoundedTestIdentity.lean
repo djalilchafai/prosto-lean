@@ -38,8 +38,8 @@ theorem independentMeeting_bounded_test_post_identity
       (fun ω => f ((independentProductTrajectory S R ω n).1)) ω ∂S.measure.prod R.measure) =
     (∫ ω, {ω | independentMeetingTime S R ω≤(n : WithTop ℕ)}.indicator
       (fun ω => f ((independentProductTrajectory S R ω n).2)) ω ∂S.measure.prod R.measure) := by
-  letI := S.probability
-  letI := R.probability
+  let := S.probability
+  let := R.probability
   have hX : Measurable (fun ω => (independentProductTrajectory S R ω n).1) :=
     measurable_fst.comp ((measurable_pi_apply n).comp (independentProductTrajectory_measurable S R))
   have hY : Measurable (fun ω => (independentProductTrajectory S R ω n).2) :=

@@ -20,7 +20,7 @@ theorem stableDomain_original_step_finite_horizon_J1 {Ω : Type*} [MeasurableSpa
     TendstoInDistribution (fun n => stableLevyOriginalJ1Trajectory X μ a n T) atTop
       (stableLevyCanonicalJ1Trajectory α p h.alpha_pos h.alpha_lt_two h.balance_nonneg h.balance_le_one T)
       (fun _ => P) (stableLevyCanonicalLaw α p h.alpha_pos h.alpha_lt_two h.balance_nonneg h.balance_le_one) := by
-  haveI (k : ℕ) := stableLevyLargeJumpInput_probability α p (stableLevyDyadicRadius k)
+  have (k : ℕ) := stableLevyLargeJumpInput_probability α p (stableLevyDyadicRadius k)
     h.alpha_pos h.balance_nonneg h.balance_le_one (stableLevyDyadicRadius_pos k)
   apply stableLevy_distribution_vanishing_cutoff (fun _ => P)
     (fun k => stableLevyLargeJumpInput α p (stableLevyDyadicRadius k))

@@ -22,7 +22,7 @@ theorem iidRealLIL_array_steps_iid {Ω : Type*} [MeasurableSpace Ω]
       (∀ n, IdentDistrib (iidRealLILArrayStep Q G B n) (iidRealLILArrayStep Q G B 0)
         (iidRealLILAuxiliaryProduct Q G).completion (iidRealLILAuxiliaryProduct Q G).completion) := by
   let P := iidRealLILAuxiliaryProduct Q G
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hL (n : ℕ) := iidRealLIL_array_step_law_independent_past Q G B hB hm n
   refine ⟨iidRealLIL_sequential_independence P.completion
     (iidRealLILArrayPastSigma Q G B hB hm) (iidRealLILArrayPastSigma_monotone Q G B hB hm)

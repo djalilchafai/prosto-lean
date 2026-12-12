@@ -15,8 +15,8 @@ theorem coupling_probability_set_difference_bound
     {Ξ : Type*} [MeasurableSpace Ξ] (P : Measure Ξ) [IsProbabilityMeasure P]
     (U V A : Set Ξ) (hA : MeasurableSet A) (hcancel : P (U∩A)=P (V∩A)) :
     |(P U).toReal-(P V).toReal|≤(P Aᶜ).toReal := by
-  have hu := congrArg ENNReal.toReal (measure_inter_add_diff (μ := P) U hA)
-  have hv := congrArg ENNReal.toReal (measure_inter_add_diff (μ := P) V hA)
+  have hu := congrArg ENNReal.toReal (measure_inter_add_sdiff (μ := P) U hA)
+  have hv := congrArg ENNReal.toReal (measure_inter_add_sdiff (μ := P) V hA)
   rw [ENNReal.toReal_add (measure_ne_top P _) (measure_ne_top P _)] at hu hv
   have he := congrArg ENNReal.toReal hcancel
   have hU : (P (U\A)).toReal≤(P Aᶜ).toReal := ENNReal.toReal_mono (measure_ne_top P _)
@@ -35,8 +35,8 @@ theorem independentMeeting_totalVariation_bound
       (Measure.map (fun ω => S.trajectory ω n) S.measure)
       (Measure.map (fun ω => R.trajectory ω n) R.measure) ≤
       ((S.measure.prod R.measure) {ω | (n : WithTop ℕ)< independentMeetingTime S R ω}).toReal := by
-  letI := S.probability
-  letI := R.probability
+  let := S.probability
+  let := R.probability
   let P := S.measure.prod R.measure
   let X : Ω×Ω' → E := fun ω => (independentProductTrajectory S R ω n).1
   let Y : Ω×Ω' → E := fun ω => (independentProductTrajectory S R ω n).2
@@ -77,8 +77,8 @@ theorem independentMeeting_totalVariation_tendsto_zero
     Tendsto (fun n => ProSto.Appendices.sourceTotalVariation
       (Measure.map (fun ω => S.trajectory ω n) S.measure)
       (Measure.map (fun ω => R.trajectory ω n) R.measure)) atTop (𝓝 0) := by
-  letI := S.probability
-  letI := R.probability
+  let := S.probability
+  let := R.probability
   have hfinite := independentMeetingTime_finite_ae S R hK hpos μ hprob hInv z
   have htail := coupling_stoppingTime_survival_tendsto_zero (S.measure.prod R.measure)
     (sourceMarkovProcessFiltration (independentProductSourceProcess S R hK)) (independentMeetingTime S R)

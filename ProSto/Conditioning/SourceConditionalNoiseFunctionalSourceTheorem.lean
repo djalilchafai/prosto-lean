@@ -24,7 +24,7 @@ theorem sourceConditionalNoise_functional_full_source
     (∀ᵐ ω ∂P, Integrable (fun a => f (X a,Y ω)) P) ∧
     (sourceSignedConditionalCandidate P B hB (fun ω => f (X ω,Y ω)) hi =ᵐ[P]
       fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨hr,hi',he⟩ := sourceNoiseFunctional_signed_source P B hB X Y hX hY hIndep f hf hi
   exact ⟨(sourceConditionalNoiseSignedAverage_measurable P X hX f hf).comp hY,hi',hr,he⟩
 
@@ -38,7 +38,7 @@ theorem sourceConditionalNoise_functional_nonnegative_real_source
     sourcePositiveConditionalCandidate P B hB (fun ω => ENNReal.ofReal (f (X ω,Y ω)))
       (hf.ennreal_ofReal.comp (hX.prodMk (hY.mono hB le_rfl))) =ᵐ[P]
       fun ω => sourceConditionalNoisePositiveAverage P X (fun p => ENNReal.ofReal (f p)) (Y ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourceNoiseFunctional_positive_source P B hB X Y hX hY hIndep _ hf.ennreal_ofReal
 
 end ProSto.Conditioning

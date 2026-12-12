@@ -66,10 +66,10 @@ theorem sourceSignedCandidate_eLpNorm_one_sub_le
   have hi := (sourceSignedCandidate_properties μ B hB f hf).2.1
   have hj := (sourceSignedCandidate_properties μ B hB g hg).2.1
   change eLpNorm (sourceSignedConditionalCandidate μ B hB f hf-sourceSignedConditionalCandidate μ B hB g hg) 1 μ ≤ eLpNorm (f-g) 1 μ
-  rw [eLpNorm_one_eq_lintegral_enorm (hi.sub hj).aestronglyMeasurable,
-    ← ofReal_integral_norm_eq_lintegral_enorm (hi.sub hj),
-    eLpNorm_one_eq_lintegral_enorm (hf.sub hg).aestronglyMeasurable,
-    ← ofReal_integral_norm_eq_lintegral_enorm (hf.sub hg)]
+  rw [eLpNorm_one_eq_lintegral_eNorm (hi.sub hj).aestronglyMeasurable,
+    ← ofReal_integral_norm_eq_lintegral_eNorm (hi.sub hj),
+    eLpNorm_one_eq_lintegral_eNorm (hf.sub hg).aestronglyMeasurable,
+    ← ofReal_integral_norm_eq_lintegral_eNorm (hf.sub hg)]
   apply ENNReal.ofReal_le_ofReal
   simpa only [Real.norm_eq_abs,Pi.sub_apply] using sourceSignedCandidate_integral_abs_sub_le (mΩ := mΩ) μ B hB f g hf hg
 

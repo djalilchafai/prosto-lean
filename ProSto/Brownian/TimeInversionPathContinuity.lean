@@ -66,7 +66,7 @@ theorem timeInvertedPath_continuousAt_pos
   have hBInv : ContinuousAt (fun u : ℝ≥0 => B (u⁻¹) ω) t :=
     hBAtInv.comp hInv
   change ContinuousAt (fun u : ℝ≥0 => (u : ℝ) * B (u⁻¹) ω) t
-  exact continuous_subtype_val.continuousAt.mul hBInv
+  exact continuous_subtypeVal.continuousAt.mul hBInv
 
 /-- The pathwise continuity step in the source proof of `bmt`, under the
 almost-sure strong-law conclusion used there. -/

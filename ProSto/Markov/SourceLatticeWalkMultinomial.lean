@@ -161,7 +161,7 @@ theorem latticeWalk_power_recursion (d : ℕ) (hd : 0 < d) (n : ℕ) (x y : Fin 
       constructor <;> intro h <;> subst h <;> abel
     simp only [this, Finset.sum_ite_eq]
   simp only [hK, Finset.mul_sum]
-  rw [Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]
+  rw [Summable.tsum_finsetSum (fun _ _ => CompleteLattice.summable)]
   refine Finset.sum_congr rfl fun v _ => ?_
   simp [mul_ite]
 
@@ -290,7 +290,7 @@ theorem latticeWalk_power_eq_multinomial_image (d : ℕ) (hd : 0 < d) (n : ℕ) 
       (symmetricMultinomialMeasure d n).map (sourcePairDifference d) {z} := by
   rw [latticeWalk_power_multinomial, Measure.map_apply (measurable_of_countable _)
     (measurableSet_singleton z), symmetricMultinomialMeasure]
-  simp only [Measure.coe_finsetSum, Finset.sum_apply, Measure.smul_apply, smul_eq_mul]
+  simp only [FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [Measure.dirac_apply' _ ((measurableSet_singleton z).preimage (measurable_of_countable _))]
   by_cases h : sourcePairDifference d k = z <;> simp [h, Set.indicator]
@@ -387,7 +387,7 @@ theorem symmetricMultinomial_law_of_dice {Ω : Type*} [MeasurableSpace Ω] (P : 
   have hlaw (m : ℕ) : P.map (F m) = uniformBasisMeasure d := by
     refine Measure.ext_of_singleton fun u => ?_
     rw [Measure.map_apply (hF m) (measurableSet_singleton u), uniformBasisMeasure]
-    simp only [Measure.smul_apply, Measure.coe_finsetSum, Finset.sum_apply, smul_eq_mul,
+    simp only [smul_apply, FunLike.coe_sum, Finset.sum_apply, smul_eq_mul,
       Measure.dirac_apply' _ (measurableSet_singleton u)]
     have hpre : F m ⁻¹' {u} = ⋃ j ∈ univ.filter (fun j : Fin (d*2) => Pi.single j 1 = u),
         {ω | Y m ω = j} := by

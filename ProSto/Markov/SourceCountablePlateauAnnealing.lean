@@ -98,16 +98,21 @@ theorem countable_metropolis_slow_plateau_annealing (V : E → ℝ) (base : ℝ)
     rw [step];exact (len k (ν k)).2.2
   have muLim (A : Set E) : Tendsto (fun k : ℕ => (μ k).real A) atTop
       (𝓝 (((A ∩ (M : Set E)).ncard : ℝ) / M.card)) := (conv A).comp grows
-  let π := (PMF.uniformOfFinset M nz).toMeasure
+  let π := Measure.uniformOfFinset M
+  have : IsProbabilityMeasure π := by
+    constructor
+    rw [Measure.uniformOfFinset_apply]
+    simp only [Set.mem_univ, Finset.filter_true_of_mem (fun _ _ => trivial)]
+    exact ENNReal.div_self (by simpa using nz.ne_empty) (by simp)
   have uni (A : Set E) : π.real A = ((A ∩ (M : Set E)).ncard : ℝ) / M.card := by
     have e : A ∩ (M : Set E) = ((M.filter (· ∈ A) : Finset E) : Set E) := by ext; simp [and_comm]
-    rw [Measure.real,PMF.toMeasure_uniformOfFinset_apply _ _ A.to_countable.measurableSet,e,Set.ncard_coe_finset]
+    rw [Measure.real,Measure.uniformOfFinset_apply,e,Set.ncard_coe_finset]
     simp
   have tv : Tendsto (fun k => sourceTotalVariation (μ k) π) atTop (𝓝 0) := by
-    letI : ∀ k, IsProbabilityMeasure (μ k) := pm
+    let : ∀ k, IsProbabilityMeasure (μ k) := pm
     exact (sourceTotalVariation_convergence_three π μ).2.mp (fun x => by simpa only [←uni,Measure.real] using muLim {x})
   have adjacent : Tendsto (fun k => sourceTotalVariation (μ k) (μ (k+1))) atTop (𝓝 0) := by
-    letI : ∀ k, IsProbabilityMeasure (μ k) := pm
+    let : ∀ k, IsProbabilityMeasure (μ k) := pm
     have sym k : sourceTotalVariation π (μ k) = sourceTotalVariation (μ k) π := by
       simp only [sourceTotalVariation_halfL1,abs_sub_comm (sourceProbabilityMass π _)]
     apply squeeze_zero (fun k => (sourceTotalVariation_mem_Icc _ _).1)
@@ -124,8 +129,8 @@ theorem countable_metropolis_slow_plateau_annealing (V : E → ℝ) (base : ℝ)
       let := pm (k+1)
       exact (countable_annealing_tv_triangle _ (μ k) _).trans (add_le_add_left (close k).le _)
     have bound (k : ℕ) : |(action k (ν k) (j k)).real A - (μ k).real A| ≤ sourceTotalVariation (ν k) (μ k) := by
-      letI := pm k
-      letI := kp k (ν k) (j k)
+      let := pm k
+      let := kp k (ν k) (j k)
       have invLaw : chapterInvariantMeasure (realKernelENN (K k)) (μ k) :=
         ⟨MeasureTheory.IsProbabilityMeasure.ne_zero (μ := μ k),fun _ => measure_ne_top _ _,inv k⟩
       have ct := (source_measure_tv_contraction_steps (K k) (kn k) (kr k) (μ k) (ν k)).2.1 invLaw

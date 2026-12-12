@@ -21,7 +21,7 @@ theorem iidRealLIL_array_successor_elapsed_exit {Ω : Type*} [MeasurableSpace Ω
   let P := iidRealLILAuxiliaryProduct Q G
   let S := NullMeasurableSpace (Ω × (ℕ → ℝ≥0 × ℝ≥0)) P
   let BP : ℝ≥0 → S → ℝ := fun t z => B t z.1
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hfin := iidRealLILArrayTimes_finite Q G B hB hm
   have hBc := iidRealLILPrefixCompleted_isBrownian Q G B hB
   apply ae_all_iff.mpr

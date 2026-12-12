@@ -40,8 +40,8 @@ theorem sourceConditionalEssentialKernel_properties {Ω : Type*} [mΩ : Measurab
     IsMarkovKernel (sourceConditionalEssentialKernel (mΩ := mΩ) P B hB Z hZ) ∧
       P.map (fun ω => (ULift.up ω,Z ω)) =
         (P.map (ULift.up : Ω → ULift.{0} Ω)) ⊗ₘ sourceConditionalEssentialKernel (mΩ := mΩ) P B hB Z hZ := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
+  let : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
   have h := Classical.choose_spec (conditionalLaw_source_theorem P Z (ULift.up : Ω → ULift.{0} Ω) hZ
     (sourceSubtribuLift_measurable B hB))
   exact ⟨h.1,h.2.1⟩
@@ -60,11 +60,11 @@ def sourceConditionalEssentialSupremum {Ω : Type*} [mΩ : MeasurableSpace Ω]
       Z ≤ᵐ[P] sourceConditionalEssentialSupremum (mΩ := mΩ) P B hB Z hZ ∧
       ∀ C : Ω → ℝ≥0∞, Measurable[B] C → Z ≤ᵐ[P] C →
         sourceConditionalEssentialSupremum (mΩ := mΩ) P B hB Z hZ ≤ᵐ[P] C := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
+  let : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
   let K := sourceConditionalEssentialKernel (mΩ := mΩ) P B hB Z hZ
   obtain ⟨hK,hJoint⟩ := sourceConditionalEssentialKernel_properties (mΩ := mΩ) P B hB Z hZ
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   have hp := sourceKernelEssentialSupremum_original_properties P Z (ULift.up : Ω → ULift.{0} Ω)
     hZ (sourceSubtribuLift_measurable B hB) K hJoint id measurable_id
   have hm : Measurable[B] (sourceConditionalEssentialSupremum (mΩ := mΩ) P B hB Z hZ) := by

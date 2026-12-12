@@ -16,7 +16,7 @@ theorem orderStatisticsUniform_simplex_normalization (n : ℕ) (t : ℝ) (ht : 0
   rw [poissonUniformOrderDensity, withDensity_indicator (poissonUniformSimplex_measurable n t),
     withDensity_const] at he
   simpa only [measure_univ, Measure.restrict_apply MeasurableSet.univ,
-    Measure.smul_apply, Set.univ_inter, smul_eq_mul] using he.symm
+    smul_apply, Set.univ_inter, smul_eq_mul] using he.symm
 
 theorem orderStatisticsUniform_simplex_volume (n : ℕ) (t : ℝ) (ht : 0 < t) :
     volume (poissonUniformSimplex n t) =

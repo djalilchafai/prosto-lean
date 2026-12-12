@@ -19,7 +19,7 @@ theorem sourceConvexNormalization_signed_parts
     let cn := sourceSignedConditionalCandidate P B hB dn hi.neg.pos_part
     (0 ≤ᵐ[P] cp) ∧ (0 ≤ᵐ[P] cn) ∧
       (sourceSignedConditionalCandidate P B hB d hi =ᵐ[P] fun ω => cp ω-cn ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   dsimp only
   have hs := sourceSignedCandidate_sub P B hB _ _ hi.pos_part hi.neg.pos_part
   have he : d =ᵐ[P] fun ω => max (d ω) 0-max (-d ω) 0 :=

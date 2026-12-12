@@ -73,15 +73,16 @@ theorem IsGaltonWatsonModel.normalized_limit (hM : IsGaltonWatsonModel P μ V)
   obtain ⟨hmart, hnn, hone⟩ := hM.normalized_martingale hμ hp01
   have hbdd : ∀ n, eLpNorm (gwNormalized μ V n) 1 P ≤ (1 : ℝ≥0) := by
     intro n
-    rw [eLpNorm_one_eq_lintegral_enorm (hmart.integrable n).aestronglyMeasurable]
+    rw [eLpNorm_one_eq_lintegral_eNorm (hmart.integrable n).aestronglyMeasurable]
     have : ∫⁻ ω, ‖gwNormalized μ V n ω‖ₑ ∂P = ∫⁻ ω, ENNReal.ofReal (gwNormalized μ V n ω) ∂P :=
-      lintegral_congr fun ω => Real.enorm_eq_ofReal (hnn n ω)
+      lintegral_congr fun ω => Real.eNorm_eq_ofReal (hnn n ω)
     rw [this, ← ofReal_integral_eq_lintegral_ofReal (hmart.integrable n)
       (ae_of_all _ (hnn n)), hone n]
     simp
+  have hbdd' := (iSup_le hbdd).trans_lt ENNReal.coe_lt_top
   let Y := (gwNaturalFiltration hM.measurable).limitProcess (gwNormalized μ V) P
-  have hlim := hmart.submartingale.ae_tendsto_limitProcess hbdd
-  refine ⟨Y, (memLp_one_iff_integrable.1 (hmart.submartingale.memLp_limitProcess hbdd)), ?_, hlim⟩
+  have hlim := hmart.submartingale.ae_tendsto_limitProcess hbdd'
+  refine ⟨Y, (memLp_one_iff_integrable.1 (hmart.submartingale.memLp_limitProcess hbdd')), ?_, hlim⟩
   filter_upwards [hlim] with ω hω
   exact ge_of_tendsto' hω fun n => hnn n ω
 

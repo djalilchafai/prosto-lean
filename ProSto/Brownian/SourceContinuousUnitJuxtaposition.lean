@@ -73,7 +73,7 @@ theorem source_continuous_unit_juxtaposition :
       (∀ u ω, B (kolconUnitTime u) ω = U 0 u ω) := by
   let B := fun t ω => brownianSourceScalarModel t ω - brownianSourceScalarModel 0 ω
   have hc := brownianSourceScalarModel_modification.continuous
-  have hj : Continuous kolconUnitTime := continuous_subtype_val.subtype_mk _
+  have hj : Continuous kolconUnitTime := continuous_subtypeVal.subtype_mk _
   have hBr : IsBrownianReal B preBrownianNormalProduct := by
     simpa [B] using brownianSourceScalarModel_isBrownian.shift 0
   refine ⟨unitCopy,B,unitCopies_independent,fun n => ⟨(Measurable.of_eval
@@ -165,9 +165,12 @@ theorem source_juxtapose_given_unit_copies {Ω : Type*} [MeasurableSpace Ω] (P 
     have hm : Measurable F := by
       apply Measurable.of_eval
       intro t
-      apply Measurable.add
-      · exact Finset.measurable_sum _ fun k _ => (measurable_pi_apply 1).comp (measurable_pi_apply k)
-      · exact (measurable_pi_apply _).comp (measurable_pi_apply _)
+      change Measurable fun b : ℕ → unitInterval → ℝ =>
+        (∑ k ∈ Finset.range ⌊((t.1 : ℝ≥0) : ℝ)⌋₊, b k 1) +
+          b ⌊((t.1 : ℝ≥0) : ℝ)⌋₊ (brownianJuxtapositionRemainder t.1)
+      exact (Finset.measurable_sum _ fun k _ => (measurable_pi_apply (1 : unitInterval)).comp
+          (measurable_pi_apply k : Measurable fun b : ℕ → unitInterval → ℝ => b k)).add
+        ((measurable_pi_apply _).comp (measurable_pi_apply _))
     have hid := hblocks.comp hm
     have hh := hB.toIsPreBrownianReal.hasLaw I
     have he : (F ∘ (fun ω n u => V n u ω)) = fun ω => I.restrict (fun t => B t ω) := by

@@ -31,7 +31,7 @@ theorem continuousLocalCompletion_martingale (P : Measure Ω) [IsProbabilityMeas
     (F : Filtration ℝ≥0 mΩ) (M : ℝ≥0 → Ω → ℝ) (hM : Martingale M F P) :
     Martingale (fun t (ω : NullMeasurableSpace Ω P) => M t ω)
       (continuousLocalCompletionFiltration P F) P.completion := by
-  letI : IsProbabilityMeasure P.completion := ProSto.Brownian.brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := ProSto.Brownian.brownian_completion_isProbability P
   have hm (t : ℝ≥0) : Measurable (M t) := (hM.stronglyMeasurable t).measurable.mono (F.le t) le_rfl
   have hi (t : ℝ≥0) : Integrable (M t) P.completion :=
     (ProSto.Basics.iidRealLIL_completion_integrable P (M t) (hm t)).mpr (hM.integrable t)

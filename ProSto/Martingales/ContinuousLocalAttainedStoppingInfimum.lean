@@ -16,7 +16,7 @@ noncomputable section
   intro t
   have he : {ω | (⨅ n, τ n ω) ≤ (t : WithTop ℝ≥0)}=⋃ n, {ω | τ n ω ≤ (t : WithTop ℝ≥0)} := by
     ext ω
-    simp only [mem_setOf_eq,mem_iUnion]
+    simp only [mem_ofPred_eq,mem_iUnion]
     constructor
     · intro h
       obtain ⟨n,hn⟩ := hmin ω

@@ -42,7 +42,7 @@ lemma itoSourceUnitDyadicLower_bounds (n : ℕ) (t : StableLevyJ1Time) :
 
 lemma itoSourceUnitDyadicLower_measurable (n : ℕ) : Measurable (itoSourceUnitDyadicLower n) := by
   have hk : Measurable (fun t : StableLevyJ1Time => Nat.floor ((2 : ℝ)^n * (t : ℝ))) :=
-    Nat.measurable_floor.comp (measurable_const.mul measurable_subtype_coe)
+    Nat.measurable_floor.comp (measurable_const.mul measurable_subtypeVal)
   have hm : Measurable (fun t : StableLevyJ1Time =>
       (Nat.floor ((2 : ℝ)^n * (t : ℝ)) : ℝ)/(2 : ℝ)^n) :=
     ((measurable_of_countable (Nat.cast : ℕ → ℝ)).comp hk).div_const _

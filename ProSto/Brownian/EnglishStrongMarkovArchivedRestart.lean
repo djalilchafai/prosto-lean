@@ -145,7 +145,7 @@ theorem english_stopped_restart_borel_disintegration {Ω : Type*} [mΩ : Measura
   have hpre (D : Set (Fin d → ℝ)) : X ⁻¹' D =ᵐ[P] x ⁻¹' D := by
     filter_upwards [hxe] with ω hω
     change X ω = x ω at hω
-    exact congrArg (· ∈ D) hω
+    exact Iff.of_eq (congrArg (· ∈ D) hω)
   have hD (D : Set (Fin d → ℝ)) (hd : MeasurableSet D) :
       (∫ ω in (X ⁻¹' D) ∩ H, W ω ∂P) = ∫ ω in (X ⁻¹' D) ∩ H, K (X ω) ∂P := by
     let A := x ⁻¹' D

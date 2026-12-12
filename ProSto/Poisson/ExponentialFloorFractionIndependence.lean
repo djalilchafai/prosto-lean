@@ -137,7 +137,6 @@ theorem exponential_floor_fraction_iic_rectangle_factorization
         {x : ℝ | x - (Nat.floor x : ℝ) ≤ u} = 0 := by
       have hAE : {x : ℝ | x - (Nat.floor x : ℝ) ≤ u} =ᵐ[expMeasure rate] ∅ := by
         filter_upwards [expMeasure_nonnegative_ae rate] with x hx
-        apply propext
         simp only [Set.mem_empty_iff_false]
         have hfloor_le := (Nat.floor_eq_iff hx).1 (rfl : Nat.floor x = Nat.floor x)
         constructor
@@ -361,7 +360,7 @@ theorem exponential_floor_law_geometric
   congr 1
   simp only [p, exponentialFloorGeometricParameter]
   rw [show 1 - (1 - Real.exp (-rate)) = Real.exp (-rate) by ring,
-    ← Real.exp_nat_mul]
+    ← Real.exp_natCast_mul]
   ring_nf
 
 /-- The geometric floor law for any measurable random variable with the

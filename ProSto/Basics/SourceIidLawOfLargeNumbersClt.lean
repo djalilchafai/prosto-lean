@@ -49,7 +49,7 @@ theorem source_iid_strong_law_L1 (P : Measure Ω) [IsProbabilityMeasure P]
       = (eLpNorm (fun ω => A n ω - ∫ z, X z ∂P') 1 P).toReal := by
     have hasm : AEStronglyMeasurable (fun ω => A n ω - ∫ z, X z ∂P') P :=
       (hAi n).aestronglyMeasurable.sub aestronglyMeasurable_const
-    rw [eLpNorm_one_eq_lintegral_enorm, ← integral_norm_eq_lintegral_enorm hasm]
+    rw [eLpNorm_one_eq_lintegral_eNorm, ← integral_norm_eq_lintegral_eNorm hasm]
     · rfl
     · exact hasm
   simp_rw [key]

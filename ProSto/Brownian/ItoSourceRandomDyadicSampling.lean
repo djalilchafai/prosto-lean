@@ -17,7 +17,7 @@ lemma itoSource_random_dyadic_joint_measurable
   have hk : Measurable (fun p : ℝ × Ω =>
       Nat.floor ((2 : ℝ)^n * (itoSourceTimeChart T p.1 : ℝ))) :=
     Nat.measurable_floor.comp (measurable_const.mul
-      (measurable_subtype_coe.comp ((itoSourceTimeChart_continuous T).measurable.comp measurable_fst)))
+      (measurable_subtypeVal.comp ((itoSourceTimeChart_continuous T).measurable.comp measurable_fst)))
   have he : Measurable (fun p : ℕ × Ω => H (T * (p.1 : ℝ≥0)/(2 : ℝ≥0)^n) p.2) :=
     measurable_from_prod_countable_right (fun k => by
       change Measurable (H (T * (k : ℝ≥0)/(2 : ℝ≥0)^n))

@@ -152,11 +152,10 @@ theorem singletonExcursionReward_stopped_factorization
   have hh := hind B A hB hA
   have he : (singletonExcursionReward x f k) ⁻¹' C =ᵐ[(canonicalSourceLawFrom K hK x).measure] B := by
     filter_upwards [singletonExcursionReward_eq_fresh_ae K hK x hrec f k] with ω hω
-    apply propext
     change singletonExcursionReward x f k ω ∈ C ↔ singletonExcursionReward x f 0 (shift ω) ∈ C
     change singletonExcursionReward x f k ω = singletonExcursionReward x f 0 (shift ω) at hω
     rw [hω]
-  rw [measure_congr (he.inter (Filter.Eventually.of_forall fun _ => rfl)), measure_congr he]
+  rw [measure_congr (he.inter Filter.EventuallyEqSet.rfl), measure_congr he]
   exact hh
 
 /-- Mutual independence, derived from regeneration and terminal measurability. -/
@@ -164,7 +163,7 @@ theorem singletonExcursionReward_iIndepFun
     (K : E → E → ℝ≥0∞) (hK : ∀ z, ∑' y, K z y = 1) (x : E)
     (hrec : sourceStateRecurrent K hK x) (f : E → ℝ) :
     iIndepFun (singletonExcursionReward x f) (canonicalSourceLawFrom K hK x).measure := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   rw [iIndepFun_iff_measure_inter_preimage_eq_mul]
   intro s
   induction s using Finset.induction_on_max with

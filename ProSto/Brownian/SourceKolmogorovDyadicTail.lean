@@ -92,7 +92,7 @@ theorem kolmogorov_source_summable_bad_levels {Ω E : Type*} [MeasurableSpace Ω
     rw [← Real.rpow_natCast _ n, ← Real.rpow_mul (by norm_num : (0:ℝ) ≤ 2)]
     congr 2
     ring
-  have hsum := (ENNReal.tsum_le_tsum hb).trans_lt
+  have hsum := (tsum_le_tsum hb).trans_lt
     ((summable_geometric_of_lt_one hq₀ hq).mul_left c).tsum_ofReal_ne_top.lt_top
   have he := ae_eventually_notMem hsum.ne
   obtain ⟨B, hsub, hBm, hBz⟩ := exists_measurable_superset_of_null (ae_iff.mp he)

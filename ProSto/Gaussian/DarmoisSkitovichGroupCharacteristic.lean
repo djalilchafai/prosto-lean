@@ -43,7 +43,7 @@ theorem darmoisSkitovich_group_logModulus_eventually {ι Ω : Type*}
       =ᶠ[𝓝 0] darmoisSkitovichGroupProfile a b
         (fun i => darmoisSkitovichLogModulus (P.map (X i))) r := by
   classical
-  letI (i : ι) : IsProbabilityMeasure (P.map (X i)) :=
+  let (i : ι) : IsProbabilityMeasure (P.map (X i)) :=
     (Measure.isProbabilityMeasure_map_iff (hm i)).mpr inferInstance
   have hne (i : ι) : ∀ᶠ t in 𝓝 (0:ℝ), charFun (P.map (X i)) (b i*t) ≠ 0 := by
     have hc : Continuous (fun t : ℝ => b i*t) := by fun_prop

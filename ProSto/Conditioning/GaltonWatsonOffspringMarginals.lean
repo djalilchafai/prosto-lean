@@ -10,9 +10,9 @@ theorem galtonWatson_scalar_coordinate_law
     (μ : Measure ℕ) [IsProbabilityMeasure μ] (n k : ℕ) :
     Measure.map (fun ω : GaltonWatsonOffspringArray => ω n k)
       (galtonWatsonOffspringArrayLaw μ) = μ := by
-  letI : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
+  let : IsProbabilityMeasure (galtonWatsonOffspringRowLaw μ) :=
     galtonWatson_rowLaw_probability μ
-  letI : IsProbabilityMeasure (galtonWatsonOffspringArrayLaw μ) :=
+  let : IsProbabilityMeasure (galtonWatsonOffspringArrayLaw μ) :=
     galtonWatson_arrayLaw_probability μ
   have houter : Measure.map (fun ω : GaltonWatsonOffspringArray => ω n)
       (galtonWatsonOffspringArrayLaw μ) = galtonWatsonOffspringRowLaw μ := by

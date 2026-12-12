@@ -39,7 +39,7 @@ theorem countableProbabilityMeasure_isProbability (μ : α → ℝ)
     _ = ∑' x, ENNReal.ofReal (μ x) := by
       apply tsum_congr
       intro x
-      simp [Measure.smul_apply]
+      simp [smul_apply]
     _ = ENNReal.ofReal (∑' x, μ x) :=
       (ENNReal.ofReal_tsum_of_nonneg hμ_nonneg hμ.summable).symm
     _ = 1 := by rw [hμ.tsum_eq]; norm_num

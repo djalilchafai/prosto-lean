@@ -25,7 +25,7 @@ theorem insurancePoissonCountCFSeries_hasSum (r u : ℝ) :
   funext n
   have he : Complex.exp ((u : ℂ)*(n : ℂ)*Complex.I) =
       Complex.exp ((u : ℂ)*Complex.I)^n := by
-    rw [← Complex.exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     ring
   rw [insurancePoissonCountCFSeriesTerm, he, mul_pow]

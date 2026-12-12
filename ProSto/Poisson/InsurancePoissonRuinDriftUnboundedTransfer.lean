@@ -46,7 +46,7 @@ theorem insuranceRuinDrift_probability_one_of_walk_unbounded
   have he : {ω | insuranceRuinTime (fun i => E i ω) (fun i => X i ω) capital premium < ⊤}
       =ᵐ[P] univ := by
     filter_upwards [hae] with ω hω
-    exact propext (iff_true_intro (hω capital))
+    exact iff_true_intro (hω capital)
   exact (measure_congr he).trans measure_univ
 
 end ProSto.Poisson

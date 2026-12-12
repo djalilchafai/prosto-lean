@@ -14,8 +14,12 @@ instance incrementLaw_probability : IsProbabilityMeasure incrementLaw := by
   constructor
   simpa [incrementLaw] using ENNReal.inv_two_add_inv_two
 
-def fairBoolLaw : Measure Bool := (PMF.uniformOfFintype Bool).toMeasure
-instance fairBoolLaw_probability : IsProbabilityMeasure fairBoolLaw := by unfold fairBoolLaw;infer_instance
+def fairBoolLaw : Measure Bool := Measure.uniformOfFinset (Finset.univ : Finset Bool)
+instance fairBoolLaw_probability : IsProbabilityMeasure fairBoolLaw := by
+  constructor
+  rw [fairBoolLaw, Measure.uniformOfFinset_apply]
+  simp only [Set.mem_univ, Finset.filter_true]
+  exact ENNReal.div_self (by simp) (by simp)
 
 def encode (z : ℤ) : Bool := if z=1 then true else false
 
@@ -32,8 +36,7 @@ theorem encode_map_law : incrementLaw.map encode=fairBoolLaw := by
   intro b
   rw [Measure.map_apply encode_measurable (measurableSet_singleton b)]
   cases b <;>
-    norm_num [incrementLaw,fairBoolLaw,PMF.toMeasure_apply_singleton,PMF.uniformOfFintype_apply,
-      Measure.add_apply,Measure.smul_apply,encode]
+    norm_num [incrementLaw,fairBoolLaw,add_apply,smul_apply,encode]
 
 theorem encode_hasLaw {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (Z : Ω → ℤ) (h : HasLaw Z incrementLaw P) :
@@ -46,7 +49,7 @@ theorem fairBool_pi_eq_wordLaw (n : ℕ) :
   apply Measure.ext_of_singleton
   intro w
   rw [Measure.pi_singleton]
-  simp [fairBoolLaw,wordLaw,PMF.uniformOfFintype_apply]
+  simp [fairBoolLaw,wordLaw]
   exact ENNReal.inv_pow.symm
 
 def encodedWord {Ω : Type*} (Z : ℕ → Ω → ℤ) (n : ℕ) (ω : Ω) : Word n :=

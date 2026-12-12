@@ -152,7 +152,7 @@ theorem cochran_iidGaussian_sampleVector_law
       exact (affine_image_hasGaussianLaw IsGaussian.hasGaussianLaw_id A b).isGaussian_map
     have hTargetGaussian :
         IsGaussian (multivariateGaussian b S) := inferInstance
-    letI : IsGaussian (multivariateGaussian b S) := hTargetGaussian
+    let : IsGaussian (multivariateGaussian b S) := hTargetGaussian
     have hMeanEq : candidate[id] = (multivariateGaussian b S)[id] := by
       calc
         candidate[id] = b := hMean

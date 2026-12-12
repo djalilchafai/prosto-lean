@@ -21,9 +21,9 @@ theorem stableLevy_original_large_linear_J1_distribution {Ω : Type*} [Measurabl
     letI := stableLevyLargeJumpInput_probability α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε
     TendstoInDistribution (fun n => stableLevyOriginalLargeLinearJ1Trajectory X μ a ε n T) atTop
       (stableLevyLargeJumpJ1Trajectory α p ε T) (fun _ => P) (stableLevyLargeJumpInput α p ε) := by
-  haveI (n : ℕ) := stableLevyOriginalPoissonizationInput_probability P
+  have (n : ℕ) := stableLevyOriginalPoissonizationInput_probability P
     (stableLevyOriginalPoissonizationRate n) (stableLevyOriginalPoissonizationRate_positive n)
-  haveI := stableLevyLargeJumpInput_probability α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε
+  have := stableLevyLargeJumpInput_probability α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε
   have hh := stableLevy_distribution_coupled_metric_transfer _ _ _ _ _
     (stableLevy_original_poissonized_large_J1_distribution P X hm μ hi hl h a ha ε hε T hT)
     (fun n => stableLevyOriginalPoissonizedLargeJ1Trajectory_measurable X hm μ a ε n T)
@@ -33,7 +33,7 @@ theorem stableLevy_original_large_linear_J1_distribution {Ω : Type*} [Measurabl
     (fun n => (stableLevyOriginalLargeLinearJ1Trajectory_measurable X hm μ a ε n T).aemeasurable)
     (stableLevyLargeJumpJ1Trajectory_measurable α p ε T).aemeasurable _ rfl
   intro n
-  haveI := ProSto.Poisson.sourcePoissonGoodClockLaw_probability _ (stableLevyOriginalPoissonizationRate_positive n)
+  have := ProSto.Poisson.sourcePoissonGoodClockLaw_probability _ (stableLevyOriginalPoissonizationRate_positive n)
   have hsnd : MeasurePreserving (Prod.snd : ProSto.Poisson.SourcePoissonGoodClock × Ω → Ω)
       (stableLevyOriginalPoissonizationInput P (stableLevyOriginalPoissonizationRate n)) P := measurePreserving_snd
   change Measure.map (stableLevyOriginalLargeLinearJ1Trajectory X μ a ε n T ∘ Prod.snd) _ = _

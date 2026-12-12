@@ -52,7 +52,7 @@ def stableLevyJ1JumpPath (r : StableLevyJ1Time) : StableLevyJ1Path :=
 theorem stableLevyJ1CutJump_not_continuous (r : StableLevyJ1Time) (hr : 0 < r) :
     ¬Continuous (stableLevyJ1CutJump r) := by
   intro h
-  letI := nhdsLT_neBot_of_exists_lt (show ∃ s : StableLevyJ1Time, s < r from ⟨0,hr⟩)
+  let := nhdsLT_neBot_of_exists_lt (show ∃ s : StableLevyJ1Time, s < r from ⟨0,hr⟩)
   have hz := stableLevyJ1CutJump_left r
   have ho : Tendsto (stableLevyJ1CutJump r) (𝓝[Iio r] r) (𝓝 (1 : ℝ)) := by
     have hc : ContinuousWithinAt (stableLevyJ1CutJump r) (Iio r) r := h.continuousAt.continuousWithinAt

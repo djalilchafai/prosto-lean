@@ -98,13 +98,13 @@ theorem source_critical_gw_hypotheses_satisfiable :
   let ν : Measure ℕ := (2⁻¹ : ℝ≥0∞) • Measure.dirac 0 + (2⁻¹ : ℝ≥0∞) • Measure.dirac 2
   have hprob : IsProbabilityMeasure ν := by
     constructor
-    simp only [ν, Measure.add_apply, Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
+    simp only [ν, add_apply, smul_apply, measure_univ, smul_eq_mul, mul_one]
     exact ENNReal.inv_two_add_inv_two
   have hint : Integrable (fun y : ℕ => (y : ℝ)) ν := by
     refine Integrable.add_measure ?_ ?_ <;>
       exact (integrable_dirac (by simp)).smul_measure (by simp)
   refine ⟨ν, hprob, hint, ?_, ?_, isGaltonWatsonModel_exists ν⟩
-  · simp [ν, measureReal_def, Measure.add_apply]
+  · simp [ν, measureReal_def, add_apply]
   · rw [galtonWatsonOffspringMean, integral_add_measure, integral_smul_measure,
       integral_smul_measure, integral_dirac, integral_dirac]
     · norm_num
@@ -156,10 +156,10 @@ theorem source_critical_galton_watson_not_UI (hM : IsGaltonWatsonModel P μ V)
     fun n ω => abs_of_nonneg (hnn n ω)
   have hL1 : ∀ n, eLpNorm (gwRealPopulation V n) 1 P = 1 := by
     intro n
-    rw [eLpNorm_one_eq_lintegral_enorm (hint n).aestronglyMeasurable]
+    rw [eLpNorm_one_eq_lintegral_eNorm (hint n).aestronglyMeasurable]
     have : ∫⁻ ω, ‖gwRealPopulation V n ω‖ₑ ∂P =
         ∫⁻ ω, ENNReal.ofReal (gwRealPopulation V n ω) ∂P :=
-      lintegral_congr fun ω => Real.enorm_eq_ofReal (hnn n ω)
+      lintegral_congr fun ω => Real.eNorm_eq_ofReal (hnn n ω)
     rw [this, ← ofReal_integral_eq_lintegral_ofReal (hint n) (ae_of_all _ (hnn n)), hone n,
       ENNReal.ofReal_one]
   obtain ⟨-, hP1, hTae⟩ := hM.extinction_of_mean_le_one hμ hp01 hm.le

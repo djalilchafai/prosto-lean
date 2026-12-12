@@ -48,7 +48,7 @@ noncomputable section
     rw [StieltjesFunction.measure_singleton,
       hF.continuousAt.continuousWithinAt.leftLim_eq,sub_self,ENNReal.ofReal_zero]
   have hd : continuousLocal_diffuseMeasure μ=μ := by
-    letI := hμ
+    let := hμ
     simp [continuousLocal_diffuseMeasure]
   change (continuousLocal_diffuseMeasure μ (Iio (T : ℝ))).toReal=_
   rw [hd,continuousLocal_causalClockStieltjes_Iio]

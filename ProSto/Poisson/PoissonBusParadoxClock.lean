@@ -23,15 +23,20 @@ theorem poissonBus_selected_arrival_measurable (t : ℝ) (k : ℕ) :
     measurable_from_prod_countable_left (fun n => measurable_sourcePoissonArrival n)
   exact hm.comp (measurable_id.prodMk ((measurable_sourcePoissonCount t).add_const k))
 
-theorem poissonBus_backward_measurable (t : ℝ) : Measurable (poissonBusBackward t) :=
-  measurable_const.sub (by simpa using poissonBus_selected_arrival_measurable t 0)
+theorem poissonBus_backward_measurable (t : ℝ) : Measurable (poissonBusBackward t) := by
+  have h0 := poissonBus_selected_arrival_measurable t 0
+  simp only [add_zero] at h0
+  exact measurable_const.sub h0
 
 theorem poissonBus_forward_measurable (t : ℝ) : Measurable (poissonBusForward t) :=
   (poissonBus_selected_arrival_measurable t 1).sub_const t
 
 theorem poissonBus_length_measurable (t : ℝ) : Measurable (poissonBusIntervalLength t) :=
   (poissonBus_selected_arrival_measurable t 1).sub
-    (by simpa using poissonBus_selected_arrival_measurable t 0)
+    (by
+      have h0 := poissonBus_selected_arrival_measurable t 0
+      simp only [add_zero] at h0
+      exact h0)
 
 theorem poissonBus_length_eq_sum (t : ℝ) (w : ℕ → ℝ) :
     poissonBusIntervalLength t w=poissonBusBackward t w+poissonBusForward t w := by

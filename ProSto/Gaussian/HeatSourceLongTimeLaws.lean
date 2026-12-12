@@ -42,7 +42,7 @@ theorem sourceHeatProfile_integral_pos (n : ℕ) (t : ℝ≥0)
     intro hz
     have hh := congrArg (fun ρ : Measure (EuclideanSpace ℝ (Fin n)) => ρ Set.univ) hz
     rw [Measure.restrict_apply_univ] at hh
-    exact hpos (by simpa only [Measure.coe_zero, Pi.zero_apply] using hh)⟩
+    exact hpos (by simpa only [FunLike.coe_zero, Pi.zero_apply] using hh)⟩
   exact integral_exp_pos (sourceHeatProfile_integrable n t (volume.restrict I))
 
 /-- Positive volume gives a nonnull conditioning event at every positive
@@ -65,14 +65,14 @@ theorem sourceHeatConditionalLaw_probability (n : ℕ) (t : ℝ≥0) (ht : 0 < t
     rw [hz, ENNReal.toReal_zero] at hh
     exact (lt_irrefl 0) hh
   constructor
-  rw [sourceHeatConditionalLaw, Measure.smul_apply, Measure.restrict_apply_univ,
+  rw [sourceHeatConditionalLaw, smul_apply, Measure.restrict_apply_univ,
     smul_eq_mul, ENNReal.inv_mul_cancel hp (measure_ne_top _ _)]
 
 theorem sourceHeatUniformLaw_probability (n : ℕ)
     (I : Set (EuclideanSpace ℝ (Fin n))) (hb : Bornology.IsBounded I)
     (hpos : volume I ≠ 0) : IsProbabilityMeasure (sourceHeatUniformLaw n I) := by
   constructor
-  rw [sourceHeatUniformLaw, Measure.smul_apply, Measure.restrict_apply_univ,
+  rw [sourceHeatUniformLaw, smul_apply, Measure.restrict_apply_univ,
     smul_eq_mul, ENNReal.inv_mul_cancel hpos hb.measure_lt_top.ne]
 
 theorem sourceHeatConditionalLaw_integral (n : ℕ) (t : ℝ≥0) (ht : 0 < t)

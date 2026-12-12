@@ -34,7 +34,7 @@ theorem stableLevyM1FinitePath_left_value {ι : Type*} [Fintype ι]
     intro i hi
     have hnot : ¬r i < 0 := not_lt.mpr bot_le
     simp only [stableLevyJ1CutJump,ite_eq_left (hr i),ite_eq_right hnot,mul_zero]
-  · haveI : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,lt_of_le_of_ne bot_le (Ne.symm ht)⟩
+  · have : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,lt_of_le_of_ne bot_le (Ne.symm ht)⟩
     apply leftLim_eq_of_tendsto
     have hh := tendsto_finsetSum Finset.univ (fun i hi => (stableLevyM1Cut_left_tendsto (r i) t).const_mul (z i))
     exact tendsto_const_nhds.add hh

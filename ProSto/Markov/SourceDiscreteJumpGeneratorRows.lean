@@ -19,7 +19,7 @@ theorem discrete_jump_generator_entries (K : E → E → ℝ≥0∞) (hK : ∀ x
   refine ⟨by simp [greenGeneratorEntry], fun y hy => by simp [greenGeneratorEntry, hy], ?_⟩
   have hfin : ∑' y, K x y ≠ ⊤ := (hK x) ▸ ENNReal.one_ne_top
   have hr := (ENNReal.summable_toReal hfin).hasSum
-  rw [← ENNReal.tsum_toReal_eq (ENNReal.ne_top_of_tsum_ne_top hfin), hK, ENNReal.toReal_one] at hr
+  rw [← ENNReal.tsum_toReal_eq (ne_top_of_tsum_ne_top hfin), hK, ENNReal.toReal_one] at hr
   have hs := hr.sub (hasSum_ite_eq' x (1 : ℝ))
   rw [sub_self] at hs
   apply hs.congr_fun

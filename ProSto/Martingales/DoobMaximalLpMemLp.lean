@@ -100,9 +100,9 @@ theorem memLp_doobMaximalProcessENN_iff
     unfold doobRunningSupMomentENN
     apply lintegral_congr_ae
     filter_upwards with ω
-    rw [enorm_eq_self, doob_maximal_processENN_rpow_eq X ω p hp0]
+    rw [eNorm_eq_self, doob_maximal_processENN_rpow_eq X ω p hp0]
   rw [memLp_iff,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal hpenn0 hpennTop hmeas.aestronglyMeasurable,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hpenn0 hpennTop hmeas.aestronglyMeasurable,
     hmoment]
   have hpInv : 0 < 1 / (ENNReal.ofReal p).toReal := by
     rw [ENNReal.toReal_ofReal hp0.le]

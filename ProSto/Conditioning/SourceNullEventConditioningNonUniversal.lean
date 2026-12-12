@@ -26,15 +26,15 @@ theorem sourceUnitIntervalLebesgueLaw_isProbability :
 
 noncomputable def sourceNullEventConditioningRadius (n : ℕ) : ℝ := 1 / ((n : ℝ) + 4)
 
-def sourceSymmetricConditioningSet (n : ℕ) : Set ℝ :=
+noncomputable def sourceSymmetricConditioningSet (n : ℕ) : Set ℝ :=
   Ioc (1 / 2 - sourceNullEventConditioningRadius n)
     (1 / 2 + sourceNullEventConditioningRadius n)
 
-def sourceAsymmetricConditioningSet (n : ℕ) : Set ℝ :=
+noncomputable def sourceAsymmetricConditioningSet (n : ℕ) : Set ℝ :=
   Ioc (1 / 2 - sourceNullEventConditioningRadius n)
     (1 / 2 + 2 * sourceNullEventConditioningRadius n)
 
-def sourcePositiveSide : Set ℝ := Ioi (1 / 2)
+noncomputable def sourcePositiveSide : Set ℝ := Ioi (1 / 2)
 
 noncomputable def sourceConditionalEventRatio (A C : Set ℝ) : ℝ :=
   ((sourceUnitIntervalLebesgueLaw (A ∩ C)).toReal) /

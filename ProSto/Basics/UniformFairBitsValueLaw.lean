@@ -18,7 +18,7 @@ theorem fairBitLaw_binary_product_kernel (ν : Measure ℝ) [IsProbabilityMeasur
   rw [Measure.map_apply hm hS,Measure.prod_apply (hS.preimage hm)]
   rw [fairBitLaw,lintegral_add_measure,lintegral_smul_measure,lintegral_smul_measure,
     lintegral_dirac 0 _,lintegral_dirac 1 _]
-  rw [uniformBinaryTransform,Measure.add_apply,Measure.smul_apply,Measure.smul_apply,
+  rw [uniformBinaryTransform,add_apply,smul_apply,smul_apply,
     Measure.map_apply (by fun_prop) hS,Measure.map_apply (by fun_prop) hS]
   congr 2
   · congr 1

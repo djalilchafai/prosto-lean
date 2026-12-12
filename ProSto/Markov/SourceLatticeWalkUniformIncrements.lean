@@ -1,5 +1,6 @@
 import Mathlib.Probability.Distributions.Uniform
 import Mathlib.Probability.Independence.InfinitePi
+import ProSto.Basics.UniformPMF
 
 /-! The iid uniform signed coordinate steps and independent initial position
 of the simple lattice walk, `ch-markov.tex` lines 439–443. -/
@@ -30,13 +31,13 @@ theorem latticeStepDirections_card (d : ℕ) : (latticeStepDirections d).card = 
 
 /-- The uniform law on the signed basis vectors, available for d ≥ 1. -/
 noncomputable def latticeStepUniformLaw (d : ℕ) (hd : 0 < d) : PMF (Fin d → ℤ) :=
-  PMF.uniformOfFinset (latticeStepDirections d) (Finset.card_pos.mp (by rw [latticeStepDirections_card]; omega))
+  uniformPMF (latticeStepDirections d) (Finset.card_pos.mp (by rw [latticeStepDirections_card]; omega))
 
 theorem latticeStepUniformLaw_atom (d : ℕ) (hd : 0 < d) (v : Fin d → ℤ) :
     (latticeStepUniformLaw d hd).toMeasure {v} =
       if v ∈ latticeStepDirections d then (2 * (d : ℝ≥0∞))⁻¹ else 0 := by
   rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), latticeStepUniformLaw,
-    PMF.uniformOfFinset_apply, latticeStepDirections_card]
+    uniformPMF_apply, latticeStepDirections_card]
   push_cast
   rfl
 

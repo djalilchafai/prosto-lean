@@ -62,7 +62,7 @@ noncomputable def coinLaw : Measure (Fin 2) :=
 theorem coinLaw_apply (S : Set (Fin 2)) :
     coinLaw S = (if 0 ∈ S then 1 / 2 else 0) +
       (if 1 ∈ S then 1 / 2 else 0) := by
-  simp [coinLaw, Measure.add_apply, Measure.smul_apply,
+  simp [coinLaw, add_apply, smul_apply,
     Set.indicator_apply]
 
 instance coinLaw_isProbabilityMeasure : IsProbabilityMeasure coinLaw := by
@@ -154,7 +154,7 @@ noncomputable def pathLaw (x : Fin 3) : Measure (ℕ → Fin 3) :=
 instance pathLaw_isProbabilityMeasure (x : Fin 3) : IsProbabilityMeasure (pathLaw x) := by
   constructor
   by_cases hx : x = 0 <;>
-    simp [pathLaw, hx, Measure.add_apply, Measure.smul_apply,
+    simp [pathLaw, hx, add_apply, smul_apply,
       ENNReal.inv_two_add_inv_two]
 
 /-- The path law at 0 is the genuine pushforward of the finite probability
@@ -246,7 +246,7 @@ theorem trajectory_hits_one_iff (c : Fin 2) :
 /-- The source return probability is computed from the actual first-hit
 function and the actual two-atom path law. -/
 theorem rho_zero_one : returnProbability pathLaw firstHit 0 1 = 1 / 2 := by
-  simp [returnProbability, pathLaw, Measure.add_apply, Measure.smul_apply,
+  simp [returnProbability, pathLaw, add_apply, smul_apply,
     Measure.dirac_apply, firstHit_event_iff,
     trajectory_hits_one_iff]
 

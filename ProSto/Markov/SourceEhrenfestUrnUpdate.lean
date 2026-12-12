@@ -40,12 +40,13 @@ noncomputable def ehrenfestCountEntry {d : ℕ} (x y : Fin (d+1)) : ℝ≥0∞ :
 
 theorem ehrenfest_uniform_particle_count_law {d : ℕ} [NeZero d] (A : Finset (Fin d))
     (y : Fin (d+1)) :
-    (PMF.uniformOfFintype (Fin d)).toMeasure.map (fun i => ehrenfestCount (ehrenfestMove A i)) {y} =
+    (Measure.uniformOfFinset (Finset.univ : Finset (Fin d))).map (fun i => ehrenfestCount (ehrenfestMove A i)) {y} =
       ehrenfestCountEntry (ehrenfestCount A) y := by
-  let μ := (PMF.uniformOfFintype (Fin d)).toMeasure
+  let μ := Measure.uniformOfFinset (Finset.univ : Finset (Fin d))
   have hmass (s : Finset (Fin d)) : μ (s : Set (Fin d)) = (s.card : ℝ≥0∞) / d := by
-    rw [show μ = (PMF.uniformOfFintype (Fin d)).toMeasure from rfl,
-      PMF.toMeasure_uniformOfFintype_apply _ (s.finite_toSet.measurableSet)]
+    classical
+    rw [show μ = Measure.uniformOfFinset (Finset.univ : Finset (Fin d)) from rfl,
+      Measure.uniformOfFinset_apply]
     simp
   have he : (fun i => ehrenfestCount (ehrenfestMove A i)) ⁻¹' {y} =
       (if (ehrenfestCount A).val - 1 = y.val then (A : Set (Fin d)) else ∅) ∪

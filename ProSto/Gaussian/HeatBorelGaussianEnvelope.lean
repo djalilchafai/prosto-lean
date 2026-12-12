@@ -20,8 +20,10 @@ theorem heatBorelGaussian_integrable (n : ℕ) (a : ℝ) (ha : 0 < a) :
     Integrable (fun z : HeatBorelSpace n => Real.exp (-a*‖z‖^2)) := by
   rw [← (PiLp.volume_preserving_toLp (Fin n)).integrable_comp_emb
     (MeasurableEquiv.toLp 2 _).measurableEmbedding]
-  have h : Integrable (fun z : Fin n → ℝ => ∏ i, Real.exp (-a*(z i)^2)) :=
-    Integrable.fintype_prod (fun _ => integrable_exp_neg_mul_sq ha)
+  have h : Integrable (fun z : Fin n → ℝ => ∏ i, Real.exp (-a*(z i)^2)) := by
+    rw [volume_pi]
+    exact Integrable.fintype_prod (f := fun _ x => Real.exp (-a*x^2)) (μ := fun _ => volume)
+      (fun _ => integrable_exp_neg_mul_sq ha)
   convert h using 1
   funext z
   have hn : ‖WithLp.toLp 2 z‖^2 = ∑ i, (z i)^2 := by

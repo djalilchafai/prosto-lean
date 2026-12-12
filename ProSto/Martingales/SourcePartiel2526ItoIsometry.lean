@@ -251,7 +251,7 @@ theorem source_partiel2526_ito_infinite_horizon [IsProbabilityMeasure μ]
     rw [hs]; exact Finset.sum_nonneg fun k _ => integral_nonneg_of_ae (htnn k)
   have hsle : ∀ n, s n ≤ I.toReal := fun n => by
     have h : ENNReal.ofReal (s n) ≤ I := by
-      rw [hofs, hI]; exact ENNReal.sum_le_tsum _
+      rw [hofs, hI]; exact sum_le_tsum _
     exact (ENNReal.ofReal_le_iff_le_toReal hItop).mp h
   have hslim : Tendsto s atTop (𝓝 I.toReal) := by
     have h1 : Tendsto (fun n => ENNReal.ofReal (s n)) atTop (𝓝 I) := by

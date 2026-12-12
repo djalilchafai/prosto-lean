@@ -55,7 +55,7 @@ theorem countable_clock_winner_event_eq_reindexed_section_lintegral
       (Measure.infinitePi (fun j : {j : ℕ // j ≠ z} => expMeasure (rates j.1))) P := by
     simpa [Wsub] using hInputs.1
   let μNat : ℕ → Measure ℝ := fun n => expMeasure (rates (e n).1)
-  letI : ∀ n, IsProbabilityMeasure (μNat n) := fun n =>
+  let : ∀ n, IsProbabilityMeasure (μNat n) := fun n =>
     ProbabilityTheory.isProbabilityMeasure_expMeasure (hRates (e n).1)
   let reindex : ({j : ℕ // j ≠ z} → ℝ) → (ℕ → ℝ) := fun y n => y (e n)
   let piReindex := MeasurableEquiv.piCongrLeft (fun _ : ℕ => ℝ) e.symm

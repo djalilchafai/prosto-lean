@@ -19,7 +19,7 @@ theorem poissonStereographicCircleArcCount_eq (w : ℕ → ℝ) (s t : ℝ) :
   unfold poissonStereographicCircleArcCount poissonStereographicArcCount
   congr 1
   ext k
-  simp only [Set.mem_setOf_eq,poissonStereographicPoint_mem_arc,
+  simp only [mem_ofPred_eq,poissonStereographicPoint_mem_arc,
     poissonStereographicArcHits,poissonStereographicAngle_strictMono.lt_iff_lt,
     poissonStereographicAngle_strictMono.le_iff_le]
 

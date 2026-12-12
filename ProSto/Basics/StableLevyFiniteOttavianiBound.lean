@@ -30,7 +30,7 @@ theorem stableLevy_finite_ottaviani_bound {Ω : Type*} [MeasurableSpace Ω]
       rw [hb]
       exact comap_measurable Y
     have hCs : MeasurableSet[(borel ℝ).comap Y] (C j) := by
-      letI : MeasurableSpace Ω := (borel ℝ).comap Y
+      let : MeasurableSpace Ω := (borel ℝ).comap Y
       exact measurableSet_lt measurable_const hY.abs
     have hd := stableLevy_future_sum_independent_history P X hm hi j.val N
     exact (hd.indepSet_of_measurableSet hCs (stableLevyFirstExitEvent_measurable X hm (A+R) j.val)).symm

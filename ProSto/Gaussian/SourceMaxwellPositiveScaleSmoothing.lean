@@ -28,11 +28,11 @@ private theorem positiveScale_density {n : ℕ} (μ : Measure (EuclideanSpace �
   have hnoise : maxwellGaussianProductEuclidean n (ε ^ 2) =
       volume.withDensity (fun x => ENNReal.ofReal (k x)) := by
     rw [maxwellGaussianProductEuclidean_density n _ (pow_ne_zero _ hε.ne')]
-    congr 1
-    funext x
+    refine congrArg (fun g => (volume : Measure (EuclideanSpace ℝ (Fin n))).withDensity g)
+      (funext fun x => congrArg ENNReal.ofReal ?_)
     simp only [NNReal.coe_pow, k, c, maxwellGaussianKernel, norm_smul, Real.norm_eq_abs,
       abs_inv, abs_of_pos he, mul_pow, inv_pow]
-    congr 3
+    congr 2
     field_simp
   let f := fun x => ∫ y, k (x - y) ∂μ
   have hint x : Integrable (fun y => k (x-y)) μ :=

@@ -58,14 +58,14 @@ theorem source_wright_fisher_endpoint_rows (y : Fin (N+1)) :
     by_cases hy : y = 0
     · subst hy; simp
     · have : y.val ≠ 0 := fun h => hy (Fin.ext h)
-      rw [if_neg hy]; simp [zero_pow this]
+      rw [ite_eq_right hy]; simp [zero_pow this]
   · rw [entry_formula]
     by_cases hy : y = Fin.last N
     · subst hy; simp [hN]
     · have : N - y.val ≠ 0 := by
         have : y.val ≠ N := fun h => hy (Fin.ext h)
         omega
-      rw [if_neg hy]; simp [hN, zero_pow this]
+      rw [ite_eq_right hy]; simp [hN, zero_pow this]
 
 private theorem absorbing_power (a : Fin (N+1)) (ha : ∀ y, wrightFisherKernel N a y = if y = a then 1 else 0)
     (n : ℕ) (y : Fin (N+1)) :
@@ -76,7 +76,7 @@ private theorem absorbing_power (a : Fin (N+1)) (ha : ∀ y, wrightFisherKernel 
     change (∑' z, _ * _) = _
     simp_rw [ih]
     rw [tsum_eq_single a (fun z hz => by simp [Ne.symm hz])]
-    simp only [if_true, one_mul, ha]
+    simp only [ite_true, one_mul, ha]
     by_cases h : y = a
     · subst h; simp
     · simp [h, Ne.symm h]
@@ -112,7 +112,7 @@ theorem source_wright_fisher_classification :
       sourceStateRecurrent (wrightFisherKernel N) wrightFisherKernel_row_sum a := by
     rw [sourceStateRecurrent_iff_green]
     have h1 (n : ℕ) : countableKernelPower (wrightFisherKernel N) n a a = 1 := by
-      rw [absorbing_power a (endpoint_absorbing a ha) n a, if_pos rfl]
+      rw [absorbing_power a (endpoint_absorbing a ha) n a, ite_eq_left rfl]
     change (∑' n, countableKernelPower (wrightFisherKernel N) n a a) = ⊤
     simp_rw [h1]
     exact ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero
@@ -124,7 +124,7 @@ theorem source_wright_fisher_classification :
     · exact ⟨1, one_pos, by rw [countableKernelPower_one]; exact interior_pos x 0 hx0 hx1⟩
     · rintro ⟨n, -, hn⟩
       rw [absorbing_power 0 (endpoint_absorbing 0 (Or.inl rfl)) n x,
-        if_neg (fun h => by rw [← h] at hx0; exact lt_irrefl _ hx0)] at hn
+        ite_eq_right (fun h => by rw [← h] at hx0; exact lt_irrefl _ hx0)] at hn
       exact lt_irrefl _ hn
 
 /-- Lines 4311–4313: the invariant laws are exactly the convex combinations of
@@ -161,25 +161,25 @@ theorem source_wright_fisher_invariant_laws (μ : Measure (Fin (N+1))) [IsProbab
       intro y
       have hN' : 1 - μ {0} = μ {Fin.last N} := by
         rw [← total, ENNReal.add_sub_cancel_left (measure_ne_top _ _)]
-      simp only [Measure.add_apply, Measure.smul_apply, smul_eq_mul,
+      simp only [add_apply, smul_apply, smul_eq_mul,
         Measure.dirac_apply' _ (measurableSet_singleton _), Set.indicator_apply,
         Set.mem_singleton_iff, Pi.one_apply, mul_ite, mul_one, mul_zero, hN']
       by_cases hy0 : y = 0
       · subst hy0; simp [hN]
       · by_cases hyN : y = Fin.last N
         · subst hyN; simp [hN]
-        · rw [if_neg (Ne.symm hy0), if_neg (Ne.symm hyN), add_zero, zero y hy0 hyN]
+        · rw [ite_eq_right (Ne.symm hy0), ite_eq_right (Ne.symm hyN), add_zero, zero y hy0 hyN]
   · rintro ⟨a, _, rfl⟩
     intro y
     have hw (z : Fin (N+1)) : (a • Measure.dirac (0 : Fin (N+1)) +
         (1 - a) • Measure.dirac (Fin.last N)) {z} =
         (if z = 0 then a else 0) + (if z = Fin.last N then 1 - a else 0) := by
-      simp only [Measure.add_apply, Measure.smul_apply, smul_eq_mul,
+      simp only [add_apply, smul_apply, smul_eq_mul,
         Measure.dirac_apply' _ (measurableSet_singleton _), Set.indicator_apply,
         Set.mem_singleton_iff, Pi.one_apply, mul_ite, mul_one, mul_zero]
       simp only [eq_comm]
     simp_rw [hw, mul_add, mul_ite, mul_zero]
-    rw [ENNReal.tsum_add, tsum_ite_eq, tsum_ite_eq, (source_wright_fisher_endpoint_rows y).1,
+    rw [tsum_add, tsum_ite_eq, tsum_ite_eq, (source_wright_fisher_endpoint_rows y).1,
       (source_wright_fisher_endpoint_rows y).2]
     by_cases hy0 : y = 0
     · subst hy0; simp [h0N]

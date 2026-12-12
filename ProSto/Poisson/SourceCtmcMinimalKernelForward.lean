@@ -58,13 +58,14 @@ theorem ctmcMinTerm_last (hlam : ∀ x, 0 < lam x) (n : ℕ) :
       ∑' w, K x w * ∑' z, ctmcMinTerm lam K n (v - s) w z * c z (t - v) with hG
     have hGm : Measurable (fun p : ℝ × ℝ => G p.1 p.2) := by
       refine ((measurable_exponentialPDF' _).comp measurable_fst).mul ?_
-      refine Measurable.ennreal_tsum fun w => measurable_const.mul ?_
-      refine Measurable.ennreal_tsum fun z => ?_
+      refine Measurable.tsum fun w => measurable_const.mul ?_
+      refine Measurable.tsum fun z => ?_
       exact ((ctmcMinTerm_measurable lam K n w z).comp (measurable_snd.sub measurable_fst)).mul
         ((hcm z).comp (measurable_const.sub measurable_snd))
     set T : Set (ℝ × ℝ) := {p | 0 < p.1 ∧ p.1 < p.2 ∧ p.2 ≤ t} with hT
-    have hTm : MeasurableSet T :=
-      (measurableSet_lt measurable_const measurable_fst).inter
+    have hTm : MeasurableSet T := by
+      rw [hT, Set.setOf_and, Set.setOf_and]
+      exact (measurableSet_lt measurable_const measurable_fst).inter
         ((measurableSet_lt measurable_fst measurable_snd).inter
           (measurableSet_le measurable_snd measurable_const))
     set H : ℝ × ℝ → ℝ≥0∞ := T.indicator (fun p => G p.1 p.2) with hH
@@ -85,12 +86,12 @@ theorem ctmcMinTerm_last (hlam : ∀ x, 0 < lam x) (n : ℕ) :
           simp only [hc, show t - s - (v - s) = t - v by ring]
         simp_rw [hstep]
         have hm : ∀ w, Measurable (fun v => ∑' z, ctmcMinTerm lam K n (v - s) w z * c z (t - v)) :=
-          fun w => Measurable.ennreal_tsum fun z =>
+          fun w => Measurable.tsum fun z =>
             ((ctmcMinTerm_measurable lam K n w z).comp (measurable_id.sub measurable_const)).mul
               ((hcm z).comp (measurable_const.sub measurable_id))
         simp_rw [← lintegral_const_mul _ (hm _)]
         rw [← lintegral_tsum (fun w => ((hm w).const_mul _).aemeasurable),
-          ← lintegral_const_mul _ (Measurable.ennreal_tsum fun w => (hm w).const_mul _),
+          ← lintegral_const_mul _ (Measurable.tsum fun w => (hm w).const_mul _),
           ← lintegral_indicator measurableSet_Ioc]
         congr 1
         funext v
@@ -102,7 +103,9 @@ theorem ctmcMinTerm_last (hlam : ∀ x, 0 < lam x) (n : ℕ) :
         symm
         refine lintegral_eq_zero_of_ae_eq_zero ?_ |>.trans rfl
         exact Eventually.of_forall fun v => indicator_of_notMem
-          (fun h => hs ⟨h.1, le_trans h.2.1.le h.2.2⟩) _
+          (fun (h : (s, v) ∈ T) => by
+            simp only [hT, mem_setOf_eq] at h
+            exact hs ⟨h.1, le_trans h.2.1.le h.2.2⟩) _
     -- right-hand side as an iterated integral `dv ds`
     have hR : ∫⁻ u in Ioc 0 t, ∑' z, ctmcMinTerm lam K (n + 1) u x z * c z (t - u) =
         ∫⁻ v, ∫⁻ s, H (s, v) := by
@@ -135,7 +138,9 @@ theorem ctmcMinTerm_last (hlam : ∀ x, 0 < lam x) (n : ℕ) :
         symm
         refine lintegral_eq_zero_of_ae_eq_zero ?_ |>.trans rfl
         exact Eventually.of_forall fun s => indicator_of_notMem
-          (fun h => hv ⟨h.1.trans h.2.1, h.2.2⟩) _
+          (fun (h : (s, v) ∈ T) => by
+            simp only [hT, mem_setOf_eq] at h
+            exact hv ⟨h.1.trans h.2.1, h.2.2⟩) _
     rw [hL, hR]
     exact lintegral_lintegral_swap hHm.aemeasurable
 
@@ -149,7 +154,7 @@ theorem ctmcMinKernel_forward_integral (hlam : ∀ x, 0 < lam x) {t : ℝ} (ht :
   congr 1
   simp_rw [ctmcMinTerm_last lam K hlam _ t ht x y]
   have hm : ∀ n, Measurable (fun u => ∑' z, ctmcMinTerm lam K n u x z *
-      ctmcLastWeight lam K z y (t - u)) := fun n => Measurable.ennreal_tsum fun z =>
+      ctmcLastWeight lam K z y (t - u)) := fun n => Measurable.tsum fun z =>
     (ctmcMinTerm_measurable lam K n x z).mul
       ((ctmcLastWeight_measurable lam K z y).comp (measurable_const.sub measurable_id))
   rw [← lintegral_tsum (fun n => (hm n).aemeasurable)]

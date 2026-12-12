@@ -20,7 +20,7 @@ theorem sourceConvexExtended_jensen
         ((continuousOn_univ.mp (hψ.continuousOn isOpen_univ)).measurable.comp_aemeasurable hi.aemeasurable)
     (fun ω => ENNReal.ofReal (ψ (sourceSignedConditionalCandidate P B hB X hi ω))) ≤ᵐ[P]
       sourcePositiveConditionalAECandidate P B hB (fun ω => ENNReal.ofReal (ψ (X ω))) hV := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   dsimp only
   obtain ⟨a,b,hl,hs⟩ := sourceJensen_countable_affine_envelope ψ hψ
   have hc : Continuous ψ := continuousOn_univ.mp (hψ.continuousOn isOpen_univ)

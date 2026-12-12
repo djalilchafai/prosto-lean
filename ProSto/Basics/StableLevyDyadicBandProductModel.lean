@@ -19,19 +19,19 @@ def stableLevyBandSeriesInput (α p : ℝ) : Measure StableLevyBandSeriesSample 
 theorem stableLevyDyadicBandInput_probability (α p : ℝ)
     (hα : 0 < α) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (j : ℕ) :
     IsProbabilityMeasure (stableLevyDyadicBandInput α p j) := by
-  haveI := stableLevyDyadicBandLaw_probability α p hα hp0 hp1 j
+  have := stableLevyDyadicBandLaw_probability α p hα hp0 hp1 j
   exact stableLevyCompoundPathInput_probability _ _ (stableLevyDyadicBandRate_positive α p hα hp0 hp1 j)
 
 theorem stableLevyBandSeriesInput_probability (α p : ℝ)
     (hα : 0 < α) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : IsProbabilityMeasure (stableLevyBandSeriesInput α p) := by
-  letI (j : ℕ) := stableLevyDyadicBandInput_probability α p hα hp0 hp1 j
+  let (j : ℕ) := stableLevyDyadicBandInput_probability α p hα hp0 hp1 j
   change IsProbabilityMeasure (Measure.infinitePi (stableLevyDyadicBandInput α p))
   infer_instance
 
 theorem stableLevyBandSeriesInput_eval (α p : ℝ)
     (hα : 0 < α) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (j : ℕ) :
     MeasurePreserving (fun z : StableLevyBandSeriesSample => z j) (stableLevyBandSeriesInput α p) (stableLevyDyadicBandInput α p j) := by
-  letI (j : ℕ) := stableLevyDyadicBandInput_probability α p hα hp0 hp1 j
+  let (j : ℕ) := stableLevyDyadicBandInput_probability α p hα hp0 hp1 j
   exact measurePreserving_eval_infinitePi _ j
 
 def stableLevyDyadicBandProcess (α p : ℝ) (j : ℕ) (z : StableLevyBandSeriesSample) (t : ℝ≥0) : ℝ :=
@@ -47,7 +47,7 @@ theorem stableLevyDyadicBandProcess_isCadlag (α p : ℝ) (j : ℕ) (z : StableL
 theorem stableLevyDyadicBandProcess_independent (α p : ℝ)
     (hα : 0 < α) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (t : ℕ → ℝ≥0) :
     iIndepFun (fun j z => stableLevyDyadicBandProcess α p j z (t j)) (stableLevyBandSeriesInput α p) := by
-  letI (j : ℕ) := stableLevyDyadicBandInput_probability α p hα hp0 hp1 j
+  let (j : ℕ) := stableLevyDyadicBandInput_probability α p hα hp0 hp1 j
   exact iIndepFun_infinitePi (P := stableLevyDyadicBandInput α p)
     (X := fun j ω => stableLevyCenteredCompoundPath (stableLevyDyadicBandLaw α p j) (stableLevyDyadicBandRate α p j) ω (t j))
     (fun j => stableLevyCenteredCompoundPath_measurable _ _ _)

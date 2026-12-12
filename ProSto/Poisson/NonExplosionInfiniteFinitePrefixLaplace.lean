@@ -90,13 +90,13 @@ theorem nonExplosionInfinite_prefixMap_law
       nonExplosionHistoryClockMeasure
         (pathLaw.map (nonExplosionPathPrefix (S := S) n)) rate := by
   let μC := nonExplosionClockProductMeasure rate
-  letI : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
+  let : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
     fun q => isProbabilityMeasure_expMeasure (hrate q.1)
-  haveI : IsProbabilityMeasure μC := by
+  have : IsProbabilityMeasure μC := by
     refine ⟨?_⟩
     simp [μC, nonExplosionClockProductMeasure, Measure.infinitePi_eq_pi]
-  haveI : SFinite pathLaw := inferInstance
-  haveI : SFinite μC := inferInstance
+  have : SFinite pathLaw := inferInstance
+  have : SFinite μC := inferInstance
   change (pathLaw.prod μC).map
       (Prod.map (nonExplosionPathPrefix (S := S) n) id) =
     (pathLaw.map (nonExplosionPathPrefix (S := S) n)).prod μC
@@ -113,7 +113,7 @@ private theorem nonExplosionClockArray_nonnegative_ae
     ∀ᵐ clocks ∂(nonExplosionClockProductMeasure rate),
       ∀ q : S × ℕ, 0 ≤ clocks q := by
   classical
-  letI : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
+  let : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
     fun q => isProbabilityMeasure_expMeasure (hrate q.1)
   apply ae_all_iff.mpr
   intro q
@@ -239,16 +239,16 @@ theorem nonExplosionInfinite_finitePrefix_laplace
   classical
   let μC := nonExplosionClockProductMeasure rate
   let μI := nonExplosionInfiniteClockMeasure pathLaw rate
-  letI : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
+  let : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
     fun q => isProbabilityMeasure_expMeasure (hrate q.1)
-  haveI : IsProbabilityMeasure μC := by
+  have : IsProbabilityMeasure μC := by
     refine ⟨?_⟩
     simp [μC, nonExplosionClockProductMeasure, Measure.infinitePi_eq_pi]
   have hμIprob : μI Set.univ = 1 := by
     rw [show μI = pathLaw.prod μC by rfl,
       ← Set.univ_prod_univ, Measure.prod_prod]
     simp
-  haveI : IsProbabilityMeasure μI := ⟨hμIprob⟩
+  have : IsProbabilityMeasure μI := ⟨hμIprob⟩
   have hClockAll := nonExplosionClockArray_nonnegative_ae rate hrate
   have hSecond : μI.map Prod.snd = μC := by
     dsimp [μI, nonExplosionInfiniteClockMeasure]
@@ -276,7 +276,7 @@ theorem nonExplosionInfinite_finitePrefix_laplace
     dsimp [F]
     apply Real.measurable_exp.comp
     apply measurable_const.mul
-    exact Finset.measurable_sum Finset.univ (fun k hk =>
+    exact Finset.measurable_sum Finset.univ (fun (k : Fin (n + 1)) _ =>
       measurable_nonExplosionInfiniteClockWait k.val)
   have hGMeas : Measurable G := by
     dsimp [G]

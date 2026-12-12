@@ -69,13 +69,13 @@ private theorem ofReal_geometric_gamma_term_eq
   have hw : 0 ≤ (1 - p : ℝ) ^ n * p :=
     mul_nonneg (pow_nonneg (by exact sub_nonneg.mpr p.2.2) n) p.2.1
   by_cases hx : 0 ≤ x
-  · rw [geometricGammaDensityTerm, if_pos hx,
+  · rw [geometricGammaDensityTerm, ite_eq_left hx,
       gamma_pdf_integer_shape rate x n hx]
     rw [← ENNReal.ofReal_mul hw]
     congr 1
     ring
   · have hx' : x < 0 := lt_of_not_ge hx
-    rw [geometricGammaDensityTerm, if_neg hx,
+    rw [geometricGammaDensityTerm, ite_eq_right hx,
       ProbabilityTheory.gammaPDF_of_neg hx']
     simp
 
@@ -151,7 +151,7 @@ private theorem geometricGammaMeasureMixture_eq_withDensity
   rw [lintegral_tsum (fun n => (hmeas n).aemeasurable)]
   apply tsum_congr
   intro n
-  rw [Measure.smul_apply, ProbabilityTheory.gammaMeasure, withDensity_apply _ hs]
+  rw [smul_apply, ProbabilityTheory.gammaMeasure, withDensity_apply _ hs]
   change ENNReal.ofReal ((1 - p : ℝ) ^ n * p) *
       (∫⁻ x in s, ProbabilityTheory.gammaPDF ((n : ℝ) + 1) rate x ∂volume) =
     ∫⁻ x in s, ENNReal.ofReal ((1 - p : ℝ) ^ n * p) *
@@ -273,7 +273,7 @@ theorem hasLaw_selected_gamma_sum
     let A : ℕ → Set Ω := fun n => Y ⁻¹' ({n} : Set ℕ) ∩ (S n) ⁻¹' s
     have hpre : {ω | S (Y ω) ω ∈ s} = ⋃ n, A n := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, A, Set.mem_inter_iff,
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, A, Set.mem_inter_iff,
         Set.mem_preimage, Set.mem_singleton_iff]
       constructor
       · intro h
@@ -315,7 +315,7 @@ theorem hasLaw_selected_gamma_sum
         rw [geometricGammaMeasureMixture, Measure.sum_apply _ hs]
         apply tsum_congr
         intro n
-        simp [Measure.smul_apply, ProbabilityTheory.geometricMeasure_singleton hp,
+        simp [smul_apply, ProbabilityTheory.geometricMeasure_singleton hp,
           smul_eq_mul, mul_comm]
   exact ⟨hSelectedMeas.aemeasurable,
     hMap.trans (geometric_gamma_measure_mixture_eq_expMeasure p rate hrate)⟩

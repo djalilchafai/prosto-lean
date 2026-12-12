@@ -55,7 +55,7 @@ theorem recruitment_observable_ae_eq_pointwise
     (hl : ∀ i, HasLaw (Z i) μ P) (hi : iIndepFun Z P)
     (m : MeasurableSpace Ω) (hm : m ≤ MeasurableSpace.comap (fun ω i => recruitmentRelativeRank Z i ω) inferInstance)
     (f g : Ω → ℝ) (hf : Measurable[m] f) (hg : Measurable[m] g) (heq : f =ᵐ[P] g) : f=g := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hnull : P {ω | f ω≠g ω}=0 := ae_iff.mp heq
   have hempty := recruitment_observed_null_set_empty P μ Z hZ hl hi _
     (hm _ (measurableSet_eq_fun hf hg).compl) hnull

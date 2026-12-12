@@ -42,7 +42,6 @@ theorem bernoulli_positive_return_and_transient_class (p : ℝ) (hp : 0 < p) (hp
     simpa [P, countableKernelPower] using canonicalSourceLawFrom_marginal K row x 0 x
   have events : {w | actualPositiveHitTime x w = ⊤} =ᵐ[P] {w | w 1 = x+1} := by
     filter_upwards [hi, hm, he] with w hw0 mono edges
-    apply propext
     have step := bernoulli_edge_step (edges 0)
     rw [hw0] at step
     constructor
@@ -86,7 +85,7 @@ theorem bernoulli_diagonal_powers_and_finite_green (p : ℝ) (hp : 0 < p) (hp1 :
     | succ n ih =>
       rw [sourceKernelPower_left_recurrence]
       change (∑' y, sourceBernoulliKernel p x y * countableKernelPower K n y x) = _
-      simp [sourceBernoulliKernel, add_mul, ite_mul, ENNReal.tsum_add, below, ih, pow_succ, mul_comm]
+      simp [sourceBernoulliKernel, add_mul, ite_mul, tsum_add, below, ih, pow_succ, mul_comm]
   exact ⟨diag, tsum_congr diag, (sourceStateTransient_iff_green _ _ x).mp
     (sourceBernoulliKernel_all_transient p hp hp1 x)⟩
 

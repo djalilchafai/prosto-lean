@@ -55,7 +55,7 @@ theorem dermanUpMass_finprod_lower (s : Finset ℕ) :
     ((1 / 2 : NNReal) : ℝ≥0∞) ≤ ∏ n ∈ s, (dermanUpMass n : ℝ≥0∞) := by
   have hsum : (∑ n ∈ s, (dermanResetMass n : ℝ≥0∞)) ≤ ((1 / 2 : NNReal) : ℝ≥0∞) := by
     rw [← tsum_dermanResetMass]
-    exact ENNReal.sum_le_tsum s
+    exact sum_le_tsum s
   have hsumReal : (∑ n ∈ s, (dermanResetMass n : ℝ)) ≤ (1 / 2 : ℝ) := by
     exact_mod_cast hsum
   have hunion := finite_product_union_bound (fun n => (dermanResetMass n : ℝ))

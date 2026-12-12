@@ -38,7 +38,7 @@ theorem martingaleCltLocalizationEvent_predictable (C : ℝ) (k : ℕ) :
 
 theorem martingaleCltLocalizedIncrement_memLp (C : ℝ) (k : ℕ)
     (hX2 : MemLp (X k) 2 P) : MemLp (martingaleCltLocalizedIncrement P ℱ X C k) 2 P :=
-  hX2.indicator ((ℱ.le k) _ (martingaleCltLocalizationEvent_predictable P ℱ X C k))
+  hX2.indicator ((ℱ.le k) _ (martingaleCltLocalizationEvent_predictable P ℱ X C k)).nullMeasurableSet
 
 theorem martingaleCltLocalizedIncrement_measurable (C : ℝ) (k : ℕ)
     (hXm : Measurable (X k)) : Measurable (martingaleCltLocalizedIncrement P ℱ X C k) :=

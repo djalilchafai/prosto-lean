@@ -42,7 +42,7 @@ theorem stableDomain_pareto_negative_tail (α : ℝ) (x : ℝ) (hx : 0 ≤ x) :
 
 theorem stableDomain_pareto_absolute_tail (α : ℝ) (hα : 0 < α) (x : ℝ) (hx : 1 ≤ x) :
     stableDomainAbsoluteTail (paretoMeasure 1 α) x = x^(-α) := by
-  letI : IsProbabilityMeasure (paretoMeasure 1 α) := isProbabilityMeasure_paretoMeasure (by norm_num) hα
+  let : IsProbabilityMeasure (paretoMeasure 1 α) := isProbabilityMeasure_paretoMeasure (by norm_num) hα
   rw [stableDomain_absolute_tail_split _ x (by linarith),stableDomain_pareto_positive_tail α hα x hx,
     stableDomain_pareto_negative_tail α x (by linarith),add_zero]
 

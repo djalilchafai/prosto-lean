@@ -98,7 +98,7 @@ theorem martingaleClt_in_measure_sub_of_change_probability
   intro n
   apply measure_mono
   intro ω hω heq
-  simp only [Set.mem_setOf_eq,Pi.sub_apply,Pi.zero_apply,sub_zero] at hω
+  simp only [Set.mem_ofPred_eq,Pi.sub_apply,Pi.zero_apply,sub_zero] at hω
   rw [heq,sub_self,norm_zero] at hω
   exact (not_le_of_gt hε) hω
 

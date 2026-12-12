@@ -45,7 +45,7 @@ theorem sourceConvexExtended_exponential_convex : ConvexOn ℝ univ sourceConvex
 
 theorem sourceConvexExtended_exponential_at_nat (n : ℕ) :
     sourceConvexExtendedExponential n=(2:ℝ)^n := by
-  simp only [sourceConvexExtendedExponential,mul_comm (Real.log 2),Real.exp_nat_mul,
+  simp only [sourceConvexExtendedExponential,mul_comm (Real.log 2),Real.exp_natCast_mul,
     Real.exp_log (by norm_num : (0:ℝ)<2)]
 
 theorem sourceConvexExtended_geometric_infinite_convex_moment :

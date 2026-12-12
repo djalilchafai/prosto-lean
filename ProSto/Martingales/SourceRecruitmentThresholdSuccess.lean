@@ -40,7 +40,7 @@ theorem recruitment_threshold_success_decomposition (Z : Fin N → Ω → ℝ) (
       ⋃ k ∈ Finset.Ico (m - 1) N, recruitmentThresholdTerm Z (m - 1) k := by
   classical
   ext ω
-  simp only [recruitmentSuccessEvent, mem_setOf_eq, mem_iUnion, Finset.mem_Ico, exists_prop,
+  simp only [recruitmentSuccessEvent, mem_ofPred_eq, mem_iUnion, Finset.mem_Ico, exists_prop,
     recruitmentThresholdTerm, recruitmentNoRecordBetween, mem_inter_iff]
   have hex : ∃ n, recruitmentThresholdContact Z m n ω := ⟨N - 1, Or.inl rfl⟩
   constructor
@@ -65,7 +65,7 @@ theorem recruitment_threshold_success_decomposition (Z : Fin N → Ω → ℝ) (
     apply le_antisymm
     · exact Nat.find_min' hex hck
     · by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hs := Nat.find_spec hex
       change recruitmentThresholdContact Z m (recruitmentThresholdStop Z m ω) ω at hs
       rcases hs with h | ⟨ht, h1, h2⟩
@@ -93,7 +93,7 @@ theorem recruitmentThresholdStop_isStoppingTime {Ω : Type*} [MeasurableSpace Ω
       {_ω | N - 1 ≤ n} ∪ ⋃ j : Fin N, ⋃ (_ : j.val ≤ n ∧ m ≤ j.val + 1),
         (recruitmentRelativeRank Z j) ⁻¹' {0} := by
     ext ω
-    simp only [mem_setOf_eq, mem_union, mem_iUnion, mem_preimage, mem_singleton_iff,
+    simp only [mem_ofPred_eq, mem_union, mem_iUnion, mem_preimage, mem_singleton_iff,
       exists_prop]
     unfold recruitmentThresholdStop
     rw [Nat.find_le_iff]
@@ -170,7 +170,7 @@ theorem recruitment_best_probability (k : Fin N) :
     simp [integral_indicator hA]
   rw [h1, ← integral_condExp ((recruitmentRankFiltration Z hZ).le k.val),
     recruitment_conditional_gain_pointwise P μ Z hZ hl hi k]
-  simp only [recruitmentGain, dif_pos k.isLt]
+  simp only [recruitmentGain, dite_eq_left k.isLt]
   rw [integral_const_mul, integral_indicator hR]
   simp only [integral_const, smul_eq_mul, mul_one, measureReal_restrict_apply_univ]
   rw [recruitment_record_probability P μ Z hZ hl hi k]
@@ -185,17 +185,17 @@ theorem recruitment_no_record_probability (a k : ℕ) (ha : 1 ≤ a) (hak : a �
       {ω | recruitmentRelativeRank Z j ω = 0} else if a ≤ j.val ∧ j.val < k then
       {ω | recruitmentRelativeRank Z j ω ≠ 0} else univ := by
     ext ω
-    simp only [recruitmentNoRecordBetween, mem_setOf_eq, mem_iInter, if_false]
+    simp only [recruitmentNoRecordBetween, mem_ofPred_eq, mem_iInter, ite_false]
     refine forall_congr' fun j => ?_
     split_ifs with h
     · simp [h]
     · simp only [mem_univ, iff_true]; intro h1 h2; exact absurd ⟨h1, h2⟩ h
   rw [he, recruitment_rank_box P μ Z hZ hl hi (fun _ => False) (fun j => a ≤ j ∧ j < k)]
-  simp only [if_false]
+  simp only [ite_false]
   rw [← Finset.prod_range_mul_prod_Ico _ hkN]
   have h2 : ∏ j ∈ Finset.Ico k N, (if a ≤ j ∧ j < k then (j : ℝ) / (j + 1) else 1) = 1 :=
     Finset.prod_eq_one fun j hj => by
-      simp only [Finset.mem_Ico] at hj; rw [if_neg (by omega)]
+      simp only [Finset.mem_Ico] at hj; rw [ite_eq_right (by omega)]
   rw [h2, mul_one, ← recruitment_survival_product a k (by omega) hak]
   refine Finset.prod_congr rfl fun j hj => ?_
   simp only [Finset.mem_range] at hj
@@ -215,9 +215,8 @@ theorem recruitment_threshold_term_probability (a k : ℕ) (ha : 1 ≤ a) (hak :
       {ω | recruitmentRelativeRank Z j ω ≠ 0} else univ := by
     filter_upwards [recruitment_iid_no_ties_ae P μ Z hZ hl hi] with ω hinj
     have hb := recruitment_best_record_future Z ω hinj ⟨k, hkN⟩
-    apply propext
     simp only [recruitmentThresholdTerm, recruitmentNoRecordBetween, mem_inter_iff,
-      mem_setOf_eq, mem_iInter]
+      mem_ofPred_eq, mem_iInter]
     constructor
     · rintro ⟨⟨_, hA⟩, hno⟩ j
       obtain ⟨hr, hf⟩ := hb.mp hA
@@ -232,15 +231,15 @@ theorem recruitment_threshold_term_probability (a k : ℕ) (ha : 1 ≤ a) (hak :
       · trivial
     · intro h
       have hk := h ⟨k, hkN⟩
-      rw [if_pos rfl] at hk
+      rw [ite_eq_left rfl] at hk
       refine ⟨⟨hkN, hb.mpr ⟨(recruitmentRelativeRank_eq_zero_iff Z _ ω).mp hk, fun j hj => ?_⟩⟩,
         fun l hl1 hl2 => ?_⟩
       · have hj' : k < j.val := hj
         have := h j
-        rw [if_neg (by omega), if_pos (Or.inr hj')] at this
+        rw [ite_eq_right (by omega), ite_eq_left (Or.inr hj')] at this
         exact fun h0 => this ((recruitmentRelativeRank_eq_zero_iff Z _ ω).mpr h0)
       · have := h l
-        rw [if_neg (by omega), if_pos (Or.inl ⟨hl1, hl2⟩)] at this
+        rw [ite_eq_right (by omega), ite_eq_left (Or.inl ⟨hl1, hl2⟩)] at this
         exact this
   have hval : P.real (recruitmentThresholdTerm Z a k) = (a : ℝ) / (N * k) := by
     rw [measureReal_congr hbox, recruitment_rank_box P μ Z hZ hl hi (fun j => j = k)
@@ -252,10 +251,10 @@ theorem recruitment_threshold_term_probability (a k : ℕ) (ha : 1 ≤ a) (hak :
     have hfg : ∀ j ∈ (Finset.range N).erase k, f j = g j := by
       intro j hj
       have hjk := Finset.ne_of_mem_erase hj
-      simp only [f, g, if_neg hjk]
+      simp only [f, g, ite_eq_right hjk]
       by_cases haj : a ≤ j
-      · rw [if_pos haj, if_pos (by omega)]
-      · rw [if_neg haj, if_neg (by omega)]
+      · rw [ite_eq_left haj, ite_eq_left (by omega)]
+      · rw [ite_eq_right haj, ite_eq_right (by omega)]
     have hf := (Finset.mul_prod_erase (Finset.range N) f hkr).symm
     have hg := (Finset.mul_prod_erase (Finset.range N) g hkr).symm
     rw [Finset.prod_congr rfl hfg] at hf
@@ -265,8 +264,8 @@ theorem recruitment_threshold_term_probability (a k : ℕ) (ha : 1 ≤ a) (hak :
     rw [hf]
     rw [hg] at hG
     set E := ∏ j ∈ (Finset.range N).erase k, g j with hEdef
-    have hgk : g k = (k : ℝ) / (k + 1) := by simp only [g, if_pos hak]
-    have hfk : f k = 1 / ((k : ℝ) + 1) := by simp only [f, if_pos rfl]
+    have hgk : g k = (k : ℝ) / (k + 1) := by simp only [g, ite_eq_left hak]
+    have hfk : f k = 1 / ((k : ℝ) + 1) := by simp only [f, ite_eq_left rfl]
     rw [hgk] at hG
     rw [hfk]
     have hk0 : (k : ℝ) ≠ 0 := by exact_mod_cast (by omega : k ≠ 0)
