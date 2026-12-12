@@ -37,7 +37,7 @@ theorem sourceKernel_power_zero_outside (K : E → E → ℝ≥0∞) (C : Set E)
   | succ n ih =>
     intro v hv
     change (∑' z,countableKernelPower K n u z*K z v)=0
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro z
     by_cases hz : z∈C
     · simp [hclosed z hz v hv]

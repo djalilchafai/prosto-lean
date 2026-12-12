@@ -40,7 +40,7 @@ theorem stableLevyJ1CylPath_measure_ext (μ ν : Measure StableLevyJ1CylPath)
     intro I
     rw [Measure.map_map (hI I) stableLevyJ1CylPath_val_measurable]
     exact (h I).symm
-  letI (I : Finset StableLevyJ1Time) : IsProbabilityMeasure (P I) := by unfold P;infer_instance
+  let (I : Finset StableLevyJ1Time) : IsProbabilityMeasure (P I) := by unfold P;infer_instance
   have he := hμ.unique hν
   apply Measure.ext
   intro s hs
@@ -58,8 +58,8 @@ theorem stableLevyJ1_coordinate_model_law_unique {Ω Ξ : Type*} [MeasurableSpac
   let G := stableLevyJ1CylOfPath ∘ Y
   have hF : Measurable F := measurable_comap_iff.mpr (measurable_pi_iff.mpr hX)
   have hG : Measurable G := measurable_comap_iff.mpr (measurable_pi_iff.mpr hY)
-  haveI : IsProbabilityMeasure (P.map F) := (Measure.isProbabilityMeasure_map_iff hF.aemeasurable).mpr inferInstance
-  haveI : IsProbabilityMeasure (Q.map G) := (Measure.isProbabilityMeasure_map_iff hG.aemeasurable).mpr inferInstance
+  have : IsProbabilityMeasure (P.map F) := (Measure.isProbabilityMeasure_map_iff hF.aemeasurable).mpr inferInstance
+  have : IsProbabilityMeasure (Q.map G) := (Measure.isProbabilityMeasure_map_iff hG.aemeasurable).mpr inferInstance
   have hEq : P.map F = Q.map G := by
     apply stableLevyJ1CylPath_measure_ext
     intro I

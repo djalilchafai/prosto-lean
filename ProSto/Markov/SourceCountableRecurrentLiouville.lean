@@ -61,7 +61,7 @@ theorem liouville_harmonic_martingale_limit (S : SourceMarkovProcess Ω E) (f : 
   have hnorm (n : ℕ) : eLpNorm (M n) 1 S.measure ≤ C := by
     simpa using eLpNorm_le_of_ae_bound (μ := S.measure) (p := 1) (hme n).aestronglyMeasurable (ae_of_all _ fun ω => hb _)
   exact ⟨hm,fun _ _ => hb _,Filtration.stronglyMeasurable_limit_process'.measurable,
-    hm.submartingale.ae_tendsto_limitProcess hnorm⟩
+    hm.submartingale.ae_tendsto_limitProcess ((iSup_le hnorm).trans_lt ENNReal.coe_lt_top)⟩
 
 /-- The actual nth visit times strictly increase, enumerate all visits and
 extract a subsequence converging both to f(x) and to the martingale limit.

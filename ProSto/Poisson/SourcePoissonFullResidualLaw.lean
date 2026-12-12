@@ -43,7 +43,7 @@ theorem sourcePoisson_restricted_residual_law
   rw [Measure.map_map hp (measurable_sourcePoissonResidualAt s)]
   simp only [Function.comp_def]
   rw [Measure.map_apply hres hD, Measure.restrict_apply (hD.preimage hres)]
-  rw [Measure.map_apply hp hD, Measure.smul_apply]
+  rw [Measure.map_apply hp hD, smul_apply]
   have hf := sourcePoisson_residual_prefix_factorization rate hr s n B hB D hD
   have hc : (sourcePoissonWaitLaw rate)
       ((fun w : ℕ → ℝ => fun j : Fin (n+1) => w j.val) ⁻¹' D) =
@@ -69,7 +69,7 @@ theorem sourcePoisson_residual_independent_past (rate : ℝ) (hr : 0 < rate) (s 
   have he := congrArg (fun μ : Measure (ℕ → ℝ) => μ D) hm
   rw [Measure.map_apply (measurable_sourcePoissonResidualAt s) hD,
     Measure.restrict_apply (hD.preimage (measurable_sourcePoissonResidualAt s)),
-    Measure.smul_apply] at he
+    smul_apply] at he
   have hl := (sourcePoisson_residual_law rate hr s).map_eq
   have hmass : (sourcePoissonWaitLaw rate) (sourcePoissonResidualAt s ⁻¹' D) =
       (sourcePoissonWaitLaw rate) D := by

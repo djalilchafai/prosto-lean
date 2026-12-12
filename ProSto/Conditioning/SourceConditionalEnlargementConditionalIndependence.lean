@@ -25,7 +25,7 @@ def SourceConditionalIndependentOfSigma {Ω E : Type*} [mΩ : MeasurableSpace Ω
     (hB : B ≤ mΩ) (hC : C ≤ mΩ) (X : Ω → E) (hX : AEMeasurable[mΩ] X P)
     (hIndep : Indep C (MeasurableSpace.comap X inferInstance ⊔ B) P) :
     SourceConditionalIndependentOfSigma (mΩ:=mΩ) P B hB C hC X hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   intro U hU D hD
   let A := X ⁻¹' U
   have ha : NullMeasurableSet A P := hX.nullMeasurableSet_preimage hU
@@ -62,7 +62,7 @@ def SourceConditionalIndependentOfSigma {Ω E : Type*} [mΩ : MeasurableSpace Ω
       sourceConditionalEventProbability P B hB (A ∩ D) (hANull.inter (hC D hD).nullMeasurableSet) =ᵐ[P]
         fun ω => sourceConditionalEventProbability P B hB A hANull ω *
           sourceConditionalEventProbability P B hB D (hC D hD).nullMeasurableSet ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   rcases hA with ⟨U,hU,rfl⟩
   exact ⟨hX.nullMeasurableSet_preimage hU,
     sourceConditionalIndependentOfSigma_of_indep_join P B C hB hC X hX hIndep U hU D hD⟩

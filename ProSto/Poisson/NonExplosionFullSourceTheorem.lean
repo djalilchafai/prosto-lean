@@ -30,7 +30,7 @@ theorem nonexpl_full_source_theorem (C : SourceMarkovProcess Ω S)
         ∀ t : ℝ≥0, ∃! n : ℕ,
           sourcePoissonArrival (fun k => sourceCtmcWait (fun k ω => C.trajectory ω k) A k ω) n ≤ t ∧
           (t : ℝ) < sourcePoissonArrival (fun k => sourceCtmcWait (fun k ω => C.trajectory ω k) A k ω) (n+1)) := by
-  letI := C.probability
+  let := C.probability
   let Z : ℕ → Ω → S := fun k ω => C.trajectory ω k
   have hZ (k : ℕ) : Measurable (Z k) := (measurable_pi_apply k).comp C.measurable_trajectory
   refine ⟨?_, sourceCtmc_divergence_probability C.measure Z hZ A hA rate hr hlaw hiA hZA, ?_⟩

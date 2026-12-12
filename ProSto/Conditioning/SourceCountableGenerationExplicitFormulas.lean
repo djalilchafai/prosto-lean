@@ -156,7 +156,7 @@ theorem source_sequence_realCode_measurable
     {Ω : Type*} [MeasurableSpace Ω] (B : ℕ → Set Ω)
     (hB : ∀ n, MeasurableSet (B n)) :
     Measurable (source_sequence_realCode B) :=
-  measurable_subtype_coe.comp (source_sequence_cantorCode_measurable B hB)
+  measurable_subtypeVal.comp (source_sequence_cantorCode_measurable B hB)
 
 theorem source_sequence_marczewskiCode_measurable
     {Ω : Type*} [MeasurableSpace Ω] (B : ℕ → Set Ω)

@@ -19,7 +19,7 @@ def sourcePositiveConditionalAECandidate {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (hX : AEMeasurable X P) (hW : Measurable[mΩ] W) (he : X =ᵐ[P] W) :
     sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB X hX =ᵐ[P]
       sourcePositiveConditionalCandidate P B hB W hW := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourcePositiveCandidate_congr_ae P B hB _ _ hX.measurable_mk hW
     (hX.ae_eq_mk.symm.trans he)
 
@@ -29,7 +29,7 @@ def sourcePositiveConditionalAECandidate {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (hX : AEMeasurable X P) (hW : AEMeasurable W P) (he : X =ᵐ[P] W) :
     sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB X hX =ᵐ[P]
       sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB W hW := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourcePositiveCandidate_congr_ae P B hB _ _ hX.measurable_mk hW.measurable_mk
     (hX.ae_eq_mk.symm.trans (he.trans hW.ae_eq_mk))
 
@@ -39,7 +39,7 @@ def sourcePositiveConditionalAECandidate {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (hX : AEMeasurable X P) (hZ : Measurable[B] Z) :
     (∫⁻ ω, X ω*Z ω ∂P) =
       ∫⁻ ω, sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB X hX ω*Z ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   calc
     _ = ∫⁻ ω, hX.mk X ω*Z ω ∂P := lintegral_congr_ae
       (hX.ae_eq_mk.mono fun ω h => congrArg (fun x : ℝ≥0∞ => x*Z ω) h)
@@ -52,7 +52,7 @@ def sourcePositiveConditionalAECandidate {Ω : Type*} [mΩ : MeasurableSpace Ω]
     sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB (fun ω => X ω*Z ω)
       (hX.mul (hZ.mono hB le_rfl).aemeasurable) =ᵐ[P]
       fun ω => Z ω*sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB X hX ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have he : (fun ω => X ω*Z ω) =ᵐ[P] fun ω => hX.mk X ω*Z ω :=
     hX.ae_eq_mk.mono fun ω h => congrArg (fun x : ℝ≥0∞ => x*Z ω) h
   exact (sourcePositiveAECandidate_eq_raw P B hB _ _
@@ -64,7 +64,7 @@ def sourcePositiveConditionalAECandidate {Ω : Type*} [mΩ : MeasurableSpace Ω]
     {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω)
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (Z : Ω → ℝ≥0∞)
     (hZ : AEMeasurable Z (P.trim hB)) : AEMeasurable Z P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have he : Z =ᵐ[P] hZ.mk Z := ae_eq_of_ae_eq_trim hZ.ae_eq_mk
   exact (hZ.measurable_mk.mono hB le_rfl).aemeasurable.congr he.symm
 
@@ -75,7 +75,7 @@ def sourcePositiveConditionalAECandidate {Ω : Type*} [mΩ : MeasurableSpace Ω]
     sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB (fun ω => X ω*Z ω)
       (hX.mul (sourceMultiplier_aemeasurable_of_trim (mΩ:=mΩ) P B hB Z hZ)) =ᵐ[P]
       fun ω => Z ω*sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB X hX ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let W := hZ.mk Z
   have hmW : Measurable[B] W := hZ.measurable_mk
   have he : Z =ᵐ[P] W := ae_eq_of_ae_eq_trim hZ.ae_eq_mk

@@ -74,7 +74,7 @@ theorem return_previous_state_slices (K : E → E → ℝ≥0∞) (hr : ∀ x, �
     exact ⟨condD.symm,fac.trans hprod.symm,hprod,fun hD => occupied fac hD (measure_ne_top L.measure _)⟩
   · calc
       _ = ∑' n, ∑' z, P (D n z ∩ C (n+1) y) := tsum_congr per
-      _ = ∑' z, ∑' n, P (D n z ∩ C (n+1) y) := ENNReal.tsum_comm
+      _ = ∑' z, ∑' n, P (D n z ∩ C (n+1) y) := tsum_comm
       _ = _ := by
         apply tsum_congr; intro z
         simp_rw [slice,ENNReal.tsum_mul_left]
@@ -90,7 +90,7 @@ theorem archived_survival_diagonal_boundary (K : E → E → ℝ≥0∞) (hr : �
   intro P
   refine ⟨fun z hz n => by ext ω; simp; exact fun he h => hz (he.symm.trans h),?_,?_⟩
   · have hset : {ω : ℕ → E | ω 0=x ∧ beforeReturnTime (actualFirstReturn x) 0 ω}={ω | ω 0=x} := by
-      ext ω; simp [before_actualFirstReturn_iff]; omega
+      ext ω; simp [before_actualFirstReturn_iff]
     rw [hset]; exact ((canonicalSourceLawFrom K hr x).initial_atom x).trans (canonicalSourceLawFrom_initial_self K hr x)
   · intro n hn; ext ω; simp only [mem_ofPred_eq,notMem_empty,iff_false,not_and]
     intro he hb; exact (before_actualFirstReturn_iff x ω n).mp hb n hn le_rfl he

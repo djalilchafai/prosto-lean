@@ -141,7 +141,7 @@ def footnoteFiltration : Filtration ℕ (inferInstance : MeasurableSpace Footnot
     by_cases hi : i = 0
     · by_cases hj : j = 0
       · simp [hi, hj]
-      · simp only [hi, hj, if_true, if_false]; exact le_top
+      · simp only [hi, hj, ite_true, ite_false]; exact le_top
     · have hj : j ≠ 0 := by omega
       simp [hi, hj]
   le' n := fun s _ => MeasurableSet.of_discrete
@@ -157,7 +157,7 @@ theorem footnoteTime_isStoppingTime : IsStoppingTime footnoteFiltration footnote
     refine ⟨{true}, trivial, ?_⟩
     ext ω; fin_cases ω <;> simp [footnoteTime]
   · change MeasurableSet[if n = 0 then _ else ⊤] _
-    rw [if_neg hn]; trivial
+    rw [ite_eq_right hn]; trivial
 
 /-- Footnote, lines 1234–1240: with `P = δ₀`, `T = 0` almost surely, `{T = 0}`
 has probability one but is not `Ω`, `{T = 1}` is null but not empty, and
@@ -174,7 +174,7 @@ theorem source_ae_constant_stoppingSigma_ne :
   have hnot : ¬ MeasurableSet[footnoteFiltration 0] ({1} : Set FootnoteOmega) := by
     change ¬ MeasurableSet[if (0 : ℕ) = 0 then
       MeasurableSpace.comap (fun ω : FootnoteOmega => decide (ω = 0)) ⊤ else ⊤] _
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     rintro ⟨s, _, hs⟩
     have h1 : (1 : FootnoteOmega) ∈ (fun ω : FootnoteOmega => decide (ω = 0)) ⁻¹' s := by
       rw [hs]; rfl
@@ -188,14 +188,14 @@ theorem source_ae_constant_stoppingSigma_ne :
     · have h1 : MeasurableSet[footnoteFiltration 1] ({1} : Set FootnoteOmega) := by
         change MeasurableSet[if (1 : ℕ) = 0 then
           MeasurableSpace.comap (fun ω : FootnoteOmega => decide (ω = 0)) ⊤ else ⊤] _
-        rw [if_neg one_ne_zero]; trivial
+        rw [ite_eq_right one_ne_zero]; trivial
       exact le_iSup (fun n => (footnoteFiltration n : MeasurableSpace FootnoteOmega)) 1 _ h1
     · by_cases hi : i = 0
       · subst hi
         convert @MeasurableSet.empty _ (footnoteFiltration 0)
         ext ω; fin_cases ω <;> simp [footnoteTime]
       · change MeasurableSet[if i = 0 then _ else ⊤] _
-        rw [if_neg hi]; trivial
+        rw [ite_eq_right hi]; trivial
   refine ⟨Measure.dirac.isProbabilityMeasure, ?_, ?_, ?_, ?_, ?_, hin, hnot, ?_⟩
   · exact (ae_dirac_iff MeasurableSet.of_discrete).mpr (by simp [footnoteTime])
   · rw [Measure.dirac_apply' _ MeasurableSet.of_discrete]; simp [footnoteTime]

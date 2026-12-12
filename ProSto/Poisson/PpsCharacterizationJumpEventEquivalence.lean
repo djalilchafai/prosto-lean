@@ -236,7 +236,7 @@ theorem firstJumpEvent_measure_eq_gridCountEvent
     gridCountEvent_measurable N t hn hN
   have hevents : firstJumpEvent N t hn =ᵐ[μ] gridCountEvent N t hn := by
     filter_upwards [hmono, hcont] with ω hmonoω hcontω
-    exact propext (firstJumpEvent_at_iff_gridCounts_at_of_rightContinuous
+    exact (firstJumpEvent_at_iff_gridCounts_at_of_rightContinuous
       (N ω) t hn hmonoω hcontω)
   exact ⟨hFirstMeas, hgrid, MeasureTheory.measure_congr hevents⟩
 

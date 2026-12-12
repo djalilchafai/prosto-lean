@@ -56,7 +56,7 @@ theorem poissonBus_original_atom_event_ae
     {ω | poissonBusBackward t (fun i => E i ω)=t} =ᵐ[P]
       {ω | t < sourcePoissonArrival (fun i => E i ω) 1} := by
   filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind] with ω hw
-  exact propext (poissonBus_backward_atom_event _ t ht hw.1 hw.2)
+  exact poissonBus_backward_atom_event _ t ht hw.1 hw.2
 
 theorem poissonBus_window_count_hasLaw
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]

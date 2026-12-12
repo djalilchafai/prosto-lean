@@ -39,7 +39,7 @@ theorem constructCmHistory_singleton_probability
             uniformSequenceMeasure) {x} = ν x := by
         rw [hInitial, inverseCdfMassLaw, Measure.sum_apply _ (measurableSet_singleton x)]
         rw [tsum_eq_single x]
-        · simp [Measure.smul_apply]
+        · simp [smul_apply]
         · intro z hzx
           simp [hzx]
       have hEvent : {ω | constructCmHistory ν hν P hP 0 ω = a} =

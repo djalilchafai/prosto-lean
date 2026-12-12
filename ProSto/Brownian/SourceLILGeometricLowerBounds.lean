@@ -36,7 +36,7 @@ theorem source_lil_geometric_lower_tail {Ω : Type*} [MeasurableSpace Ω]
     exact (Real.rpow_natCast_mul θ.property n (1/2)).symm
   have hsum := lli_geometric_lower_events_tsum_eq_top P B hB hm θ hθ hθ1
   have htail : (∑' n : ℕ, P (lliGeometricLowerEvent B θ (n+1))) = ∞ := by
-    rw [tsum_eq_zero_add' ENNReal.summable] at hsum
+    rw [tsum_eq_zero_add' CompleteLattice.summable] at hsum
     simpa [ENNReal.add_eq_top,measure_ne_top] using hsum
   refine ⟨?_,hq1,lli_geometric_lower_events_independent P B hB hm θ hθ hθ1,htail⟩
   filter_upwards [lli_geometric_log_eventually_pos θ hθ hθ1,

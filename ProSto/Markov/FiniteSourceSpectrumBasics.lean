@@ -25,7 +25,7 @@ theorem finiteSourceSpectrum_eigenvector (K : E → E → ℝ) (ζ : ℂ)
 theorem finiteSourceSpectrum_of_eigenvector (K : E → E → ℝ) (ζ : ℂ)
     (v : E → ℂ) (hne : v≠0) (hv : ∀ x,(∑ y,(K x y : ℂ)*v y)=ζ*v x) :
     ζ∈spectrum ℂ (finiteSourceComplexMatrix K) := by
-  rw [← Matrix.spectrum_toLin',← Module.End.hasEigenvalue_iff_mem_spectrum]
+  rw [← Matrix.spectrum_mulVecLin,← Module.End.hasEigenvalue_iff_mem_spectrum]
   apply Module.End.hasEigenvalue_of_hasEigenvector (x := v)
   exact ⟨Module.End.mem_eigenspace_iff.mpr (by ext x; exact hv x),hne⟩
 
@@ -35,9 +35,9 @@ theorem finiteSourceSpectrum_norm_le_one (K : E → E → ℝ)
   obtain ⟨v,hne,hv⟩ := finiteSourceSpectrum_eigenvector K ζ hζ
   have hn : Nonempty E := by
     by_contra h
-    haveI : IsEmpty E := not_nonempty_iff.mp h
+    have : IsEmpty E := not_nonempty_iff.mp h
     exact hne (Subsingleton.elim _ _)
-  letI := hn
+  let := hn
   obtain ⟨x,_,hx⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty (fun x => ‖v x‖)
   have hmax : ∀ y,‖v y‖≤‖v x‖ := fun y => hx ▸ Finset.le_sup' (fun y => ‖v y‖) (Finset.mem_univ y)
   have hxpos : 0<‖v x‖ := by

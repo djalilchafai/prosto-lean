@@ -19,7 +19,7 @@ lemma continuousLocal_dyadicBadCoefficients_measurable {Ω : Type*} [MeasurableS
     (M : ℝ≥0 → Ω → ℝ) (hm : ∀ t, Measurable (M t)) (T : ℕ) (ε : ℝ) (n : ℕ) :
     MeasurableSet (continuousLocal_dyadicBadCoefficients M T ε n) := by
   unfold continuousLocal_dyadicBadCoefficients
-  simp only [setOf_exists]
+  simp only [ofPred_exists]
   apply MeasurableSet.iUnion
   intro j
   apply MeasurableSet.iUnion
@@ -27,7 +27,7 @@ lemma continuousLocal_dyadicBadCoefficients_measurable {Ω : Type*} [MeasurableS
   by_cases hi : i < T*(2 : ℕ)^(n+j)
   · simpa only [hi,true_and,Pi.sub_apply] using measurableSet_lt measurable_const
       (((hm _).sub (hm _)).abs)
-  · simp only [hi,false_and,setOf_false]
+  · simp only [hi,false_and,ofPred_false]
     exact MeasurableSet.empty
 
  theorem continuousLocal_dyadicBadCoefficients_probability {Ω : Type*} [MeasurableSpace Ω]

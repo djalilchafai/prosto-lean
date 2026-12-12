@@ -15,7 +15,7 @@ noncomputable section
     (P : Measure Ω) [IsProbabilityMeasure P] (F : Filtration ℝ≥0 mΩ)
     (M A : ℝ≥0 → Ω → ℝ) (hA : IsSourceContinuousBracket F P M A) :
     IsSourceContinuousQuadraticVariation F P M A := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   obtain ⟨N,C,hNC,hnc,hcc,hc0,hcm,he⟩ := continuousLocal_completed_intrinsic_pair P F hA
   obtain ⟨D,hND,hNQ,hdc,hd0,hdm⟩ := continuousLocal_complete_raw_quadratic_clock_exists
     (continuousLocalCompletedAugmentedFiltration_complete P F) N hNC.local_martingale hnc

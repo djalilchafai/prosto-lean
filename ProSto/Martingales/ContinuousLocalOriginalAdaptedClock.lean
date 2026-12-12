@@ -23,7 +23,7 @@ lemma continuousLocal_originalAdaptedClock_adapted {Ω : Type*} [mΩ : Measurabl
       (continuousLocal_originalDyadicClockValue M u k (continuousLocal_physicalDyadicCell k t)) :=
     (continuousLocal_originalDyadicClockValue_measurable F M hm u k _).mono
       (F.mono (continuousLocal_physicalDyadicCell_bounds k t).1)
-  letI : MeasurableSpace Ω := F t
+  let : MeasurableSpace Ω := F t
   have hk (k : ℕ) : Measurable (fun ω => (continuousLocal_originalDyadicClockValue M u k
       (continuousLocal_physicalDyadicCell k t) ω : EReal)) := (hs k).measurable.coe_real_ereal
   exact ((Measurable.liminf hk).ereal_toReal).stronglyMeasurable

@@ -40,7 +40,7 @@ theorem sourceConvexNormalization_gap_measurable
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (X : Ω → ℝ) (hi : Integrable X P)
     (φ : ℝ → ℝ) (hφ : ConvexOn ℝ univ φ) (a b : ℝ) :
     Measurable[B] (sourceConvexArchiveAffineConditionalGap (mΩ:=mΩ) P B hB X hi φ hφ a b) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hm := sourcePositiveCandidate_measurable P B hB _
     (sourceConvexNormalization_input_aemeasurable P X hi φ hφ a b).measurable_mk
   exact hm.sub (ENNReal.measurable_ofReal.comp

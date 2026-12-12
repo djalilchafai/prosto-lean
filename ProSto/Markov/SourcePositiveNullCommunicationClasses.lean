@@ -46,7 +46,7 @@ private theorem restricted_class_return_mean (K : E → E → ℝ≥0∞) (hr : 
   by_contra hn
   apply hz
   rw [canonicalReturnOccupationWeight,meanVisits_eq_tsum_actualReturnKilledMarginal]
-  exact ENNReal.tsum_eq_zero.mpr (fun n => outside n z hn)
+  exact tsum_eq_zero_iff.mpr (fun n => outside n z hn)
 
 theorem positive_and_null_recurrence_class_properties (K : E → E → ℝ≥0∞) (hr : ∀ z, ∑' y,K z y=1)
     {x y : E} (hxy : sourceKernelCommunicates K x y) :

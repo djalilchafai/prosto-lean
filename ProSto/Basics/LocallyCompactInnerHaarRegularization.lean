@@ -82,7 +82,7 @@ theorem innerHaarRegularization_mulLeftInvariant
   constructor
   intro g
   let e := Homeomorph.mulLeft g
-  haveI : (Measure.map e (innerHaarRegularization μ)).InnerRegular :=
+  have : (Measure.map e (innerHaarRegularization μ)).InnerRegular :=
     Measure.InnerRegular.map e
   apply Measure.ext
   intro A hA

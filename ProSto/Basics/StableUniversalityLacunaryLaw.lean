@@ -43,7 +43,7 @@ instance stableUniversalityLacunaryLaw_probability : IsProbabilityMeasure stable
   have hm : stableUniversalityPositiveLaw.map (fun x : ℝ => -x) Set.univ=1 := by
     rw [Measure.map_apply (by fun_prop) MeasurableSet.univ]
     simp
-  simp only [stableUniversalityLacunaryLaw, Measure.add_apply, Measure.smul_apply, hm,
+  simp only [stableUniversalityLacunaryLaw, add_apply, smul_apply, hm,
     measure_univ, smul_eq_mul, mul_one]
   rw [←add_smul]
   norm_num

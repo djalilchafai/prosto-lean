@@ -104,14 +104,14 @@ theorem source_marczewskiRealCode_measurable
     linarith
   rw [hcode]
   exact (measurable_id.div_const 2).comp
-    (measurable_subtype_coe.comp
+    (measurable_subtypeVal.comp
       (source_countableGenerator_cantorCode_measurable Ω))
 
 /-- Coercing the Cantor-valued code to the real line remains measurable. -/
 theorem source_countableGenerator_realCode_measurable
     (Ω : Type*) [MeasurableSpace Ω] [MeasurableSpace.CountablyGenerated Ω] :
     Measurable (source_countableGenerator_realCode Ω) := by
-  exact measurable_subtype_coe.comp
+  exact measurable_subtypeVal.comp
     (source_countableGenerator_cantorCode_measurable Ω)
 
 /-- The subset of the Cantor set whose recovered `n`th bit is one. -/
@@ -133,13 +133,13 @@ theorem source_cantorBitOneSet_isClosed (n : ℕ) :
 /-- Each real bit cylinder is compact, hence Borel measurable. -/
 theorem source_cantorRealBitOneSet_measurable (n : ℕ) :
     MeasurableSet (source_cantorRealBitOneSet n) := by
-  letI : CompactSpace {x : ℝ // x ∈ cantorSet} :=
+  let : CompactSpace {x : ℝ // x ∈ cantorSet} :=
     (isCompact_iff_compactSpace).mp isCompact_cantorSet
   have hcompact : IsCompact (source_cantorBitOneSet n) :=
     isCompact_univ.of_isClosed_subset (source_cantorBitOneSet_isClosed n) (by intro z hz; trivial)
   have himage : IsCompact (source_cantorRealBitOneSet n) := by
     unfold source_cantorRealBitOneSet
-    exact hcompact.image continuous_subtype_val
+    exact hcompact.image continuous_subtypeVal
   exact himage.isClosed.measurableSet
 
 /-- The `n`th source generator is recovered exactly by the `n`th ternary bit

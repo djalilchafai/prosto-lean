@@ -16,7 +16,7 @@ theorem finiteMarkov_zeroVariance_step (S : SourceMarkovProcess Ω E)
     (μ : Measure E) (hμ : IsProbabilityMeasure μ)
     (hInv : InvariantENNWeight (realKernelENN K) (fun x => μ {x})) (g : E → ℝ)
     (hv : finiteMarkovPoissonVariance K μ g=0) : ∀ x,finiteMarkovStepVariance K g x=0 := by
-  letI := hμ
+  let := hμ
   have hi := finiteMarkov_actual_irreducible S K hK hrow htransition hirr
   have hiK : ∀ x y,∃ n,0<n ∧ 0<countableKernelPower (realKernelENN K) n x y := by
     simpa only [htransition] using hi
@@ -41,7 +41,7 @@ theorem finiteMarkov_zeroVariance_martingale (S : SourceMarkovProcess Ω E)
     (hInv : InvariantENNWeight (realKernelENN K) (fun x => μ {x})) (g : E → ℝ)
     (hv : finiteMarkovPoissonVariance K μ g=0) :
     ∀ᵐ ω ∂S.measure,∀ n,finiteMarkovCompensated S K g n ω=0 := by
-  letI := S.probability
+  let := S.probability
   let M := finiteMarkovCompensated S K g
   let ℱ := sourceMarkovProcessFiltration S
   have hstep := finiteMarkov_zeroVariance_step S K hK hrow htransition hirr μ hμ hInv g hv

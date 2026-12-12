@@ -43,7 +43,7 @@ theorem conditionalKernel_nonnegative_real_expectation
     (ν ⊗ₘ K)⁻[(fun p : F × E => ENNReal.ofReal (φ p.2)) |
       MeasurableSpace.comap Prod.fst inferInstance] =ᵐ[ν ⊗ₘ K]
         fun p => ∫⁻ x, ENNReal.ofReal (φ x) ∂K p.1 :=
-  conditionalKernel_eq_condLExp ν K _ (ENNReal.measurable_ofReal.comp hφ)
+  conditionalKernel_eq_condLExp ν K (fun x => ENNReal.ofReal (φ x)) (ENNReal.measurable_ofReal.comp hφ)
 
 /-- Integrable vector observables have conditional means given by the same
 source kernel. Fubini also proves that the kernel means exist almost surely. -/

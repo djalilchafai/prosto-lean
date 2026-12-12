@@ -42,7 +42,7 @@ namespace ProSto.Basics
     stableUniversalityIid_hasLaw,stableUniversalityIid_integrable,stableUniversalityIid_centered,
     stableUniversalityIid_second_moment_infinite,?_,?_,?_⟩
   · intro a b ha ν hν α c hα hc hφ
-    letI := hν
+    let := hν
     exact stableUniversality_no_power_modulus_limit stableUniversalityIidProbability stableLevyOriginalCoordinate
       stableLevyOriginalCoordinate_measurable stableUniversalityIid_independent stableUniversalityIid_hasLaw
       a b ha ν α c hα hc hφ

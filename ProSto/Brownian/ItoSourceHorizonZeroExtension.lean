@@ -16,7 +16,7 @@ lemma sourceItoHorizonIntegrand_memLp_iff (H : ℝ≥0 → Ω → ℝ) (T : ℝ�
     MemLp (sourceItoHorizonIntegrand H T) 2 ((volume : Measure ℝ).prod P) ↔
       MemLp (fun p : ℝ × Ω => H (Real.toNNReal p.1) p.2) 2 (itoSourceTimeProbability P T) := by
   rw [sourceItoHorizonIntegrand,memLp_indicator_iff_restrict
-    (measurableSet_Ioc.prod MeasurableSet.univ),itoSourceTimeProbability,
+    (measurableSet_Ioc.prod MeasurableSet.univ).nullMeasurableSet,itoSourceTimeProbability,
     Measure.restrict_prod_eq_prod_univ]
 
 lemma sourceItoHorizonIntegrand_memLp (H : ℝ≥0 → Ω → ℝ)
@@ -73,7 +73,7 @@ lemma global_horizon_difference_norm (a : ItoSourceDyadicElement P F T)
     eLpNorm (fun p : ℝ × Ω => a.integrand p-H (Real.toNNReal p.1) p.2) 2
       (itoSourceTimeProbability P T) := by
   rw [itoSourceTimeProbability,Measure.restrict_prod_eq_prod_univ,
-    ← eLpNorm_indicator_eq_eLpNorm_restrict (measurableSet_Ioc.prod MeasurableSet.univ)]
+    ← eLpNorm_indicator_eq_eLpNorm_restrict (measurableSet_Ioc.prod MeasurableSet.univ).nullMeasurableSet]
   apply eLpNorm_congr_ae
   filter_upwards [a.integrand_horizon_indicator_ae] with p hp
   change a.integrand p-(Ioc (0 : ℝ) (T : ℝ) ×ˢ univ).indicator

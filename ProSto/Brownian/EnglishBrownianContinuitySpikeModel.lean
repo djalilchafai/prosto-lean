@@ -30,7 +30,7 @@ theorem englishBrownianSpikeClock_ne_ae (t : ℝ≥0) :
       englishBrownianSpikeLaw :=
     brownianSourceScalarModel_time_one_law.comp
       (measurePreserving_eval (fun _ : Fin 1 => preBrownianNormalProduct) 0).hasLaw
-  letI := nullSingletonClass_gaussianReal (μ := 0) (show (1 : ℝ≥0) ≠ 0 by norm_num)
+  let := nullSingletonClass_gaussianReal (μ := 0) (show (1 : ℝ≥0) ≠ 0 by norm_num)
   have hz : englishBrownianSpikeLaw {ω | brownianSourceVectorModel 1 1 ω 0 = Real.log ((t:ℝ)-1)} = 0 := by
     have h := hl.measure_eq (p := fun x => x = Real.log ((t:ℝ)-1)) (by measurability)
     simpa using h

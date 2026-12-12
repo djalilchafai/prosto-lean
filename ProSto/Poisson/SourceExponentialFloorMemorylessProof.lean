@@ -19,7 +19,7 @@ private theorem independent_of_constant_floor_condition
     apply Measure.ext_of_singleton
     intro z
     rw [Measure.map_apply mf (measurableSet_singleton _),Measure.restrict_apply ((measurableSet_singleton _).preimage mf),
-      Measure.smul_apply,Measure.map_apply mf (measurableSet_singleton _),smul_eq_mul]
+      smul_apply,Measure.map_apply mf (measurableSet_singleton _),smul_eq_mul]
     by_cases hz : P {ω | F ω=z}=0
     · have h0 : P (F ⁻¹' {z})=0 := hz
       rw [h0,mul_zero]
@@ -32,7 +32,7 @@ private theorem independent_of_constant_floor_condition
       P (F ⁻¹' U ∩ D ⁻¹' B) = Q B * P (F ⁻¹' U) := by
     have h := congrArg (fun μ : Measure ℤ => μ U) hmeas
     simpa only [Measure.map_apply mf hU,Measure.restrict_apply (hU.preimage mf),
-      Measure.smul_apply,smul_eq_mul] using h
+      smul_apply,smul_eq_mul] using h
   have hQ : P (D ⁻¹' B) = Q B := by simpa using all univ MeasurableSet.univ
   rw [hQ,mul_comm,all A hA]
 
@@ -76,9 +76,8 @@ theorem geoexp_floor_memoryless_proof {Ω : Type*} [MeasurableSpace Ω]
         P ({ω | (n:ℝ)<Y ω} ∩ (fun ω => Y ω-n) ⁻¹' (Iio 1 ∩ A)) := by
       apply measure_congr
       filter_upwards [noatom n] with ω hn
-      change ((Int.floor (Y ω)=(n:ℤ)) ∧ Y ω-(Int.floor (Y ω):ℝ)∈A) =
+      change ((Int.floor (Y ω)=(n:ℤ)) ∧ Y ω-(Int.floor (Y ω):ℝ)∈A) ↔
         ((n:ℝ)<Y ω ∧ Y ω-n<1 ∧ Y ω-n∈A)
-      apply propext
       constructor
       · rintro ⟨he,hv⟩
         have hb := Int.floor_eq_iff.mp he

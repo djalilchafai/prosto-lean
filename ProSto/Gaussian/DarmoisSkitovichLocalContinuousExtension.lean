@@ -21,7 +21,7 @@ theorem darmoisSkitovich_continuous_germ_extension (f : ℝ → ℝ)
     have hxR : |x| < R := hx'.trans_lt (by linarith)
     exact (hball (by simpa only [Metric.mem_ball,Real.dist_eq,sub_zero] using hxR)).continuousWithinAt
   let fc : C(Metric.closedBall (0:ℝ) (R/2),ℝ) :=
-    ⟨fun x => f x, continuousOn_iff_continuous_restrict.mp hcont⟩
+    ⟨fun x => f x, continuousOn_iff_continuous_domRestrict.mp hcont⟩
   obtain ⟨g,hg⟩ := fc.exists_restrict_eq Metric.isClosed_closedBall
   refine ⟨g,?_⟩
   filter_upwards [Metric.ball_mem_nhds (0:ℝ) hr] with x hx

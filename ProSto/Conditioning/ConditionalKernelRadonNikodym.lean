@@ -75,14 +75,14 @@ theorem exists_jointRationalHalfLineDensity
   let νr : Measure F := jointRationalHalfLineSubmeasure ρ r
   have hνr_le : νr ≤ ν := by
     exact jointRationalHalfLineSubmeasure_le_marginal ρ r
-  letI : IsFiniteMeasure ν := by
+  let : IsFiniteMeasure ν := by
     dsimp [ν, jointFirstMarginal]
     infer_instance
-  letI : IsFiniteMeasure νr := ⟨by
+  let : IsFiniteMeasure νr := ⟨by
     calc
       νr Set.univ ≤ ν Set.univ := hνr_le Set.univ
       _ < ∞ := measure_lt_top ν Set.univ⟩
-  letI : Measure.HaveLebesgueDecomposition νr ν :=
+  let : Measure.HaveLebesgueDecomposition νr ν :=
     Measure.haveLebesgueDecomposition_of_finiteMeasure
   have hνr_ac : νr ≪ ν := Measure.absolutelyContinuous_of_le hνr_le
   have hRN_le : νr.rnDeriv ν ≤ᵐ[ν] 1 := Measure.rnDeriv_le_one_of_le hνr_le

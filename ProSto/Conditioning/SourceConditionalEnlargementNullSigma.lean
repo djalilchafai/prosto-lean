@@ -22,7 +22,7 @@ def sourceZeroOneSigma {Ω : Type*} [mΩ : MeasurableSpace Ω]
     refine ⟨MeasurableSet.iUnion (fun n => (hA n).1),?_⟩
     by_cases hn : ∀ n, P (A n)=0
     · exact Or.inl (measure_iUnion_null hn)
-    · push_neg at hn
+    · push Not at hn
       obtain ⟨n,hn⟩ := hn
       have hp : P (A n)=1 := (hA n).2.resolve_left hn
       apply Or.inr
@@ -67,7 +67,7 @@ def sourceNullGeneratedSigma {Ω : Type*} [mΩ : MeasurableSpace Ω]
  theorem sourceZeroOneSigma_independent {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P] (H : MeasurableSpace Ω) :
     Indep (sourceZeroOneSigma (mΩ:=mΩ) P) H P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   change ∀ A D, MeasurableSet[sourceZeroOneSigma (mΩ:=mΩ) P] A → MeasurableSet[H] D →
     ∀ᵐ _ : Unit ∂(Measure.dirac () : Measure Unit), P (A ∩ D)=P A*P D
   intro A D hA hD
@@ -82,7 +82,7 @@ def sourceNullGeneratedSigma {Ω : Type*} [mΩ : MeasurableSpace Ω]
  theorem sourceNullGeneratedSigma_independent {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P] (H : MeasurableSpace Ω) :
     Indep (sourceNullGeneratedSigma (mΩ:=mΩ) P) H P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   rw [sourceNullGeneratedSigma_eq_zeroOne P]
   exact sourceZeroOneSigma_independent P H
 

@@ -29,7 +29,7 @@ private theorem law_gives_finite_mean (K : E → E → ℝ≥0∞) (hr : ∀ z, 
   have norm := invariantENNWeight_normalize K π hm x hp.ne' ((probabilityENNWeight_finite_nonzero π hs).1 x)
   have he := canonicalReturnOccupation_le_normalized_invariant K hr x _ norm.1 norm.2
   rw [canonicalMeanReturnTime_eq_tsum]
-  apply lt_of_le_of_lt (ENNReal.tsum_le_tsum he)
+  apply lt_of_le_of_lt (tsum_le_tsum he)
   simp only [div_eq_mul_inv,ENNReal.tsum_mul_right,hs,one_mul]
   exact (ENNReal.inv_ne_top.mpr hp.ne').lt_top
 
@@ -62,17 +62,17 @@ theorem closed_positive_class_supports_probability (K : E → E → ℝ≥0∞) 
     have hp : IsProbabilityMeasure π := ⟨by
       change (Measure.sum _) univ=1
       rw [Measure.sum_apply _ MeasurableSet.univ]
-      simpa only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one] using hs⟩
-    letI := hp
+      simpa only [smul_apply,smul_eq_mul,measure_univ,mul_one] using hs⟩
+    let := hp
     refine ⟨π,hp,⟨NeZero.ne _,fun y => measure_ne_top _ _,fun y => by simpa only [mass] using hw y⟩,?_⟩
     change (Measure.sum _) Cᶜ=0
-    rw [Measure.sum_apply _ (Set.to_countable _).measurableSet,ENNReal.tsum_eq_zero]
+    rw [Measure.sum_apply _ (Set.to_countable _).measurableSet,tsum_eq_zero_iff]
     intro y
     by_cases hy : y∈C
-    · simp [Measure.smul_apply,Measure.dirac_apply,hy]
+    · simp [smul_apply,Measure.dirac_apply,hy]
     · have ho : canonicalReturnOccupationWeight K hr z y=0 := by
         rw [canonicalReturnOccupationWeight,meanVisits_eq_tsum_actualReturnKilledMarginal]
-        apply ENNReal.tsum_eq_zero.mpr
+        apply tsum_eq_zero_iff.mpr
         intro n
         apply measure_mono_null (s:=visitBeforeReturnEvent (fun n (ω : ℕ → E) => ω n) (actualFirstReturn z) n y)
           (t:={ω : ℕ → E | ω n=y}) (fun _ h => h.2)
@@ -84,7 +84,7 @@ theorem closed_positive_class_supports_probability (K : E → E → ℝ≥0∞) 
     rw [tsum_subtype_eq_of_support_subset (s:=C) (f:=fun z : E => π {z}) (fun z hz => by
       by_contra hn; exact hz (hzero z hn))]
     exact probabilityMeasure_atom_sum π hp
-  · letI := hfin
+  · let := hfin
     let x : C := hir.1.some
     obtain ⟨w,hw,_⟩ := (finite_irreducible_positiveRecurrent _ hrow hir.2 x).2.2
     exact fromSub w hw.1 hw.2

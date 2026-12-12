@@ -23,7 +23,7 @@ theorem gibbs_metropolis_energy_simulation {E Ω : Type*} [Countable E] [Nonempt
   refine ⟨?_, (metropolis_original_ergodic_limits S (gibbsMeasure V) (fun x => (data.2.2 x).2)
       R nr rows symm irr original).2.2.2.2 aper⟩
   intro x y h
-  rw [mhAcceptance,if_pos h,←(gibbs_energy_order_and_ratio V finite y x).2.2]
+  rw [mhAcceptance,ite_eq_left h,←(gibbs_energy_order_and_ratio V finite y x).2.2]
   congr 1;ring
 
 theorem metropolis_constant_energy_uniform {E : Type*} [Fintype E] [Nonempty E]

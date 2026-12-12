@@ -31,12 +31,12 @@ theorem stableDomain_original_space_cadlag_levy_fdd {Ω ι : Type*} [MeasurableS
     ⟨(PiLp.continuous_toLp 2 (fun _ : I => ℝ)).measurable.aemeasurable,rfl⟩
   have hlimit := hφ.fun_comp hraw
   refine ⟨horig.forall_aemeasurable,hlimit.aemeasurable,?_⟩
-  have he : (⟨(stableLevyCanonicalLaw α p h.alpha_pos h.alpha_lt_two h.balance_nonneg h.balance_le_one).map
+  have he : (stableLevyCanonicalLaw α p h.alpha_pos h.alpha_lt_two h.balance_nonneg h.balance_le_one).map
       (fun z : ℕ → ℝ => toLp 2 (fun j : I => stableLevyCanonicalProcess α p h.alpha_pos h.alpha_lt_two
-        h.balance_nonneg h.balance_le_one (v j.val) z)),inferInstance⟩ : ProbabilityMeasure (EuclideanSpace ℝ I)) =
-      ⟨(stableLevyFiniteObservationLaw α p h.alpha_pos h.alpha_lt_two h.balance_nonneg h.balance_le_one v I).map (toLp 2),inferInstance⟩ :=
-    Subtype.ext hlimit.map_eq
-  rw [he]
+        h.balance_nonneg h.balance_le_one (v j.val) z)) =
+      (stableLevyFiniteObservationLaw α p h.alpha_pos h.alpha_lt_two h.balance_nonneg h.balance_le_one v I).map (toLp 2) :=
+    hlimit.map_eq
+  simp only [he]
   exact horig.tendsto
 
 end ProSto.Basics

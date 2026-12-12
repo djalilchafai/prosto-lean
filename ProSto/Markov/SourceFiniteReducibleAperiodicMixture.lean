@@ -25,17 +25,17 @@ theorem finite_reducible_aperiodic_mixture_limit (S : SourceMarkovProcess Ω E)
   classical
   intro K hr C α M
   let Q := sourceRecurrentClassIndex K hr
-  letI := Fintype.ofFinite Q
-  letI := S.probability
-  letI (q : Q) := sourceRecurrentClassMeasure_probability K hr q
+  let := Fintype.ofFinite Q
+  let := S.probability
+  let (q : Q) := sourceRecurrentClassMeasure_probability K hr q
   let R := {z | sourceStateRecurrent K hr z}
   let μ := fun n => S.measure.map (fun ω => S.trajectory ω n)
-  letI (n : ℕ) : IsProbabilityMeasure (μ n) := (Measure.isProbabilityMeasure_map_iff (sourceMarkovProcess_coordinate_measurable S n).aemeasurable).mpr S.probability
+  let (n : ℕ) : IsProbabilityMeasure (μ n) := (Measure.isProbabilityMeasure_map_iff (sourceMarkovProcess_coordinate_measurable S n).aemeasurable).mpr S.probability
   obtain ⟨out,classLim,sumWeights⟩ := finite_recurrent_class_capture_weights S
   have prob : IsProbabilityMeasure M := by
     constructor
-    simpa [M,Measure.sum_apply,Measure.smul_apply] using sumWeights
-  letI := prob
+    simpa [M,Measure.sum_apply,smul_apply] using sumWeights
+  let := prob
   have setMass (n : ℕ) (B : Set E) : (∑ z, if z∈B then (μ n).real {z} else 0) =
       (S.measure {ω | S.trajectory ω n ∈ B}).toReal := by
     have hs : (Finset.univ.filter (·∈B) : Finset E) = B.toFinset := by ext;simp
@@ -53,17 +53,17 @@ theorem finite_reducible_aperiodic_mixture_limit (S : SourceMarkovProcess Ω E)
     simpa using ENNReal.toReal_mono ENNReal.one_ne_top (countableKernelPower_le_one K hr n x y)
   have onClass (q : Q) (z : E) (hz : z∈C q) : g z = p q := by
     dsimp only [g]
-    rw [Finset.sum_eq_single q,if_pos hz]
+    rw [Finset.sum_eq_single q,ite_eq_left hz]
     · intro b _ hb
-      exact if_neg (fun he => hb (sourceRecurrentClassIndex_unique K hr b q z he hz))
+      exact ite_eq_right (fun he => hb (sourceRecurrentClassIndex_unique K hr b q z he hz))
     · simp
   have no (z : E) (hz : z∉R) : g z=0 := by
     apply Finset.sum_eq_zero
     intro q _
-    exact if_neg (fun hq => hz ((sourceRecurrent_iff_mem_indexClass K hr z).mpr ⟨q,hq⟩))
+    exact ite_eq_right (fun hq => hz ((sourceRecurrent_iff_mem_indexClass K hr z).mpr ⟨q,hq⟩))
   have mixtureAtom : (M {y}).toReal = ∑ q : Q, (α q).toReal * p q := by
     rw [show M {y} = _ from Measure.sum_apply _ (measurableSet_singleton y),tsum_fintype]
-    simp only [Measure.smul_apply,smul_eq_mul]
+    simp only [smul_apply,smul_eq_mul]
     rw [ENNReal.toReal_sum (fun q _ => ENNReal.mul_ne_top (show α q ≠ ⊤ from measure_ne_top S.measure _) (measure_ne_top (sourceRecurrentClassMeasure K hr q) _))]
     simp only [ENNReal.toReal_mul,atom,p]
     apply Finset.sum_congr <;> simp
@@ -115,12 +115,12 @@ theorem finite_chain_invariant_distance_and_capture (S : SourceMarkovProcess Ω 
   have cap := finite_recurrent_class_capture_weights S
   refine ⟨?_,cap.1,cap.2.1⟩
   intro π prob inv n
-  letI := prob
-  letI := S.probability
-  letI : IsProbabilityMeasure (μ 0) := (Measure.isProbabilityMeasure_map_iff
+  let := prob
+  let := S.probability
+  let : IsProbabilityMeasure (μ 0) := (Measure.isProbabilityMeasure_map_iff
     (sourceMarkovProcess_coordinate_measurable S 0).aemeasurable).mpr S.probability
   let A := fun u v => (K u v).toReal
-  have kfin u v := ENNReal.ne_top_of_tsum_ne_top ((hr u).trans_ne ENNReal.one_ne_top) v
+  have kfin u v := ne_top_of_tsum_ne_top ((hr u).trans_ne ENNReal.one_ne_top) v
   have ar u : ∑' v,A u v=1 := by
     exact (ENNReal.tsum_toReal_eq (kfin u)).symm.trans ((congrArg ENNReal.toReal (hr u)).trans ENNReal.toReal_one)
   have eq : realKernelENN A=K := funext fun u => funext fun v => ENNReal.ofReal_toReal (kfin u v)

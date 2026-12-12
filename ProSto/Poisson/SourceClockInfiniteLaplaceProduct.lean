@@ -106,7 +106,6 @@ theorem source_clock_infinite_laplace_product {Ω : Type*} [MeasurableSpace Ω]
   have weightZero := (lintegral_eq_zero_iff' (mWeight.comp_aemeasurable mTotal)).mp hL
   have full : {ω | exponentialClockTotal E ω=∞} =ᵐ[μ] Set.univ := by
     filter_upwards [weightZero] with ω hω
-    apply propext
     change (exponentialClockTotal E ω=∞) ↔ True
     refine ⟨fun _ => trivial,fun _ => ?_⟩
     by_contra hfinite

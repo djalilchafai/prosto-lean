@@ -47,8 +47,8 @@ theorem geometric_lyapunov_exponential_return (K : E → E → ℝ≥0∞) (rows
       calc
         _ = ∑' z, m n z * (∑' y, if y=x then 0 else K z y * (V y:ℝ≥0∞)) := by
           simp_rw [term,← ENNReal.tsum_mul_left]
-          exact ENNReal.tsum_comm
-        _ ≤ ∑' z, m n z * ((r:ℝ≥0∞)*V z) := ENNReal.tsum_le_tsum fun z => mul_le_mul_right (drift z) _
+          exact tsum_comm
+        _ ≤ ∑' z, m n z * ((r:ℝ≥0∞)*V z) := tsum_le_tsum fun z => mul_le_mul_right (drift z) _
         _ = (r:ℝ≥0∞) * ∑' z,m n z * (V z:ℝ≥0∞) := by
           rw [← ENNReal.tsum_mul_left]
           exact tsum_congr fun _ => by ac_rfl
@@ -85,7 +85,7 @@ theorem geometric_lyapunov_exponential_return (K : E → E → ℝ≥0∞) (rows
   calc
     _ = ∑' n, (b:ℝ≥0∞)^(n+1)*P (A n) := by
       exact tsum_congr fun n => lintegral_indicator_const (hA n) _
-    _ ≤ ∑' n, (b:ℝ≥0∞)^(n+1)*((r:ℝ≥0∞)^n*V x) := ENNReal.tsum_le_tsum fun n => mul_le_mul_right (tail n) _
+    _ ≤ ∑' n, (b:ℝ≥0∞)^(n+1)*((r:ℝ≥0∞)^n*V x) := tsum_le_tsum fun n => mul_le_mul_right (tail n) _
     _ = ((b:ℝ≥0∞)*V x)*∑' n : ℕ, ((b:ℝ≥0∞)*r)^n := by
       rw [←ENNReal.tsum_mul_left]
       exact tsum_congr fun n => by rw [pow_succ,mul_pow]; ac_rfl

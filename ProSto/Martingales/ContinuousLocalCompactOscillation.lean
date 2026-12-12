@@ -18,11 +18,11 @@ instance continuousLocal_nearPairCompactSpace (T : ℝ≥0) (δ : ℝ) :
 
 def continuousLocal_nearPairLeft (T : ℝ≥0) (δ : ℝ) :
     C(continuousLocal_nearPairSet T δ,Icc (0 : ℝ≥0) T) :=
-  ⟨fun p => p.val.1,continuous_fst.comp continuous_subtype_val⟩
+  ⟨fun p => p.val.1,continuous_fst.comp continuous_subtypeVal⟩
 
 def continuousLocal_nearPairRight (T : ℝ≥0) (δ : ℝ) :
     C(continuousLocal_nearPairSet T δ,Icc (0 : ℝ≥0) T) :=
-  ⟨fun p => p.val.2,continuous_snd.comp continuous_subtype_val⟩
+  ⟨fun p => p.val.2,continuous_snd.comp continuous_subtypeVal⟩
 
 def continuousLocal_compactDifferenceOperator (T : ℝ≥0) (δ : ℝ) :
     C(Icc (0 : ℝ≥0) T,ℝ) →L[ℝ] C(continuousLocal_nearPairSet T δ,ℝ) :=

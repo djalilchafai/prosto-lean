@@ -39,7 +39,7 @@ theorem iidRealLIL_array_fresh_path_pair {Ω : Type*} [MeasurableSpace Ω]
   let F := iidRealLILPrefixCompletedFiltration Q G B hm (n+1)
   let T := iidRealLILArrayTimes Q G B n
   let BP : ℝ≥0 → S → ℝ := fun t z => B t z.1
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hFB := iidRealLILPrefixCompleted_filtered_Brownian Q G B hB hm (n+1)
   have hBc := iidRealLILPrefixCompleted_isBrownian Q G B hB
   have hmBc (t : ℝ≥0) : Measurable (BP t) :=
@@ -56,7 +56,7 @@ theorem iidRealLIL_array_fresh_path_pair {Ω : Type*} [MeasurableSpace Ω]
     P.completion D hs.2.1 hmD
   let mNext := @sourcePoissonStoppingSigma S inferInstance F T hstop
   let mPast := iidRealLILArrayPastSigma Q G B hB hm n
-  letI : MeasurableSpace S := mS
+  let : MeasurableSpace S := mS
   have hle : mPast ≤ mNext := iidRealLIL_stoppingSigma_mono _ _
     (iidRealLILPrefixCompletedFiltration_mono Q G B hm (Nat.le_succ n)) T
     (iidRealLILArrayTimes_stopping Q G B hB hm n) hstop

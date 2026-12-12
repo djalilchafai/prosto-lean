@@ -71,7 +71,7 @@ theorem sourcePeriod_compose_positive (K : E → E → ℝ)
     (ne_of_gt ((realKernelPower_pos_iff_countableKernelPower_pos K hK hb _ _ _).mp hm))
     (ne_of_gt ((realKernelPower_pos_iff_countableKernelPower_pos K hK hb _ _ _).mp hn))
   rw [countableKernelPower_add]
-  exact lt_of_lt_of_le hp (ENNReal.le_tsum (f := fun w => countableKernelPower (realKernelENN K) m x w *
+  exact lt_of_lt_of_le hp (le_tsum (f := fun w => countableKernelPower (realKernelENN K) m x w *
     countableKernelPower (realKernelENN K) n w z) y)
 
 /-- This is the source's finite-prefix PGCD/Bézout/Euclidean argument, now

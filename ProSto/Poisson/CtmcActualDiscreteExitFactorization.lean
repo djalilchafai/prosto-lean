@@ -49,7 +49,7 @@ theorem sourceCtmcDiscreteExitMeasure_probability (K : E → E → ℝ≥0∞)
   constructor
   unfold sourceCtmcDiscreteExitMeasure
   rw [Measure.sum_apply _ MeasurableSet.univ]
-  simp only [Measure.smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
+  simp only [smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
   exact sourceCtmcDiscreteExitRow_sum K hK x hx
 
 theorem sourceCtmc_geometric_exit_atom_factor (K : E → E → ℝ≥0∞)
@@ -70,7 +70,7 @@ theorem sourceCtmc_geometric_exit_atom_factor (K : E → E → ℝ≥0∞)
   rw [hg]
   by_cases hy : y = x
   · simp [sourceCtmcDiscreteExitRow, hy]
-  · simp only [sourceCtmcDiscreteExitRow, if_neg hy]
+  · simp only [sourceCtmcDiscreteExitRow, ite_eq_right hy]
     rw [mul_assoc, ENNReal.mul_div_cancel
       (ne_of_gt (tsub_pos_iff_lt.mpr hx))
       (ne_top_of_le_ne_top ENNReal.one_ne_top tsub_le_self)]
@@ -86,7 +86,7 @@ theorem sourceCtmc_actual_exit_pair_law (K : E → E → ℝ≥0∞)
       ((sourceCtmcFirstExitCount z).pred, sourceCtmcFirstExitDestination z)) :=
     ((measurable_of_countable Nat.pred).comp sourceCtmcFirstExitCount_measurable).prodMk
       sourceCtmcFirstExitDestination_measurable
-  letI := sourceCtmcDiscreteExitMeasure_probability K hK x hx
+  let := sourceCtmcDiscreteExitMeasure_probability K hK x hx
   refine ⟨hpair.aemeasurable, ?_⟩
   apply Measure.ext_of_singleton
   intro ⟨m, y⟩
@@ -96,7 +96,7 @@ theorem sourceCtmc_actual_exit_pair_law (K : E → E → ℝ≥0∞)
   have he : {z : ℕ → E | ((sourceCtmcFirstExitCount z).pred, sourceCtmcFirstExitDestination z) = (m, y)} =
       {z | (sourceCtmcFirstExitCount z).pred = m ∧ sourceCtmcFirstExitDestination z = y} := by
     ext z
-    simp only [mem_setOf_eq, Prod.mk.injEq]
+    simp only [mem_ofPred_eq, Prod.mk.injEq]
   rw [he, sourceCtmc_actual_exit_pair_atom K hK x hx m y]
   have hs : ({(m,y)} : Set (ℕ × E)) = {m} ×ˢ {y} := by ext p; simp
   rw [hs, Measure.prod_prod, sourceCtmcDiscreteExitMeasure_singleton]

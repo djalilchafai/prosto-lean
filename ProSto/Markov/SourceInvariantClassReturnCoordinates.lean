@@ -61,7 +61,7 @@ theorem recurrent_class_measure_return_coordinates (K : E → E → ℝ≥0∞) 
   have total : μ univ=μ {x}*T := by
     have e := congrArg (fun ν : Measure E => ν univ) (Measure.sum_smul_dirac μ)
     rw [Measure.sum_apply _ MeasurableSet.univ] at e
-    simp only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one] at e
+    simp only [smul_apply,smul_eq_mul,measure_univ,mul_one] at e
     rw [←e,show T=∑' y,R y from canonicalMeanReturnTime_eq_tsum K hr x,←ENNReal.tsum_mul_left]
     exact tsum_congr atom
   refine ⟨hp,hR,atom,total,eqw,?_⟩
@@ -86,7 +86,7 @@ theorem recurrent_class_canonical_invariant_measure (K : E → E → ℝ≥0∞)
   have closed := (closedSet_iff_no_exit_edge K hr C).mp ((source_recurrenceClass_criterion_and_closed K hr C).2 hC)
   have outside (y : E) (hy : y∉C) : R y=0 := by
     rw [show R y=∑' n,actualReturnKilledMarginal K hr x n y from meanVisits_eq_tsum_actualReturnKilledMarginal _ _ _ _]
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro n
     apply measure_mono_null (s:=visitBeforeReturnEvent (fun n (ω : ℕ → E) => ω n) (actualFirstReturn x) n y)
       (t:={ω : ℕ → E | ω n=y}) (fun _ h => h.2)
@@ -108,9 +108,9 @@ theorem recurrent_class_canonical_invariant_measure (K : E → E → ℝ≥0∞)
   · intro hz; simp [hz] at nux
   · simpa only [atom] using inv y
   · change (Measure.sum _) Cᶜ=0
-    rw [Measure.sum_apply _ (Set.to_countable _).measurableSet,ENNReal.tsum_eq_zero]
+    rw [Measure.sum_apply _ (Set.to_countable _).measurableSet,tsum_eq_zero_iff]
     intro y
-    by_cases hy : y∈C <;> simp [Measure.smul_apply,Measure.dirac_apply,hy,show canonicalReturnOccupationWeight K hr x y=R y from rfl,outside]
+    by_cases hy : y∈C <;> simp [smul_apply,Measure.dirac_apply,hy,show canonicalReturnOccupationWeight K hr x y=R y from rfl,outside]
   · change (Measure.sum _) univ=_
     rw [Measure.sum_apply _ MeasurableSet.univ,canonicalMeanReturnTime_eq_tsum]
     simp

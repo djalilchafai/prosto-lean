@@ -40,7 +40,7 @@ theorem stableLevySmallJumpExponent_dyadic_limit (α p θ : ℝ)
           show G x = K x from Set.indicator_of_mem (show x ∈ {y : ℝ | |y| ≤ 1/2} from hx) K]
     · have he : (fun N => F N x) = fun _ => (0 : ℂ) := by
         funext N
-        exact Set.indicator_of_notMem (fun hh => hx (not_lt.mp hh.2)) K
+        exact Set.indicator_of_notMem (fun (hh : x ∈ stableLevyJumpBand (stableLevyDyadicRadius N) (1/2)) => hx (not_lt.mp hh.2)) K
       rw [he,show G x = 0 from Set.indicator_of_notMem (show x ∉ {y : ℝ | |y| ≤ 1/2} from hx) K]
       exact tendsto_const_nhds
   have hInt := tendsto_integral_of_dominated_convergence (fun x => ‖K x‖) hm

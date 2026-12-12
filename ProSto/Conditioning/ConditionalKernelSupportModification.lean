@@ -67,7 +67,7 @@ theorem ae_conditionalKernel_mass_eq_one
     (lintegral_eq_zero_iff (measurable_conditionalStieltjesMeasure_apply
       ρ z₀ Dᶜ hD.compl)).1 hzero
   filter_upwards [hcompl] with y hy
-  haveI : IsProbabilityMeasure (conditionalProbabilityKernel ρ z₀ y) :=
+  have : IsProbabilityMeasure (conditionalProbabilityKernel ρ z₀ y) :=
     (conditionalProbabilityKernel_isMarkovKernel ρ z₀).isProbabilityMeasure y
   have hDmass : conditionalProbabilityKernel ρ z₀ y D =
       conditionalProbabilityKernel ρ z₀ y Set.univ :=
@@ -121,9 +121,9 @@ theorem supportModifiedConditionalKernel_isMarkovKernel
   change IsProbabilityMeasure (if y ∈ conditionalKernelSupportException ρ z₀ D
     then Measure.dirac z₀ else conditionalProbabilityKernel ρ z₀ y)
   by_cases hy : y ∈ conditionalKernelSupportException ρ z₀ D
-  · rw [if_pos hy]
+  · rw [ite_eq_left hy]
     exact Measure.dirac.isProbabilityMeasure
-  · rw [if_neg hy]
+  · rw [ite_eq_right hy]
     exact (conditionalProbabilityKernel_isMarkovKernel ρ z₀).isProbabilityMeasure y
 
 theorem supportModifiedConditionalKernel_apply_D
@@ -135,15 +135,15 @@ theorem supportModifiedConditionalKernel_apply_D
   let N := conditionalKernelSupportException ρ z₀ D
   by_cases hy : y ∈ N
   · change (if y ∈ N then Measure.dirac z₀ else conditionalProbabilityKernel ρ z₀ y) D = 1
-    rw [if_pos hy, Measure.dirac_apply' z₀ hD]
+    rw [ite_eq_left hy, Measure.dirac_apply' z₀ hD]
     simp [hz₀]
   · have hnot : ¬ conditionalProbabilityKernel ρ z₀ y D < 1 := hy
-    haveI : IsProbabilityMeasure (conditionalProbabilityKernel ρ z₀ y) :=
+    have : IsProbabilityMeasure (conditionalProbabilityKernel ρ z₀ y) :=
       (conditionalProbabilityKernel_isMarkovKernel ρ z₀).isProbabilityMeasure y
     have hle : conditionalProbabilityKernel ρ z₀ y D ≤ 1 :=
       (measure_mono (subset_univ D)).trans_eq measure_univ
     change (if y ∈ N then Measure.dirac z₀ else conditionalProbabilityKernel ρ z₀ y) D = 1
-    rw [if_neg hy]
+    rw [ite_eq_right hy]
     exact le_antisymm hle (le_of_not_gt hnot)
 
 /-- The replacement changes the kernel only on a marginal-null set, hence does
@@ -153,23 +153,23 @@ theorem supportModifiedConditionalKernel_compProd_eq
     (D : Set ℝ) (hD : MeasurableSet D)
     (hSupport : ρ ((Set.univ : Set F) ×ˢ Dᶜ) = 0) :
     jointFirstMarginal ρ ⊗ₘ supportModifiedConditionalKernel ρ z₀ D hD = ρ := by
-  letI : IsProbabilityMeasure (jointFirstMarginal ρ) := by
+  let : IsProbabilityMeasure (jointFirstMarginal ρ) := by
     dsimp [jointFirstMarginal]
     infer_instance
-  letI : IsMarkovKernel (conditionalProbabilityKernel ρ z₀) :=
+  let : IsMarkovKernel (conditionalProbabilityKernel ρ z₀) :=
     conditionalProbabilityKernel_isMarkovKernel ρ z₀
-  letI : IsMarkovKernel (supportModifiedConditionalKernel ρ z₀ D hD) :=
+  let : IsMarkovKernel (supportModifiedConditionalKernel ρ z₀ D hD) :=
     supportModifiedConditionalKernel_isMarkovKernel ρ z₀ D hD
-  letI : IsFiniteKernel (conditionalProbabilityKernel ρ z₀) := by
+  let : IsFiniteKernel (conditionalProbabilityKernel ρ z₀) := by
     refine ⟨1, ENNReal.one_lt_top, ?_⟩
     intro y
-    haveI : IsProbabilityMeasure (conditionalProbabilityKernel ρ z₀ y) :=
+    have : IsProbabilityMeasure (conditionalProbabilityKernel ρ z₀ y) :=
       (conditionalProbabilityKernel_isMarkovKernel ρ z₀).isProbabilityMeasure y
     simp
-  letI : IsFiniteKernel (supportModifiedConditionalKernel ρ z₀ D hD) := by
+  let : IsFiniteKernel (supportModifiedConditionalKernel ρ z₀ D hD) := by
     refine ⟨1, ENNReal.one_lt_top, ?_⟩
     intro y
-    haveI : IsProbabilityMeasure (supportModifiedConditionalKernel ρ z₀ D hD y) :=
+    have : IsProbabilityMeasure (supportModifiedConditionalKernel ρ z₀ D hD y) :=
       (supportModifiedConditionalKernel_isMarkovKernel ρ z₀ D hD).isProbabilityMeasure y
     simp
   have hAE : conditionalProbabilityKernel ρ z₀ =ᵐ[jointFirstMarginal ρ]

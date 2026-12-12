@@ -28,12 +28,10 @@ theorem shiftedVisits_eq_kernelFlow_without_firstReturn
   classical
   have hVisitMeas (n : ℕ) (z : E) :
       MeasurableSet (visitBeforeReturnEvent X T n z) := by
-    apply (hBeforeMeas n).inter
-    exact (measurableSet_singleton z).preimage (hX n)
+    exact (hBeforeMeas n).inter ((measurableSet_singleton z).preimage (hX n))
   have hShiftedMeas (n : ℕ) :
       MeasurableSet (shiftedVisitBeforeReturnEvent X T n y) := by
-    apply (hBeforeMeas n).inter
-    exact (measurableSet_singleton y).preimage (hX (n + 1))
+    exact (hBeforeMeas n).inter ((measurableSet_singleton y).preimage (hX (n + 1)))
   have hSliceMeas (n : ℕ) (z : E) :
       MeasurableSet {ω | beforeReturnTime T n ω ∧ X n ω = z ∧ X (n + 1) ω = y} := by
     exact (hBeforeMeas n).inter ((measurableSet_singleton z).preimage (hX n) |>.inter
@@ -69,7 +67,7 @@ theorem shiftedVisits_eq_kernelFlow_without_firstReturn
               tsum_congr hSliceSum
     _ = ∑' z : E, ∑' n : ℕ,
           P {ω | beforeReturnTime T n ω ∧ X n ω = z ∧ X (n + 1) ω = y} :=
-            ENNReal.tsum_comm
+            tsum_comm
     _ = ∑' z : E, ∑' n : ℕ,
           K z y * P (visitBeforeReturnEvent X T n z) := by
             apply tsum_congr

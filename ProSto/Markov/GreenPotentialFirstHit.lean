@@ -216,7 +216,7 @@ theorem visitCount_afterZero_eq_postFirstHitVisits
   | none =>
       simp only [IsFirstHitTime, hT] at hTfirst
       have hzero : (∑' n : ℕ, if ω (n + 1) = y then (1 : ℝ≥0∞) else 0) = 0 := by
-        apply ENNReal.tsum_eq_zero.mpr
+        apply tsum_eq_zero_iff.mpr
         intro n
         have hne := hTfirst (n + 1) (by omega)
         simp [hne]

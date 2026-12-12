@@ -28,7 +28,7 @@ theorem sourceMarkov_tlc_fini_for_poisson (S : SourceMarkovProcess Ω E)
         ∫ x,finiteMarkovOperator K (fun y => (g y)^2) x-(finiteMarkovOperator K g x)^2 ∂μ ∧
       TendstoInDistribution (finiteMarkovNormalizedSum S μ f) atTop id (fun _ => S.measure)
         (gaussianReal 0 (Real.toNNReal (finiteMarkovPoissonVariance K μ g))) := by
-  letI := S.probability
+  let := S.probability
   have hv := finiteMarkovPoissonVariance_nonneg K hK hrow μ g
   refine ⟨hv,finiteMarkov_poisson_variance_integral K μ hμ g,?_⟩
   by_cases hzero : finiteMarkovPoissonVariance K μ g=0
@@ -56,7 +56,7 @@ theorem tlc_fini_full_source_theorem (S : SourceMarkovProcess Ω E)
         ∫ x,finiteMarkovOperator K (fun y => (g y)^2) x-(finiteMarkovOperator K g x)^2 ∂μ ∧
       TendstoInDistribution (finiteMarkovNormalizedSum S μ f) atTop id (fun _ => S.measure)
         (gaussianReal 0 (Real.toNNReal (finiteMarkovPoissonVariance K μ g)))) := by
-  letI := S.probability
+  let := S.probability
   have hΩ : Nonempty Ω := nonempty_of_isProbabilityMeasure S.measure
   let z := S.trajectory (Classical.choice hΩ) 0
   refine ⟨finiteMarkovMean_eq_integral μ hμ f,

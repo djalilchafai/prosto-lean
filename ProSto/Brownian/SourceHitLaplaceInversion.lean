@@ -115,7 +115,7 @@ private theorem expNeg_mgf_series {Ω : Type*} [MeasurableSpace Ω]
     apply tsum_congr
     intro n
     dsimp [g]
-    rw [mul_pow, ← Real.exp_nat_mul]
+    rw [mul_pow, ← Real.exp_natCast_mul]
     rw [show (n:ℝ) * -X ω = -(n:ℝ)*X ω by ring]
     ring
   change (∫ ω, Real.exp (u*Real.exp (-X ω)) ∂P) = _

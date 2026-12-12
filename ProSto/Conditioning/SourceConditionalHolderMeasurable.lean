@@ -23,8 +23,8 @@ namespace ProSto.Conditioning
         (@sourceHolder_power_integrable Ω mΩ μ X p hpq.pos hX) ω)^(1/p) *
         (sourceSignedConditionalCandidate μ B hB (fun ω => |Y ω|^q)
           (@sourceHolder_power_integrable Ω mΩ μ Y q hpq.symm.pos hY) ω)^(1/q) := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
+  let : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
   have hcomap : MeasurableSpace.comap (ULift.up : Ω → ULift.{0} Ω)
       (MeasurableSpace.comap ULift.down B)=B := by
     rw [MeasurableSpace.comap_comp]
@@ -36,7 +36,7 @@ namespace ProSto.Conditioning
   let W : Ω → ℝ × ℝ := fun ω => (X ω,Y ω)
   have hW : Measurable W := hmX.prodMk hmY
   obtain ⟨K,hK,hj,_⟩ := conditionalLaw_source_theorem μ W (ULift.up : Ω → ULift.{0} Ω) hW hup
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   have hi := (@sourceHolder_product_integrable Ω mΩ μ X Y p q hpq hX hY).abs
   have hx := @sourceHolder_power_integrable Ω mΩ μ X p hpq.pos hX
   have hy := @sourceHolder_power_integrable Ω mΩ μ Y q hpq.symm.pos hY

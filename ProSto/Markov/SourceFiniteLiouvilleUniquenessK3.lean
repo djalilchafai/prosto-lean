@@ -133,7 +133,8 @@ theorem source_transpose_eigenspace_finrank_k3 (P : Matrix E E ℝ) :
       Module.finrank ℝ (LinearMap.range (P - 1).toLin') := by
     have := Matrix.rank_transpose (P - 1)
     rw [Matrix.transpose_sub, Matrix.transpose_one] at this
-    simp only [Matrix.rank] at this
+    rw [Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.finrank_range_mulVecLin,
+      Matrix.finrank_range_mulVecLin]
     exact this
   omega
 
@@ -157,7 +158,7 @@ theorem source_finite_irreducible_at_most_one_invariant_law_k3 (P : Matrix E E �
     have hp0 : p ≠ 0 := by
       intro h; have := hp.2; simp [h] at this
     obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (⟨p, mem p hpP⟩ :
-      LinearMap.ker (Pᵀ - 1).toLin') (by simpa using hp0)).1 hdim ⟨q, mem q hqP⟩
+      LinearMap.ker (Pᵀ - 1).toLin') (fun h => hp0 (congrArg Subtype.val h))).1 hdim ⟨q, mem q hqP⟩
     have hc' : c • p = q := congrArg Subtype.val hc
     have hsum : c * 1 = 1 := by
       have := congrArg (fun r => ∑ x, r x) hc'

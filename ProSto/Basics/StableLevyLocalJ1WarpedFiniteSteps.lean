@@ -63,7 +63,7 @@ theorem stableLevyLocalJ1_stopped_warped_finite_step_tendsto
     rw [← stableLevyFiniteCutTime_zero K h0]
     exact (stableLevyFiniteCutOrder K h0).strictMono (show (0 : Fin (stableLevyFiniteCutCount K+1)) < i.succ from Nat.zero_lt_succ _)
   let q : StableLevyJ1Time → ℝ≥0 := fun t => ⟨t.val,t.property.1⟩
-  have hq : Continuous q := continuous_subtype_val.subtype_mk _
+  have hq : Continuous q := continuous_subtypeVal.subtype_mk _
   have hr : StrictMono (fun i => H*q (u i)) := by
     intro i j hij
     apply mul_lt_mul_of_pos_left _ hH

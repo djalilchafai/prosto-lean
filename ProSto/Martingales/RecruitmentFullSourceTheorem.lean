@@ -20,7 +20,7 @@ theorem recruitment_conditional_gain_pointwise
   apply recruitment_observable_ae_eq_pointwise P μ Z hZ hl hi
     (recruitmentRankFiltration Z hZ i.val) (recruitmentRankFiltration_le_full_observation Z hZ i.val)
     _ _ stronglyMeasurable_condExp.measurable (recruitmentGain_adapted Z hZ i.val).measurable
-  simpa only [recruitmentGain, dif_pos i.isLt] using recruitment_actual_conditional_gain P μ Z hZ hl hi i
+  simpa only [recruitmentGain, dite_eq_left i.isLt] using recruitment_actual_conditional_gain P μ Z hZ hl hi i
 
 theorem recruitment_initial_Snell_value
     {Ω : Type*} [MeasurableSpace Ω] {N : ℕ} (P : Measure Ω) [IsProbabilityMeasure P]
@@ -31,12 +31,12 @@ theorem recruitment_initial_Snell_value
       fun _ => recruitmentContinuation N 1 := by
   classical
   rw [recruitment_actual_Snell_envelope P μ Z hZ hl hi 0 (by omega),
-    recruitmentExplicitSnell, dif_pos (by omega : 0<N)]
+    recruitmentExplicitSnell, dite_eq_left (by omega : 0<N)]
   funext ω
   have hr : recruitmentRelativeRank Z ⟨0,by omega⟩ ω=0 := by
     apply Fin.ext
     simp [recruitmentRelativeRank,recruitmentRelativeRankZero]
-  simpa only [recruitmentRankSnellValue, hr, Set.indicator_of_mem, Set.mem_setOf_eq,
+  simpa only [recruitmentRankSnellValue, hr, Set.indicator_of_mem, mem_ofPred_eq,
     mul_one, Nat.cast_zero, zero_add] using max_eq_right (recruitmentContinuation_reject_first N hN).le
 
 theorem recruitment_full_source_theorem

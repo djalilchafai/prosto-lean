@@ -28,7 +28,7 @@ theorem stableLevyBandSeriesGood_compact_summable_bound (α p : ℝ) (hα2 : α 
     apply eventually_atTop.mpr
     refine ⟨N,fun j hj => ?_⟩
     dsimp only [B]
-    rw [if_neg (not_lt.mpr hj),Real.norm_eq_abs,abs_of_pos (stableLevyDyadicBandEnvelope_pos α j)]
+    rw [ite_eq_right (not_lt.mpr hj),Real.norm_eq_abs,abs_of_pos (stableLevyDyadicBandEnvelope_pos α j)]
   refine ⟨B,hB,fun j t ht => ?_⟩
   dsimp only [B]
   split_ifs with hj

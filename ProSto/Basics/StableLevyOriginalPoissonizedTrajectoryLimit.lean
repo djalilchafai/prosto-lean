@@ -23,12 +23,12 @@ theorem stableLevy_original_poissonized_large_J1_distribution {Ω : Type*} [Meas
       (stableLevyLargeJumpJ1Trajectory α p ε T)
       (fun n => stableLevyOriginalPoissonizationInput P (stableLevyOriginalPoissonizationRate n))
       (stableLevyLargeJumpInput α p ε) := by
-  haveI (n : ℕ) := stableLevyOriginalPoissonizationInput_probability P
+  have (n : ℕ) := stableLevyOriginalPoissonizationInput_probability P
     (stableLevyOriginalPoissonizationRate n) (stableLevyOriginalPoissonizationRate_positive n)
-  haveI (n : ℕ) := stableLevyCompoundPathInput_probability
+  have (n : ℕ) := stableLevyCompoundPathInput_probability
     (stableLevyLargeJumpMarkProbability μ a ε n) (stableLevyOriginalRareCompoundRate μ a ε n)
     (stableLevyOriginalRareCompoundRate_positive μ a ε n)
-  haveI := stableLevyLargeJumpInput_probability α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε
+  have := stableLevyLargeJumpInput_probability α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε
   apply stableLevy_distribution_transport_eventual_laws _ _ _ _ _ _ _ _
     (stableLevy_original_rare_compound_J1_distribution μ h a ha ε hε T hT)
     (fun n => (stableLevyOriginalPoissonizedLargeJ1Trajectory_measurable X hm μ a ε n T).aemeasurable)

@@ -53,10 +53,10 @@ theorem IsEnglishSourceBrownian.timeInversion_coordinate_covariance
   · subst j
     rw [ite_eq_left rfl]
     exact timeInverted_covariance (hB.zeroStart_coordinate_isBrownianReal h0 i).toIsPreBrownianReal s t
-  rw [if_neg hij]
+  rw [ite_eq_right hij]
   change covariance (fun ω => (s : ℝ)*B s⁻¹ ω i) (fun ω => (t : ℝ)*B t⁻¹ ω j) P = 0
   rw [covariance_const_mul_left,covariance_const_mul_right,
-    hB.zeroStart_coordinate_covariance h0 i j,if_neg hij,mul_zero,mul_zero]
+    hB.zeroStart_coordinate_covariance h0 i j,ite_eq_right hij,mul_zero,mul_zero]
 
 /-- No ratio/path-limit contract is assumed: this is the accepted Brownian
 strong law applied to each actual scalar coordinate. -/

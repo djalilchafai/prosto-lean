@@ -96,7 +96,7 @@ theorem sourceKernelPower_row_sum
   | zero => simp [countableKernelPower]
   | succ n ih =>
     change (∑' y, ∑' z, countableKernelPower K n x z * K z y) = 1
-    rw [ENNReal.tsum_comm]
+    rw [tsum_comm]
     simp_rw [ENNReal.tsum_mul_left, hK, mul_one]
     exact ih
 

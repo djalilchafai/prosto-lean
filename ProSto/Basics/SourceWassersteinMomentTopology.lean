@@ -254,12 +254,12 @@ lemma isCoupling_prod (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabi
 lemma cost_eq_eLpNorm {p : ℝ} (hp : 0 < p) (π : Measure (ℝ × ℝ)) :
     (∫⁻ z, ‖z.1 - z.2‖ₑ ^ p ∂π) ^ (1 / p) =
       eLpNorm (fun z : ℝ × ℝ => z.1 - z.2) (ENNReal.ofReal p) π := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simpa using hp) ENNReal.ofReal_ne_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp) ENNReal.ofReal_ne_top
     (by fun_prop), ENNReal.toReal_ofReal hp.le]
 
 lemma moment_eq_eLpNorm {p : ℝ} (hp : 0 < p) (ν : Measure ℝ) :
     ∫⁻ x, ‖x‖ₑ ^ p ∂ν = eLpNorm (fun x : ℝ => x) (ENNReal.ofReal p) ν ^ p := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simpa using hp) ENNReal.ofReal_ne_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp) ENNReal.ofReal_ne_top
     (by fun_prop), ENNReal.toReal_ofReal hp.le, one_div, ENNReal.rpow_inv_rpow hp.ne']
 
 lemma exists_coupling_le (p : ℝ) (μ ν : Measure ℝ) [IsProbabilityMeasure μ]
@@ -311,16 +311,16 @@ lemma tendsto_integral_lipschitz_of_couplings (f : ℝ → ℝ) (L : ℝ≥0) (h
   have hbound : ∀ n, edist (∫ x, f x ∂μs n) (∫ x, f x ∂μ) ≤
       (L : ℝ≥0∞) * eLpNorm (fun z : ℝ × ℝ => z.1 - z.2) (ENNReal.ofReal p) (π n) := by
     intro n
-    rw [edist_eq_enorm_sub, hdiff n]
+    rw [eDist_eq_eNorm_sub, hdiff n]
     calc ‖∫ z, (f z.1 - f z.2) ∂(π n)‖ₑ ≤ ∫⁻ z, ‖f z.1 - f z.2‖ₑ ∂(π n) :=
-          enorm_integral_le_lintegral_enorm _
+          eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ z, (L : ℝ≥0∞) * ‖z.1 - z.2‖ₑ ∂(π n) := by
           refine lintegral_mono fun z => ?_
           have := hf.edist_le_mul z.1 z.2
-          simpa only [edist_eq_enorm_sub] using this
+          simpa only [eDist_eq_eNorm_sub] using this
       _ = (L : ℝ≥0∞) * eLpNorm (fun z : ℝ × ℝ => z.1 - z.2) 1 (π n) := by
           rw [lintegral_const_mul _ (by fun_prop),
-            eLpNorm_one_eq_lintegral_enorm (by fun_prop)]
+            eLpNorm_one_eq_lintegral_eNorm (by fun_prop)]
       _ ≤ _ := by
           gcongr
           exact eLpNorm_le_eLpNorm_of_exponent_le (by simpa using hp)
@@ -444,17 +444,17 @@ lemma tendsto_quantile_cost :
     (fun n => by have := measurable_quantile (μs n); have := measurable_quantile μ; fun_prop)
     measurable_const
     (by have := measurable_quantile μ; fun_prop)
-    (fun n u => (ENNReal.rpow_le_rpow (enorm_sub_le) hp0.le).trans
+    (fun n u => (ENNReal.rpow_le_rpow (eNorm_sub_le) hp0.le).trans
       (ENNReal.rpow_add_le_mul_rpow_add_rpow _ _ hp))
     (by
       filter_upwards [hae] with u hu
       have h1 := ((ENNReal.continuous_rpow_const (y := p)).tendsto _).comp
-        ((continuous_enorm.tendsto _).comp (hu.sub_const (quantile μ u)))
+        ((continuous_eNorm.tendsto _).comp (hu.sub_const (quantile μ u)))
       simpa [Function.comp_def, ENNReal.zero_rpow_of_pos hp0] using h1)
     (by
       filter_upwards [hae] with u hu
       have h1 := ((ENNReal.continuous_rpow_const (y := p)).tendsto _).comp
-        ((continuous_enorm.tendsto _).comp hu)
+        ((continuous_eNorm.tendsto _).comp hu)
       exact ENNReal.Tendsto.const_mul (h1.add tendsto_const_nhds) (Or.inr hc))
     (by
       have hm := measurable_quantile μ
@@ -521,11 +521,11 @@ lemma moments_tendsto_of_weak_of_moment {q : ℝ} (hq0 : 0 ≤ q) (hqp : q ≤ p
     (by
       filter_upwards [hae] with u hu
       exact ((ENNReal.continuous_rpow_const (y := q)).tendsto _).comp
-        ((continuous_enorm.tendsto _).comp hu))
+        ((continuous_eNorm.tendsto _).comp hu))
     (by
       filter_upwards [hae] with u hu
       exact tendsto_const_nhds.add (((ENNReal.continuous_rpow_const (y := p)).tendsto _).comp
-        ((continuous_enorm.tendsto _).comp hu)))
+        ((continuous_eNorm.tendsto _).comp hu)))
     (by
       have hsplit : ∀ n, ∫⁻ u, (1 + ‖quantile (μs n) u‖ₑ ^ p) ∂unif =
           1 + ∫⁻ x, ‖x‖ₑ ^ p ∂μs n := by

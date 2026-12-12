@@ -272,7 +272,6 @@ theorem indexedClockMinimum_eq_clock_probability
       rw [hn.2]
       exact ENNReal.toReal_ofReal (hN n)
     have hIndexEquiv := indexedClockWinnerIndex_eq_some_iff V ω z
-    apply propext
     constructor
     · intro hMinEq
       have hValue : VNat n ω = V z ω := hMinN.symm.trans hMinEq

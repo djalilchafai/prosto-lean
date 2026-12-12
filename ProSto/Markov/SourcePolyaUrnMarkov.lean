@@ -88,7 +88,13 @@ private lemma pathMeasurable (U : ℕ → Ω → unitInterval) (hm : ∀ j, Meas
   | succ k ih =>
     have hf : Measurable (fun z : Counts × unitInterval => polyaUpdate z.1 z.2) :=
       measurable_from_prod_countable_right updateMeasurable
-    exact hf.comp (ih.prodMk (hm k))
+    have he : (fun ω => polyaUrnPath (fun j => U j ω) (k+1)) =
+        fun ω => polyaUpdate (polyaUrnPath (fun j => U j ω) k) (U k ω) := by
+      funext ω; rw [polyaUrnPath]
+    rw [he]
+    have hp : Measurable (fun ω => (polyaUrnPath (fun j => U j ω) k, U k ω)) := ih.prodMk (hm k)
+    exact Measurable.comp (g := fun z : Counts × unitInterval => polyaUpdate z.1 z.2)
+      (f := fun ω => (polyaUrnPath (fun j => U j ω) k, U k ω)) hf hp
 
 private lemma pathCongr (v w : ℕ → unitInterval) (k : ℕ) (h : ∀ j < k, v j = w j) :
     polyaUrnPath v k = polyaUrnPath w k := by

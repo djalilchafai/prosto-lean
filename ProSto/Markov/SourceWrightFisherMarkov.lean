@@ -133,7 +133,14 @@ private lemma pathMeasurable {Ω : Type*} [MeasurableSpace Ω]
   | succ k ih =>
     have h : Measurable (fun z : State × Row => wrightFisherUpdate z.1 z.2) :=
       measurable_from_prod_countable_right measurable_update
-    exact h.comp (ih.prodMk (hm (k+1)))
+    have he : (fun ω => wrightFisherPath (fun j => V j ω) (k+1)) =
+        fun ω => wrightFisherUpdate (wrightFisherPath (fun j => V j ω) k) (V (k+1) ω) := by
+      funext ω; rw [wrightFisherPath]
+    rw [he]
+    have hp : Measurable (fun ω => (wrightFisherPath (fun j => V j ω) k, V (k+1) ω)) :=
+      ih.prodMk (hm (k+1))
+    exact Measurable.comp (g := fun z : State × Row => wrightFisherUpdate z.1 z.2)
+      (f := fun ω => (wrightFisherPath (fun j => V j ω) k, V (k+1) ω)) h hp
 
 private lemma pathCongr (v w : (j : ℕ) → WrightFisherDriver N j) (k : ℕ)
     (h : ∀ j ≤ k, v j = w j) : wrightFisherPath v k = wrightFisherPath w k := by

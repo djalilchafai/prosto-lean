@@ -31,7 +31,7 @@ theorem mathlibUniformIntegrable_norm_has_source_tailCriterion
   refine ⟨R, ?_⟩
   intro i
   have hset : MeasurableSet {ω | R ≤ ‖X i ω‖₊} :=
-    measurableSet_le measurable_const (hXmeas i).nnnorm
+    measurableSet_le measurable_const (hXmeas i).nnNorm
   have hindicator : AEStronglyMeasurable
       ({ω | R ≤ ‖X i ω‖₊}.indicator (X i)) μ :=
     (hUI.aestronglyMeasurable i).indicator hset
@@ -40,13 +40,13 @@ theorem mathlibUniformIntegrable_norm_has_source_tailCriterion
         (fun ω => ‖X i ω‖₊) R =
         eLpNorm ({ω | R ≤ ‖X i ω‖₊}.indicator (X i)) 1 μ := by
     unfold ProSto.Basics.UIValleePoussinConstruction.tailIntegral
-    rw [eLpNorm_one_eq_lintegral_enorm hindicator]
+    rw [eLpNorm_one_eq_lintegral_eNorm hindicator]
     apply lintegral_congr
     intro ω
     by_cases hω : R ≤ ‖X i ω‖₊
     · have hmem : ω ∈ {ω : Ω | R ≤ ‖X i ω‖₊} := hω
       simp only [hω, Set.indicator_of_mem hmem]
-      exact (enorm_eq_nnnorm (X i ω)).symm
+      exact (eNorm_eq_nnNorm (X i ω)).symm
     · have hnot : ω ∉ {ω : Ω | R ≤ ‖X i ω‖₊} := hω
       simp only [hω, Set.indicator_of_notMem hnot]
       simp
@@ -113,7 +113,7 @@ theorem stoppedMartingale_ui_of_mathlibUniformIntegrable
   have hMmeas (n : ℕ) : Measurable (M n) :=
     (hM.stronglyAdapted n).measurable.mono (ℱ.le n) le_rfl
   have hXmeas (n : ℕ) : Measurable (X n) := by
-    exact (hMmeas n).nnnorm
+    exact (hMmeas n).nnNorm
   have hTail : ProSto.Basics.UIValleePoussinConstruction.TailCriterion μ X :=
     mathlibUniformIntegrable_norm_has_source_tailCriterion hUI hMmeas
   let τ : ℕ → ℝ≥0 :=

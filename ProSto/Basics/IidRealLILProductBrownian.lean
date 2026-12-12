@@ -30,7 +30,7 @@ theorem iidRealLIL_product_filtered_Brownian {Ω A : Type*}
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro t
     have hh := iidRealLILProductFiltration_adapted (A := A) B hm t
-    letI : MeasurableSpace (Ω × A) := iidRealLILProductFiltration (A := A) B hm t
+    let : MeasurableSpace (Ω × A) := iidRealLILProductFiltration (A := A) B hm t
     exact Measurable.of_eval fun _ => hh
   · filter_upwards [(iidRealLIL_product_isBrownian P R B hB).cont] with z hz
     exact continuous_pi fun _ => hz

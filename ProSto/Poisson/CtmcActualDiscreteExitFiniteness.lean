@@ -39,7 +39,7 @@ initial-state fiber is null. No irreducibility or finite-state premise. -/
 theorem sourceCtmcFirstExit_infinite_mass_zero (L : SourceHomogeneousMarkovPathLaw (E := E))
     (x : E) (hx : L.transition x x < 1) :
     L.measure {z | z 0 = x ∧ sourceCtmcFirstExitIndex z = ⊤} = 0 := by
-  letI := L.probability
+  let := L.probability
   have hν : L.initialLaw x ≤ 1 := by
     rw [← L.initialLaw_sum]
     exact ENNReal.le_tsum x
@@ -61,7 +61,7 @@ theorem sourceCtmcFirstExit_absorbing_ae (K : E → E → ℝ≥0∞)
     (hK : ∀ x, ∑' y, K x y = 1) (x : E) (hx : K x x = 1) :
     ∀ᵐ z ∂(canonicalSourceLawFrom K hK x).measure, sourceCtmcFirstExitIndex z = ⊤ := by
   let L := canonicalSourceLawFrom K hK x
-  letI := L.probability
+  let := L.probability
   have hc (m : ℕ) : ∀ᵐ z ∂L.measure, z m = x := by
     have hm : L.measure (pathHistoryCylinder m (fun _ => x)) = 1 := by
       rw [sourceCtmc_constant_history_mass]

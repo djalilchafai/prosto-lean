@@ -204,13 +204,14 @@ theorem source_p2627_setting (hmart : Martingale X 𝓕 μ) (hpos : ∀ n ω, 0 
     fun ω => rfl, ?_⟩
   have hbdd : ∀ n, eLpNorm (X n) 1 μ ≤ 1 := by
     intro n
-    rw [eLpNorm_one_eq_lintegral_enorm]
+    rw [eLpNorm_one_eq_lintegral_eNorm]
     have : ∫⁻ ω, ‖X n ω‖ₑ ∂μ = ∫⁻ ω, ENNReal.ofReal (X n ω) ∂μ :=
-      lintegral_congr fun ω => by rw [Real.enorm_eq_ofReal (hpos n ω)]
+      lintegral_congr fun ω => by rw [eNorm_eq_ofReal (hpos n ω)]
     rw [this, ← ofReal_integral_eq_lintegral_ofReal (hmart.integrable n)
       (ae_of_all _ (hpos n)), p2627_integral_eq_one hmart hX0, ENNReal.ofReal_one]
     exact (hmart.integrable n).1
-  filter_upwards [hmart.submartingale.ae_tendsto_limitProcess hbdd] with ω hω
+  filter_upwards [hmart.submartingale.ae_tendsto_limitProcess
+      ((iSup_le hbdd).trans_lt ENNReal.one_lt_top)] with ω hω
   exact ⟨_, hω⟩
 
 /-! ### Question 2 (line 236) and its solution (lines 652–659) -/

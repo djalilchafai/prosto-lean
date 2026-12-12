@@ -15,17 +15,17 @@ noncomputable section
   classical
   let S : Set ℝ≥0 := (fun s : ℝ≥0 => (s : WithTop ℝ≥0)) ⁻¹' range τ
   have hS : S.Countable := hRange.preimage WithTop.coe_injective
-  letI : Countable S := hS.to_subtype
+  let : Countable S := hS.to_subtype
   intro t
   have hm : Measurable[F t] (stoppedProcess X τ t) := by
-    letI : MeasurableSpace Ω := F t
+    let : MeasurableSpace Ω := F t
     apply measurable_of_isOpen
     intro U hU
     have he : (stoppedProcess X τ t) ⁻¹' U =
         ({ω | (t : WithTop ℝ≥0) ≤ τ ω} ∩ (X t ⁻¹' U)) ∪
         ⋃ q : S, if (q.val < t) then {ω | τ ω=(q.val : WithTop ℝ≥0)} ∩ (X q.val ⁻¹' U) else ∅ := by
       ext ω
-      simp only [mem_preimage,mem_union,mem_inter_iff,mem_setOf_eq,mem_iUnion]
+      simp only [mem_preimage,mem_union,mem_inter_iff,mem_ofPred_eq,mem_iUnion]
       by_cases ht : (t : WithTop ℝ≥0) ≤ τ ω
       · have hv := stoppedProcess_eq_of_le (u := X) ht
         constructor
@@ -51,7 +51,7 @@ noncomputable section
           · intro h
             right
             refine ⟨⟨s,hs⟩,?_⟩
-            simp only [if_pos hst,mem_inter_iff,mem_setOf_eq,mem_preimage]
+            simp only [ite_eq_left hst,mem_inter_iff,mem_ofPred_eq,mem_preimage]
             exact ⟨hω,hv ▸ h⟩
           · intro h
             rcases h with ⟨hbad,_⟩ | ⟨q,hq⟩

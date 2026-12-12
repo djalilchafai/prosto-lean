@@ -59,14 +59,16 @@ theorem sourceKernelLawMeasure_pointMinorized_geometric_bound (K : E → E → �
     sourceTotalVariation (sourceKernelLawMeasure K ν n) μ ≤ ((1 - δ ^ 2) ^ n).toReal := by
   let S := sourceMarkovProcess_from_initial_kernel (fun x => ν {x}) (probabilityMeasure_atom_sum ν hν) K hK
   let R := sourceMarkovProcess_from_initial_kernel (fun x => μ {x}) (probabilityMeasure_atom_sum μ hμ) K hK
+  have hRS : R.transition = S.transition :=
+    (show R.transition = K from rfl).trans (show S.transition = K from rfl).symm
   have hs := sourceMarkov_timeLaw_eq_kernelLawMeasure S ν (fun _ => rfl) n
   have hr := sourceMarkov_timeLaw_eq_kernelLawMeasure R μ (fun _ => rfl) n
   change Measure.map (fun ω => S.trajectory ω n) S.measure = sourceKernelLawMeasure K ν n at hs
   change Measure.map (fun ω => R.trajectory ω n) R.measure = sourceKernelLawMeasure K μ n at hr
   rw [sourceKernelLawMeasure_invariant K μ hInv n] at hr
-  have ht := independentMeeting_totalVariation_bound S R rfl n
+  have ht := independentMeeting_totalVariation_bound S R hRS n
   rw [hs, hr] at ht
-  have hg := independentMeeting_pointMinorized_tail_bound S R rfl z δ hδ n
+  have hg := independentMeeting_pointMinorized_tail_bound S R hRS z δ hδ n
   have hb : (1 - δ ^ 2) ^ n ≠ ⊤ := by
     apply ne_top_of_le_ne_top ENNReal.one_ne_top
     exact pow_le_one₀ bot_le tsub_le_self
@@ -143,13 +145,13 @@ theorem source_doblin_countable_remark (K : E → E → ℝ) (hk : ∀ x y, 0 �
       ← ENNReal.ofReal_sub _ (sq_nonneg d), ENNReal.toReal_ofReal hρ0]
   refine ⟨ρ, hρ0, hρ1, ?_⟩
   intro μ hμ hInv
-  letI := hμ
+  let := hμ
   have hcim : chapterInvariantMeasure Q μ :=
     ⟨IsProbabilityMeasure.ne_zero μ, fun x => measure_ne_top μ _, hInv⟩
   -- contraction for the remainder
   have hcontr (η : Measure E) (hη : IsProbabilityMeasure η) (i : ℕ) :
       sourceTotalVariation (sourceKernelLawMeasure Q η i) μ ≤ sourceTotalVariation η μ := by
-    letI := hη
+    let := hη
     induction i with
     | zero =>
       have : sourceKernelLawMeasure Q η 0 = η := by
@@ -188,8 +190,8 @@ theorem source_doblin_countable_remark (K : E → E → ℝ) (hk : ∀ x y, 0 �
       simp_rw [Nat.floor_div_eq_div]
       exact finiteKernel_geometric_quotient_tendsto ρ hρ0 hρ1 r (by omega)
     refine squeeze_zero (fun n => ?_) (hall η hη) ht
-    letI := hη
-    haveI : IsProbabilityMeasure (sourceKernelLawMeasure Q η n) :=
+    let := hη
+    have : IsProbabilityMeasure (sourceKernelLawMeasure Q η n) :=
       sourceKernelLawMeasure_probability _ hQ η hη n
     rw [sourceTotalVariation_attained]
     exact abs_nonneg _

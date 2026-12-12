@@ -49,7 +49,7 @@ set_option maxHeartbeats 0
   have heq : stoppedProcess (continuousLocal_dyadicLeftLiminf M u) τ t=
       (fun ω => (liminf (fun k => (D k ω : EReal)) atTop).toReal) := rfl
   rw [heq]
-  letI : MeasurableSpace Ω := F t
+  let : MeasurableSpace Ω := F t
   have he (k : ℕ) : Measurable (fun ω => (D k ω : EReal)) :=
     (hk k).measurable.coe_real_ereal
   exact ((Measurable.liminf he).ereal_toReal).stronglyMeasurable

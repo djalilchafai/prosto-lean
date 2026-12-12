@@ -33,7 +33,7 @@ theorem IsFrenchSourceBrownian.integer_increment_average
   have hind : iIndepFun d P := hX.hasIndepIncrements.nat (t := fun n : ℕ => (n : ℝ≥0))
     (fun i j hij => Nat.cast_le.mpr hij)
   have hnorm (k : ℕ) : HasLaw (d k) (gaussianReal 0 1) P := by
-    simpa [d, X, nndist_eq_nnnorm, Real.nnnorm_of_nonneg, Pi.sub_def] using
+    simpa [d, X, nnDist_eq_nnNorm, Real.nnNorm_of_nonneg, Pi.sub_def] using
       hX.hasLaw_sub ((k : ℝ≥0)+1) k
   have hident (k : ℕ) : IdentDistrib (d k) (d 0) P P :=
     ⟨(hnorm k).aemeasurable, (hnorm 0).aemeasurable, (hnorm k).map_eq.trans (hnorm 0).map_eq.symm⟩

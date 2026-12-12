@@ -42,7 +42,7 @@ theorem filtered_stationary_shift_path_law
   have hu : Monotone u := fun i j hij => e.monotone hij
   have hu0 : u 0 = 0 := by
     have hh := hu (Fin.zero_le (e.symm ⟨0, Finset.mem_insert_self _ _⟩))
-    simpa only [u, e.apply_symm_apply, zero_le, le_zero_iff] using hh
+    simpa only [u, e.apply_symm_apply, zero_le, nonpos_iff_eq_zero] using hh
   let R : (Fin (n+1) → V) → I → V := fun v i =>
     v (e.symm ⟨i.val, Finset.mem_insert_of_mem i.prop⟩)
   have hR : Measurable R := Measurable.of_eval fun i => measurable_pi_apply _

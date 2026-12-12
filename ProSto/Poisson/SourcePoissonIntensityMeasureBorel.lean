@@ -67,7 +67,7 @@ theorem source_pps_intensity_measure_borel (P : Measure Ω) [IsProbabilityMeasur
     set S := sourcePoissonTops (fun i => E i ω) A with hS
     have hsub : ∑' _ : S, (1 : ℝ≥0∞) = ∑' k : ℕ, S.indicator (fun _ => (1 : ℝ≥0∞)) k :=
       tsum_subtype S (fun _ => (1 : ℝ≥0∞))
-    rw [hsub, tsum_eq_zero_add' ENNReal.summable]
+    rw [hsub, tsum_eq_zero_add' CompleteLattice.summable]
     have h0 : S.indicator (fun _ => (1 : ℝ≥0∞)) 0 = 0 :=
       Set.indicator_of_notMem (by simp [hS, sourcePoissonTops]) _
     rw [h0, zero_add]

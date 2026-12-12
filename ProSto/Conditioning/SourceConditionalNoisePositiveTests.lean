@@ -17,7 +17,7 @@ namespace ProSto.Conditioning
     letI : MeasurableSpace Ω := mΩ
     (∫⁻ ω, f (X ω,Y ω)*Z ω ∂P) =
       ∫⁻ ω, sourceConditionalNoisePositiveAverage P X f (Y ω)*Z ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hmYZ : Measurable (fun ω => (Y ω,Z ω)) :=
     (hY.mono hB le_rfl).prodMk (hZ.mono hB le_rfl)
   have hmXYZ : Measurable (fun ω => (X ω,(Y ω,Z ω))) := hX.prodMk hmYZ
@@ -25,8 +25,8 @@ namespace ProSto.Conditioning
   have hH : Measurable H :=
     (hf.comp (measurable_fst.prodMk (measurable_fst.comp measurable_snd))).mul
       (measurable_snd.comp measurable_snd)
-  haveI : IsProbabilityMeasure (P.map X) := inferInstance
-  haveI : IsProbabilityMeasure (P.map (fun ω => (Y ω,Z ω))) :=
+  have : IsProbabilityMeasure (P.map X) := inferInstance
+  have : IsProbabilityMeasure (P.map (fun ω => (Y ω,Z ω))) :=
     inferInstance
   let G : F × ℝ≥0∞ → ℝ≥0∞ := fun yz => (∫⁻ x, f (x,yz.1) ∂P.map X)*yz.2
   have hG : Measurable G :=

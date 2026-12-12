@@ -38,7 +38,7 @@ theorem ae_eventually_dyadicBlockSup_le_reciprocal
   have hsumBound : ∑' n, μ (bad n) ≤ ENNReal.ofReal (8 / ε ^ 2) * 2 := by
     calc
       ∑' n, μ (bad n) ≤ ∑' n, ENNReal.ofReal (8 / ε ^ 2) * (2 : ℝ≥0∞)⁻¹ ^ n :=
-        ENNReal.tsum_le_tsum hbadBound
+        tsum_le_tsum hbadBound
       _ = ENNReal.ofReal (8 / ε ^ 2) * 2 := by
         rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric_two]
   have hsumNeTop : ∑' n, μ (bad n) ≠ ∞ := by

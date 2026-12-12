@@ -17,7 +17,7 @@ theorem finite_invariant_measure_transient_targets (K : E → E → ℝ≥0∞) 
   have total : (∑' z : E, μ {z}) ≠ ⊤ := by
     have H := congrArg (fun η : Measure E => η univ) (Measure.sum_smul_dirac μ)
     rw [Measure.sum_apply _ MeasurableSet.univ] at H
-    simp only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one] at H
+    simp only [smul_apply,smul_eq_mul,measure_univ,mul_one] at H
     exact H.trans_ne (measure_ne_top μ univ)
   refine ⟨fun y hy => ?_,?_⟩
   · have hz := finiteInvariantWeight_zero_at_transient K hr _ hm total y hy

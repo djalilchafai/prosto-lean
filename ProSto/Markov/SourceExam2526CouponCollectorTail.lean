@@ -93,7 +93,7 @@ theorem exam2526_coupon_numeric (hd : 1 ≤ d) (c : ℝ) :
     have := Real.add_one_le_exp (-(1 / (d : ℝ))); linarith
   have hpow : (1 - 1 / (d : ℝ)) ^ M ≤ Real.exp (-(M / d)) := by
     calc (1 - 1 / (d : ℝ)) ^ M ≤ Real.exp (-(1 / d)) ^ M := pow_le_pow_left₀ h0 hle1 M
-      _ = Real.exp (-(M / d)) := by rw [← Real.exp_nat_mul]; congr 1; field_simp
+      _ = Real.exp (-(M / d)) := by rw [← exp_natCast_mul]; congr 1; field_simp
   have hM : (d : ℝ) * Real.log d + c * d ≤ M := Nat.le_ceil _
   have hexp : Real.exp (-(M / d)) ≤ Real.exp (-(((d : ℝ) * Real.log d + c * d) / d)) := by
     apply Real.exp_le_exp.mpr

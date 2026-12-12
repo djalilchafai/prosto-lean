@@ -27,7 +27,7 @@ theorem sourceCtmcActualJumpTime_eq_embedded_ae (S : SourceMarkovProcess Ω E)
       nonExplosionTotalTime (sourceCtmcHolding (fun k ω => S.trajectory ω k) A) ω = ∞) :
     ∀ᵐ ω ∂S.measure, ∀ n,
       sourceCtmcActualJumpTime S A n ω = sourceCtmcActualEmbeddedTime S A n ω := by
-  letI := S.probability
+  let := S.probability
   have hpos := sourceCtmc_waits_positive_ae S.measure (fun k ω => S.trajectory ω k) A rate hr hlaw
   filter_upwards [hpos, hnonexplosion] with ω hp ht
   have hu := sourceCtmc_arrivals_unbounded (fun k ω => S.trajectory ω k) A ω hp ht

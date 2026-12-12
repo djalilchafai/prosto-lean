@@ -19,11 +19,11 @@ theorem archived_transient_green_correction (K : E → E → ℝ≥0∞) (hr : �
     countableKernelComp K G x x ≠ 1 + G x x ∧ countableKernelComp G K x x ≠ G x x := by
   intro G δ
   have split (a b : E) : G a b = (if a=b then 1 else 0) + kernelGreenPotentialStar K a b := by
-    exact tsum_eq_zero_add' ENNReal.summable
+    exact tsum_eq_zero_add' CompleteLattice.summable
   have hfin : G x x ≠ ⊤ := canonicalGreen_incoming_finite_of_returnProbability_lt_one K hr x (ht x) x
   have hstar : kernelGreenPotentialStar K x x ≠ ⊤ := (ENNReal.add_ne_top.mp ((split x x) ▸ hfin)).2
   have lt : kernelGreenPotentialStar K x x < G x x := by
-    rw [split x x,if_pos rfl]
+    rw [split x x,ite_eq_left rfl]
     apply lt_of_le_of_ne (le_add_left le_rfl)
     intro he
     have hr := congrArg ENNReal.toReal he

@@ -121,7 +121,7 @@ theorem source_immigration_first_step_law (lam mu : ℝ) (hl : 0 < lam) (hm : 0 
   -- `{A < W}` is exactly the strict-winner event of the clock `A`.
   have hwin : {ω | A ω < sourceImmigrationW hn V ω} = finiteStrictWinnerEvent U 0 := by
     ext ω
-    simp only [mem_setOf_eq, finiteStrictWinnerEvent, sourceImmigrationW, Finset.lt_inf'_iff,
+    simp only [mem_ofPred_eq, finiteStrictWinnerEvent, sourceImmigrationW, Finset.lt_inf'_iff,
       Finset.mem_univ, true_implies]
     constructor
     · intro h z hz
@@ -138,8 +138,8 @@ theorem source_immigration_first_step_law (lam mu : ℝ) (hl : 0 < lam) (hm : 0 
       intro ω hω
       obtain ⟨k, -, hk⟩ := Finset.exists_mem_eq_inf' (Finset.univ_nonempty_iff.2 ⟨⟨0, hn⟩⟩)
         (fun k => V k ω)
-      simp only [mem_setOf_eq, sourceImmigrationW] at hω
-      simp only [mem_iUnion, mem_setOf_eq]
+      simp only [mem_ofPred_eq, sourceImmigrationW] at hω
+      simp only [mem_iUnion, mem_ofPred_eq]
       exact ⟨k, by simpa [U, hk] using hω⟩
     refine measure_mono_null hsub (measure_iUnion_null fun j => ?_)
     exact finite_pair_tie_zero P r hr U hUl hUm hind (Fin.succ_ne_zero j).symm
@@ -174,8 +174,8 @@ theorem source_immigration_first_step_law (lam mu : ℝ) (hl : 0 < lam) (hm : 0 
   refine ⟨hlaw, hPA, hPW, ?_⟩
   -- Independence: transfer from the finite winner-index theorem.
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  letI : MeasurableSpace (Option (Fin (m + 1 + 1))) := ⊤
-  haveI : MeasurableSingletonClass (Option (Fin (m + 1 + 1))) := ⟨fun _ => trivial⟩
+  let : MeasurableSpace (Option (Fin (m + 1 + 1))) := ⊤
+  have : MeasurableSingletonClass (Option (Fin (m + 1 + 1))) := ⟨fun _ => trivial⟩
   have hI := finite_clock_minimumReal_indep_winnerIndex P r hr U hUl hUm hind
   have hcomp := hI.comp (measurable_id) (show Measurable (fun o : Option (Fin (m + 1 + 1)) =>
     decide (o = some 0)) from measurable_from_top)
@@ -187,7 +187,7 @@ theorem source_immigration_first_step_law (lam mu : ℝ) (hl : 0 < lam) (hm : 0 
   simp only [Function.comp_apply, id]
   have hiff : sourceImmigrationT hn A V ω = A ω ↔ finiteClockWinnerIndex U ω = some 0 := by
     rw [finiteClockWinnerIndex_eq_some_iff, ← hwin]
-    simp only [mem_setOf_eq, sourceImmigrationT, min_eq_left_iff]
+    simp only [mem_ofPred_eq, sourceImmigrationT, min_eq_left_iff]
     exact ⟨fun h => lt_of_le_of_ne h hne, le_of_lt⟩
   exact Bool.decide_congr hiff.symm
 
@@ -246,7 +246,7 @@ theorem immigration_first_step_pathwise {Ω : Type*} {n : ℕ} (hn : 1 ≤ n) (V
       {j : ℕ | immigrationArrival E j ω ≤ t ∧ t < immigrationArrival E j ω + L j ω} = ∅ := by
     intro t ht
     ext j
-    simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_and]
+    simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and]
     intro hj
     rcases Nat.eq_zero_or_pos j with h | h
     · subst h; rw [arrival_zero] at hj; linarith
@@ -287,7 +287,7 @@ theorem immigration_first_step_pathwise {Ω : Type*} {n : ℕ} (hn : 1 ≤ n) (V
     have hset : {j : ℕ | immigrationArrival E j ω ≤ E 0 ω ∧
         E 0 ω < immigrationArrival E j ω + L j ω} = {0} := by
       ext j
-      simp only [mem_setOf_eq, mem_singleton_iff]
+      simp only [mem_ofPred_eq, mem_singleton_iff]
       constructor
       · rintro ⟨h1, -⟩
         by_contra hj
@@ -349,8 +349,8 @@ theorem source_immigration_first_step {Ω : Type*} [MeasurableSpace Ω] (P : Mea
       intro ω hω
       obtain ⟨k, -, hk⟩ := Finset.exists_mem_eq_inf' (Finset.univ_nonempty_iff.2 ⟨⟨0, hn⟩⟩)
         (fun k => V k ω)
-      simp only [mem_setOf_eq, sourceImmigrationW] at hω
-      simp only [mem_iUnion, mem_setOf_eq]
+      simp only [mem_ofPred_eq, sourceImmigrationW] at hω
+      simp only [mem_iUnion, mem_ofPred_eq]
       exact ⟨k, by simpa [U, hk] using hω⟩
     have h0 : P {ω | E 0 ω = sourceImmigrationW hn V ω} = 0 :=
       measure_mono_null hsub (measure_iUnion_null fun j =>

@@ -61,7 +61,7 @@ theorem recruitment_stopped_success_integral
     | succ k =>
       have he : {ω | T ω=j.val}={ω | T ω≤k+1} \ {ω | T ω≤k} := by
         ext ω
-        simp only [Set.mem_diff, Set.mem_setOf_eq, hj]
+        simp only [mem_sdiff, mem_ofPred_eq, hj]
         omega
       rw [hj] at he
       rw [he]
@@ -83,16 +83,16 @@ theorem recruitment_stopped_success_integral
     rw [← setIntegral_condExp ((recruitmentRankFiltration Z hZ).le j.val) (hbest j) (hslice j)]
     apply setIntegral_congr_ae (hsliceA j)
     filter_upwards [recruitment_actual_conditional_gain P μ Z hZ hl hi j] with ω hω _
-    simpa only [recruitmentGain, dif_pos j.isLt] using hω
+    simpa only [recruitmentGain, dite_eq_left j.isLt] using hω
   calc
     P.real (recruitmentSuccessEvent Z T) = ∫ ω, (recruitmentSuccessEvent Z T).indicator (fun _ => (1 : ℝ)) ω ∂P := by simp [integral_indicator hsucc]
     _ = ∫ ω, ∑ j : Fin N, {ω | T ω=j.val}.indicator ({ω | recruitmentAbsoluteRankZero Z j ω=0}.indicator (fun _ => (1 : ℝ))) ω ∂P :=
       integral_congr_ae (Filter.Eventually.of_forall (recruitment_success_indicator_sum Z T hT))
     _ = ∑ j : Fin N, ∫ ω, {ω | T ω=j.val}.indicator ({ω | recruitmentAbsoluteRankZero Z j ω=0}.indicator (fun _ => (1 : ℝ))) ω ∂P :=
-      integral_finset_sum _ (fun j _ => (hbest j).indicator (hsliceA j))
+      integral_finsetSum _ (fun j _ => (hbest j).indicator (hsliceA j))
     _ = ∑ j : Fin N, ∫ ω, {ω | T ω=j.val}.indicator (recruitmentGain Z j.val) ω ∂P := Finset.sum_congr rfl (fun j _ => hterms j)
     _ = ∫ ω, ∑ j : Fin N, {ω | T ω=j.val}.indicator (recruitmentGain Z j.val) ω ∂P :=
-      (integral_finset_sum _ (fun j _ => (recruitmentGain_integrable P Z hZ j.val).indicator (hsliceA j))).symm
+      (integral_finsetSum _ (fun j _ => (recruitmentGain_integrable P Z hZ j.val).indicator (hsliceA j))).symm
     _ = ∫ ω, recruitmentGain Z (T ω) ω ∂P := integral_congr_ae
       (Filter.Eventually.of_forall (fun ω => (recruitment_sampled_finite_sum (recruitmentGain Z) T hT ω).symm))
 

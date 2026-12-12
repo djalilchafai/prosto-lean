@@ -45,13 +45,13 @@ private def openUnitInClosedUnit : Set.Ioo (0 : ℝ) 1 ≃ᵐ
         invFun := fun x => ⟨x.1.1, x.2⟩
         left_inv := by intro x; rfl
         right_inv := by intro x; cases x; rfl }
-  · exact ((measurable_subtype_coe :
+  · exact ((measurable_subtypeVal :
       Measurable (fun x : Set.Ioo (0 : ℝ) 1 => (x : ℝ))).subtype_mk).subtype_mk
   · have hOuter : Measurable (fun x :
         {x : Set.Icc (0 : ℝ) 1 | 0 < (x : ℝ) ∧ (x : ℝ) < 1} =>
-          (x.1 : Set.Icc (0 : ℝ) 1)) := measurable_subtype_coe
+          (x.1 : Set.Icc (0 : ℝ) 1)) := measurable_subtypeVal
     have hInner : Measurable (fun x : Set.Icc (0 : ℝ) 1 => (x : ℝ)) :=
-      measurable_subtype_coe
+      measurable_subtypeVal
     exact (hInner.comp hOuter).subtype_mk
 
 private noncomputable def realIntoUnitInterval : ℝ → Set.Icc (0 : ℝ) 1 :=
@@ -61,8 +61,8 @@ private theorem realIntoUnitInterval_measurableEmbedding :
     MeasurableEmbedding realIntoUnitInterval := by
   have hOpen : MeasurableSet
       ({x : Set.Icc (0 : ℝ) 1 | 0 < (x : ℝ) ∧ (x : ℝ) < 1}) := by
-    exact (isOpen_Ioo.measurableSet).preimage measurable_subtype_coe
-  exact (MeasurableEmbedding.subtype_coe hOpen).comp
+    exact (isOpen_Ioo.measurableSet).preimage measurable_subtypeVal
+  exact (MeasurableEmbedding.subtypeVal hOpen).comp
     ((openUnitInClosedUnit).measurableEmbedding.comp
       realOpenUnitMeasurableEquiv.measurableEmbedding)
 

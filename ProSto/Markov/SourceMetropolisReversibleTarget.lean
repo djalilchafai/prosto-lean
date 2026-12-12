@@ -14,7 +14,7 @@ private theorem accepted_flow (a b p q : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     a * (p * mhAcceptance a b p q) = min (a*p) (b*q) := by
   by_cases h : 0 < a*p
   · have ppos : 0 < p := lt_of_le_of_ne hp fun hz => by simp [←hz] at h
-    rw [mhAcceptance, if_pos ppos, ← mul_assoc, mul_min_of_nonneg _ _ h.le, mul_one]
+    rw [mhAcceptance, ite_eq_left ppos, ← mul_assoc, mul_min_of_nonneg _ _ h.le, mul_one]
     congr 1
     have an : a ≠ 0 := fun z => by simp [z] at h
     field_simp [an,ppos.ne']

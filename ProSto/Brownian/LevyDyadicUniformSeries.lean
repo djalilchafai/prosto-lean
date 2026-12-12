@@ -181,7 +181,7 @@ private theorem normal_coefficient_max {Ω : Type*} [MeasurableSpace Ω]
         ring
   have hs : Summable (fun j : ℕ => C * (2/r^8)^j) :=
     (summable_geometric_of_lt_one (by norm_num [r]) (by norm_num [r])).mul_left C
-  have hBC := ae_eventually_notMem ((ENNReal.tsum_le_tsum hb).trans_lt hs.tsum_ofReal_ne_top.lt_top).ne
+  have hBC := ae_eventually_notMem ((tsum_le_tsum hb).trans_lt hs.tsum_ofReal_ne_top.lt_top).ne
   filter_upwards [hBC] with ω hω
   filter_upwards [hω] with j hj k hk
   by_contra! hfail

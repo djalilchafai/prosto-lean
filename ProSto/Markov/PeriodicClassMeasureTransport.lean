@@ -29,14 +29,14 @@ theorem periodicClass_atom_sum (C : Set E) (ν : Measure E) :
 theorem periodicSubtypeMeasure_univ (C : Set E) (ν : Measure E) :
     periodicSubtypeMeasure C ν Set.univ=ν C := by
   rw [periodicSubtypeMeasure,Measure.sum_apply _ MeasurableSet.univ]
-  simpa only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one] using periodicClass_atom_sum C ν
+  simpa only [smul_apply,smul_eq_mul,measure_univ,mul_one] using periodicClass_atom_sum C ν
 
 /-- Inclusion of the actual subtype measure is the actual restricted measure. -/
 theorem periodicSubtypeMeasure_lift (C : Set E) (ν : Measure E) :
     Measure.map (Subtype.val : C → E) (periodicSubtypeMeasure C ν)=ν.restrict C := by
   apply Measure.ext_of_singleton
   intro y
-  rw [Measure.map_apply measurable_subtype_coe (measurableSet_singleton y),
+  rw [Measure.map_apply measurable_subtypeVal (measurableSet_singleton y),
     Measure.restrict_apply (measurableSet_singleton y)]
   by_cases hy : y∈C
   · have he : (Subtype.val : C → E) ⁻¹' {y}={⟨y,hy⟩} := by ext x; simp [Subtype.ext_iff]
@@ -51,7 +51,7 @@ theorem periodicSubtypeMeasure_lift (C : Set E) (ν : Measure E) :
 
 theorem periodicSubtypeMeasure_probability (C : Set E) (ν : Measure E) (hν : IsProbabilityMeasure ν)
     (hs : ν Cᶜ=0) : IsProbabilityMeasure (periodicSubtypeMeasure C ν) := by
-  letI := hν
+  let := hν
   constructor
   rw [periodicSubtypeMeasure_univ]
   have hh := measure_add_measure_compl (μ := ν) (Set.to_countable C).measurableSet
@@ -69,14 +69,14 @@ def periodicClassLimitMeasure (C : Set E) (μ : Measure E) : Measure E := (μ C)
 
 theorem periodicNormalizedClassMeasure_probability (C : Set E) (μ : Measure E)
     (hμ : IsProbabilityMeasure μ) (hC : 0<μ C) : IsProbabilityMeasure (periodicNormalizedClassMeasure C μ) := by
-  letI := hμ
+  let := hμ
   constructor
-  rw [periodicNormalizedClassMeasure,Measure.smul_apply,smul_eq_mul,periodicSubtypeMeasure_univ]
+  rw [periodicNormalizedClassMeasure,smul_apply,smul_eq_mul,periodicSubtypeMeasure_univ]
   exact ENNReal.inv_mul_cancel hC.ne' (measure_ne_top μ C)
 
 theorem periodicNormalizedClassMeasure_lift (C : Set E) (μ : Measure E) :
     Measure.map (Subtype.val : C → E) (periodicNormalizedClassMeasure C μ)=periodicClassLimitMeasure C μ := by
-  rw [periodicNormalizedClassMeasure,Measure.map_smul ((μ C)⁻¹) measurable_subtype_coe.aemeasurable,periodicSubtypeMeasure_lift]
+  rw [periodicNormalizedClassMeasure,Measure.map_smul ((μ C)⁻¹) measurable_subtypeVal.aemeasurable,periodicSubtypeMeasure_lift]
   rfl
 
 /-- Total variation decreases when class laws are viewed on the original E. -/
@@ -103,8 +103,8 @@ theorem periodicLift_totalVariation_le (C : Set E) (ν μ : Measure C)
   have hh := ProSto.Appendices.sourceTotalVariation_attained ν' μ'
   rw [hh]
   change |(ν' A).toReal-(μ' A).toReal|≤_
-  rw [show ν' A=ν ((Subtype.val : C → E) ⁻¹' A) from Measure.map_apply measurable_subtype_coe hA,
-    show μ' A=μ ((Subtype.val : C → E) ⁻¹' A) from Measure.map_apply measurable_subtype_coe hA]
+  rw [show ν' A=ν ((Subtype.val : C → E) ⁻¹' A) from Measure.map_apply measurable_subtypeVal hA,
+    show μ' A=μ ((Subtype.val : C → E) ⁻¹' A) from Measure.map_apply measurable_subtypeVal hA]
   exact le_csSup hb ⟨(Subtype.val : C → E) ⁻¹' A,rfl⟩
 
 end ProSto.Markov

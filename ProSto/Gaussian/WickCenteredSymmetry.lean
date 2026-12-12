@@ -36,7 +36,7 @@ theorem wick_odd_linearForm_product
     (s : Finset ι) (hodd : Odd s.card) (L : ι → E →L[ℝ] ℝ) :
     (∫ ω, ∏ i ∈ s, L i (X ω) ∂P) = 0 := by
   let μ := P.map X
-  haveI : IsGaussian μ := hg.isGaussian_map
+  have : IsGaussian μ := hg.isGaussian_map
   have hcenter : (∫ x, x ∂μ) = 0 := by
     rw [integral_map hX.aemeasurable (by fun_prop)]
     exact hc

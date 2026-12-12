@@ -53,7 +53,7 @@ theorem recruitmentExplicitSnell_condExp
     (hl : ∀ i, HasLaw (Z i) μ P) (hi : iIndepFun Z P) (n : ℕ) (hn : n+1<N) :
     P[recruitmentExplicitSnell Z (n+1)|recruitmentRankFiltration Z hZ n] =
       fun _ => recruitmentContinuation N (n+1) := by
-  rw [recruitmentExplicitSnell, dif_pos hn]
+  rw [recruitmentExplicitSnell, dite_eq_left hn]
   have h := recruitment_future_Snell_condExp_pointwise P μ Z hZ hl hi n ⟨n+1,hn⟩
     (Nat.lt_succ_self n) (recruitmentContinuation N (n+1+1)) (recruitmentContinuation_nonnegative _ _)
   rw [h]
@@ -71,14 +71,14 @@ theorem recruitment_actual_Snell_envelope
   · rw [snellBackwardValue_eq_before P (recruitmentRankFiltration Z hZ) (recruitmentGain Z) (N-1) n hb,
       recruitment_actual_Snell_envelope P μ Z hZ hl hi (n+1) (by omega),
       recruitmentExplicitSnell_condExp P μ Z hZ hl hi n (by omega),
-      recruitmentExplicitSnell, dif_pos hn, recruitmentGain, dif_pos hn]
+      recruitmentExplicitSnell, dite_eq_left hn, recruitmentGain, dite_eq_left hn]
     rfl
   · have he : n=N-1 := by omega
     have hn1 : N≤n+1 := by omega
     rw [snellBackwardValue_eq_after P (recruitmentRankFiltration Z hZ) (recruitmentGain Z) (N-1) n (by omega),
-      ← he, recruitmentExplicitSnell, dif_pos hn, recruitmentContinuation_eq_after N (n+1) hn1]
+      ← he, recruitmentExplicitSnell, dite_eq_left hn, recruitmentContinuation_eq_after N (n+1) hn1]
     funext ω
-    simpa only [recruitmentGain, dif_pos hn, recruitmentRankSnellValue] using
+    simpa only [recruitmentGain, dite_eq_left hn, recruitmentRankSnellValue] using
       (max_eq_left (recruitmentGain_nonnegative Z n ω)).symm
 termination_by N-1-n
 decreasing_by omega

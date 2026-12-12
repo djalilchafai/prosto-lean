@@ -20,7 +20,7 @@ include hm hi hl ha in
     (ν : Measure ℝ) [IsProbabilityMeasure ν] (α c : ℝ) (hα : 0<α) (hc : 0<c)
     (hφ : ∀ t : ℝ, ‖charFun ν t‖=Real.exp (-c*|t|^α)) :
     ¬ TendstoInDistribution (stableUniversalityNormalizedSum X a b) atTop id (fun _ => P) ν := by
-  letI : NullSingletonClass ν := stableUniversality_power_modulus_noAtoms ν hα hc hφ
+  let : NullSingletonClass ν := stableUniversality_power_modulus_noAtoms ν hα hc hφ
   exact stableUniversality_no_atomless_full_sequence_limit P X hm hi hl a b ha ν
 
 include hm hi hl ha in
@@ -29,13 +29,13 @@ include hm hi hl ha in
     (hφ : ∀ t : ℝ, charFun ν t=Complex.exp
       (((-c*|t|^α : ℝ) : ℂ)+(stableUniversalityStablePhase α β c m t : ℂ)*Complex.I)) :
     ¬ TendstoInDistribution (stableUniversalityNormalizedSum X a b) atTop id (fun _ => P) ν := by
-  letI : NullSingletonClass ν := stableUniversality_standard_stable_noAtoms ν α β c m hα hc hφ
+  let : NullSingletonClass ν := stableUniversality_standard_stable_noAtoms ν α β c m hα hc hφ
   exact stableUniversality_no_atomless_full_sequence_limit P X hm hi hl a b ha ν
 
 include hm hi hl ha in
  theorem stableUniversality_no_gaussian_positive_variance_limit (m : ℝ) (v : ℝ≥0) (hv : 0<v) :
     ¬ TendstoInDistribution (stableUniversalityNormalizedSum X a b) atTop id (fun _ => P) (gaussianReal m v) := by
-  letI : NullSingletonClass (gaussianReal m v) := stableUniversality_gaussian_positive_variance_noAtoms m v hv
+  let : NullSingletonClass (gaussianReal m v) := stableUniversality_gaussian_positive_variance_noAtoms m v hv
   exact stableUniversality_no_atomless_full_sequence_limit P X hm hi hl a b ha _
 
 include ha in

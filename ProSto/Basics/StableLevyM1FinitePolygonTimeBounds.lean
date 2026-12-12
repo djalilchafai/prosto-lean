@@ -69,14 +69,14 @@ theorem stableLevyM1FinitePolygonTime_mesh_bound (K : Finset StableLevyJ1Time) (
     (δ : ℝ) (hmesh : ∀ t : StableLevyJ1Time,dist (stableLevyFiniteCutFloor K h0 t).val t.val ≤ δ)
     (s : StableLevyJ1Time) :
     dist (stableLevyM1FinitePolygonTime K h0 u hu0 hu1 hcover s) (stableLevyM1GraphClock u s) ≤ δ := by
-  let y : StableLevyJ1Path := ⟨Subtype.val,continuous_subtype_val.isCadlag⟩
+  let y : StableLevyJ1Path := ⟨Subtype.val,continuous_subtypeVal.isCadlag⟩
   have hb (t : StableLevyJ1Time) : dist ((stableLevyM1CutTimePath K h0).val t) (y.val t) ≤ δ := by
     rw [stableLevyM1CutTimePath_apply]
     exact hmesh t
   let t := stableLevyM1GraphClock u s
   let θ := stableLevyM1GraphClockRamp u (stableLevyM1UnitNNReal t) s
   have hh := stableLevyM1GraphFiberPoint_dist_bound (stableLevyM1CutTimePath K h0) y δ hb t θ
-  have hleft : stableLevyM1LeftValue y t = t.val := continuous_subtype_val.continuousWithinAt.leftLim_eq
+  have hleft : stableLevyM1LeftValue y t = t.val := continuous_subtypeVal.continuousWithinAt.leftLim_eq
   have hy : (stableLevyM1GraphFiberPoint y t θ).val.2 = t.val := by
     change (1-θ.val)*stableLevyM1LeftValue y t+θ.val*t.val = t.val
     rw [hleft]

@@ -58,16 +58,16 @@ theorem source_doob_quote_ville_bounded (μ : Measure Ω) [IsProbabilityMeasure 
   have hsub : Submartingale (-X) ℱ μ := hX.neg
   have hbdd : ∀ n, eLpNorm ((-X) n) 1 μ ≤ ENNReal.ofReal (∫ ω, X 0 ω ∂μ) := by
     intro n
-    rw [eLpNorm_one_eq_lintegral_enorm]
+    rw [eLpNorm_one_eq_lintegral_eNorm]
     have h1 : (∫⁻ ω, ‖(-X) n ω‖ₑ ∂μ) = ∫⁻ ω, ENNReal.ofReal (X n ω) ∂μ := by
       refine lintegral_congr_ae ((hnn n).mono fun ω h => ?_)
-      simp only [Pi.neg_apply, enorm_neg, Real.enorm_eq_ofReal_abs, abs_of_nonneg h]
+      simp only [Pi.neg_apply, eNorm_neg, Real.eNorm_eq_ofReal_abs, abs_of_nonneg h]
     rw [h1, ← ofReal_integral_eq_lintegral_ofReal (hX.integrable n) (hnn n)]
     refine ENNReal.ofReal_le_ofReal ?_
     have := hX.setIntegral_le (Nat.zero_le n) (s := Set.univ) MeasurableSet.univ
     simpa using this
     exact (hsub.integrable n).aestronglyMeasurable
-  filter_upwards [hsub.exists_ae_tendsto_of_bdd hbdd] with ω ⟨c, hc⟩
+  filter_upwards [hsub.exists_ae_tendsto_of_bdd ((iSup_le hbdd).trans_lt ENNReal.ofReal_lt_top)] with ω ⟨c, hc⟩
   obtain ⟨C, hC⟩ := (Metric.isBounded_iff_subset_closedBall 0).mp
     (Metric.isBounded_range_of_tendsto _ hc)
   refine ⟨C, fun n => ?_⟩

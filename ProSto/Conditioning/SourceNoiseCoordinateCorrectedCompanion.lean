@@ -18,7 +18,7 @@ theorem sourceNoiseCoordinate_ignore_second_signed_original
     letI : MeasurableSpace Ω := mΩ
     sourceSignedConditionalCandidate P B hB (fun ω => φ (X ω)) hi =ᵐ[P]
       fun _ => ∫ ω, φ (X ω) ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have h := sourceConditionalNoise_original_ae_signed_source P B hB X Y hX hY hIndep
     (fun p => φ p.1) (hφ.comp measurable_fst) hi
   simpa only [sourceConditionalNoise_signed_average_ignore_right] using h.2.2.2
@@ -33,7 +33,7 @@ theorem sourceNoiseCoordinate_ignore_second_positive_original
     letI : MeasurableSpace Ω := mΩ
     sourcePositiveConditionalAECandidate P B hB (fun ω => φ (X ω))
       (hφ.comp_aemeasurable hX) =ᵐ[P] fun _ => ∫⁻ ω, φ (X ω) ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have h := sourceConditionalNoise_original_ae_positive_source P B hB X Y hX hY hIndep
     (fun p => φ p.1) (hφ.comp measurable_fst)
   simpa only [sourceConditionalNoise_positive_average_ignore_right] using h.2

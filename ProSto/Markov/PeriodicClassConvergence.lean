@@ -12,7 +12,7 @@ variable {E : Type*} [Countable E] [MeasurableSpace E]
 theorem periodicClassLimitMeasure_probability (C : Set E) (μ : Measure E)
     (hμ : IsProbabilityMeasure μ) (hC : 0<μ C) :
     IsProbabilityMeasure (periodicClassLimitMeasure C μ) := by
-  haveI := periodicNormalizedClassMeasure_probability C μ hμ hC
+  have := periodicNormalizedClassMeasure_probability C μ hμ hC
   rw [← periodicNormalizedClassMeasure_lift C μ]
   infer_instance
 
@@ -43,18 +43,18 @@ theorem periodicClassLaw_totalVariation_tendsto (K : E → E → ℝ)
   have hnonneg (n : ℕ) : 0≤ProSto.Appendices.sourceTotalVariation
       (sourceKernelLawMeasure (realKernelENN K) ν (n*sourceKernelPeriod K z))
       (periodicClassLimitMeasure C μ) := by
-    haveI : IsProbabilityMeasure (sourceKernelLawMeasure (realKernelENN K) ν (n*sourceKernelPeriod K z)) :=
+    have : IsProbabilityMeasure (sourceKernelLawMeasure (realKernelENN K) ν (n*sourceKernelPeriod K z)) :=
       sourceKernelLawMeasure_probability _ (sourcePeriodENN_rows K hK hrow) ν hν _
-    haveI : IsProbabilityMeasure μi := hμi
-    haveI : IsProbabilityMeasure (periodicClassLimitMeasure C μ) := by
+    have : IsProbabilityMeasure μi := hμi
+    have : IsProbabilityMeasure (periodicClassLimitMeasure C μ) := by
       rw [← periodicNormalizedClassMeasure_lift C μ]
       infer_instance
     rw [ProSto.Appendices.sourceTotalVariation_attained]
     exact abs_nonneg _
   apply squeeze_zero hnonneg _ ht
   intro n
-  haveI : IsProbabilityMeasure μi := hμi
-  haveI : IsProbabilityMeasure (sourceKernelLawMeasure (periodicClassSkeleton K hirr z i) νi n) :=
+  have : IsProbabilityMeasure μi := hμi
+  have : IsProbabilityMeasure (sourceKernelLawMeasure (periodicClassSkeleton K hirr z i) νi n) :=
     sourceKernelLawMeasure_probability _ (periodicClassSkeleton_rows K hK hrow hirr z i) νi hνi n
   have hh := periodicLift_totalVariation_le C
     (sourceKernelLawMeasure (periodicClassSkeleton K hirr z i) νi n) μi

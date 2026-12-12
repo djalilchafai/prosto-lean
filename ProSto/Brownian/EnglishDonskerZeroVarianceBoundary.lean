@@ -58,7 +58,7 @@ theorem no_standard_gaussian_marginal_limit :
     (l:=(atTop : Filter ℕ)) (show AEMeasurable (fun _ : Ω => (0:ℝ)) P from aemeasurable_const)
   have hh := tendstoInDistribution_unique (fun (_ : ℕ) (_ : Ω) => (0:ℝ)) hz h
   have ht := congrArg (fun μ : Measure ℝ => μ {0}) hh
-  letI : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
+  let : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
   simpa using ht
 
 /-- A two-time contradiction avoids imposing any Gaussianity or independence
@@ -80,7 +80,7 @@ theorem no_brownian_pair_limit {Ω' : Type*} [MeasurableSpace Ω']
     (show AEMeasurable (fun _ : Ω => (0:ℝ)) P from aemeasurable_const)
   have hh := (tendstoInDistribution_unique (fun (_ : ℕ) (_ : Ω) => (0:ℝ)) hz hd').trans hinc.map_eq
   have ht := congrArg (fun μ : Measure ℝ => μ {0}) hh
-  letI : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
+  let : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
   simpa using ht
 
 /-- The actual source inputs permit this zero-variance model. -/

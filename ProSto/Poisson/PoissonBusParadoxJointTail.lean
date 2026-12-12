@@ -25,7 +25,7 @@ theorem poissonBus_joint_tail
       {ω | sourcePoissonCount (fun i => E i ω) (t+v)-
         sourcePoissonCount (fun i => E i ω) (t-u)=0} := by
     filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind] with ω hw
-    exact propext (poissonBus_joint_event _ t u v hu hut hv hw.1 hw.2)
+    exact (poissonBus_joint_event _ t u v hu hut hv hw.1 hw.2)
   let s : ℝ≥0 := ⟨t-u,by linarith⟩
   let q : ℝ≥0 := ⟨t+v,by linarith⟩
   have hs : s ≤ q := by change t-u ≤ t+v; linarith
@@ -66,7 +66,7 @@ theorem poissonBus_forward_hasLaw
           v < poissonBusForward t (fun i => E i ω)} := by
       filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind] with ω hw
       have hU := (poissonBus_clock_bounds _ t t.prop hw.1 hw.2).1
-      exact propext ⟨fun h => ⟨hU,h⟩,And.right⟩
+      exact ⟨fun h => ⟨hU,h⟩,And.right⟩
     rw [measure_congr he,poissonBus_joint_tail P E hE rate hr hlaw hind t 0 v le_rfl t.prop hv,
       ExponentialMemorylessnessForward.expMeasure_tail hr hv]
     simp [neg_mul]

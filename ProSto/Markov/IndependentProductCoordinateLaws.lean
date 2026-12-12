@@ -16,8 +16,8 @@ theorem canonical_independentProduct_timeLaw
       (canonicalSourceLawFrom (independentProductKernel K) (independentProductKernel_row_sum K hK) a).measure =
       (transitionRowMeasure (countableKernelPower K n) a.1).prod
         (transitionRowMeasure (countableKernelPower K n) a.2) := by
-  letI := transitionRowMeasure_isProbability (countableKernelPower K n) (sourceKernelPower_row_sum K hK n) a.1
-  letI := transitionRowMeasure_isProbability (countableKernelPower K n) (sourceKernelPower_row_sum K hK n) a.2
+  let := transitionRowMeasure_isProbability (countableKernelPower K n) (sourceKernelPower_row_sum K hK n) a.1
+  let := transitionRowMeasure_isProbability (countableKernelPower K n) (sourceKernelPower_row_sum K hK n) a.2
   apply Measure.ext_of_singleton
   intro b
   rw [Measure.map_apply (measurable_pi_apply n) (measurableSet_singleton b)]
@@ -35,8 +35,8 @@ theorem canonical_independentProduct_coordinate_laws
     Measure.map (fun η : ℕ → E×E => (η n).2)
       (canonicalSourceLawFrom (independentProductKernel K) (independentProductKernel_row_sum K hK) a).measure =
       transitionRowMeasure (countableKernelPower K n) a.2 := by
-  letI := transitionRowMeasure_isProbability (countableKernelPower K n) (sourceKernelPower_row_sum K hK n) a.1
-  letI := transitionRowMeasure_isProbability (countableKernelPower K n) (sourceKernelPower_row_sum K hK n) a.2
+  let := transitionRowMeasure_isProbability (countableKernelPower K n) (sourceKernelPower_row_sum K hK n) a.1
+  let := transitionRowMeasure_isProbability (countableKernelPower K n) (sourceKernelPower_row_sum K hK n) a.2
   constructor
   · change Measure.map (Prod.fst ∘ (fun η : ℕ → E×E => η n)) _ = _
     rw [← Measure.map_map measurable_fst (measurable_pi_apply n), canonical_independentProduct_timeLaw K hK a n,

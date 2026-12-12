@@ -19,7 +19,7 @@ theorem insuranceRuinDrift_exists_nonnull_bound
   have hall : P {ω | ∃ R : ℕ, ∀ n, B ω n ≤ (R:ℝ)} = 1 := by
     have he : {ω | ∃ R : ℕ, ∀ n, B ω n ≤ (R:ℝ)} =ᵐ[P] univ := by
       filter_upwards [h] with ω hω
-      exact propext (iff_true_intro hω)
+      exact iff_true_intro hω
     exact (measure_congr he).trans measure_univ
   have hzero : P {ω | ∃ R : ℕ, ∀ n, B ω n ≤ (R:ℝ)} = 0 := by
     simpa only [Set.iUnion_ofPred] using measure_iUnion_null hz

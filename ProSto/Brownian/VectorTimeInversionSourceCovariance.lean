@@ -18,7 +18,7 @@ theorem IsEnglishSourceBrownian.zeroStart_coordinate_covariance
   by_cases hij : i=j
   · subst j
     simpa using (hB.zeroStart_coordinate_isBrownianReal h0 i).toIsPreBrownianReal.covariance_eval s t
-  rw [if_neg hij]
+  rw [ite_eq_right hij]
   have hm (r : ℝ≥0) (l : Fin d) : MemLp (fun ω => B r ω l) 2 P :=
     ((hB.zeroStart_isGaussianProcess h0).hasGaussianLaw_eval r).eval l |>.memLp_two
   have hs (r : ℝ≥0) (i j : Fin d) (hij : i ≠ j) : covariance (fun ω => B r ω i) (fun ω => B r ω j) P = 0 := by

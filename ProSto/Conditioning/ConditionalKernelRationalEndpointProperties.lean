@@ -74,7 +74,7 @@ theorem jointRationalHalfLineDensity_lowerEndpoint_tendsto_ae
   have hνProb : IsProbabilityMeasure ν := by
     dsimp [ν, jointFirstMarginal]
     infer_instance
-  letI : IsProbabilityMeasure ν := hνProb
+  let : IsProbabilityMeasure ν := hνProb
   have hfMeas : ∀ n, Measurable (f n) := by
     intro n
     exact (exists_jointRationalHalfLineDensity ρ (-(n : ℚ))).1
@@ -120,7 +120,7 @@ theorem jointRationalHalfLineDensity_upperEndpoint_tendsto_ae
   have hνProb : IsProbabilityMeasure ν := by
     dsimp [ν, jointFirstMarginal]
     infer_instance
-  letI : IsProbabilityMeasure ν := hνProb
+  let : IsProbabilityMeasure ν := hνProb
   have hfMeas : ∀ n, Measurable (f n) := by
     intro n
     exact (exists_jointRationalHalfLineDensity ρ (n : ℚ)).1

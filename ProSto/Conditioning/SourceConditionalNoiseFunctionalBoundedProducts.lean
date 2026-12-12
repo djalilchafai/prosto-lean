@@ -25,7 +25,7 @@ namespace ProSto.Conditioning
     (f : E → ℝ) (g : F → ℝ) (hf : Measurable f) (hg : Measurable g)
     (Cf Cg : ℝ) (hbf : ∀ x, ‖f x‖ ≤ Cf) (hbg : ∀ y, ‖g y‖ ≤ Cg) :
     SourceNoiseFunctionalBoundedClass (mΩ:=mΩ) P B hB X Y (fun p => f p.1*g p.2) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hm : Measurable (fun p : E × F => f p.1*g p.2) :=
     (hf.comp measurable_fst).mul (hg.comp measurable_snd)
   have hb (p : E × F) : ‖f p.1*g p.2‖ ≤ max Cf 0*max Cg 0 := by

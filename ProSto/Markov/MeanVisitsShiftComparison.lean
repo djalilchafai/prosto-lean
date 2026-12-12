@@ -80,7 +80,7 @@ nonnegative occupation sum. -/
 private theorem tsum_shift_le (f : ℕ → ℝ≥0∞) :
     (∑' n : ℕ, f (n + 1)) ≤ ∑' n : ℕ, f n := by
   simpa only [Function.comp_def] using
-    ENNReal.tsum_comp_le_tsum_of_injective Nat.succ_injective f
+    tsum_comp_le_tsum_of_injective Nat.succ_injective f
 
 /-- Pathwise comparison of shifted and original visits before the first return.
 It is equality if the return time is finite. -/

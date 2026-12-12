@@ -16,14 +16,14 @@ def stableLevyBandJumpLaw (α p ε R : ℝ) : Measure ℝ :=
 theorem stableLevyBandJumpLaw_probability (α p ε R : ℝ)
     (hα : 0 < α) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) (hεR : ε < R) :
     IsProbabilityMeasure (stableLevyBandJumpLaw α p ε R) := by
-  haveI := stableLevyBandJumpMeasure_finite α p ε R hα hp0 hp1 hε
+  have := stableLevyBandJumpMeasure_finite α p ε R hα hp0 hp1 hε
   have hp := stableLevyBandJumpMeasure_mass_positive α p ε R hα hp0 hp1 hε hεR
   have hn : stableLevyBandJumpMeasure α p ε R univ ≠ 0 := by
     intro hz
     simp only [measureReal_def,hz,ENNReal.toReal_zero] at hp
     exact lt_irrefl 0 hp
   constructor
-  rw [stableLevyBandJumpLaw,Measure.smul_apply,smul_eq_mul]
+  rw [stableLevyBandJumpLaw,smul_apply,smul_eq_mul]
   exact ENNReal.inv_mul_cancel hn (measure_ne_top _ _)
 
 theorem stableLevyBandJumpLaw_bound (α p ε R : ℝ) :

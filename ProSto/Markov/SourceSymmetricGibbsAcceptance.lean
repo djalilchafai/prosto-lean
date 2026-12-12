@@ -18,10 +18,10 @@ theorem symmetric_gibbs_acceptance {E : Type*} [Countable E] [MeasurableSpace E]
   have eq : a = (if 0 < R x y then min 1 (Real.exp (V x - V y)) else 0) := by
     dsimp only [a,mhAcceptance]
     by_cases hp : 0 < R x y
-    · rw [if_pos hp,if_pos hp, ← symm x y,mul_div_mul_right _ _ hp.ne',ratio]
+    · rw [ite_eq_left hp,ite_eq_left hp, ← symm x y,mul_div_mul_right _ _ hp.ne',ratio]
     · simp [hp]
   refine ⟨eq,fun h => ?_⟩
-  rw [eq,if_pos h]
+  rw [eq,ite_eq_left h]
   exact ⟨fun le => min_eq_left (Real.one_le_exp (sub_nonneg.mpr le)),
     fun lt => min_eq_right (Real.exp_le_one_iff.mpr (sub_nonpos.mpr lt.le))⟩
 

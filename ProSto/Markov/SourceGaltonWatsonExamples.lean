@@ -209,7 +209,6 @@ theorem source_galtonWatson_binary_extinction (P : Measure Ω) [IsProbabilityMea
   have hTk : ∀ k, {ω | T ω = ((k+1 : ℕ) : WithTop ℕ)} =ᵐ[P] Bk k := by
     intro k
     filter_upwards [hpath, hbits] with ω hp hb
-    apply propext
     change sourcePathFirstHit {0} (fun n => Z n ω) = ((k+1 : ℕ) : WithTop ℕ) ↔ _
     rw [sourcePathFirstHit_eq_coe_iff]
     simp only [Set.mem_singleton_iff]
@@ -250,21 +249,21 @@ theorem source_galtonWatson_binary_extinction (P : Measure Ω) [IsProbabilityMea
       · intro hω
         refine ⟨fun j hj => ?_, ?_⟩
         · have := hω (j+1) ⟨j, by omega, rfl⟩
-          rwa [if_pos (by omega)] at this
+          rwa [ite_eq_left (by omega)] at this
         · have := hω (k+1) ⟨k, by omega, rfl⟩
-          rwa [if_neg (by omega)] at this
+          rwa [ite_eq_right (by omega)] at this
       · rintro ⟨hk, hc⟩ i ⟨j, hj, rfl⟩
         by_cases hjk : j < k
-        · rw [if_pos (by omega)]; exact hk j hjk
-        · rw [if_neg (by omega)]; have : j = k := by omega
+        · rw [ite_eq_left (by omega)]; exact hk j hjk
+        · rw [ite_eq_right (by omega)]; have : j = k := by omega
           subst this; exact hc
     rw [hset] at h
     rw [h, Finset.prod_map, Finset.prod_range_succ]
     simp only [Function.Embedding.coeFn_mk, Nat.succ_eq_add_one, sets]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     congr 1
     · rw [Finset.prod_congr rfl (g := fun _ => μ {1}) (fun j hj => by
-          rw [if_pos (by simp at hj; omega)]
+          rw [ite_eq_left (by simp at hj; omega)]
           have hl := coord_law P μ V hu j 0
           rw [show V (j+1) ⁻¹' {r : ℕ → ℕ | r 0 = 1} = (fun ω => V (j+1) ω 0) ⁻¹' {1} by rfl,
             ← Measure.map_apply_of_aemeasurable hl.aemeasurable (measurableSet_singleton _),
@@ -289,7 +288,7 @@ theorem source_galtonWatson_binary_extinction (P : Measure Ω) [IsProbabilityMea
           rw [hprod k 1, hprod k 0]
           refine add_le_add le_rfl (le_of_eq ?_)
           have hl := coord_law P μ V hu k 0
-          refine measure_mono_null (fun ω hω => hω.2) ?_
+          refine measure_mono_null (t := (fun ω => V (k+1) ω 0) ⁻¹' ({0, 1} : Set ℕ)ᶜ) (fun ω hω => hω.2) ?_
           change P ((fun ω => V (k+1) ω 0) ⁻¹' ({0, 1} : Set ℕ)ᶜ) = 0
           rw [← Measure.map_apply_of_aemeasurable hl.aemeasurable (by measurability), hl.map_eq, hbig]
       _ = μ {1} ^ k := by rw [add_zero, ← mul_add, add_comm, h01, mul_one]
@@ -389,7 +388,7 @@ theorem source_galtonWatson_no_death_explosion (P : Measure Ω) [IsProbabilityMe
       (show MeasurableSet {y : ℕ | 2 ≤ y} from (Set.to_countable _).measurableSet), hl.map_eq]
   have hne : μ {y : ℕ | 2 ≤ y} ≠ 0 := by
     have he : {y : ℕ | 2 ≤ y} = ({0, 1} : Set ℕ)ᶜ := by
-      ext y; simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_insert_iff,
+      ext y; simp only [mem_ofPred_eq, Set.mem_compl_iff, Set.mem_insert_iff,
         Set.mem_singleton_iff]; omega
     rw [he, prob_compl_eq_one_sub (by measurability), Set.insert_eq,
       measure_union (by simp) (measurableSet_singleton _), hp0, zero_add]

@@ -113,7 +113,7 @@ theorem source_weak_markov_count_event
     exact sourcePoissonCount_eq_iff_bracket _ s s.prop hw.1 hw.2 m
   refine ⟨halg, hae, fun s m => ?_⟩
   filter_upwards [hae] with ω hω
-  exact propext (hω s m)
+  exact (hω s m)
 
 /-- The inter-jump durations `E'` of `(N_{s+t}-N_s)_t`: on `{N_s=m}`,
 `E'_1 = E_{m+1}-(s-T_m)` and `E'_n = E_{m+n}` for `n ≥ 2` (every outcome);
@@ -194,7 +194,6 @@ theorem source_canonical_count_prefix_residual_block
           (s - ppsFixedPrefixTime (fun i : Fin m => w i.val))
           (fun j : Fin (n+1) => w (m+j.val)) ∈ D} := by
     filter_upwards [sourcePoissonWaitLaw_good_ae rate hr] with w hw
-    apply propext
     constructor
     · rintro ⟨hm, hb, hd⟩
       have hsurv := (sourcePoisson_count_prefix_survival s w hw.1 hw.2 m).mp hm
@@ -210,7 +209,6 @@ theorem source_canonical_count_prefix_residual_block
         ppsFixedPrefixTime (fun i : Fin m => w i.val) ≤ s ∧
         w m ∈ Ioi (s - ppsFixedPrefixTime (fun i : Fin m => w i.val))} := by
     filter_upwards [sourcePoissonWaitLaw_good_ae rate hr] with w hw
-    apply propext
     constructor
     · rintro ⟨hm, hb⟩
       have ht := (sourcePoisson_count_prefix_survival s w hw.1 hw.2 m).mp hm
@@ -250,7 +248,7 @@ theorem source_canonical_count_prefix_residual_law
   rw [Measure.map_map hp (measurable_sourcePoissonResidualAt s)]
   simp only [Function.comp_def]
   rw [Measure.map_apply hres hD, Measure.restrict_apply (hD.preimage hres)]
-  rw [Measure.map_apply hp hD, Measure.smul_apply]
+  rw [Measure.map_apply hp hD, smul_apply]
   have hf := source_canonical_count_prefix_residual_block rate hr s m n B hB D hD
   have hc : (sourcePoissonWaitLaw rate)
       ((fun w : ℕ → ℝ => fun j : Fin (n+1) => w j.val) ⁻¹' D) =

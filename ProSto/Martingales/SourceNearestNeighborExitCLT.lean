@@ -36,7 +36,7 @@ theorem source_iid_interval_exit_clt (P : Measure Ω) [IsProbabilityMeasure P]
     | zero => simp
     | succ n ih => rw [Finset.sum_range_succ,ih]; simp only [Z,Int.cast_sub]; ring
   let G := gaussianReal 0 1
-  letI : NullSingletonClass G := nullSingletonClass_gaussianReal (by norm_num : (1:ℝ≥0)≠0)
+  let : NullSingletonClass G := nullSingletonClass_gaussianReal (by norm_num : (1:ℝ≥0)≠0)
   have clt := tendstoInDistribution_inv_sqrt_mul_sum (X:=Z) (show HasLaw id G G from ⟨measurable_id.aemeasurable,Measure.map_id⟩) mean var'
     (hi.comp (fun _ (i:ℤ) => (i:ℝ)) (fun _ => measurable_of_countable _))
     (fun k => (hid k).comp (measurable_of_countable (fun i : ℤ => (i:ℝ))))

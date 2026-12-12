@@ -20,7 +20,7 @@ theorem sourceCtmc_actual_absorbing_jump (S : SourceMarkovProcess Ω E)
     (hpos : S.measure (sourceCtmcActualJumpEndpointEvent S A n x) ≠ 0) :
     ∀ᵐ ω ∂sourceCtmcActualJumpConditionedMeasure S A n x,
       sourceCtmcActualJumpTime S A (n+1) ω = ∞ := by
-  letI := S.probability
+  let := S.probability
   have hdiag := (sourceCtmcGenerator_diagonal_zero_iff rate hr S.transition S.transition_row_sum x).mp hx
   have hevent := sourceCtmcActualJumpEndpointEvent_ae_eq S A rate hr hlaw hnonexplosion n x
   have hpos' : S.measure (sourceMarkovEndpointEvent S

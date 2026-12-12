@@ -14,7 +14,7 @@ open scoped ENNReal Pointwise
 
 namespace ProSto.Conditioning
 
-abbrev sourceSphere3NullType := Metric.sphere (0 : SourceSphere3) 1
+noncomputable abbrev sourceSphere3NullType := Metric.sphere (0 : SourceSphere3) 1
 
 instance : Nonempty sourceSphere3NullType := by
   let v : SourceSphere3 := EuclideanSpace.single 2 1
@@ -109,7 +109,7 @@ private theorem sourceSphere3Swap01Sphere_toSphere_preimage_eq
       sourceSphere3HaarMeasure s := by
   have hpre : IsOpen (sourceSphere3Swap01Sphere ⁻¹' s) :=
     hs.preimage (by
-      exact (sourceSphere3Swap01Isometry.continuous.comp continuous_subtype_val).subtype_mk
+      exact (sourceSphere3Swap01Isometry.continuous.comp continuous_subtypeVal).subtype_mk
         (fun x => (sourceSphere3Swap01Sphere x).2))
   have hcone : IsOpen (Ioo (0 : ℝ) 1 • (Subtype.val '' s)) :=
     isOpen_Ioo.smul_sphere one_ne_zero (by simp) hs
@@ -125,7 +125,7 @@ private theorem sourceSphere3Swap01Sphere_measurePreserving :
     MeasurePreserving sourceSphere3Swap01Sphere sourceSphere3HaarMeasure
       sourceSphere3HaarMeasure := by
   have hf : Measurable sourceSphere3Swap01Sphere := by
-    exact ((sourceSphere3Swap01Isometry.continuous.comp continuous_subtype_val).subtype_mk
+    exact ((sourceSphere3Swap01Isometry.continuous.comp continuous_subtypeVal).subtype_mk
       (fun x => (sourceSphere3Swap01Sphere x).2)).measurable
   refine ⟨hf, ?_⟩
   have hgen : (inferInstance : MeasurableSpace sourceSphere3NullType) =
@@ -143,7 +143,7 @@ theorem sourceSphere3HaarMeasure_ne_zero : sourceSphere3HaarMeasure ≠ 0 := by
   exact Measure.toSphere_ne_zero (μ := (volume : Measure SourceSphere3))
 
 theorem sourceSphere3HaarFinite_ne_zero : sourceSphere3HaarFinite ≠ 0 := by
-  apply (MeasureTheory.FiniteMeasure.mass_nonzero_iff sourceSphere3HaarFinite).mp
+  apply (FiniteMeasure.mass_ne_zero_iff sourceSphere3HaarFinite).mp
   have hpos : 0 < (sourceSphere3HaarFinite.mass : ℝ≥0∞) := by
     rw [FiniteMeasure.ennreal_mass]
     exact MeasureTheory.Measure.measure_univ_pos.mpr sourceSphere3HaarMeasure_ne_zero
@@ -154,9 +154,9 @@ theorem sourceSphere3UniformProbability_apply (A : Set sourceSphere3NullType) :
     sourceSphere3UniformMeasure A =
       (sourceSphere3HaarFinite.mass : ℝ≥0∞)⁻¹ * sourceSphere3HaarMeasure A := by
   rw [sourceSphere3UniformMeasure, sourceSphere3UniformProbability,
-    MeasureTheory.FiniteMeasure.toMeasure_normalize_eq_of_nonzero
+    FiniteMeasure.toMeasure_normalize_eq_of_ne_zero
       sourceSphere3HaarFinite sourceSphere3HaarFinite_ne_zero]
-  simp only [Measure.coe_smul, Pi.smul_apply, Measure.nnreal_smul_coe_apply,
+  simp only [FunLike.coe_smul, Pi.smul_apply, Measure.nnreal_smul_coe_apply,
     MeasureTheory.FiniteMeasure.ennreal_mass]
   have hmassEN : 0 < (sourceSphere3HaarFinite.mass : ℝ≥0∞) := by
     rw [MeasureTheory.FiniteMeasure.ennreal_mass]
@@ -299,7 +299,7 @@ theorem sourceSphere3LatitudeNeighborhood_isOpen (n : ℕ) :
   change IsOpen ((fun x : sourceSphere3NullType => |x.1.ofLp 2|) ⁻¹'
     Iio (1 / ((n : ℝ) + 2)))
   exact isOpen_Iio.preimage (continuous_abs.comp ((continuous_apply 2).comp
-    ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtype_val)))
+    ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtypeVal)))
 
 private noncomputable def sourceSphere3Swap01SphereHomeomorph :
     sourceSphere3NullType ≃ₜ sourceSphere3NullType := by
@@ -307,16 +307,16 @@ private noncomputable def sourceSphere3Swap01SphereHomeomorph :
             invFun := sourceSphere3Swap01Sphere
             left_inv := sourceSphere3Swap01Sphere_involutive
             right_inv := sourceSphere3Swap01Sphere_involutive }, ?_, ?_⟩
-  · exact (sourceSphere3Swap01Isometry.continuous.comp continuous_subtype_val).subtype_mk
+  · exact (sourceSphere3Swap01Isometry.continuous.comp continuous_subtypeVal).subtype_mk
       (fun x => (sourceSphere3Swap01Sphere x).2)
-  · exact (sourceSphere3Swap01Isometry.continuous.comp continuous_subtype_val).subtype_mk
+  · exact (sourceSphere3Swap01Isometry.continuous.comp continuous_subtypeVal).subtype_mk
       (fun x => (sourceSphere3Swap01Sphere x).2)
 
 private theorem sourceSphere3Swap01Sphere_uniform_measurePreserving :
     MeasurePreserving sourceSphere3Swap01Sphere sourceSphere3UniformMeasure
       sourceSphere3UniformMeasure := by
   have hf : Measurable sourceSphere3Swap01Sphere := by
-    exact ((sourceSphere3Swap01Isometry.continuous.comp continuous_subtype_val).subtype_mk
+    exact ((sourceSphere3Swap01Isometry.continuous.comp continuous_subtypeVal).subtype_mk
       (fun x => (sourceSphere3Swap01Sphere x).2)).measurable
   refine ⟨hf, ?_⟩
   have hgen : (inferInstance : MeasurableSpace sourceSphere3NullType) =
@@ -359,7 +359,7 @@ theorem sourceSphere3LongitudeNeighborhood_isOpen (n : ℕ) :
   change IsOpen ((fun x : sourceSphere3NullType => |x.1.ofLp 0|) ⁻¹'
     Iio (1 / ((n : ℝ) + 2)))
   exact isOpen_Iio.preimage (continuous_abs.comp ((continuous_apply 0).comp
-    ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtype_val)))
+    ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp continuous_subtypeVal)))
 
 theorem sourceSphere3LongitudeNeighborhood_nonempty (n : ℕ) :
     (sourceSphere3LongitudeNeighborhood n).Nonempty := by

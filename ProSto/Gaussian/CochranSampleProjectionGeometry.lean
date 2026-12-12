@@ -25,7 +25,7 @@ theorem cochranOnesVector_apply {n : ℕ} (i : Fin n) :
 noncomputable def cochranEmpiricalMean (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   (∑ i, x i) / n
 
-def cochranMeanSubspace (n : ℕ) : Submodule ℝ (EuclideanSpace ℝ (Fin n)) :=
+noncomputable def cochranMeanSubspace (n : ℕ) : Submodule ℝ (EuclideanSpace ℝ (Fin n)) :=
   ℝ ∙ cochranOnesVector n
 
 /-- The empirical mean of a constant vector is that constant. -/

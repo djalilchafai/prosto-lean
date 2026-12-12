@@ -21,7 +21,7 @@ private theorem poisson_count_isCadlag (w : ℕ → ℝ) (hw : ∀ i, 0 < w i)
         (hk' : (t : ℝ) ≤ sourcePoissonArrival w (k+1)) :
         Tendsto (sourcePoissonPath w) (𝓝[Iio t] t) (𝓝 k) := by
       have hnear : ∀ᶠ u : ℝ≥0 in 𝓝 t, sourcePoissonArrival w k < (u : ℝ) :=
-        continuous_subtype_val.continuousAt.preimage_mem_nhds (Ioi_mem_nhds hk)
+        continuous_subtypeVal.continuousAt.preimage_mem_nhds (Ioi_mem_nhds hk)
       apply tendsto_const_nhds.congr'
       filter_upwards [nhdsWithin_le_nhds hnear,self_mem_nhdsWithin] with u hu' hut
       exact ((sourcePoissonCount_eq_iff_bracket w u u.prop hw hu k).mpr

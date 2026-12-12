@@ -32,7 +32,7 @@ theorem gibbs_original_conditional_coordinate (μ : Measure (Fin d → F)) [IsPr
     ⟨fun h j hj => congrFun h ⟨j,hj⟩,fun h => funext (fun j => h j j.prop)⟩
   have heavy : 0 < μ H := (positive x).trans_le (measure_mono (singleton_subset_iff.mpr ((fiber _).mpr (fun _ _ => rfl))))
   have init : P (V ⁻¹' H) = μ H := (Measure.map_apply mV mh).symm.trans (congrArg (fun a : Measure _ => a H) law)
-  letI : IsProbabilityMeasure (μ[|H]) := cond_isProbabilityMeasure heavy.ne'
+  let : IsProbabilityMeasure (μ[|H]) := cond_isProbabilityMeasure heavy.ne'
   have pi : IsProbabilityMeasure (gibbsConditionalCoordinate μ i x) :=
     (Measure.isProbabilityMeasure_map_iff (measurable_pi_apply i).aemeasurable).mpr (inferInstanceAs (IsProbabilityMeasure (μ[|H])))
   refine ⟨fiber,init.symm ▸ heavy,pi,?_,?_⟩

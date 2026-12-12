@@ -37,7 +37,7 @@ theorem sourceConvexExtended_conditional_gap_measurable
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (X : Ω → ℝ) (hi : Integrable X P)
     (φ : ℝ → ℝ) (hφ : ConvexOn ℝ univ φ) :
     Measurable[B] (sourceConvexArchiveExtendedConditionalGap (mΩ:=mΩ) P B hB X hi φ hφ) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hm := sourcePositiveCandidate_measurable P B hB _
     (sourceConvexExtended_input_aemeasurable P X hi φ hφ).measurable_mk
   exact hm.sub (ENNReal.measurable_ofReal.comp

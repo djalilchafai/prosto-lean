@@ -27,11 +27,11 @@ theorem finite_green_of_strict_superharmonic (K : E → E → ℝ≥0∞) (v : E
         rw [add_comm]
         congr 1
         simp_rw [Finset.mul_sum]
-        rw [Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]
+        rw [Summable.tsum_finsetSum (fun _ _ => CompleteLattice.summable)]
         exact Finset.sum_congr rfl (fun k _ => (leftPower k y).symm)
       rw [shift,add_mul,←ENNReal.tsum_mul_right]
       have le : (∑' z,K y z*A n z*c) ≤ ∑' z,K y z*v z := by
-        exact ENNReal.tsum_le_tsum (fun z => by rw [mul_assoc]; exact mul_le_mul_right (ih z) _)
+        exact tsum_le_tsum (fun z => by rw [mul_assoc]; exact mul_le_mul_right (ih z) _)
       by_cases hy : y=x
       · subst y; simp only [ite_true,one_mul]
         exact (add_le_add_right le _).trans_eq (tsub_add_cancel_of_le (h x).le)

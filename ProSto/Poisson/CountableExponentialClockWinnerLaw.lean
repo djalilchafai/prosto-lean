@@ -139,7 +139,7 @@ theorem countableWinnerIndex_none_probability
   have hEvent : {ω | countableWinnerIndex V ω = none} =
       (⋃ z, countableStrictWinnerEvent V z)ᶜ := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_iUnion]
+    simp only [mem_ofPred_eq, Set.mem_compl_iff, Set.mem_iUnion]
     constructor
     · intro hnone h
       obtain ⟨z, hz⟩ := h
@@ -168,7 +168,7 @@ theorem countableWinnerRateMeasure_apply_some
     countableWinnerRateMeasure rates {some z} =
       ENNReal.ofReal (rates z / ∑' i, rates i) := by
   rw [countableWinnerRateMeasure, Measure.sum_apply _ (measurableSet_singleton _)]
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply]
   rw [tsum_eq_single z]
   · simp
   · intro i hi
@@ -179,7 +179,7 @@ theorem countableWinnerRateMeasure_apply_none
     (rates : ℕ → ℝ) (hRates : ∀ i, 0 < rates i) (hRatesSummable : Summable rates) :
     countableWinnerRateMeasure rates {none} = 0 := by
   rw [countableWinnerRateMeasure, Measure.sum_apply _ (measurableSet_singleton _)]
-  simp [Measure.smul_apply, Measure.dirac_apply]
+  simp [smul_apply, Measure.dirac_apply]
 
 /-- The distribution of `Z` is exactly the categorical measure with weights
 `λz / Λ`; the equality follows by checking all singleton masses. -/
@@ -268,7 +268,6 @@ theorem countableClockMinimumReal_winner_joint_tail_probability
       simp [countableClockMinimumReal,
         countableClockMinimumENNReal_eq_of_strictWinner V ω z hw,
         ENNReal.toReal_ofReal hω']
-    apply propext
     change (t ≤ countableClockMinimumReal V ω ∧
       countableWinnerIndex V ω = some z) ↔
       (t ≤ V z ω ∧ ω ∈ countableStrictWinnerEvent V z)
@@ -304,7 +303,6 @@ theorem countableClockMinimumReal_tail_probability
   have hEvent : {ω | t ≤ countableClockMinimumReal V ω} =ᵐ[P]
       countableWinningClockTailEvent V t := by
     filter_upwards [hExists, hNonneg] with ω hWinner hClocks
-    apply propext
     constructor
     · intro hmin
       obtain ⟨z, hz⟩ := hWinner
@@ -406,7 +404,7 @@ theorem countableClockMinimumReal_hasLaw
     change IsFiniteMeasure (P.map (countableClockMinimumReal V))
     rw [Measure.isFiniteMeasure_map_iff hMMeas.aemeasurable]
     infer_instance
-  letI : IsProbabilityMeasure (expMeasure total) :=
+  let : IsProbabilityMeasure (expMeasure total) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure htotal
   have hcdf (x : ℝ) : ν (Iic x) = expMeasure total (Iic x) := by
     by_cases hx : 0 ≤ x
@@ -429,7 +427,6 @@ theorem countableClockMinimumReal_hasLaw
           simpa [ne_eq] using hAtom
         apply measure_congr
         filter_upwards [hNe] with ω hne
-        apply propext
         constructor
         · intro hle
           by_contra hnotlt
@@ -508,7 +505,7 @@ theorem countableClockMinimumReal_restrict_winner_map
       ((P.restrict {ω | countableWinnerIndex V ω = some z}).map
         (countableClockMinimumReal V)) := by
     infer_instance
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       ((P.restrict {ω | countableWinnerIndex V ω = some z}).map
         (countableClockMinimumReal V)) := hFinite
   have hMinLaw := countableClockMinimumReal_hasLaw P rates V hRates
@@ -516,7 +513,7 @@ theorem countableClockMinimumReal_restrict_winner_map
   apply Measure.ext_of_Ici
   intro t
   rw [Measure.map_apply_of_aemeasurable hMMeas.aemeasurable measurableSet_Ici,
-    Measure.smul_apply]
+    smul_apply]
   simp only [smul_eq_mul]
   rw [Measure.restrict_apply (hMMeas measurableSet_Ici)]
   have hLeftSet :
@@ -525,7 +522,7 @@ theorem countableClockMinimumReal_restrict_winner_map
         {ω | t ≤ countableClockMinimumReal V ω ∧
           countableWinnerIndex V ω = some z} := by
     ext ω
-    simp [Set.mem_preimage, Set.mem_setOf_eq]
+    simp [Set.mem_preimage, mem_ofPred_eq]
   rw [hLeftSet]
   by_cases ht : 0 ≤ t
   · rw [countableClockMinimumReal_winner_joint_tail_probability P rates V
@@ -546,7 +543,7 @@ theorem countableClockMinimumReal_restrict_winner_map
         countableWinnerIndex V ω = some z} =
         {ω | countableWinnerIndex V ω = some z} := by
       ext ω
-      simp only [Set.mem_setOf_eq]
+      simp only [mem_ofPred_eq]
       constructor
       · exact And.right
       · intro hz
@@ -559,7 +556,7 @@ theorem countableClockMinimumReal_restrict_winner_map
       change P {ω | t ≤ countableClockMinimumReal V ω} = 1
       have hAll : {ω | t ≤ countableClockMinimumReal V ω} = Set.univ := by
         ext ω
-        simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+        simp only [mem_ofPred_eq, Set.mem_univ, iff_true]
         exact le_trans (le_of_lt ht') (hNonneg ω)
       rw [hAll, measure_univ]
     rw [hMinIci, mul_one]
@@ -589,7 +586,7 @@ theorem countableClockMinimumReal_measurable_set_winner_atom_factorization
     rw [Measure.map_apply_of_aemeasurable hMeasM.aemeasurable hA,
       Measure.restrict_apply (hMeasM hA)]
   rw [hLeft, countableClockMinimumReal_restrict_winner_map P rates V
-      hRates hRatesSummable hLaw hMeas hIndep z, Measure.smul_apply,
+      hRates hRatesSummable hLaw hMeas hIndep z, smul_apply,
     smul_eq_mul,
     ← hMinLaw.map_eq,
     Measure.map_apply_of_aemeasurable hMeasM.aemeasurable hA,
@@ -623,7 +620,7 @@ theorem countableClockMinimumReal_indep_winnerIndex
   have hFiberDisjoint : Pairwise (fun a b => Disjoint (indexFiber a) (indexFiber b)) := by
     intro a b hab
     by_cases ha : a ∈ B <;> by_cases hb : b ∈ B
-    · simp only [indexFiber, ha, hb, if_pos]
+    · simp only [indexFiber, ha, hb, ite_eq_left]
       apply Set.disjoint_left.2
       intro ω hωa hωb
       exact hab (hωa.symm.trans hωb)
@@ -669,7 +666,7 @@ theorem countableClockMinimumReal_indep_winnerIndex
         · have hNone := countableWinnerIndex_none_probability P rates V
             hRates hRatesSummable hLaw hMeas hIndep
           have hFiberNull : P (indexFiber none) = 0 := by
-            simp only [indexFiber, if_pos ha]
+            simp only [indexFiber, ite_eq_left ha]
             have hEq : (countableWinnerIndex V) ⁻¹' {none} =
                 {ω | countableWinnerIndex V ω = none} := by
               ext ω

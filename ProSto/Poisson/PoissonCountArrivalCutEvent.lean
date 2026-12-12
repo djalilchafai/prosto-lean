@@ -33,7 +33,6 @@ theorem sourcePoisson_count_event_arrival_cut
           poissonCountArrivalCut n t := by
   filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind,
     sourcePoisson_arrival_avoids_time P E rate hr hlaw hind t] with ω hω hne
-  apply propext
   rw [sourcePoissonCount_eq_iff_bracket _ t ht hω.1 hω.2 n]
   change (_ ≤ t ∧ t < _) ↔ (t < _ ∧ ∀ i : Fin n, _ < t)
   constructor

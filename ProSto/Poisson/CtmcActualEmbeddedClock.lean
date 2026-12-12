@@ -94,7 +94,7 @@ theorem sourceCtmcActualEmbeddedTime_limit (S : SourceMarkovProcess Ω E)
     ∀ᵐ ω ∂S.measure, Monotone (fun n => sourceCtmcActualEmbeddedTime S A n ω) ∧
       Tendsto (fun n => sourceCtmcActualEmbeddedTime S A n ω) atTop
         (𝓝 (nonExplosionTotalTime (sourceCtmcHolding (fun k ω => S.trajectory ω k) A) ω)) := by
-  letI := S.probability
+  let := S.probability
   have hpos := sourceCtmc_waits_positive_ae S.measure (fun k ω => S.trajectory ω k) A rate hr hlaw
   filter_upwards [hpos,hnonexplosion] with ω hp ht
   refine ⟨sourceCtmcEmbeddedClock_monotone _ _ hp,?_⟩

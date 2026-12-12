@@ -104,7 +104,7 @@ theorem sourceCtmc_random_row_shift_restricted_joint
       ((P.restrict (Z ⁻¹' C)).map (F ∘ Z)).prod
         (Measure.infinitePi (fun _ : ℕ => expMeasure (rate x))) := by
   let W := Measure.infinitePi (fun _ : ℕ => expMeasure (rate x))
-  letI := isProbabilityMeasure_expMeasure hr
+  let := isProbabilityMeasure_expMeasure hr
   have hB := sourceCtmc_random_row_shift_measurable Z hZ N hN A hA x
   have hFZ : Measurable (fun ω => F (Z ω)) := hF.comp hZ
   symm

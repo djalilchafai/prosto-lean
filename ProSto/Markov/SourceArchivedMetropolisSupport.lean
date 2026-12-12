@@ -64,9 +64,9 @@ theorem archived_metropolis_balance_arbitrary_support (μ : Measure E) [IsFinite
   have flow (x y : E) : m x * mhHastingsEntry m R x y = m y * mhHastingsEntry m R y x := by
     by_cases e : x=y
     · subst y;rfl
-    simp only [mhHastingsEntry,if_neg e,if_neg (Ne.symm e),mhAcceptance]
+    simp only [mhHastingsEntry,ite_eq_right e,ite_eq_right (Ne.symm e),mhAcceptance]
     by_cases px : 0 < R x y <;> by_cases py : 0 < R y x
-    · simp only [if_pos px,if_pos py]
+    · simp only [ite_eq_left px,ite_eq_left py]
       rw [metropolis_off_diagonal_flow _ _ _ _ (pos x) (pos y) px py,
         metropolis_off_diagonal_flow _ _ _ _ (pos y) (pos x) py px,min_comm]
     · simp [px,py,le_antisymm (not_lt.mp py) (nr y x)]
@@ -107,7 +107,7 @@ theorem archived_metropolis_finite_target (μ : Measure E) [IsFiniteMeasure μ]
   have kr x := (rr x).2.2
   have rn := sourcePeriodENN_rows K kn kr
   obtain ⟨rev,originalInv,pm,rπ,inv⟩ := archived_metropolis_balance_arbitrary_support μ pos R nr rows
-  letI : IsProbabilityMeasure π := pm
+  let : IsProbabilityMeasure π := pm
   have transfer := metropolis_reverse_support_and_period _ R pos nr rows symm
   have ki := transfer.2.2.1 irr
   have ka := transfer.2.2.2 aper
@@ -130,7 +130,7 @@ theorem archived_metropolis_last_observation {Ω : Type*} [MeasurableSpace Ω]
     Tendsto (fun n => sourceTotalVariation (S.measure.map fun ω => S.trajectory ω n) ((μ univ)⁻¹ • μ))
       atTop (𝓝 0) := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,lim⟩ := archived_metropolis_finite_target μ pos R nr rows symm irr aper
-  letI := S.probability
+  let := S.probability
   let ν := S.measure.map fun ω => S.trajectory ω 0
   have p : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff
     (sourceMarkovProcess_coordinate_measurable S 0).aemeasurable).mpr inferInstance

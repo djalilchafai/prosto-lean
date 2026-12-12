@@ -35,7 +35,7 @@ theorem stableLevyM1MonotoneGraphInverse_bounds (x : StableLevyJ1Path)
   · rw [hq,stableLevyM1LeftValue_zero,hx0]
     exact s.property.1
   · have hpos : 0 < q := lt_of_le_of_ne bot_le (Ne.symm hq)
-    haveI : (𝓝[<] q).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,hpos⟩
+    have : (𝓝[<] q).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,hpos⟩
     apply le_of_tendsto (x.cadlag.tendsto_nhdsLT_leftLim q)
     filter_upwards [self_mem_nhdsWithin] with t ht
     have hnot : t ∉ A := fun hta => not_lt_of_ge (sInf_le hta) ht

@@ -18,7 +18,7 @@ namespace ProSto.Conditioning
     letI : MeasurableSpace Ω := mΩ
     sourcePositiveConditionalCandidate P (B ⊔ C) (sup_le hB hC) X hX =ᵐ[P]
       sourcePositiveConditionalCandidate P B hB X hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hp (n : ℕ) :
       sourceL2ConditionalProjection P (B ⊔ C) (sup_le hB hC) (sourcePositiveTruncation X n)
         (sourcePositiveTruncation_memLp P X hX n) =ᵐ[P]

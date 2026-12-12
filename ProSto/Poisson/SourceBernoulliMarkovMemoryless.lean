@@ -99,7 +99,7 @@ theorem sourceInterJump_eq_iff_jumpTime (b : ℕ → ℕ) (hh : ℕ → ℕ)
       have h1 := hE i (by omega)
       rw [sourceInterJump, Nat.add_sub_cancel, ih (by omega)] at h1
       by_cases htop : sourceJumpTime b (i + 1) = ⊤
-      · rw [htop, ENat.top_sub_coe] at h1; simp at h1
+      · rw [htop, ENat.top_sub_natCast] at h1; simp at h1
       · obtain ⟨s, hs⟩ := ENat.ne_top_iff_exists.mp htop
         rw [← hs] at h1 ⊢
         have hmono := sourceJumpTime_le_succ b i
@@ -148,7 +148,7 @@ theorem sourceLevel_iff_residual (b : ℕ → ℕ) (k m : ℕ) :
       try rw [hx] at h2
       have htk : t ≤ k := by exact_mod_cast h1
       induction hy : sourceJumpTime b (m + 1) using ENat.recTopCoe with
-      | top => exact ENat.coe_lt_top k
+      | top => exact ENat.natCast_lt_top k
       | coe s =>
         try rw [hy] at h2
         rw [← ENat.natCast_sub, ← ENat.natCast_sub] at h2
@@ -163,9 +163,9 @@ theorem sourceGeometricLawENat_tail (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (n : 
   have hpre : (fun g : ℕ => (g : ℕ∞)) ⁻¹' {x | (n : ℕ∞) < x} = {g : ℕ | n < g} := by
     ext g; simp
   rw [hpre, sourceGeometricLaw, Measure.sum_apply _ (DiscreteMeasurableSpace.forall_measurableSet _)]
-  simp only [Measure.smul_apply, smul_eq_mul,
+  simp only [smul_apply, smul_eq_mul,
     Measure.dirac_apply' _ (DiscreteMeasurableSpace.forall_measurableSet _)]
-  rw [← ENNReal.summable.sum_add_tsum_nat_add' (k := n)]
+  rw [← CompleteLattice.summable.sum_add_tsum_nat_add' (k := n)]
   have h0 : ∑ i ∈ Finset.range n, (if 1 ≤ i then ENNReal.ofReal (p * (1 - p) ^ (i - 1)) else 0) *
       Set.indicator {g : ℕ | n < g} 1 i = 0 := by
     apply Finset.sum_eq_zero
@@ -181,8 +181,8 @@ theorem sourceGeometricLawENat_tail (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (n : 
     · subst hi
       rw [Set.indicator_of_notMem (by simp)]
       simp
-    · rw [Set.indicator_of_mem (by simp; omega), if_pos (show 1 ≤ i + n by omega),
-        if_pos (show 1 ≤ i from hi)]
+    · rw [Set.indicator_of_mem (by simp; omega), ite_eq_left (show 1 ≤ i + n by omega),
+        ite_eq_left (show 1 ≤ i from hi)]
       simp only [Pi.one_apply, mul_one]
       rw [ENNReal.ofReal_mul hp.le, ENNReal.ofReal_mul hp.le, ENNReal.ofReal_pow h1,
         ENNReal.ofReal_pow h1, show i + n - 1 = n + (i - 1) by omega, pow_add]
@@ -228,7 +228,7 @@ theorem sourceGeometric_memoryless {Ω : Type*} [MeasurableSpace Ω] (P : Measur
         induction x using ENat.recTopCoe with
         | top => simp
         | coe c =>
-          simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+          simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
           intro h1 h2
           have : n < c := by exact_mod_cast h1
           rw [← ENat.natCast_sub] at h2
@@ -241,12 +241,12 @@ theorem sourceGeometric_memoryless {Ω : Type*} [MeasurableSpace Ω] (P : Measur
         ext x
         induction x using ENat.recTopCoe with
         | top =>
-          simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, ENat.top_sub_coe]
+          simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff, ENat.top_sub_natCast]
           constructor
           · rintro ⟨_, h⟩; exact absurd h (ENat.natCast_ne_top a).symm
           · intro h; exact absurd h (ENat.natCast_ne_top _).symm
         | coe c =>
-          simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Nat.cast_inj]
+          simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff, Nat.cast_inj]
           rw [← ENat.natCast_sub]
           constructor
           · rintro ⟨h1, h2⟩
@@ -257,8 +257,8 @@ theorem sourceGeometric_memoryless {Ω : Type*} [MeasurableSpace Ω] (P : Measur
             subst h
             exact ⟨by exact_mod_cast (show n < n + a by omega), by congr 1; omega⟩
       rw [this, sourceGeometricLawENat_coe, sourceGeometricLawENat_coe,
-        sourceGeometricLaw_singleton, sourceGeometricLaw_singleton, if_pos (show 1 ≤ n + a by omega),
-        if_pos (show 1 ≤ a from ha)]
+        sourceGeometricLaw_singleton, sourceGeometricLaw_singleton, ite_eq_left (show 1 ≤ n + a by omega),
+        ite_eq_left (show 1 ≤ a from ha)]
       have h1 : 0 ≤ 1 - p := by linarith
       rw [ENNReal.ofReal_mul hp.le, ENNReal.ofReal_mul hp.le, ENNReal.ofReal_pow h1,
         ENNReal.ofReal_pow h1, show n + a - 1 = n + (a - 1) by omega, pow_add]
@@ -270,7 +270,7 @@ theorem sourceGeometric_memoryless {Ω : Type*} [MeasurableSpace Ω] (P : Measur
 private theorem enat_eq_add_of_sub {k s : ℕ} {x : ℕ∞} (hx : (k : ℕ∞) < x) (h : x - k = s) :
     x = ((k + s : ℕ) : ℕ∞) := by
   induction x using ENat.recTopCoe with
-  | top => rw [ENat.top_sub_coe] at h; exact absurd h (ENat.natCast_ne_top s).symm
+  | top => rw [ENat.top_sub_natCast] at h; exact absurd h (ENat.natCast_ne_top s).symm
   | coe a =>
     have hka : k < a := by exact_mod_cast hx
     rw [← ENat.natCast_sub] at h
@@ -292,7 +292,7 @@ theorem sourceGeometricLaw_prod (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (hh : ℕ
           _ ≤ _ := Finset.sum_le_sum (fun l _ => hh1 l)
       have h3 := hh1 m
       omega
-  simp_rw [sourceGeometricLaw_singleton, if_pos (hh1 _)]
+  simp_rw [sourceGeometricLaw_singleton, ite_eq_left (hh1 _)]
   have h1 : 0 ≤ 1 - p := by linarith
   simp_rw [ENNReal.ofReal_mul hp.le, ENNReal.ofReal_pow h1]
   rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range, Finset.prod_pow_eq_pow_sum,
@@ -411,7 +411,7 @@ theorem cond_shifted_gaps [IsProbabilityMeasure P] (hp : 0 < p) (hp1 : p ≤ 1) 
     · exact (Classical.choose_spec (hall l hl)).1
     · exact le_rfl
   have hgg : ∀ i < m, g i = gg i := by
-    intro i hi; simp only [gg, dif_pos hi]
+    intro i hi; simp only [gg, dite_eq_left hi]
     exact (Classical.choose_spec (hall i hi)).2
   let t : ℕ → ℕ := fun i => ∑ l ∈ Finset.range i, gg l
   have htsucc : ∀ i, t (i + 1) = t i + gg i := fun i => Finset.sum_range_succ _ _
@@ -433,7 +433,6 @@ theorem cond_shifted_gaps [IsProbabilityMeasure P] (hp : 0 < p) (hp1 : p ≤ 1) 
   have hPC : P C = ENNReal.ofReal p ^ m * ENNReal.ofReal (1 - p) ^ (k - m) := by
     have hae : C =ᵐ[P] {ω | (∀ i ≤ m, M.T i ω = t i) ∧ ¬ M.T (m + 1) ω ≤ k} := by
       filter_upwards [M.ae_unitStep] with ω hb
-      apply propext
       change (M.B k ω = m ∧ ∀ i < m, M.E (i + 1) ω = g i) ↔ _
       rw [hCE ω]
       constructor
@@ -463,7 +462,7 @@ theorem cond_shifted_gaps [IsProbabilityMeasure P] (hp : 0 < p) (hp1 : p ≤ 1) 
       · exact (Classical.choose_spec (hallh l hl)).1
       · exact le_rfl
     have hhh : ∀ i < r, h i = hh i := by
-      intro i hi; simp only [hh, dif_pos hi]
+      intro i hi; simp only [hh, dite_eq_left hi]
       exact (Classical.choose_spec (hallh i hi)).2
     let sj : ℕ → ℕ := fun j => ∑ l ∈ Finset.range j, hh l
     have hssucc : ∀ j, sj (j + 1) = sj j + hh j := fun j => Finset.sum_range_succ _ _
@@ -475,16 +474,16 @@ theorem cond_shifted_gaps [IsProbabilityMeasure P] (hp : 0 < p) (hp1 : p ≤ 1) 
     have hu : StrictMono u := strictMono_nat_of_lt_succ (fun i => by
       simp only [u]
       rcases lt_trichotomy i m with him | him | him
-      · rw [if_pos him.le, if_pos (show i + 1 ≤ m by omega)]; exact ht (Nat.lt_succ_self i)
+      · rw [ite_eq_left him.le, ite_eq_left (show i + 1 ≤ m by omega)]; exact ht (Nat.lt_succ_self i)
       · subst him
-        rw [if_pos le_rfl, if_neg (by omega), show i + 1 - i = 0 + 1 by omega, hssucc, hs0]
+        rw [ite_eq_left le_rfl, ite_eq_right (by omega), show i + 1 - i = 0 + 1 by omega, hssucc, hs0]
         have := hh1 0; omega
-      · rw [if_neg (by omega), if_neg (by omega), show i + 1 - m = (i - m) + 1 by omega,
+      · rw [ite_eq_right (by omega), ite_eq_right (by omega), show i + 1 - m = (i - m) + 1 by omega,
           hssucc]
         have := hh1 (i - m); omega)
     have hu0 : u 0 = 0 := by simp [u, ht0]
     have hum : u (m + r) = k + sj r := by
-      simp only [u]; rw [if_neg (by omega), show m + r - m = r by omega]
+      simp only [u]; rw [ite_eq_right (by omega), show m + r - m = r by omega]
     have hSE : ∀ ω, (∀ i < r, (M.shift k).E (i + 1) ω = h i) ↔
         ∀ j ≤ r, sourceJumpTime (fun j => (M.shift k).B j ω) j = sj j := by
       intro ω
@@ -494,7 +493,6 @@ theorem cond_shifted_gaps [IsProbabilityMeasure P] (hp : 0 < p) (hp1 : p ≤ 1) 
     have hae : C ∩ {ω | ∀ i < r, (M.shift k).E (i + 1) ω = h i} =ᵐ[P]
         {ω | (∀ i ≤ m + r, M.T i ω = u i) ∧ ¬ M.T (m + r + 1) ω ≤ (u (m + r) : ℕ)} := by
       filter_upwards [M.ae_unitStep] with ω hb
-      apply propext
       change ((M.B k ω = m ∧ ∀ i < m, M.E (i + 1) ω = g i) ∧
         ∀ i < r, (M.shift k).E (i + 1) ω = h i) ↔ _
       rw [hCE ω, hSE ω, M.shift_path k ω]
@@ -504,23 +502,23 @@ theorem cond_shifted_gaps [IsProbabilityMeasure P] (hp : 0 < p) (hp1 : p ≤ 1) 
         have hTi : ∀ i ≤ m + r, M.T i ω = u i := by
           intro i hi
           by_cases him : i ≤ m
-          · rw [hT i him]; simp only [u, if_pos him]
+          · rw [hT i him]; simp only [u, ite_eq_left him]
           · have hj := hT' (i - m) (by omega)
             rw [hsh, show m + (i - m) = i by omega] at hj
             have hlt : (k : ℕ∞) < M.T i ω := by
               rw [lt_iff_not_ge]; change ¬ sourceJumpTime _ i ≤ k
               rw [sourceJumpTime_le_iff hb]; change ¬ i ≤ M.B k ω; omega
             rw [enat_eq_add_of_sub hlt hj]
-            simp only [u, if_neg him]
+            simp only [u, ite_eq_right him]
         exact ⟨hTi, fun hle => absurd hle (not_le.2 (sourceJumpTime_lt_succ hb _ _ (hTi _ le_rfl)))⟩
       · rintro ⟨hT, _⟩
         have hTt : ∀ i ≤ m, M.T i ω = t i := fun i hi => by
-          rw [hT i (by omega)]; simp only [u, if_pos hi]
+          rw [hT i (by omega)]; simp only [u, ite_eq_left hi]
         have hk : M.B k ω = m := by
           have h1 : M.T m ω ≤ k := by rw [hTt m le_rfl]; exact_mod_cast htm
           have h2 : ¬ M.T (m + 1) ω ≤ k := by
             rw [hT (m + 1) (by omega)]
-            simp only [u, if_neg (show ¬ m + 1 ≤ m by omega), show m + 1 - m = 0 + 1 by omega,
+            simp only [u, ite_eq_right (show ¬ m + 1 ≤ m by omega), show m + 1 - m = 0 + 1 by omega,
               hssucc, hs0]
             have := hh1 0
             exact_mod_cast (show ¬ k + (0 + hh 0) ≤ k by omega)
@@ -538,7 +536,7 @@ theorem cond_shifted_gaps [IsProbabilityMeasure P] (hp : 0 < p) (hp1 : p ≤ 1) 
           rw [add_zero, hTt m le_rfl, hs0]
           exact tsub_eq_zero_of_le (by exact_mod_cast htm)
         · rw [hT (m + j) (by omega)]
-          simp only [u, if_neg (show ¬ m + j ≤ m by omega), show m + j - m = j by omega]
+          simp only [u, ite_eq_right (show ¬ m + j ≤ m by omega), show m + j - m = j by omega]
           rw [← ENat.natCast_sub]
           congr 1; omega
     rw [cond_apply hCm, measure_congr hae, M.prob_jumpTimes_cylinder hu hu0 (m + r) _ le_rfl,
@@ -596,7 +594,7 @@ theorem shift_indep (k : ℕ) :
   have hI : iIndep mY P := (iIndepFun_iff_iIndep _ _ _).1 M.iIndep_Y
   have hle : ∀ i, mY i ≤ ‹MeasurableSpace Ω› := fun i => (M.measurable_Y (i + 1) (by omega)).comap_le
   have hInd := indep_iSup_of_disjoint hle hI (S := {i | k ≤ i}) (T := {i | i < k})
-    (Set.disjoint_left.2 (fun i h1 h2 => by simp only [Set.mem_setOf_eq] at h1 h2; omega))
+    (Set.disjoint_left.2 (fun i h1 h2 => by simp only [Set.mem_ofPred_eq] at h1 h2; omega))
   have hYS : ∀ i, k ≤ i → Measurable[⨆ j ∈ {i | k ≤ i}, mY j] (M.Y (i + 1)) := fun i hi =>
     (comap_measurable (M.Y (i + 1))).mono (le_iSup₂ (f := fun j (_ : j ∈ {i | k ≤ i}) => mY j) i hi)
       le_rfl

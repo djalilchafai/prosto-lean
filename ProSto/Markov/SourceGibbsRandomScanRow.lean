@@ -6,6 +6,15 @@ open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal ProbabilityTheory
 noncomputable section
 namespace ProSto.Markov
+
+private instance uniformOfFinset_univ_probability {α : Type*} [Fintype α] [Nonempty α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] :
+    IsProbabilityMeasure (Measure.uniformOfFinset (Finset.univ : Finset α)) := by
+  classical
+  constructor
+  rw [Measure.uniformOfFinset_apply]
+  simp only [Set.mem_univ, Finset.filter_true_of_mem (fun _ _ => trivial)]
+  exact ENNReal.div_self (by simp) (by simp)
 variable {F : Type*} [Countable F] [MeasurableSpace F] [MeasurableSingletonClass F] {d : ℕ}
 
 def gibbsRandomScanRow (μ : Measure (Fin d → F)) (q : Fin d → ℝ≥0∞) (x : Fin d → F) : Measure (Fin d → F) :=
@@ -32,7 +41,7 @@ theorem gibbs_corrected_resampling_kernel (μ : Measure (Fin d → F)) [IsProbab
       ((gibbsCoordinateFiber i x).indicator (fun v => gibbsConditionalCoordinate μ i x {v i}) y) := by
     rw [gibbsRandomScanRow,Measure.sum_apply _ (measurableSet_singleton y)]
     apply tsum_congr;intro i
-    rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply (mup i x) (measurableSet_singleton y)]
+    rw [smul_apply,smul_eq_mul,Measure.map_apply (mup i x) (measurableSet_singleton y)]
     by_cases fy : y ∈ gibbsCoordinateFiber i x
     · rw [indicator_of_mem fy,show Function.update x i ⁻¹' {y} = {y i} by
         ext t; constructor
@@ -48,8 +57,8 @@ theorem gibbs_corrected_resampling_kernel (μ : Measure (Fin d → F)) [IsProbab
   refine ⟨fun x => ⟨?_⟩,row,?_⟩
   · rw [gibbsRandomScanRow,Measure.sum_apply _ MeasurableSet.univ]
     have entry i : (q i • (gibbsConditionalCoordinate μ i x).map (Function.update x i)) univ = q i := by
-      letI := prob i x
-      rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply (mup i x) MeasurableSet.univ]
+      let := prob i x
+      rw [smul_apply,smul_eq_mul,Measure.map_apply (mup i x) MeasurableSet.univ]
       simp
     simpa only [entry] using sum
   · intro x y
@@ -68,7 +77,7 @@ theorem gibbs_corrected_resampling_kernel (μ : Measure (Fin d → F)) [IsProbab
 /-- In dimension one with a uniform binary target the printed matrix has
 row mass one half. The actual coordinate replacement gives both outcomes mass one half. -/
 theorem gibbs_printed_coordinate_indicator_counterexample :
-    let μ := (PMF.uniformOfFintype (Fin 1 → Fin 2)).toMeasure
+    let μ := Measure.uniformOfFinset (Finset.univ : Finset (Fin 1 → Fin 2))
     let q := fun _ : Fin 1 => (1 : ℝ≥0∞)
     let printed := fun x y : Fin 1 → Fin 2 => ∑' i, q i *
       (if x i = y i then gibbsConditionalCoordinate μ i x {y i} else 0)
@@ -78,7 +87,7 @@ theorem gibbs_printed_coordinate_indicator_counterexample :
   classical
   intro μ q printed
   have atoms (x : Fin 1 → Fin 2) : μ {x} = 1/2 := by
-    rw [show μ {x} = _ from PMF.toMeasure_uniformOfFintype_apply {x} (measurableSet_singleton x)]
+    rw [show μ {x} = _ from Measure.uniformOfFinset_apply_singleton_of_mem (Finset.mem_univ x)]
     simp [Fintype.card_fun]
   have pos x : 0 < μ {x} := by rw [atoms];norm_num
   have one (i : Fin 1) (x : Fin 1 → Fin 2) : gibbsCoordinateFiber i x = univ := by
@@ -98,11 +107,11 @@ theorem gibbs_printed_coordinate_indicator_counterexample :
 /-- The uniform choice is on the d update indices. An infinite countable
 alphabet admits no uniform probability with equal singleton masses. -/
 theorem gibbs_uniform_index_choice [NeZero d] [Infinite F] :
-    (let q := (PMF.uniformOfFintype (Fin d)).toMeasure
+    (let q := Measure.uniformOfFinset (Finset.univ : Finset (Fin d))
      IsProbabilityMeasure q ∧ ∀ i : Fin d, q {i} = (d : ℝ≥0∞)⁻¹ ∧ 0 < q {i}) ∧
     ¬ ∃ μ : Measure F, IsProbabilityMeasure μ ∧ ∃ c, ∀ x, μ {x}=c := by
   refine ⟨⟨inferInstance,fun i => ?_⟩,countably_infinite_no_uniform_probability⟩
-  rw [PMF.toMeasure_uniformOfFintype_apply {i} (measurableSet_singleton _)]
+  rw [Measure.uniformOfFinset_apply_singleton_of_mem (Finset.mem_univ i)]
   simp
 
 end ProSto.Markov

@@ -10,6 +10,15 @@ open MeasureTheory ProbabilityTheory Filter Set
 open scoped ENNReal Topology ProbabilityTheory
 noncomputable section
 namespace ProSto.Markov
+
+private instance uniformOfFinset_univ_probability {α : Type*} [Fintype α] [Nonempty α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] :
+    IsProbabilityMeasure (Measure.uniformOfFinset (Finset.univ : Finset α)) := by
+  classical
+  constructor
+  rw [Measure.uniformOfFinset_apply]
+  simp only [Set.mem_univ, Finset.filter_true_of_mem (fun _ _ => trivial)]
+  exact ENNReal.div_self (by simp) (by simp)
 variable {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) [NeZero d]
 
 def moduloCycleMatrix (x y : ZMod d) : ℝ≥0∞ := if y = x+1 then 1 else 0
@@ -30,7 +39,7 @@ theorem moduloCycle_entries_and_powers :
 
 theorem moduloCycle_recurrent_uniform :
     let K := moduloCycleMatrix d
-    let μ := (PMF.uniformOfFintype (ZMod d)).toMeasure
+    let μ := Measure.uniformOfFinset (Finset.univ : Finset (ZMod d))
     (∀ a b, sourceKernelLeads K a b) ∧ InvariantENNWeight K (fun z => μ {z}) ∧
     CanonicalKernelRecurrent K (moduloCycle_entries_and_powers d).2.1 ∧
     ∀ x, canonicalMeanReturnTime K (moduloCycle_entries_and_powers d).2.1 x < ⊤ := by
@@ -42,8 +51,7 @@ theorem moduloCycle_recurrent_uniform :
   have hm : InvariantENNWeight K (fun z => μ {z}) := by
     intro y
     have he (z : ZMod d) : y = z+1 ↔ z=y-1 := by constructor <;> intro <;> abel_nf at * <;> grind
-    simp [μ,K,moduloCycleMatrix,PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _),
-      PMF.uniformOfFintype_apply,he,ite_mul]
+    simp [μ,K,moduloCycleMatrix,Measure.uniformOfFinset_apply_singleton,he,ite_mul]
   have hr := irreducible_invariantProbability_positiveRecurrent K (moduloCycle_entries_and_powers d).2.1
     (fun z => μ {z}) hm (probabilityMeasure_atom_sum _ inferInstance) hir
   exact ⟨hir, hm, hr.1, fun x => (hr.2 x).1⟩
@@ -78,7 +86,7 @@ theorem moduloCycle_cesaro_without_ordinary_limit (hd : 1 < d) :
     ∃ S : SourceMarkovProcess (ℕ → ZMod d) (ZMod d),
       S.initialLaw = (fun x => if x=0 then 1 else 0) ∧ S.transition=moduloCycleMatrix d ∧
       Tendsto (fun n => (sourceCesaroLaw S n).toProbabilityMeasure) atTop
-        (𝓝 (PMF.uniformOfFintype (ZMod d)).toMeasure.toProbabilityMeasure) ∧
+        (𝓝 (Measure.uniformOfFinset (Finset.univ : Finset (ZMod d))).toProbabilityMeasure) ∧
       ¬ ∃ η : ProbabilityMeasure (ZMod d), Tendsto (moduloCycleMarginal d S) atTop (𝓝 η) := by
   let S := sourceMarkovProcess_from_initial_kernel (fun x : ZMod d => if x=0 then 1 else 0)
     (by simp) (moduloCycleMatrix d) (moduloCycle_entries_and_powers d).2.1
@@ -108,7 +116,7 @@ theorem moduloCycle_cesaro_without_ordinary_limit (hd : 1 < d) :
     simpa only [Function.comp_def,law] using tendsto_nhds_unique hh
       (show Tendsto (L ∘ (fun n : ℕ => d*n+i)) atTop (𝓝 _) by simpa only [Function.comp_def,law] using
         (tendsto_const_nhds : Tendsto (fun _ : ℕ => (Measure.dirac (i:ZMod d)).toProbabilityMeasure) atTop _))
-  haveI : Fact (1 < d) := ⟨hd⟩
+  have : Fact (1 < d) := ⟨hd⟩
   have hc := congrArg (fun p : ProbabilityMeasure (ZMod d) => (p : Measure (ZMod d)) {0}) ((lim 0).symm.trans (lim 1))
   simpa using hc
 

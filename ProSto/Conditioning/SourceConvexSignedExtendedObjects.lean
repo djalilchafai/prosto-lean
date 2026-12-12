@@ -38,7 +38,7 @@ theorem sourceSignedExtendedConditional_remainder_shift
         (ENNReal.measurable_ofReal.comp_aemeasurable hr) ω).toEReal+
         ((sourceSignedConditionalCandidate P B hB (fun ω => max (Y ω) 0-R ω) hd ω-
           sourceSignedConditionalCandidate P B hB (fun ω => max (-Y ω) 0) hn ω : ℝ) : EReal) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hb := sourceConvexNormalization_conditional_balance P B hB (fun ω => max (Y ω) 0) R
     (hy.max aemeasurable_const) hr (Eventually.of_forall fun _ => le_max_right _ _) hpr hd
   filter_upwards [hb] with ω hb

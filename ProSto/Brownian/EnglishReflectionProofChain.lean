@@ -16,7 +16,7 @@ theorem english_ae_inclusion_good_event {Ω : Type*} [MeasurableSpace Ω] (P : M
   constructor
   · intro h
     obtain ⟨G,hG,hm,hAB⟩ := h.exists_measurable_mem
-    have hfull : G =ᵐ[P] univ := (show ∀ᵐ ω ∂P, ω ∈ G from hG).mono (fun ω hω => propext ⟨fun _ => trivial, fun _ => hω⟩)
+    have hfull : G =ᵐ[P] univ := (show ∀ᵐ ω ∂P, ω ∈ G from hG).mono (fun ω hω => ⟨fun _ => trivial, fun _ => hω⟩)
     exact ⟨G,hm,(measure_congr hfull).trans measure_univ,fun ω hω => ⟨hAB ω hω.2 hω.1,hω.2⟩⟩
   · rintro ⟨G,hm,hp,hAB⟩
     have hG : ∀ᵐ ω ∂P, ω ∈ G := ae_iff.mpr (by
@@ -51,12 +51,12 @@ theorem english_reflection_items_iff {Ω : Type*} [MeasurableSpace Ω] (P : Meas
   have hL : {ω | brownianLevelHittingTime B a ω ≤ t ∧ B t ω-a ≤ -(a-b)} =ᵐ[P]
       {ω | a ≤ pathSupremum (B := B) t ω ∧ B t ω ≤ b} := by
     filter_upwards [hgeom] with ω hω
-    exact propext (and_congr hω.1 (show B t ω-a ≤ -(a-b) ↔ B t ω ≤ b by
+    exact (and_congr hω.1 (show B t ω-a ≤ -(a-b) ↔ B t ω ≤ b by
       constructor <;> intro h <;> linarith))
   have hR : {ω | brownianLevelHittingTime B a ω ≤ t ∧ a-b ≤ B t ω-a} =ᵐ[P]
       {ω | 2*a-b ≤ B t ω} := by
     filter_upwards [hgeom] with ω hω
-    exact propext ⟨fun h => hω.2.1.mpr h.2,fun h => ⟨hω.2.2.2.2 h,hω.2.1.mp h⟩⟩
+    exact ⟨fun h => hω.2.1.mpr h.2,fun h => ⟨hω.2.2.2.2 h,hω.2.1.mp h⟩⟩
   rw [measure_congr hL,measure_congr hR]
 
 /-- Joint sign symmetry of the actual first hit and post-hit path survives
@@ -98,10 +98,10 @@ theorem english_hit_random_lag_symmetry {Ω : Type*} [MeasurableSpace Ω] (P : M
   change P {ω | S ω ≤ t ∧ Y ω (u (S ω)) ≤ b-a} = P {ω | S ω ≤ t ∧ -Y ω (u (S ω)) ≤ b-a} at h
   refine (measure_congr ?_).trans (h.trans (measure_congr ?_))
   · filter_upwards [hTS] with ω hω
-    change (T ω ≤ t ∧ Y ω (u (T ω)) ≤ b-a) = _
+    change (T ω ≤ t ∧ Y ω (u (T ω)) ≤ b-a) ↔ _
     rw [hω]
   · filter_upwards [hTS] with ω hω
-    change _ = (T ω ≤ t ∧ -Y ω (u (T ω)) ≤ b-a)
+    change _ ↔ (T ω ≤ t ∧ -Y ω (u (T ω)) ≤ b-a)
     rw [hω]
 
 /-- Full source proof chain through the centered and reflected stopped
@@ -130,7 +130,6 @@ theorem english_reflection_probability_chain {Ω : Type*} [MeasurableSpace Ω] (
       P {ω | T ω ≤ t ∧ Y ω (t-(T ω).toNNReal) ≤ b-a} := by
     apply measure_congr
     filter_upwards [hrec] with ω h
-    apply propext
     constructor <;> rintro ⟨ht,hv⟩ <;> refine ⟨ht,?_⟩
     · rw [h ht]; linarith
     · rw [h ht] at hv; linarith
@@ -138,14 +137,13 @@ theorem english_reflection_probability_chain {Ω : Type*} [MeasurableSpace Ω] (
       P {ω | T ω ≤ t ∧ -(B t ω-a) ≤ b-a} := by
     apply measure_congr
     filter_upwards [hrec] with ω h
-    apply propext
     exact and_congr_right (fun ht => by rw [h ht])
   have huv : {ω | T ω ≤ t ∧ -(B t ω-a) ≤ b-a} = {ω | T ω ≤ t ∧ 2*a-b ≤ B t ω} := by
     ext ω; constructor <;> rintro ⟨ht,h⟩ <;> exact ⟨ht,by linarith⟩
   have hvw : P {ω | T ω ≤ t ∧ 2*a-b ≤ B t ω} = P {ω | 2*a-b ≤ B t ω} :=
-    measure_congr (hgeom.mono (fun ω h => propext ⟨And.right,fun hv => ⟨h.2.2.2.2 hv,hv⟩⟩))
+    measure_congr (hgeom.mono (fun ω h => ⟨And.right,fun hv => ⟨h.2.2.2.2 hv,hv⟩⟩))
   have hpq : P {ω | a ≤ pathSupremum (B := B) t ω ∧ B t ω ≤ b} = P {ω | T ω ≤ t ∧ B t ω ≤ b} :=
-    measure_congr (hgeom.mono (fun ω h => propext (and_congr_left fun _ => h.1.symm)))
+    measure_congr (hgeom.mono (fun ω h => (and_congr_left fun _ => h.1.symm)))
   exact ⟨hrec,hpq,hqr,english_hit_random_lag_symmetry P B hB hm a b t,hsu,congrArg P huv,hvw⟩
 
 /-- All equalities in the last source display, including the exact failure
@@ -164,7 +162,7 @@ theorem english_reflection_closed_tail_chain {Ω : Type*} [MeasurableSpace Ω] (
   have hl := ((english_original_reflection_principle P B hB hm t).1 a a ha le_rfl).2
   rw [show 2*a-a = a by ring] at hl
   have hr : P {ω | a ≤ pathSupremum (B := B) t ω ∧ a ≤ B t ω} = P {ω | a ≤ B t ω} :=
-    measure_congr (hB.cont.mono (fun ω h => propext ⟨And.right,
+    measure_congr (hB.cont.mono (fun ω h => ⟨And.right,
       fun hh => ⟨hh.trans (brownian_eval_le_pathSupremum B ω t h),hh⟩⟩))
   have hq := brownian_eval_symmetric_tails hB hm t a
   have hw := (english_hit_cutoff_equalities P B hB hm a t).2.1
@@ -178,7 +176,7 @@ theorem english_reflection_closed_tail_chain {Ω : Type*} [MeasurableSpace Ω] (
       obtain rfl : a = 0 := le_antisymm hf.2 ha
       have hfull : P {ω | (0:ℝ) ≤ B 0 ω} = 1 := by
         have he : {ω | (0:ℝ) ≤ B 0 ω} =ᵐ[P] univ := hB.toIsPreBrownianReal.eval_zero_ae_eq_zero.mono
-          (fun ω hz => propext ⟨fun _ => trivial,fun _ => hz.ge⟩)
+          (fun ω hz => ⟨fun _ => trivial,fun _ => hz.ge⟩)
         rw [measure_congr he, measure_univ]
       have habs : P {ω | (0:ℝ) ≤ |B 0 ω|} = 1 := by
         rw [show {ω | (0:ℝ) ≤ |B 0 ω|} = univ from eq_univ_of_forall (fun ω => abs_nonneg (B 0 ω)), measure_univ]

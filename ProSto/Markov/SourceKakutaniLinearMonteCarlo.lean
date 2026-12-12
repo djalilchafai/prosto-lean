@@ -30,7 +30,7 @@ theorem kakutani_finite_linear_system (K : E → E → ℝ≥0∞) (hK : ∀ x, 
   classical
   let B := sourceOuterBoundary K D
   let A := D ∪ B
-  letI : Fintype ↥A := (hD.union hB).fintype
+  let : Fintype ↥A := (hD.union hB).fintype
   have hrow (u : ↥A → ℝ) (x : E) : (∫ y, sourceDirichletExtend A u y ∂transitionRowMeasure K x) =
       ∑ y : ↥A, (K x y).toReal * u y := by
     let := transitionRowMeasure_isProbability K hK x

@@ -68,7 +68,7 @@ theorem darmoisSkitovich_actual_group_profile_polynomial {ι Ω : Type*}
         (fun i => darmoisSkitovichLogModulus (P.map (X i))) r t =
           ∑ k, c k*t^(k:ℕ) := by
   classical
-  letI (i : ι) : IsProbabilityMeasure (P.map (X i)) :=
+  let (i : ι) : IsProbabilityMeasure (P.map (X i)) :=
     (Measure.isProbabilityMeasure_map_iff (hm i)).mpr inferInstance
   let f : ι → ℝ → ℝ := fun i => darmoisSkitovichLogModulus (P.map (X i))
   let g : DarmoisSkitovichRatioIndex a b → ℝ → ℝ :=

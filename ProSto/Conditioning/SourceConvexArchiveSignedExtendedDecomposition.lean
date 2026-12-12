@@ -22,7 +22,7 @@ theorem sourceConvexArchive_signed_extended_gap_decomposition
         (hX.integrable (by norm_num)) φ hφ ω ∂P).toEReal +
         (sourceSignedExtendedExpectation P (fun ω => φ (C ω)) -
           (φ (∫ ω, X ω ∂P) : EReal)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   dsimp only
   let hi := hX.integrable (by norm_num)
   let C := sourceSignedConditionalCandidate P B hB X hi

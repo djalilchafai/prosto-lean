@@ -22,20 +22,20 @@ lemma stableUniversalityPositiveLaw_nonneg : ∀ᵐ x ∂stableUniversalityPosit
   rw [ae_iff]
   change stableUniversalityPositiveLaw {x : ℝ | ¬0≤x}=0
   rw [stableUniversalityPositiveLaw,Measure.sum_apply _ (by measurability)]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply tsum_eq_zero_iff.mpr
   intro n
-  simp [Measure.smul_apply,Measure.dirac_apply',stableUniversalityPosition_nonneg]
+  simp [smul_apply,Measure.dirac_apply',stableUniversalityPosition_nonneg]
 
 lemma stableUniversalityPositiveLaw_singleton (k : ℕ) :
     stableUniversalityPositiveLaw {stableUniversalityAtom k}=ENNReal.ofReal (stableUniversalityWeight k) := by
   rw [stableUniversalityPositiveLaw,Measure.sum_apply _ (measurableSet_singleton _),tsum_eq_single (k+1)]
-  · simp [Measure.smul_apply,Measure.dirac_apply',stableUniversalityPosition,stableUniversalityMass]
+  · simp [smul_apply,Measure.dirac_apply',stableUniversalityPosition,stableUniversalityMass]
   · intro n hn
     have hne : stableUniversalityPosition n≠stableUniversalityAtom k := by
       intro he
       have hh : stableUniversalityPosition n=stableUniversalityPosition (k+1) := he
       exact hn (stableUniversalityPosition_strictMono.injective hh)
-    simp [Measure.smul_apply,Measure.dirac_apply',hne]
+    simp [smul_apply,Measure.dirac_apply',hne]
 
 lemma stableUniversalityPositiveLaw_negative_singleton (k : ℕ) :
     stableUniversalityPositiveLaw {-stableUniversalityAtom k}=0 := by

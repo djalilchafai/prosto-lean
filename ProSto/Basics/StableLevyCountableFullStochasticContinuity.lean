@@ -25,7 +25,7 @@ theorem stableLevyCountableProcessLaw_gap_tail (α p : ℝ)
       Measure.map_apply (by fun_prop) (isClosed_le continuous_const continuous_abs).measurableSet]
     congr 1
     ext x
-    simp only [Set.mem_setOf_eq,Set.mem_preimage,Real.dist_eq,abs_sub_comm]
+    simp only [mem_ofPred_eq,Set.mem_preimage,Real.dist_eq,abs_sub_comm]
 
 theorem stableLevyCountableProcessLaw_stochastic_continuity (α p : ℝ)
     (hα : 0 < α) (hα2 : α < 2) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)

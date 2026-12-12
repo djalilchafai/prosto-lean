@@ -29,7 +29,7 @@ noncomputable def ruinWalkKernel (p : ℝ≥0∞) (x y : ℕ) : ℝ≥0∞ :=
 
 theorem ruinWalkKernel_row_sum (p : ℝ≥0∞) (hp : p ≤ 1) (x : ℕ) :
     ∑' y, ruinWalkKernel p x y = 1 := by
-  by_cases hx : x = 0 <;> simp [ruinWalkKernel,hx,ENNReal.tsum_add,hp]
+  by_cases hx : x = 0 <;> simp [ruinWalkKernel,hx,tsum_add,hp]
 
 theorem ruinWalkKernel_entries (p : ℝ≥0∞) (x : ℕ) (hx : 0 < x) :
     ruinWalkKernel p 0 0 = 1 ∧ ruinWalkKernel p x (x+1) = p ∧
@@ -57,8 +57,8 @@ private theorem ruinWealth_prefix {v w : ℕ → ℕ} (k : ℕ) (h : ∀ j ≤ k
 private theorem ruinCoinLaw_row (p : ℝ≥0∞) (hp : p ≤ 1) (x y : ℕ) :
     ruinCoinLaw p {b | ruinRound x b = y} = ruinWalkKernel p x y := by
   classical
-  rw [ruinCoinLaw,Measure.add_apply]
-  simp only [Measure.smul_apply,smul_eq_mul,Measure.dirac_apply,Set.indicator_apply,
+  rw [ruinCoinLaw,add_apply]
+  simp only [smul_apply,smul_eq_mul,Measure.dirac_apply,Set.indicator_apply,
     Pi.one_apply,mem_ofPred_eq]
   by_cases hx : x = 0
   · subst x

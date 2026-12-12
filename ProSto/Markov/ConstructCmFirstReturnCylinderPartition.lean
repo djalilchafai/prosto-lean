@@ -42,7 +42,6 @@ theorem firstReturnFiber_ae_eq_historyCylinderUnion
       ⋃ a : FirstReturnPrefixSlice x t,
         {ω | ∀ i : Fin (t + 1), X i.val ω = a.val i} := by
   filter_upwards [hFirst] with ω hω
-  apply propext
   constructor
   · intro hT
     cases ht : T ω with

@@ -69,7 +69,7 @@ theorem tendsto_L1_iff_uniformIntegrable_of_ae_tendsto
           rw [ENNReal.ofReal_eq_coe_nnreal hB'nonneg, ENNReal.coe_add,
             ENNReal.coe_toNNReal (hXlim.eLpNorm_lt_top.ne)]
           simp [Real.toNNReal, max_eq_left hB'nonneg]
-    exact ⟨hUnif, ⟨C, hXBound'⟩⟩
+    exact ⟨hUnif, (iSup_le hXBound').trans_lt ENNReal.coe_lt_top⟩
   · intro hUI
     exact tendsto_Lp_finite_of_tendsto_ae (by norm_num) (by simp)
       (fun n => (hX n).aestronglyMeasurable) hXlim hUI.unifIntegrable hAE

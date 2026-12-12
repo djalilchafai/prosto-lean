@@ -263,7 +263,7 @@ theorem source_doob_no_finite_L1_constant :
   have hn n : 0 ≤ᵐ[P] Y n := ae_of_all P fun ω => by dsimp [Y, g]; split_ifs <;> norm_num
   let X := sourceIndependentProduct Y 1
   have hXm n : Measurable (X n) :=
-    measurable_const.mul (Finset.measurable_prod _ fun j _ => hm j.val)
+    Measurable.const_mul (Finset.measurable_prod (Finset.univ : Finset (Fin n)) fun (j : Fin n) _ => hm j.val) 1
   let F := Filtration.natural X (fun n => (hXm n).stronglyMeasurable)
   obtain ⟨h0, hrec, hiX, _, _, hmart⟩ := source_independent_product_martingale P Y hm hi hI hn
     1 1 zero_lt_one zero_lt_one hmean

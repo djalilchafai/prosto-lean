@@ -19,8 +19,8 @@ theorem gaussian_ar_exam_square_UI_counterexample :
       (∀ n, eLpNorm (X n) 2 P = 1) ∧
       ¬ Tendsto (fun n => eLpNorm (X n - fun _ => 0) 2 P) atTop (𝓝 0) := by
   intro P X
-  letI hP : IsProbabilityMeasure P := ⟨by simp [P,Real.volume_Ioc]⟩
-  have hmem (n : ℕ) : MemLp (X n) 2 P := (memLp_const _).indicator measurableSet_Ioc
+  let hP : IsProbabilityMeasure P := ⟨by simp [P,Real.volume_Ioc]⟩
+  have hmem (n : ℕ) : MemLp (X n) 2 P := (memLp_const _).indicator measurableSet_Ioc.nullMeasurableSet
   have hpoint (x : ℝ) : Tendsto (fun n => X n x) atTop (𝓝 0) := by
     apply Tendsto.congr' (f₁ := fun _ => 0) _ tendsto_const_nhds
     by_cases hx : 0 < x
@@ -59,8 +59,9 @@ theorem gaussian_ar_exam_square_UI_counterexample :
     rw [← ofReal_lpNorm (hmem n),hlp,ENNReal.ofReal_one]
   have hbd (i : ℕ) : eLpNorm (X i) 2 P ≤ (1:ℝ≥0∞) := (hnorm i).le
   have hUI : UniformIntegrable X 1 P := ⟨ProSto.Martingales.continuousLocal_unifIntegrable_of_uniform_two P X
-    (fun i => (hmem i).aestronglyMeasurable) 1 (by norm_num) hbd,1,
-    fun i => (eLpNorm_le_eLpNorm_of_exponent_le (f:=X i) (by norm_num : (1:ℝ≥0∞) ≤ 2)).trans (hbd i)⟩
+    (fun i => (hmem i).aestronglyMeasurable) 1 (by norm_num) hbd,
+    lt_of_le_of_lt (iSup_le fun i => (eLpNorm_le_eLpNorm_of_exponent_le (f:=X i)
+      (by norm_num : (1:ℝ≥0∞) ≤ 2)).trans (hbd i)) ENNReal.one_lt_top⟩
   refine ⟨hP,hpoint,tendstoInMeasure_of_tendsto_ae (fun i => (hmem i).aestronglyMeasurable)
     (Eventually.of_forall hpoint),hUI,hnorm,?_⟩
   intro h

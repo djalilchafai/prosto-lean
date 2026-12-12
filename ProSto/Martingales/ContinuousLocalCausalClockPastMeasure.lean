@@ -12,7 +12,8 @@ noncomputable section
     ContinuousWithinAt (continuousLocal_stoppedCausalEnvelope A K T ω) (Iic s) s := by
   have hg : Continuous (fun r : ℝ => min r (T : ℝ)) := continuous_id.min continuous_const
   convert (continuousLocal_causalClockRealEnvelope_leftContinuous A K (min s T) ω).comp (f := fun r : ℝ => min r (T : ℝ)) (x := s)
-    hg.continuousWithinAt (fun r (hr : r ≤ s) => min_le_min_right (T : ℝ) hr) using 1 <;> rfl
+    hg.continuousWithinAt (show MapsTo (fun r : ℝ => min r (T : ℝ)) (Iic s) (Iic (min s T)) from
+      fun r (hr : r ≤ s) => min_le_min_right (T : ℝ) hr) using 1 <;> rfl
 
 
  theorem continuousLocal_causalClockStieltjes_leftLim {Ω : Type*}
@@ -46,8 +47,8 @@ noncomputable section
     (A : ℝ≥0 → Ω → ℝ) (K : ℝ) (T H : ℝ≥0) (hTH : T ≤ H) (ω : Ω) :
     (continuousLocal_causalClockStieltjes A K T ω).measure.restrict (Iio (T : ℝ))=
       (continuousLocal_causalClockStieltjes A K H ω).measure.restrict (Iio (T : ℝ)) := by
-  letI := continuousLocal_causalClockStieltjes_finite A K T ω
-  letI := continuousLocal_causalClockStieltjes_finite A K H ω
+  let := continuousLocal_causalClockStieltjes_finite A K T ω
+  let := continuousLocal_causalClockStieltjes_finite A K H ω
   apply Measure.ext_of_Iic
   intro s
   rw [Measure.restrict_apply measurableSet_Iic,Measure.restrict_apply measurableSet_Iic]

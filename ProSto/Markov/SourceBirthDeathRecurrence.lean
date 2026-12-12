@@ -73,7 +73,7 @@ theorem birthDeathKernel_rows_and_measure {p q r : ℕ → ℝ} (h : BirthDeathP
         ENNReal.ofReal (p x) • Measure.dirac (x + 1) := by
   constructor
   · intro x
-    simp only [birthDeathKernel, ENNReal.tsum_add, tsum_pred_ite, tsum_ite_eq]
+    simp only [birthDeathKernel, tsum_add, tsum_pred_ite, tsum_ite_eq]
     have hq : (if x = 0 then (0 : ℝ≥0∞) else ENNReal.ofReal (q x)) = ENNReal.ofReal (q x) := by
       split_ifs with hx
       · subst hx; rw [h.q_zero, ENNReal.ofReal_zero]
@@ -85,7 +85,7 @@ theorem birthDeathKernel_rows_and_measure {p q r : ℕ → ℝ} (h : BirthDeathP
     apply Measure.ext_of_singleton
     intro y
     rw [source_transitionRowMeasure_singleton]
-    simp only [Measure.add_apply, Measure.smul_apply, smul_eq_mul, Measure.dirac_apply,
+    simp only [add_apply, smul_apply, smul_eq_mul, Measure.dirac_apply,
       Set.indicator, Set.mem_singleton_iff, Pi.one_apply, mul_ite, mul_one, mul_zero]
     unfold birthDeathKernel
     by_cases h1 : y + 1 = x
@@ -146,7 +146,7 @@ theorem birthDeath_nearest_neighbor_characterization :
         · subst h2; simp [r, ENNReal.ofReal_toReal (hfin _ _)]
         · by_cases h3 : y = x + 1
           · subst h3; simp [h1, p, ENNReal.ofReal_toReal (hfin _ _)]
-          · simp only [h1, h2, h3, if_false]
+          · simp only [h1, h2, h3, ite_false]
             exact hnear x y (by omega)
     refine ⟨?_, heq⟩
     have hrow (x : ℕ) : ∑' y, birthDeathKernel p q r x y = 1 := heq ▸ hK x
@@ -154,7 +154,7 @@ theorem birthDeath_nearest_neighbor_characterization :
     · dsimp [q]; split_ifs <;> simp
     · have hq0 : ∀ x, 0 ≤ q x := fun x => by dsimp [q]; split_ifs <;> simp
       have hh := hrow x
-      simp only [birthDeathKernel, ENNReal.tsum_add, tsum_pred_ite, tsum_ite_eq] at hh
+      simp only [birthDeathKernel, tsum_add, tsum_pred_ite, tsum_ite_eq] at hh
       have hq' : (if x = 0 then (0 : ℝ≥0∞) else ENNReal.ofReal (q x)) = ENNReal.ofReal (q x) := by
         split_ifs with hx
         · subst hx; simp [q]
@@ -179,7 +179,7 @@ theorem birthDeath_irreducible {p q r : ℕ → ℝ} (hp : ∀ x, 0 < p x) (hq :
 theorem birthDeathKernel_row_action {p q r : ℕ → ℝ} (h : BirthDeathParams p q r) (v : ℕ → ℝ≥0∞) (x : ℕ) :
     ∑' y, birthDeathKernel p q r x y * v y =
       ENNReal.ofReal (q x) * v (x - 1) + ENNReal.ofReal (r x) * v x + ENNReal.ofReal (p x) * v (x + 1) := by
-  simp only [birthDeathKernel, add_mul, ite_mul, zero_mul, ENNReal.tsum_add]
+  simp only [birthDeathKernel, add_mul, ite_mul, zero_mul, tsum_add]
   rw [tsum_ite_eq, tsum_ite_eq]
   congr 2
   cases x with
@@ -210,14 +210,14 @@ theorem birthDeath_hitting_least_solution {p q r : ℕ → ℝ} (h : BirthDeathP
   · have := hl.1 0; simpa using this
   · intro x hx
     have := hl.1 x
-    rw [if_neg (by simp; omega), birthDeathKernel_row_action h] at this
+    rw [ite_eq_right (by simp; omega), birthDeathKernel_row_action h] at this
     exact this
   · intro v hv
     apply hl.2
     intro x
     by_cases hx : x = 0
     · subst hx; simp [hv.1]
-    · rw [if_neg (by simpa using hx), birthDeathKernel_row_action h]
+    · rw [ite_eq_right (by simpa using hx), birthDeathKernel_row_action h]
       exact hv.2 x (Nat.pos_of_ne_zero hx)
 
 /-- Line 3928–3929: `a_{0}(x)=P^x(T_0<∞)` for every actual chain started at
@@ -458,7 +458,7 @@ theorem canonicalReturnProbability_firstStep {E : Type*} [Countable E] [Measurab
   have hev : firstHitAtYEvent (actualFirstReturn y) y = (fun ω : ℕ → E => fun i => ω (i + 1)) ⁻¹' G := by
     rw [actualFirstHitEvent_eq_positiveVisit]
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, G]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, G]
     constructor
     · rintro ⟨n, hn, hy⟩
       exact ⟨n - 1, by rw [Nat.sub_add_cancel hn]; exact hy⟩

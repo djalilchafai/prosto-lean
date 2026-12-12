@@ -13,8 +13,8 @@ theorem poissonBus_product_sum_tail (rate t s : ℝ) (hr : 0 < rate)
     ((poissonBusBackwardLaw rate t).prod (expMeasure rate))
       {z : ℝ × ℝ | s < z.1+z.2} =
         ENNReal.ofReal ((1+rate*t)*Real.exp (-rate*s)) := by
-  letI := poissonBus_backward_law_probability rate t hr
-  letI := isProbabilityMeasure_expMeasure hr
+  let := poissonBus_backward_law_probability rate t hr
+  let := isProbabilityMeasure_expMeasure hr
   have hset : MeasurableSet {z : ℝ × ℝ | s < z.1+z.2} :=
     measurableSet_lt measurable_const (measurable_fst.add measurable_snd)
   rw [Measure.prod_apply hset]

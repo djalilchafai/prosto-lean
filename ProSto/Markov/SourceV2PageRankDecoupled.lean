@@ -48,7 +48,7 @@ theorem pageRank_stationary_walk_decoupled (out : E → Finset E) (ρ r : PMF E)
             (𝓝 (π y).toReal) := by
   intro K
   have rows (x : E) : ∑' y, K x y = 1 := by
-    simp only [K, surferKernelDecoupled, ENNReal.tsum_add, ENNReal.tsum_mul_left, PMF.tsum_coe,
+    simp only [K, surferKernelDecoupled, tsum_add, ENNReal.tsum_mul_left, PMF.tsum_coe,
       mul_one, weights]
   have ir (x y : E) : sourceKernelLeads K x y := by
     refine ⟨1, by decide, ?_⟩
@@ -60,9 +60,9 @@ theorem pageRank_stationary_walk_decoupled (out : E → Finset E) (ρ r : PMF E)
   · intro y
     rw [← inv y]
     change (∑' x, (follow * directedLinkRow out ρ x y + jump * r y) * π x) = _
-    simp only [add_mul, mul_assoc, ENNReal.tsum_add, ENNReal.tsum_mul_left, norm, mul_one]
+    simp only [add_mul, mul_assoc, tsum_add, ENNReal.tsum_mul_left, norm, mul_one]
   · intro Ω mΩ S sK
-    let p : PMF E := ⟨π, ENNReal.summable.hasSum_iff.mpr norm⟩
+    let p : PMF E := ⟨π, CompleteLattice.summable.hasSum_iff.mpr norm⟩
     have atoms (y : E) : p.toMeasure {y} = π y :=
       p.toMeasure_apply_singleton y (measurableSet_singleton y)
     have h := empirical_histogram_invariant_mass S (sK ▸ ir) p.toMeasure

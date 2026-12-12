@@ -14,7 +14,7 @@ namespace ProSto.Basics
 
 theorem stableLevyCompoundFinitePrefixInput_probability (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (r : ℝ) (hr : 0 < r) (k : ℕ) : IsProbabilityMeasure (stableLevyCompoundFinitePrefixInput μ r k) := by
-  haveI := isProbabilityMeasure_expMeasure hr
+  have := isProbabilityMeasure_expMeasure hr
   unfold stableLevyCompoundFinitePrefixInput
   infer_instance
 
@@ -26,8 +26,8 @@ theorem stableLevyCompoundFinitePrefixInput_distribution (k : ℕ)
     letI := stableLevyCompoundFinitePrefixInput_probability ν s hs k
     TendstoInDistribution (fun _ (x : (Fin k → ℝ) × (Fin k → ℝ)) => x) atTop id
       (fun n => stableLevyCompoundFinitePrefixInput (μ n) (r n) k) (stableLevyCompoundFinitePrefixInput ν s k) := by
-  haveI (n : ℕ) := stableLevyCompoundFinitePrefixInput_probability (μ n) (r n) (hr n) k
-  haveI := stableLevyCompoundFinitePrefixInput_probability ν s hs k
+  have (n : ℕ) := stableLevyCompoundFinitePrefixInput_probability (μ n) (r n) (hr n) k
+  have := stableLevyCompoundFinitePrefixInput_probability ν s hs k
   let ρ : ℕ → Fin k ⊕ Fin k → ProbabilityMeasure ℝ :=
     fun n => Sum.elim (fun _ => stableLevyExponentialProbability (r n) (hr n)) (fun _ => μ n)
   let τ : Fin k ⊕ Fin k → ProbabilityMeasure ℝ :=

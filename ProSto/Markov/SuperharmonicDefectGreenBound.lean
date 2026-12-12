@@ -28,7 +28,7 @@ theorem kernelGreen_diag_finite_of_strict_harmonic_defect
         ∑' z, countableKernelPower K n x z * (∑' y, K z y * h y) := by
       change (∑' y, (∑' z, countableKernelPower K n x z * K z y) * h y) = _
       simp_rw [← ENNReal.tsum_mul_right]
-      rw [ENNReal.tsum_comm]
+      rw [tsum_comm]
       apply tsum_congr
       intro z
       rw [← ENNReal.tsum_mul_left]
@@ -44,7 +44,7 @@ theorem kernelGreen_diag_finite_of_strict_harmonic_defect
             (∑' z, countableKernelPower K n x z * (if z = x then δ else 0)) := by
         rw [hadvance, hdelta]
       _ = ∑' z, (countableKernelPower K n x z * (∑' y, K z y * h y) +
-          countableKernelPower K n x z * (if z = x then δ else 0)) := ENNReal.tsum_add.symm
+          countableKernelPower K n x z * (if z = x then δ else 0)) := tsum_add.symm
       _ = ∑' z, countableKernelPower K n x z *
           ((∑' y, K z y * h y) + (if z = x then δ else 0)) := by
         apply tsum_congr

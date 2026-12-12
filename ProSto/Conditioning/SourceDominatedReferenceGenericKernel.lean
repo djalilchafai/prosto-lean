@@ -61,7 +61,7 @@ theorem sourceDominatedReferenceGenericMarkovKernel_isFiniteKernel
     (μ : Measure α) [SFinite μ] (f : α × β → ℝ≥0∞) (hf : Measurable f)
     (x₀ : α) :
     IsFiniteKernel (sourceDominatedReferenceGenericMarkovKernel μ f hf x₀) := by
-  haveI : IsMarkovKernel (sourceDominatedReferenceGenericMarkovKernel μ f hf x₀) :=
+  have : IsMarkovKernel (sourceDominatedReferenceGenericMarkovKernel μ f hf x₀) :=
     sourceDominatedReferenceGenericMarkovKernel_isMarkovKernel μ f hf x₀
   refine ⟨1, ENNReal.one_lt_top, ?_⟩
   intro y
@@ -83,10 +83,10 @@ theorem sourceDominatedReferenceGeneric_swappedLaw_eq_compProd
   let K := sourceDominatedReferenceGenericMarkovKernel μ f hf x₀
   have hq : Measurable q := sourceDominatedReferenceSecondMarginal_measurable μ f hf
   have hK : IsMarkovKernel K := sourceDominatedReferenceGenericMarkovKernel_isMarkovKernel μ f hf x₀
-  letI : IsMarkovKernel K := hK
-  letI : IsFiniteKernel K := sourceDominatedReferenceGenericMarkovKernel_isFiniteKernel μ f hf x₀
-  letI : SFinite (ν.withDensity q) := inferInstance
-  letI : IsProbabilityMeasure (ν.withDensity q) :=
+  let : IsMarkovKernel K := hK
+  let : IsFiniteKernel K := sourceDominatedReferenceGenericMarkovKernel_isFiniteKernel μ f hf x₀
+  let : SFinite (ν.withDensity q) := inferInstance
+  let : IsProbabilityMeasure (ν.withDensity q) :=
     sourceDominatedReferenceMarginal_isProbabilityMeasure μ ν f hf
   have hRect : ∀ (B : Set β) (A : Set α), MeasurableSet B → MeasurableSet A →
       (Measure.map Prod.swap ρ) (B ×ˢ A) = ((ν.withDensity q) ⊗ₘ K) (B ×ˢ A) := by
@@ -121,7 +121,7 @@ theorem sourceDominatedReferenceGeneric_swappedLaw_eq_compProd
     intro s hs
     rcases Set.mem_image2.mp hs with ⟨B, hB, A, hA, rfl⟩
     exact hRect B A hB hA
-  haveI : IsFiniteMeasure (Measure.map Prod.swap ρ) := by
+  have : IsFiniteMeasure (Measure.map Prod.swap ρ) := by
     refine ⟨?_⟩
     rw [hUniv, Measure.compProd_apply_univ]
     exact measure_lt_top _ _

@@ -27,7 +27,7 @@ theorem occupation_and_absorption_finite_lower_bounds (K : E → E → ℝ≥0�
       (actualReturnKilledMarginal_succ K hr x) _ hm.2.2 hx n y
   have ltq : Tendsto q atTop (𝓝 (canonicalReturnOccupationWeight K hr x y)) := by
     rw [canonicalReturnOccupationWeight,meanVisits_eq_tsum_actualReturnKilledMarginal]
-    exact ENNReal.summable.hasSum.tendsto_sum_nat
+    exact CompleteLattice.summable.hasSum.tendsto_sum_nat
   have h := absorption_finite_substitution_and_limit K hr F a ha hs z hz
   have hp (n : ℕ) : p n ≤ a z := (h.1 n).2.2.2
   exact ⟨fun _ _ hnm => Finset.sum_le_sum_of_subset (Finset.range_mono hnm),hq,ltq,

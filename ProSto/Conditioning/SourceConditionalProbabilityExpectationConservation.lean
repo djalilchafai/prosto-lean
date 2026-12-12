@@ -16,7 +16,7 @@ theorem sourceConditionalEventProbability_integral_eq_probability
     (A : Set Ω) (hA : @NullMeasurableSet Ω mΩ A P) :
     (∫ ω, sourceConditionalEventProbability (mΩ := mΩ) P B hB A hA ω ∂P) =
       P.real A := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨_, _, _, hTests⟩ :=
     sourceConditionalEventProbability_properties (mΩ := mΩ) P B hB A hA
   have h := hTests Set.univ MeasurableSet.univ

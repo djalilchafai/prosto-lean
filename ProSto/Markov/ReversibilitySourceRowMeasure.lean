@@ -20,14 +20,14 @@ def sourceKernelRowMeasure (K : E → E → ℝ≥0∞) (x : E) : Measure E :=
 theorem sourceKernelRowMeasure_singleton (K : E → E → ℝ≥0∞) (x y : E) :
     sourceKernelRowMeasure K x {y} = K x y := by
   classical
-  simp [sourceKernelRowMeasure, Measure.sum_apply, Measure.smul_apply,
+  simp [sourceKernelRowMeasure, Measure.sum_apply, smul_apply,
     Pi.single_apply]
 
 theorem sourceKernelRowMeasure_probability (K : E → E → ℝ≥0∞)
     (hK : ∀ x, ∑' y, K x y = 1) (x : E) :
     IsProbabilityMeasure (sourceKernelRowMeasure K x) := by
   constructor
-  simpa [sourceKernelRowMeasure, Measure.sum_apply, Measure.smul_apply] using hK x
+  simpa [sourceKernelRowMeasure, Measure.sum_apply, smul_apply] using hK x
 
 theorem sourceKernelRowMeasure_lintegral (K : E → E → ℝ≥0∞) (x : E) (f : E → ℝ≥0∞) :
     ∫⁻ y, f y ∂sourceKernelRowMeasure K x = ∑' y, f y * K x y := by
@@ -40,7 +40,7 @@ theorem sourceInvariant_double_lintegral (μ : Measure E) (K : E → E → ℝ�
   simp_rw [sourceKernelRowMeasure_lintegral]
   rw [lintegral_countable', lintegral_countable']
   simp_rw [← ENNReal.tsum_mul_right]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   calc
     (∑' y, ∑' x, f y * K x y * μ {x}) =
         ∑' y, f y * (∑' x, μ {x} * K x y) := by

@@ -21,7 +21,7 @@ private theorem integer_power_up (K : ℤ → ℤ → ℝ≥0∞)
     have hnext : 0 < K (x + n) (x + (n + 1 : ℕ)) := by
       simpa only [Nat.cast_add, Nat.cast_one, add_assoc] using hup (x + n)
     exact lt_of_lt_of_le (ENNReal.mul_pos (ne_of_gt ih) (ne_of_gt hnext))
-      (ENNReal.le_tsum (f := fun z => countableKernelPower K n x z * K z (x + (n + 1 : ℕ)))
+      (le_tsum (f := fun z => countableKernelPower K n x z * K z (x + (n + 1 : ℕ)))
         (x + n))
 
 private theorem integer_power_down (K : ℤ → ℤ → ℝ≥0∞)
@@ -36,7 +36,7 @@ private theorem integer_power_down (K : ℤ → ℤ → ℝ≥0∞)
       rw [heq]
       exact hdown (x - n)
     exact lt_of_lt_of_le (ENNReal.mul_pos (ne_of_gt ih) (ne_of_gt hnext))
-      (ENNReal.le_tsum (f := fun z => countableKernelPower K n x z * K z (x - (n + 1 : ℕ)))
+      (le_tsum (f := fun z => countableKernelPower K n x z * K z (x - (n + 1 : ℕ)))
         (x - n))
 
 /-- Every integer nearest-neighbor kernel with positive probabilities in
@@ -62,6 +62,6 @@ theorem integerNearestNeighbor_irreducible (K : ℤ → ℤ → ℝ≥0∞)
       have hfirst := integer_power_up K hup x 1
       have hlast : 0 < K (x + 1) x := by simpa using hdown (x + 1)
       exact lt_of_lt_of_le (ENNReal.mul_pos (ne_of_gt hfirst) (ne_of_gt hlast))
-        (ENNReal.le_tsum (f := fun z => countableKernelPower K 1 x z * K z x) (x + 1))
+        (le_tsum (f := fun z => countableKernelPower K 1 x z * K z x) (x + 1))
 
 end ProSto.Markov

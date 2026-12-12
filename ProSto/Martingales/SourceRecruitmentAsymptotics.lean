@@ -227,7 +227,7 @@ theorem source_recruitment_pointwise_asymptotic (x : ℝ) (hx0 : 0 < x) (hx1 : x
       have := hfl.eventually (lt_mem_nhds hx0)
       filter_upwards [this] with N hN
       by_contra h0
-      push_neg at h0
+      push Not at h0
       have : ⌊x * N⌋₊ = 0 := by omega
       rw [this] at hN; simp at hN
     filter_upwards [hev] with N hN
@@ -302,7 +302,7 @@ theorem source_recruitment_maximal_value_and_threshold :
   · refine ⟨fun N => if h : 2 ≤ N then (Finset.exists_max_image (Finset.Icc 2 N)
       (recruitmentSuccessFormula N) ⟨2, Finset.mem_Icc.mpr ⟨le_rfl, h⟩⟩).choose else 0,
       fun N hN => ?_⟩
-    simp only [dif_pos hN]
+    simp only [dite_eq_left hN]
     exact (Finset.exists_max_image (Finset.Icc 2 N)
       (recruitmentSuccessFormula N) ⟨2, Finset.mem_Icc.mpr ⟨le_rfl, hN⟩⟩).choose_spec
   · have hinv : Tendsto (fun N : ℕ => (1 : ℝ) / N) atTop (𝓝 0) :=
@@ -403,7 +403,7 @@ theorem source_recruitment_model_asymptotics
     refine ⟨fun N => if h : 3 ≤ N then
       (recruitment_full_source_theorem (P N) (μ N) (Z N) (hZ N) (hl N) (hi N) h).2.choose
       else 0, fun N hN => ?_⟩
-    simp only [dif_pos hN]
+    simp only [dite_eq_left hN]
     obtain ⟨h1, h2, h3, -⟩ :=
       (recruitment_full_source_theorem (P N) (μ N) (Z N) (hZ N) (hl N) (hi N) hN).2.choose_spec
     exact ⟨h1, h2, h3⟩
@@ -418,11 +418,11 @@ theorem source_recruitment_model_asymptotics
     intro m hm
     refine ⟨fun N hN => ?_, fun N hN => ?_⟩
     · by_cases h3 : 3 ≤ N
-      · simp only [if_pos h3]
+      · simp only [ite_eq_left h3]
         obtain ⟨h1, h2, h4⟩ := hm N h3
         exact ⟨Finset.mem_Icc.mpr ⟨h1, h2⟩, (recruitment_optimal_threshold_maximizes (P N) (μ N)
           (Z N) (hZ N) (hl N) (hi N) h3 (m N) h1 h2 h4).2⟩
-      · simp only [if_neg h3]; exact hM0 N hN
+      · simp only [ite_eq_right h3]; exact hM0 N hN
     · obtain ⟨h1, h2, h4⟩ := hm N hN
       exact (recruitment_optimal_threshold_maximizes (P N) (μ N) (Z N) (hZ N) (hl N) (hi N) hN
         (m N) h1 h2 h4).1
@@ -432,7 +432,7 @@ theorem source_recruitment_model_asymptotics
     obtain ⟨hM, hP⟩ := hmax m hm
     refine ((source_recruitment_maximal_value_and_threshold.2 _ hM).1).congr' ?_
     filter_upwards [eventually_ge_atTop 3] with N hN
-    simp only [if_pos hN]; exact (hP N hN).symm
+    simp only [ite_eq_left hN]; exact (hP N hN).symm
   have he : 0 < Real.exp 1 := Real.exp_pos 1
   have hfloor : Tendsto (fun N => (P N).real (recruitmentSuccessEvent (Z N)
       (recruitmentThresholdStop (Z N) (⌊(N : ℝ) / Real.exp 1⌋₊ + 1)))) atTop
@@ -455,7 +455,7 @@ theorem source_recruitment_model_asymptotics
   obtain ⟨hM, -⟩ := hmax m' hm'
   refine ((source_recruitment_maximal_value_and_threshold.2 _ hM).2).congr' ?_
   filter_upwards [eventually_ge_atTop 3] with N hN
-  simp only [if_pos hN]
+  simp only [ite_eq_left hN]
 
 /-- The numerical value quoted on line 1122: `1/e ≈ 0.3679` (to within `10⁻⁴`). -/
 theorem recruitment_inv_exp_approx : |(Real.exp 1)⁻¹ - 0.3679| < 0.0001 := by

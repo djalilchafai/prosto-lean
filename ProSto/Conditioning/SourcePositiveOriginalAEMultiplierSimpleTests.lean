@@ -15,7 +15,7 @@ theorem sourcePositiveOriginalAEMultiplier_raw_simple_tests {Ω : Type*}
     (∫⁻ ω, X ω*F ω ∂P) =
       ∫⁻ ω, sourcePositiveConditionalCandidate P B hB X hX ω*F ω ∂P := by
   classical
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let Y := sourcePositiveConditionalCandidate P B hB X hX
   have hY : Measurable[mΩ] Y := (sourcePositiveCandidate_measurable P B hB X hX).mono hB le_rfl
   refine @SimpleFunc.induction Ω ℝ≥0∞ B inferInstance
@@ -33,7 +33,7 @@ theorem sourcePositiveOriginalAEMultiplier_raw_simple_tests {Ω : Type*}
     simp_rw [mul_add]
     have hfm : Measurable[mΩ] (fun ω => f ω) := by
       have hfb : Measurable[B] (fun ω => f ω) := by
-        letI : MeasurableSpace Ω := B
+        let : MeasurableSpace Ω := B
         exact f.measurable
       exact hfb.mono hB le_rfl
     rw [lintegral_add_left (f := fun ω => X ω*f ω) (hX.mul hfm),

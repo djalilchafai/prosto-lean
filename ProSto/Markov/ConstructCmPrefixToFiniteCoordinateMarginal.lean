@@ -101,7 +101,7 @@ theorem map_finiteCoordinates_eq_of_prefixAtom_eq
   have hbound (i : s) : i.val ≤ n := Finset.le_sup (f := id) i.property
   have hMapMeas : Measurable (Finset.restrict s : (ℕ → E) → ∀ i : s, E) :=
     measurable_pi_iff.mpr (fun _ => measurable_pi_apply _)
-  letI : Countable (∀ i : s, E) := inferInstance
+  let : Countable (∀ i : s, E) := inferInstance
   apply Measure.ext_of_singleton
   intro a
   rw [Measure.map_apply hMapMeas (measurableSet_singleton a),
@@ -116,14 +116,14 @@ theorem map_finiteCoordinates_eq_of_prefixAtom_eq
       exact h i
     · intro h i
       exact congrFun h i
-  letI : Countable (Fin (n + 1) → E) := inferInstance
+  let : Countable (Fin (n + 1) → E) := inferInstance
   have hPrefixMeas (q : constructCmCompatiblePrefix s n hbound a) :
       MeasurableSet (constructCmPrefixAtom n q.val) := by
     have hSet : constructCmPrefixAtom n q.val =
         constructCmPrefixProjection n ⁻¹' {q.val} := by
       ext ω
       simp only [constructCmPrefixAtom, constructCmPrefixProjection,
-        Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff]
+        Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
       constructor
       · intro h
         funext j
@@ -133,7 +133,7 @@ theorem map_finiteCoordinates_eq_of_prefixAtom_eq
     rw [hSet]
     exact MeasurableSet.preimage (measurableSet_singleton q.val)
       (measurable_pi_iff.mpr (fun _ => measurable_pi_apply _))
-  letI : Countable (constructCmCompatiblePrefix s n hbound a) :=
+  let : Countable (constructCmCompatiblePrefix s n hbound a) :=
     by unfold constructCmCompatiblePrefix; infer_instance
   have hμUnion := measure_iUnion (μ := μ)
     (pairwiseDisjoint_constructCmCompatiblePrefix s n hbound a)

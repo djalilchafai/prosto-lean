@@ -159,7 +159,7 @@ theorem inhomogeneousTransition_row_sum [DecidableEq E] (hX : ∀ t, Measurable 
   | zero => simp [inhomogeneousTransitionProduct]
   | succ l ih =>
     change (∑' y, ∑' z, inhomogeneousTransitionProduct _ m l x z * inhomogeneousOneStep P X (m+l) z y) = 1
-    rw [ENNReal.tsum_comm]
+    rw [tsum_comm]
     simpa only [ENNReal.tsum_mul_left, hs, mul_one] using ih
 
 /-- On an inhomogeneous source chain the two-time matrices compose at any

@@ -33,9 +33,9 @@ noncomputable section
     (F : Filtration ℝ≥0 mΩ) (A : ℝ≥0 → Ω → ℝ) (ha : StronglyAdapted F A)
     (K : ℝ) (hK : 0 ≤ K) : StronglyAdapted F (continuousLocal_causalDiffuseClock A K) := by
   intro T
-  letI : MeasurableSpace Ω := F T
+  let : MeasurableSpace Ω := F T
   let κ := @continuousLocal_causalClockKernel Ω mΩ F A ha K T
-  letI : IsFiniteKernel κ := @continuousLocal_causalClockKernel_finite Ω mΩ F A ha K hK T
+  let : IsFiniteKernel κ := @continuousLocal_causalClockKernel_finite Ω mΩ F A ha K hK T
   have hh := continuousLocal_diffuseKernel_apply_measurable κ (Iio (T : ℝ)) measurableSet_Iio
   convert hh.ennreal_toReal.stronglyMeasurable using 1
   rfl

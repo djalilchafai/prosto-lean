@@ -14,9 +14,9 @@ namespace ProSto.Conditioning
     (hY : Measurable[B] Y) (hZ : Measurable[B] Z)
     (hIndep : Indep (MeasurableSpace.comap X inferInstance) B P) :
     IndepFun X (fun ω => (Y ω,Z ω)) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hm : Measurable[B] (fun ω => (Y ω,Z ω)) := by
-    letI : MeasurableSpace Ω := B
+    let : MeasurableSpace Ω := B
     exact hY.prodMk hZ
   exact indep_of_indep_of_le_right hIndep hm.comap_le
 
@@ -28,7 +28,7 @@ namespace ProSto.Conditioning
     (hIndep : Indep (MeasurableSpace.comap X inferInstance) B P) :
     letI : MeasurableSpace Ω := mΩ
     P.map (fun ω => (X ω,(Y ω,Z ω))) = (P.map X).prod (P.map (fun ω => (Y ω,Z ω))) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourceConditionalNoise_independent_pair P B X Y Z hY hZ hIndep).map_prod_eq_prod_map_map
     hX.aemeasurable (((hY.mono hB le_rfl).prodMk (hZ.mono hB le_rfl)).aemeasurable)
 
@@ -39,7 +39,7 @@ namespace ProSto.Conditioning
     (hIndep : Indep (MeasurableSpace.comap X inferInstance) B P) :
     letI : MeasurableSpace Ω := mΩ
     P.map (fun ω => (X ω,Y ω)) = (P.map X).prod (P.map Y) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hi : IndepFun X Y P := indep_of_indep_of_le_right hIndep hY.comap_le
   exact hi.map_prod_eq_prod_map_map hX.aemeasurable (hY.mono hB le_rfl).aemeasurable
 

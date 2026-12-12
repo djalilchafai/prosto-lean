@@ -39,7 +39,7 @@ theorem measurableSet_countableStrictWinnerEvent
     {Ω : Type*} [MeasurableSpace Ω] (V : ℕ → Ω → ℝ)
     (hMeas : ∀ i, Measurable (V i)) (z : ℕ) :
     MeasurableSet (countableStrictWinnerEvent V z) := by
-  rw [countableStrictWinnerEvent, Set.setOf_forall]
+  rw [countableStrictWinnerEvent, ofPred_forall]
   exact MeasurableSet.iInter fun j => by
     by_cases hj : j = z
     · simp [hj]

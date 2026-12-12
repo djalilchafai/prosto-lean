@@ -42,7 +42,7 @@ theorem stableDomain_scaled_continuous_fourier_identity (μ : Measure ℝ) [IsPr
         ((t*stableDomainContinuousCenteringMean μ a n : ℝ) : ℂ)*Complex.I) := by
   have hscalar : n • μ.map (fun x => x/a n) = (n : ℝ≥0∞) • μ.map (fun x => x/a n) := by
     ext s hs
-    simp only [Measure.smul_apply,nsmul_eq_mul,smul_eq_mul]
+    simp only [smul_apply,nsmul_eq_mul,smul_eq_mul]
   rw [stableDomainScaledJumpMeasure,hscalar,integral_smul_measure,ENNReal.toReal_natCast,
     Complex.real_smul,stableDomain_continuous_fourier_identity]
   have he : (fun x : ℝ => x/a n) = fun x => (a n)⁻¹*x := by funext x; ring

@@ -25,7 +25,7 @@ theorem cascadeAtomBounds_top_atom_of_finite_support (μ : Measure ℝ)
   classical
   let T := {x : ℝ | x ∈ S ∧ μ {x} ≠ 0}
   have hT : T.Finite := hS.subset (fun x hx => hx.1)
-  letI := hS.fintype
+  let := hS.fintype
   have hnull (a : S) : ∀ᵐ x ∂μ, μ {a.val}=0 → x≠a.val := by
     by_cases ha : μ {a.val}=0
     · have hh : ∀ᵐ x ∂μ, x≠a.val := by

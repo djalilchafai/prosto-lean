@@ -93,7 +93,7 @@ private theorem conditionalKernel_eq_condExp_bounded_core
     (ν ⊗ₘ K)[(fun p : F × E => φ p.2) | MeasurableSpace.comap Prod.fst inferInstance]
       =ᵐ[ν ⊗ₘ K] fun p => ∫ x, φ x ∂K p.1 := by
   let mProd : MeasurableSpace (F × E) := inferInstance
-  letI : MeasurableSpace (F × E) := mProd
+  let : MeasurableSpace (F × E) := mProd
   let μ : Measure[mProd] (F × E) := ν ⊗ₘ K
   let mBase : MeasurableSpace (F × E) :=
     MeasurableSpace.comap Prod.fst (inferInstance : MeasurableSpace F)
@@ -247,12 +247,12 @@ theorem jointMeasureOnSupport_eq_compProd
   let ν := jointFirstMarginal ρ
   let C : Set (Set (F × E)) :=
     image2 (· ×ˢ ·) {B : Set F | MeasurableSet B} {A : Set E | MeasurableSet A}
-  letI : IsProbabilityMeasure (jointMeasureOnSupport ρ D h) :=
+  let : IsProbabilityMeasure (jointMeasureOnSupport ρ D h) :=
     jointMeasureOnSupport_isProbabilityMeasure ρ D hD h hSupport
-  letI : IsProbabilityMeasure ν := by
+  let : IsProbabilityMeasure ν := by
     dsimp [ν, jointFirstMarginal]
     infer_instance
-  letI : IsMarkovKernel K :=
+  let : IsMarkovKernel K :=
     transportedConditionalKernel_isMarkovKernel ρ z₀ D hD hz₀ h
   refine MeasureTheory.ext_of_generate_finite C
     generateFrom_prod.symm isPiSystem_prod ?_ ?_
@@ -276,12 +276,12 @@ theorem transportedConditionalKernel_eq_condExp_bounded
       MeasurableSpace.comap Prod.fst inferInstance]
       =ᵐ[jointMeasureOnSupport ρ D h] fun p =>
         ∫ x, φ x ∂transportedConditionalKernel ρ z₀ D hD h p.1 := by
-  letI : IsProbabilityMeasure (jointMeasureOnSupport ρ D h) :=
+  let : IsProbabilityMeasure (jointMeasureOnSupport ρ D h) :=
     jointMeasureOnSupport_isProbabilityMeasure ρ D hD h hSupport
-  letI : IsProbabilityMeasure (jointFirstMarginal ρ) := by
+  let : IsProbabilityMeasure (jointFirstMarginal ρ) := by
     dsimp [jointFirstMarginal]
     infer_instance
-  letI : IsMarkovKernel (transportedConditionalKernel ρ z₀ D hD h) :=
+  let : IsMarkovKernel (transportedConditionalKernel ρ z₀ D hD h) :=
     transportedConditionalKernel_isMarkovKernel ρ z₀ D hD hz₀ h
   exact conditionalKernel_eq_condExp_of_jointLaw
     (jointMeasureOnSupport ρ D h) (jointFirstMarginal ρ)

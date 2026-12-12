@@ -52,7 +52,7 @@ theorem symmetric_integer_walk_null_recurrent (x : ℤ) :
         (if z=y-1 then (2:ℝ≥0∞)⁻¹ else 0)+(if z=y+1 then (2:ℝ≥0∞)⁻¹ else 0) := by
       rw [symmetricIntegerWalkKernel,integerWalkStepKernel_diagonals,ENNReal.one_sub_inv_two]
       split_ifs <;> first | omega | simp_all
-    simp_rw [col,mul_one]; rw [ENNReal.tsum_add]; simp [ENNReal.inv_two_add_inv_two]
+    simp_rw [col,mul_one]; rw [tsum_add]; simp [ENNReal.inv_two_add_inv_two]
   have h := invariantWeight_total_eq_mass_mul_meanReturnTime _ symmetric_integer_walk_row_sum
     (fun _ => 1) hcount (fun _ => ENNReal.one_ne_top) ⟨0,zero_lt_one⟩ symmetric_integer_walk_irreducible.2
     x ((sourceStateRecurrent_iff_actual_return _ _ _).mp hrec)

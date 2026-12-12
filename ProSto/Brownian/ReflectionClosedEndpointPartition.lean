@@ -38,8 +38,7 @@ theorem measure_closed_endpoint_partition_of_no_atom {Ω : Type*} [MeasurableSpa
   have hne : ∀ᵐ ω ∂P, X ω≠a := ae_iff.mpr (by simpa only [not_not] using hnull)
   have he : (E∩{ω | a≤X ω}) =ᵐ[P] (E∩{ω | a<X ω}) := by
     filter_upwards [hne] with ω hω
-    change (ω∈E ∧ a≤X ω)=(ω∈E ∧ a<X ω)
-    apply propext
+    change (ω∈E ∧ a≤X ω) ↔ (ω∈E ∧ a<X ω)
     constructor
     · exact fun h => ⟨h.1,lt_of_le_of_ne h.2 (Ne.symm hω)⟩
     · exact fun h => ⟨h.1,h.2.le⟩

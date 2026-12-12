@@ -122,7 +122,7 @@ theorem dZ_invariant (hq : 0 < q) (he : ∀ k, ‖e k‖ = 1) (hφ : ∀ k, ‖�
       have hprev : j = 0 ∨ dInd φ q c j = 1 := by
         rcases Nat.eq_zero_or_pos j with hj | hj
         · exact Or.inl hj
-        · right; unfold dInd; rw [if_pos ⟨hc, hP.trans hPj⟩]
+        · right; unfold dInd; rw [ite_eq_left ⟨hc, hP.trans hPj⟩]
       have hZP := ih.2 hprev
       have hPpos : 0 < ‖dProd φ (j + 1)‖ := lt_of_lt_of_le (by positivity) hP
       have hφne : φ (j + 1) ≠ 0 := by
@@ -157,7 +157,7 @@ theorem dZ_mul_dProd (hq : 0 < q) (hφ : ∀ k, ‖φ k‖ ≤ 1) (n : ℕ) (hc 
     linarith
   have hI : ∀ k ≤ n, 1 ≤ k → dInd φ q c k = 1 := fun k hk _ => by
     unfold dInd
-    rw [if_pos ⟨hc, (hPn.le.trans (norm_dProd_antitone φ hφ hk))⟩]
+    rw [ite_eq_left ⟨hc, (hPn.le.trans (norm_dProd_antitone φ hφ hk))⟩]
   refine ⟨fun k hk => hI k (Finset.mem_Icc.mp hk).2 (Finset.mem_Icc.mp hk).1, ?_⟩
   have key : ∀ j ≤ n, dZ φ e q c j * dProd φ j = ∏ k ∈ Finset.Icc 1 j, e k := by
     intro j hj

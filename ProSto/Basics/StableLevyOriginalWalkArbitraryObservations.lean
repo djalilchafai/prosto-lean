@@ -49,9 +49,8 @@ theorem stableLevy_original_walk_arbitrary_fdd {Ω ι : Type*} [MeasurableSpace 
       Measure.map_map (by fun_prop) ((by fun_prop : Measurable q).comp (stableLevyCumulativeVector_continuous k).measurable)]
     rfl
   refine ⟨hh'.forall_aemeasurable,hnewm,?_⟩
-  have heprob : (⟨Q.map (g ∘ fun z => toLp 2 (stableLevyCumulativeVector z)),inferInstance⟩ :
-      ProbabilityMeasure (EuclideanSpace ℝ I)) =
-      ⟨(stableLevyFiniteObservationLaw α p h.alpha_pos h.alpha_lt_two h.balance_nonneg h.balance_le_one u I).map (toLp 2),inferInstance⟩ :=
+  have heprob : (Q.map (g ∘ fun z => toLp 2 (stableLevyCumulativeVector z))).toProbabilityMeasure =
+      ((stableLevyFiniteObservationLaw α p h.alpha_pos h.alpha_lt_two h.balance_nonneg h.balance_le_one u I).map (toLp 2)).toProbabilityMeasure :=
     Subtype.ext hlaw
   rw [← heprob]
   exact hh'.tendsto

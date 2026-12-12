@@ -20,7 +20,7 @@ lemma stableUniversalityOriginalSum_no_large {k n : ℕ} {ω : Ω}
   simp only [stableUniversalityOriginalSum,stableUniversalitySmallSum,Finset.sum_apply,Function.comp_def]
   apply Finset.sum_congr rfl
   intro i hi
-  exact (if_pos (hω i hi)).symm
+  exact (ite_eq_left (hω i hi)).symm
 
 lemma stableUniversalityOriginalSum_single {k n : ℕ} (j : Fin n) {ω : Ω}
     (hω : ω∈stableUniversalitySingleEvent X k n j) :

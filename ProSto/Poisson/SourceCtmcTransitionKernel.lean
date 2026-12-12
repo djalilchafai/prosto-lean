@@ -52,7 +52,7 @@ theorem initial_law_path (C : SourceCtmcOriginalConstruction Ω E) (x : E) :
 theorem joint_eq (C : SourceCtmcOriginalConstruction Ω E) (t : ℝ≥0) (x y : E) :
     C.chain.measure ({ω | C.path ω 0 = x} ∩ {ω | C.path ω t = y}) =
       C.chain.initialLaw x * C.transitionKernel t x y := by
-  letI := C.chain.probability
+  let := C.chain.probability
   have hm : MeasurableSet {ω | C.path ω 0 = x} :=
     (measurableSet_singleton x).preimage (C.path_measurable 0)
   by_cases hx : C.chain.initialLaw x = 0
@@ -90,16 +90,16 @@ theorem source_ctmc_transition_kernel_basic (C : SourceCtmcOriginalConstruction 
     (∀ x, C.chain.measure {ω | C.path ω 0 = x} = C.chain.initialLaw x) ∧
     (∀ t x, C.chain.initialLaw x ≠ 0 → ∑' y, C.transitionKernel t x y = 1) ∧
     (∀ x y, C.chain.initialLaw x ≠ 0 → C.transitionKernel 0 x y = if x = y then 1 else 0) := by
-  letI := C.chain.probability
+  let := C.chain.probability
   have hm (t : ℝ≥0) (x : E) : MeasurableSet {ω | C.path ω t = x} :=
     (measurableSet_singleton x).preimage (C.path_measurable t)
   refine ⟨fun t x y => ?_, C.initial_law_path, fun t x hx => ?_, fun x y hx => ?_⟩
   · unfold transitionKernel
     exact prob_le_one
   · have hne : C.chain.measure {ω | C.path ω 0 = x} ≠ 0 := by rwa [C.initial_law_path]
-    haveI := ProbabilityTheory.cond_isProbabilityMeasure (μ := C.chain.measure) hne
+    have := ProbabilityTheory.cond_isProbabilityMeasure (μ := C.chain.measure) hne
     unfold transitionKernel
-    rw [← measure_iUnion (fun a b hab => Set.disjoint_left.2 fun ω ha hb => hab (ha.symm.trans hb))
+    rw [← measure_iUnion (f := fun y => {ω | C.path ω t = y}) (fun a b hab => Set.disjoint_left.2 fun ω ha hb => hab (ha.symm.trans hb))
       (fun y => hm t y)]
     have : (⋃ y, {ω | C.path ω t = y}) = Set.univ := by ext ω; simp
     rw [this, measure_univ]
@@ -133,7 +133,7 @@ theorem source_ctmc_marginal_formula (C : SourceCtmcOriginalConstruction Ω E) (
         (C.chain.initialLaw p.1 * C.transitionKernel t p.1 p.2).toReal * f p.2) ∧
       (∫ ω, f (C.path ω t) ∂C.chain.measure) =
         ∑' p : E × E, (C.chain.initialLaw p.1 * C.transitionKernel t p.1 p.2).toReal * f p.2) := by
-  letI := C.chain.probability
+  let := C.chain.probability
   have hXm := C.path_measurable t
   have hm (s : ℝ≥0) (x : E) : MeasurableSet {ω | C.path ω s = x} :=
     (measurableSet_singleton x).preimage (C.path_measurable s)
@@ -142,7 +142,8 @@ theorem source_ctmc_marginal_formula (C : SourceCtmcOriginalConstruction Ω E) (
     rw [show (fun x => C.chain.initialLaw x * C.transitionKernel t x y) = fun x =>
       C.chain.measure ({ω | C.path ω 0 = x} ∩ {ω | C.path ω t = y}) from
       funext fun x => (C.joint_eq t x y).symm]
-    rw [← measure_iUnion (fun a b hab => Set.disjoint_left.2 fun ω ha hb =>
+    rw [← measure_iUnion (f := fun x => {ω | C.path ω 0 = x} ∩ {ω | C.path ω t = y})
+      (fun a b hab => Set.disjoint_left.2 fun ω ha hb =>
       hab (ha.1.symm.trans hb.1)) (fun x => (hm 0 x).inter (hm t y))]
     congr 1
     ext ω; simp
@@ -157,22 +158,22 @@ theorem source_ctmc_marginal_formula (C : SourceCtmcOriginalConstruction Ω E) (
       ∑' x, C.chain.initialLaw x * C.transitionKernel t x y := by
     rw [Measure.map_apply hXm (measurableSet_singleton y)]; exact hmarg y
   have htot : (∑' p : E × E, C.chain.initialLaw p.1 * C.transitionKernel t p.1 p.2) = 1 := by
-    rw [ENNReal.tsum_prod', ENNReal.tsum_comm]
+    rw [tsum_prod', tsum_comm]
     simp_rw [← hmarg]
-    rw [← measure_iUnion (fun a b hab => Set.disjoint_left.2 fun ω ha hb => hab (ha.symm.trans hb))
+    rw [← measure_iUnion (f := fun y => {ω | C.path ω t = y}) (fun a b hab => Set.disjoint_left.2 fun ω ha hb => hab (ha.symm.trans hb))
       (fun y => hm t y)]
     have : (⋃ y, {ω | C.path ω t = y}) = Set.univ := by ext ω; simp
     rw [this, measure_univ]
   refine ⟨hmarg, hmap, fun f => ?_, fun f hf => ?_⟩
   · rw [← lintegral_map (measurable_of_countable f) hXm, lintegral_countable']
     simp_rw [hsingle, ← ENNReal.tsum_mul_left]
-    rw [ENNReal.tsum_comm]
+    rw [tsum_comm]
     exact tsum_congr fun x => tsum_congr fun y => mul_comm _ _
   · obtain ⟨M, hM⟩ := hf
     let a : E × E → ℝ := fun p => (C.chain.initialLaw p.1 * C.transitionKernel t p.1 p.2).toReal
     have hfin (p : E × E) : C.chain.initialLaw p.1 * C.transitionKernel t p.1 p.2 ≠ ∞ :=
       ne_top_of_le_ne_top (b := 1) ENNReal.one_ne_top
-        (htot ▸ ENNReal.le_tsum (f := fun p : E × E =>
+        (htot ▸ le_tsum (f := fun p : E × E =>
           C.chain.initialLaw p.1 * C.transitionKernel t p.1 p.2) p)
     have ha : Summable a := ENNReal.summable_toReal (by rw [htot]; exact ENNReal.one_ne_top)
     have hs : Summable (fun p : E × E => a p * f p.2) := by

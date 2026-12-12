@@ -217,7 +217,7 @@ theorem kalman_history_nondegenerate
         fun i : Fin n => kalmanExamObservation a V W i.val ω)) = fun ω => N ω + S ω := by
     funext ω
     have hL (i : Fin (n+1)) : L (Wv ω) i = gaussianARFromInnovations a W i.val ω := by
-      simp only [L, Matrix.toLin'_apply]; exact kalmanV2_arMat_mulVec a W n ω i
+      simp only [L, Matrix.mulVecLin_apply]; exact kalmanV2_arMat_mulVec a W n ω i
     refine Prod.ext ?_ ?_
     · simp only [Prod.fst_add, N, S, e, MeasurableEquiv.piFinSuccAbove_apply,
         Fin.insertNthEquiv_symm_apply, zero_add]

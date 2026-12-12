@@ -28,7 +28,7 @@ theorem invariantENNWeight_kernelPower [DecidableEq E]
   | succ n ih =>
     change (∑' z, (∑' w, countableKernelPower K n z w * K w y) * μ z) = μ y
     simp_rw [← ENNReal.tsum_mul_right]
-    rw [ENNReal.tsum_comm]
+    rw [tsum_comm]
     calc
       (∑' w, ∑' z, countableKernelPower K n z w * K w y * μ z) =
           ∑' w, K w y * ∑' z, countableKernelPower K n z w * μ z := by
@@ -83,7 +83,7 @@ theorem invariantENNWeight_residual
   calc
     ν y + (∑' z, K z y * (μ z - ν z)) =
         (∑' z, K z y * ν z) + (∑' z, K z y * (μ z - ν z)) := by rw [hν y]
-    _ = (∑' z, (K z y * ν z + K z y * (μ z - ν z))) := ENNReal.tsum_add.symm
+    _ = (∑' z, (K z y * ν z + K z y * (μ z - ν z))) := tsum_add.symm
     _ =
         ∑' z, K z y * μ z := by
       apply tsum_congr

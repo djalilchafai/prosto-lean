@@ -32,7 +32,7 @@ theorem sourceCtmc_fixed_run_clock_restricted_law (S : SourceMarkovProcess Ω E)
     (S.measure.restrict (S.trajectory ⁻¹' sourceCtmcRunAtom x m r)).map (sourceCtmcFixedRunSums A x m r) =
       S.measure (S.trajectory ⁻¹' sourceCtmcRunAtom x m r) •
         Measure.pi (fun j : Fin r => gammaMeasure ((m j.val : ℝ)+1) (rate (x j.val))) := by
-  letI := S.probability
+  let := S.probability
   have hV := sourceCtmcFixedRunSums_measurable A hA x m r
   have hL := sourceCtmcFixedRunSums_law S.measure A hA rate hr hlaw hi x m r
   have hmap : Measurable (fun a : E × ℕ → ℝ => fun j : Fin r =>
@@ -53,7 +53,7 @@ theorem sourceCtmc_fixed_run_clock_restricted_law (S : SourceMarkovProcess Ω E)
         ((measurableSet_singleton _).preimage (measurable_pi_apply _))
   apply Measure.ext
   intro D hD
-  rw [Measure.map_apply hV hD,Measure.restrict_apply (hD.preimage hV),Measure.smul_apply,smul_eq_mul]
+  rw [Measure.map_apply hV hD,Measure.restrict_apply (hD.preimage hV),smul_apply,smul_eq_mul]
   rw [← hL.map_eq,Measure.map_apply hV hD]
   rw [Set.inter_comm]
   exact hind.measure_inter_preimage_eq_mul (sourceCtmcRunAtom x m r) D hC hD
@@ -71,7 +71,7 @@ theorem sourceCtmc_actual_run_clock_restricted_law (S : SourceMarkovProcess Ω E
     (S.measure.restrict (S.trajectory ⁻¹' sourceCtmcRunAtom x m r)).map (sourceCtmcActualDurationVector S A r) =
       S.measure (S.trajectory ⁻¹' sourceCtmcRunAtom x m r) •
         Measure.pi (fun j : Fin r => gammaMeasure ((m j.val : ℝ)+1) (rate (x j.val))) := by
-  letI := S.probability
+  let := S.probability
   have hC := sourceCtmcRunAtom_measurable S x m r
   have hp := sourceCtmc_waits_positive_ae S.measure (fun k ω => S.trajectory ω k) A rate hr hlaw
   have hgood : ∀ᵐ ω ∂S.measure, (∀ k, 0 < sourceCtmcWait (fun k ω => S.trajectory ω k) A k ω) ∧

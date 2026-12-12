@@ -12,7 +12,7 @@ variable {E : Type*} [Countable E] [MeasurableSpace E] [MeasurableSingletonClass
 private theorem source_mass_as_atom_sum (μ : Measure E) : μ univ = ∑' z : E, μ {z} := by
   have h := congrArg (fun η : Measure E => η univ) (Measure.sum_smul_dirac μ)
   rw [Measure.sum_apply _ MeasurableSet.univ] at h
-  simpa only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one] using h.symm
+  simpa only [smul_apply,smul_eq_mul,measure_univ,mul_one] using h.symm
 
 theorem positive_null_invariant_measure_dichotomy (K : E → E → ℝ≥0∞) (hr : ∀ z, ∑' y,K z y=1)
     (hi : ∀ u v, sourceKernelLeads K u v) (hc : CanonicalKernelRecurrent K hr) (x : E) :
@@ -36,7 +36,7 @@ theorem positive_null_invariant_measure_dichotomy (K : E → E → ℝ≥0∞) (
       let π : Measure E := Measure.sum (fun z => w z • Measure.dirac z)
       have atoms (y : E) : π {y}=w y := Measure.sum_smul_dirac_singleton
       have hp : IsProbabilityMeasure π := ⟨by rw [source_mass_as_atom_sum]; simpa only [atoms] using hw.2⟩
-      letI := hp
+      let := hp
       refine ⟨π,⟨hp,NeZero.ne _,fun y => measure_ne_top _ _,?_⟩,fun ν hν => ?_⟩
       · change ∀ y, (∑' z,K z y * π {z})=π {y}
         intro y; simpa only [atoms] using hw.1 y
@@ -57,7 +57,7 @@ theorem finite_and_infinite_positive_recurrence_examples :
      Infinite ℕ ∧ (∀ u v, sourceKernelLeads K u v) ∧ ∀ y, chapterPositiveRecurrent K hr y) := by
   constructor
   · intro K hr hi hE y
-    letI := hE
+    let := hE
     have h := finite_irreducible_positiveRecurrent K hr hi y
     exact ⟨(sourceStateRecurrent_iff_actual_return K hr y).mpr (h.1 y),h.2.1 y⟩
   · intro K hr

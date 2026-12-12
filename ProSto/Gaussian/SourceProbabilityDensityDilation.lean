@@ -52,8 +52,10 @@ theorem source_density_standard_gaussian :
     gaussianReal 0 1 = volume.withDensity (fun x : ℝ => ENNReal.ofReal
       ((Real.sqrt (2*Real.pi))⁻¹ * Real.exp (-x^2 / 2))) := by
   rw [gaussianReal_of_var_ne_zero _ one_ne_zero]
-  congr 1
+  refine congrArg (volume.withDensity ·) ?_
   funext x
-  simp [gaussianPDF,gaussianPDFReal_def]
+  rw [gaussianPDF]
+  refine congrArg ENNReal.ofReal ?_
+  simp [gaussianPDFReal_def]
 
 end ProSto.Gaussian

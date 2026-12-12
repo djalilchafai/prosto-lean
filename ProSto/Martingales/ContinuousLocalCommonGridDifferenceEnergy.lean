@@ -80,7 +80,7 @@ def continuousLocal_commonGridBadCoefficients {Ω : Type*}
       linarith)
   have hB : MeasurableSet B := by
     unfold B continuousLocal_commonGridBadCoefficients
-    simp only [Set.setOf_exists]
+    simp only [ofPred_exists]
     apply MeasurableSet.iUnion
     intro i
     exact measurableSet_lt measurable_const (((hH i).mono (F.le _)).measurable.abs)

@@ -24,7 +24,7 @@ theorem stableDomain_scaled_positive_mass (μ : Measure ℝ) (a : ℕ → ℝ)
   have he : (fun x : ℝ => x/a n) ⁻¹' Ioi r = Ioi (r*a n) := by
     ext x
     exact lt_div_iff₀ hn
-  simp only [measureReal_def,stableDomainScaledJumpMeasure,Measure.smul_apply,nsmul_eq_mul,
+  simp only [measureReal_def,stableDomainScaledJumpMeasure,smul_apply,nsmul_eq_mul,
     Measure.map_apply hm measurableSet_Ioi,he,ENNReal.toReal_mul,ENNReal.toReal_natCast,
     stableDomainPositiveTail]
 
@@ -37,7 +37,7 @@ theorem stableDomain_scaled_negative_mass (μ : Measure ℝ) (a : ℕ → ℝ)
     ext x
     change x/a n < -r ↔ x < -(r*a n)
     rw [div_lt_iff₀ hn,neg_mul]
-  simp only [measureReal_def,stableDomainScaledJumpMeasure,Measure.smul_apply,nsmul_eq_mul,
+  simp only [measureReal_def,stableDomainScaledJumpMeasure,smul_apply,nsmul_eq_mul,
     Measure.map_apply hm measurableSet_Iio,he,ENNReal.toReal_mul,ENNReal.toReal_natCast,
     stableDomainNegativeTail]
 
@@ -52,7 +52,7 @@ theorem stableDomain_scaled_absolute_mass (μ : Measure ℝ) (a : ℕ → ℝ)
     change r < |x/a n| ↔ r*a n < |x|
     rw [abs_div,abs_of_pos hn]
     exact lt_div_iff₀ hn
-  simp only [measureReal_def,stableDomainScaledJumpMeasure,Measure.smul_apply,nsmul_eq_mul,
+  simp only [measureReal_def,stableDomainScaledJumpMeasure,smul_apply,nsmul_eq_mul,
     Measure.map_apply hm (by measurability : MeasurableSet {x : ℝ | r < |x|}),he,
     ENNReal.toReal_mul,ENNReal.toReal_natCast,stableDomainAbsoluteTail]
 

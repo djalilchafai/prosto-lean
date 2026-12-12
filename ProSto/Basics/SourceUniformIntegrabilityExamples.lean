@@ -69,7 +69,7 @@ theorem source_dominated_tail_pointwise {x y R : ℝ} (h : |x| ≤ y) :
   by_cases hx : R ≤ |x|
   · have hy : R ≤ |y| := hx.trans (h.trans (le_abs_self y))
     rw [Set.indicator_of_mem (by exact hx), Set.indicator_of_mem (by exact hy)]
-    rw [enorm_le_iff_norm_le, Real.norm_eq_abs, Real.norm_eq_abs]
+    rw [eNorm_le_iff_norm_le, Real.norm_eq_abs, Real.norm_eq_abs]
     exact h.trans (le_abs_self y)
   · rw [Set.indicator_of_notMem (by exact hx)]; exact bot_le
 
@@ -131,7 +131,7 @@ theorem sourceExui_convex_eLpNorm_le (μ : Measure Ω) (C : ℝ≥0∞) :
         rw [eLpNorm_const_smul, eLpNorm_const_smul]
     _ ≤ ‖a‖ₑ * C + ‖b‖ₑ * C := by gcongr
     _ = C := by
-        rw [← add_mul, Real.enorm_eq_ofReal ha, Real.enorm_eq_ofReal hb,
+        rw [← add_mul, Real.eNorm_eq_ofReal ha, Real.eNorm_eq_ofReal hb,
           ← ENNReal.ofReal_add ha hb, hab, ENNReal.ofReal_one, one_mul]
 
 /-- ch-rappels.tex:844–845: u.i. is stable under taking the convex hull.
@@ -149,8 +149,8 @@ theorem source_ui_convexHull {ι : Type*} (P : Measure Ω) [IsProbabilityMeasure
     exact hsub Y.2
   rw [sourceUIDefinition_iff_uniformIntegrable P X hX] at h
   rw [sourceUIDefinition_iff_uniformIntegrable P _ hmeasH]
-  obtain ⟨hu, C, hC⟩ := h
-  refine ⟨?_, C, ?_⟩
+  obtain ⟨hu, hC⟩ := h
+  refine ⟨?_, ?_⟩
   · rw [unifIntegrable_iff] at hu ⊢
     intro ε hε
     obtain ⟨δ, hδ, hδε⟩ := hu ε hε
@@ -165,9 +165,11 @@ theorem source_ui_convexHull {ι : Type*} (P : Measure Ω) [IsProbabilityMeasure
         {Y : Ω → ℝ | ∀ s, P s ≤ δ → eLpNorm Y 1 (P.restrict s) ≤ ε} :=
       convexHull_min (by rintro _ ⟨i, rfl⟩ s hs; exact hδε i s hs) hconv
     exact hsub Y.2 s hs
-  · intro Y
-    have hsub : convexHull ℝ (Set.range X) ⊆ {Y : Ω → ℝ | eLpNorm Y 1 P ≤ C} :=
-      convexHull_min (by rintro _ ⟨i, rfl⟩; exact hC i) (sourceExui_convex_eLpNorm_le _ _)
+  · refine lt_of_le_of_lt (iSup_le fun Y => ?_) hC
+    have hsub : convexHull ℝ (Set.range X) ⊆
+        {Y : Ω → ℝ | eLpNorm Y 1 P ≤ ⨆ i, eLpNorm (X i) 1 P} :=
+      convexHull_min (by rintro _ ⟨i, rfl⟩; exact le_iSup (fun i => eLpNorm (X i) 1 P) i)
+        (sourceExui_convex_eLpNorm_le _ _)
     exact hsub Y.2
 
 /-- A random variable which is not a.s. zero exceeds some level `a > 0` with
@@ -217,7 +219,7 @@ theorem source_ui_span_not_ui {ι : Type*} (P : Measure Ω) [IsProbabilityMeasur
           _ ≤ c * |X i₀ ω| := by gcongr
       show _ ≤ {ω | R ≤ |(c • X i₀) ω|}.indicator (fun ω => ‖(c • X i₀) ω‖ₑ) ω
       rw [Set.indicator_of_mem (by exact hω), Set.indicator_of_mem (by exact hge),
-        Real.enorm_eq_ofReal_abs]
+        Real.eNorm_eq_ofReal_abs]
       exact ENNReal.ofReal_le_ofReal hge
     · rw [Set.indicator_of_notMem (by exact hω)]; exact bot_le
   have hineq : ENNReal.ofReal R * m ≤ 1 := by
@@ -316,11 +318,11 @@ theorem sourceL1CounterX_lintegral (n : ℕ) :
   have hle : 1 / ((n : ℝ) + 1) ≤ 1 := by
     rw [div_le_one hpos]; linarith [(n.cast_nonneg : (0:ℝ) ≤ n)]
   unfold sourceL1CounterX
-  simp_rw [enorm_indicator_eq_indicator_enorm]
+  simp_rw [eNorm_indicator_eq_indicator_eNorm]
   rw [lintegral_indicator_const measurableSet_Ioc, sourceUnitIntervalLaw,
     Measure.restrict_apply measurableSet_Ioc,
     Set.inter_eq_left.2 (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl hle)),
-    Real.volume_Ioc, Real.enorm_eq_ofReal hpos.le, ← ENNReal.ofReal_mul hpos.le]
+    Real.volume_Ioc, Real.eNorm_eq_ofReal hpos.le, ← ENNReal.ofReal_mul hpos.le]
   rw [sub_zero, mul_one_div_cancel hpos.ne', ENNReal.ofReal_one]
 
 theorem sourceL1CounterX_tail (n : ℕ) {R : ℝ} (hR : R ≤ (n : ℝ) + 1) :
@@ -350,7 +352,7 @@ theorem source_L1_bounded_not_ui :
   refine ⟨inferInstance, sourceL1CounterX_measurable, fun n => ?_,
     sourceL1CounterX_lintegral, ?_⟩
   · refine ⟨(sourceL1CounterX_measurable n).aestronglyMeasurable, ?_⟩
-    rw [hasFiniteIntegral_iff_enorm, sourceL1CounterX_lintegral]; exact ENNReal.one_lt_top
+    rw [hasFiniteIntegral_iff_eNorm, sourceL1CounterX_lintegral]; exact ENNReal.one_lt_top
   · rw [sourceExui_iff_eventually]
     intro h
     obtain ⟨R₀, hR₀⟩ := eventually_atTop.1 (h (1 / 2) (by norm_num))
@@ -454,12 +456,12 @@ theorem source_improved_integrability (P : Measure Ω) [IsProbabilityMeasure P]
       _ ≤ 1 := hint ()
   refine ⟨φ, hmono, hratio, hφm, hconv, hsq, ?_, hint'⟩
   have hmeas : Measurable (fun ω => (φ ‖Y ω‖₊ : ℝ)) :=
-    measurable_coe_nnreal_real.comp (hφm.comp (measurable_nnnorm.comp hYm))
+    measurable_coe_nnreal_real.comp (hφm.comp (measurable_nnNorm.comp hYm))
   refine ⟨hmeas.aestronglyMeasurable.congr
     (hXY.mono fun ω hω => by simp only [hω]), ?_⟩
-  rw [hasFiniteIntegral_iff_enorm]
+  rw [hasFiniteIntegral_iff_eNorm]
   calc ∫⁻ ω, ‖(φ ‖X ω‖₊ : ℝ)‖ₑ ∂P = ∫⁻ ω, (φ ‖X ω‖₊ : ℝ≥0∞) ∂P := by
-        congr 1; funext ω; simp [Real.enorm_eq_ofReal]
+        congr 1; funext ω; simp [Real.eNorm_eq_ofReal]
     _ < ⊤ := lt_of_le_of_lt hint' ENNReal.one_lt_top
 
 /-! ### Item 5bis: bounded in `L^p`, `p > 1` ⇒ u.i. -/
@@ -495,19 +497,19 @@ theorem source_ui_of_bounded_Lp {ι : Type*} (P : Measure Ω) [IsProbabilityMeas
     SourceUIDefinition P X := by
   rw [sourceUIDefinition_iff_isUniformlyIntegrable]
   obtain ⟨C, hC, hbd⟩ := hbdd
-  apply source_potential_implies_tails (fun i => measurable_nnnorm.comp (hX i))
+  apply source_potential_implies_tails (fun i => measurable_nnNorm.comp (hX i))
   refine ⟨fun x => x ^ p, (NNReal.continuous_rpow_const (by linarith)).measurable,
     sourceExui_rpow_superlinear hp, C, hC, fun i => ?_⟩
   refine le_trans (le_of_eq ?_) (hbd i)
   congr 1; funext ω
-  rw [ENNReal.coe_rpow_of_nonneg _ (by linarith), enorm_eq_nnnorm]
+  rw [ENNReal.coe_rpow_of_nonneg _ (by linarith), eNorm_eq_nnNorm]
   rfl
 
 /-! ### Item 5: `L^p` convergence -/
 
 theorem sourceExui_nnnorm_abs_rpow (x p : ℝ) : ‖|x| ^ p‖₊ = ‖x‖₊ ^ p := by
   ext
-  rw [coe_nnnorm, NNReal.coe_rpow, coe_nnnorm, Real.norm_eq_abs, Real.norm_eq_abs,
+  rw [coe_nnNorm, NNReal.coe_rpow, coe_nnNorm, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_nonneg (Real.rpow_nonneg (abs_nonneg x) p)]
 
 theorem sourceExui_abs_rpow_iff {ι : Type*} (μ : Measure Ω) (Y : ι → Ω → ℝ) (p : ℝ) :
@@ -530,19 +532,19 @@ theorem source_ui_of_Lp_convergence (P : Measure Ω) [IsProbabilityMeasure P]
       SourceUIDefinition P (fun n ω => |Xn n ω - X ω| ^ p) := by
   have hp0 : 0 ≤ p := by linarith
   have hpowm : ∀ {f : Ω → ℝ}, Measurable f → Measurable (fun ω => ‖f ω‖₊ ^ p) :=
-    fun hf => (NNReal.continuous_rpow_const hp0).measurable.comp (measurable_nnnorm.comp hf)
+    fun hf => (NNReal.continuous_rpow_const hp0).measurable.comp (measurable_nnNorm.comp hf)
   have henorm : ∀ x : ℝ, ((‖x‖₊ ^ p : ℝ≥0) : ℝ≥0∞) = ‖x‖ₑ ^ p := fun x => by
-    rw [ENNReal.coe_rpow_of_nonneg _ hp0, enorm_eq_nnnorm]
+    rw [ENNReal.coe_rpow_of_nonneg _ hp0, eNorm_eq_nnNorm]
   -- finiteness of the error moments
   have hErrfin : ∀ n, ∫⁻ ω, ‖Xn n ω - X ω‖ₑ ^ p ∂P < ∞ := by
     intro n
     have hpt : ∀ ω, ‖Xn n ω - X ω‖ₑ ^ p ≤ (2 : ℝ≥0∞) ^ p * (‖Xn n ω‖ₑ ^ p + ‖X ω‖ₑ ^ p) :=
-      fun ω => by simpa only [enorm_eq_nnnorm] using CVduiLp.abs_sub_rpow_le (x := Xn n ω) (y := X ω) hp0
+      fun ω => by simpa only [eNorm_eq_nnNorm] using CVduiLp.abs_sub_rpow_le (x := Xn n ω) (y := X ω) hp0
     calc ∫⁻ ω, ‖Xn n ω - X ω‖ₑ ^ p ∂P ≤ ∫⁻ ω, (2 : ℝ≥0∞) ^ p * (‖Xn n ω‖ₑ ^ p + ‖X ω‖ₑ ^ p) ∂P :=
           lintegral_mono hpt
       _ = (2 : ℝ≥0∞) ^ p * (∫⁻ ω, ‖Xn n ω‖ₑ ^ p ∂P + ∫⁻ ω, ‖X ω‖ₑ ^ p ∂P) := by
           rw [lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hp0 (by norm_num)),
-            lintegral_add_left ((hXn n).enorm.pow_const p)]
+            lintegral_add_left ((hXn n).eNorm.pow_const p)]
       _ < ⊤ := ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg hp0 (by norm_num))
           (ENNReal.add_lt_top.2 ⟨hXnp n, hXp⟩)
   -- errors
@@ -558,15 +560,15 @@ theorem source_ui_of_Lp_convergence (P : Measure Ω) [IsProbabilityMeasure P]
     apply (uniformAbsoluteContinuity_iff_source_tails P _ (fun n => hpowm (hXn n))).1
     refine (CVduiLpDirect.probability_and_uniformIntegrability_of_error_moment_tendsto_zero
       Xn hXn hp X hX ?_ ?_ ?_).2
-    · simpa only [enorm_eq_nnnorm] using hXp
-    · intro n; simpa only [enorm_eq_nnnorm] using hErrfin n
-    · simpa only [enorm_eq_nnnorm] using hconv
+    · simpa only [eNorm_eq_nnNorm] using hXp
+    · intro n; simpa only [eNorm_eq_nnNorm] using hErrfin n
+    · simpa only [eNorm_eq_nnNorm] using hconv
   -- the single variable |X|^p
   have hXint : Integrable (fun ω => |X ω| ^ p) P := by
     refine ⟨(hX.abs.pow_const p).aestronglyMeasurable, ?_⟩
-    rw [hasFiniteIntegral_iff_enorm]
+    rw [hasFiniteIntegral_iff_eNorm]
     calc ∫⁻ ω, ‖|X ω| ^ p‖ₑ ∂P = ∫⁻ ω, ‖X ω‖ₑ ^ p ∂P := by
-          congr 1; funext ω; rw [enorm_eq_nnnorm, sourceExui_nnnorm_abs_rpow, henorm]
+          congr 1; funext ω; rw [eNorm_eq_nnNorm, sourceExui_nnnorm_abs_rpow, henorm]
       _ < ⊤ := hXp
   have hXtail := sourceExui_absTail_tendsto_of_integrable P hXint
   refine ⟨?_, (sourceExui_abs_rpow_iff P _ p).2 hErrUI⟩

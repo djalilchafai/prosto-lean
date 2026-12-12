@@ -48,7 +48,6 @@ theorem pps_process_zero_count_convolution
       ({ω | Δ ω = 0} ∩ {ω | N ω t = 0}) := by
     filter_upwards [hAdd] with ω hω
     rw [hω]
-    apply propext
     simp [Set.mem_inter_iff, Δ, Nat.add_eq_zero_iff, and_comm]
   have hAdjacent := hIndependentAdjacent 0 t (t + ε)
     (by norm_num) ht (by linarith)

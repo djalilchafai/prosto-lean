@@ -149,7 +149,7 @@ theorem wrightFisherFrequency_injective : Function.Injective (wrightFisherFreque
   intro x y h
   have h' : (x.val : ℝ) / N = (y.val : ℝ) / N := congrArg Subtype.val h
   have hN : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
-  rw [div_left_inj' hN] at h'
+  rw [div_left_inj₀ hN] at h'
   exact Fin.ext (by exact_mod_cast h')
 
 /-- Lines 4314–4316: `X/d` is a Markov chain on `{0/d,…,d/d} ⊂ [0,1]`, on the
@@ -234,7 +234,7 @@ theorem source_wrightFisher_terminal (S : SourceMarkovProcess Ω (Fin (N+1)))
       (Eventually.of_forall (hnorm n))).trans ?_
     simp
   have hconv : ∀ᵐ ω ∂S.measure, Tendsto (fun n => X n ω) atTop (𝓝 (L ω)) :=
-    hmart.submartingale.ae_tendsto_limitProcess hL1
+    hmart.submartingale.ae_tendsto_limitProcess ((iSup_le hL1).trans_lt ENNReal.coe_lt_top)
   have hLm : StronglyMeasurable L := Filtration.stronglyMeasurable_limit_process'
   obtain ⟨hT0, hTN⟩ := source_wrightFisher_absorbing_paths S hK
   have hfin := (source_wrightFisher_extinction_time S hK).2
@@ -337,9 +337,9 @@ theorem source_wrightFisher_absorption_probabilities (S : SourceMarkovProcess Ω
     (sourceMarkovProcess_coordinate_measurable S 0) (measurableSet_singleton x)
   have hE : MeasurableSet {ω | L ω = N} := hLm.measurable (measurableSet_singleton _)
   have hAeq : absA ∩ A =ᵐ[S.measure] {ω | L ω = N} ∩ A := by
-    refine EventuallyEqSet.inter ?_ (ae_eq_refl A)
+    refine EventuallyEqSet.inter ?_ (EventuallyEqSet.refl _ A)
     filter_upwards [hLA] with ω h
-    exact propext h.symm
+    exact h.symm
   have hBeq : absB ∩ A =ᵐ[S.measure] A \ {ω | L ω = N} := by
     have hBL : ∀ᵐ ω ∂S.measure, (ω ∈ absB) ↔ ¬ L ω = N := by
       filter_upwards [hLA, hLB, (source_wrightFisher_terminal S hK).2.2.2.2.2.1] with ω ha hb h01
@@ -350,7 +350,7 @@ theorem source_wrightFisher_absorption_probabilities (S : SourceMarkovProcess Ω
       · rw [h]; exact ⟨fun _ e => hN0 e.symm, fun _ => rfl⟩
       · rw [h]; exact ⟨fun e => absurd e hN0, fun e => absurd rfl e⟩
     filter_upwards [hBL] with ω h
-    change (ω ∈ absB ∧ ω ∈ A) = (ω ∈ A ∧ ¬ L ω = N)
+    change (ω ∈ absB ∧ ω ∈ A) ↔ (ω ∈ A ∧ ¬ L ω = N)
     rw [h, and_comm]
   have hrealA : S.measure.real ({ω | L ω = N} ∩ A) = ((x.val : ℝ) / N) * S.measure.real A := by
     field_simp
@@ -427,19 +427,18 @@ theorem source_wrightFisher_terminal_conditional_law (S : SourceMarkovProcess Ω
     rw [haA, ← hcA]
     apply measure_congr
     filter_upwards [hcond_ac.ae_le ((source_wrightFisher_terminal S hK).2.2.2.2.2.2.1)] with ω h
-    exact propext h
+    exact h
   have hE0 : (S.measure[|A]) {ω | L ω = 0} = ENNReal.ofReal (1 - aA) := by
     rw [haA, show (1 : ℝ) - (x.val : ℝ) / N = ((N : ℝ) - x.val) / N by field_simp, ← hcB]
     apply measure_congr
     filter_upwards [hcond_ac.ae_le ((source_wrightFisher_terminal S hK).2.2.2.2.2.2.2.1)] with ω h
-    exact propext h
+    exact h
   classical
   ext B hB
   rw [Measure.map_apply hLmeas hB]
   have hsplit : L ⁻¹' B =ᵐ[S.measure[|A]]
       ((if (N : ℝ) ∈ B then {ω | L ω = N} else ∅) ∪ (if (0 : ℝ) ∈ B then {ω | L ω = 0} else ∅)) := by
     filter_upwards [hL01] with ω h
-    apply propext
     rcases h with h | h <;> by_cases h1 : (N : ℝ) ∈ B <;> by_cases h2 : (0 : ℝ) ∈ B <;>
       simp [h, h1, h2, hN0, hN0.symm]
   rw [measure_congr hsplit]
@@ -447,7 +446,7 @@ theorem source_wrightFisher_terminal_conditional_law (S : SourceMarkovProcess Ω
     rw [Set.disjoint_left]; intro ω h1 h2; exact hN0 ((show L ω = N from h1).symm.trans h2)
   have hmE : MeasurableSet {ω | L ω = N} := hLmeas (measurableSet_singleton _)
   have hm0 : MeasurableSet {ω | L ω = 0} := hLmeas (measurableSet_singleton _)
-  simp only [Measure.add_apply, Measure.smul_apply, smul_eq_mul, Measure.dirac_apply' _ hB]
+  simp only [add_apply, smul_apply, smul_eq_mul, Measure.dirac_apply' _ hB]
   by_cases h1 : (N : ℝ) ∈ B <;> by_cases h2 : (0 : ℝ) ∈ B <;>
     simp [h1, h2, hEN, hE0, measure_union hdisj hm0]
 

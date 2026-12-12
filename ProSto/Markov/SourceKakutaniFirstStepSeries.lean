@@ -57,7 +57,7 @@ theorem kakutani_first_step_series (K : E → E → ℝ≥0∞) (hK : ∀ x, ∑
       (sourceDirichletExtend (D ∪ B) (fun z => f z)) f (by intro z hz; change z ∈ D ∪ B at hz; simp only [sourceDirichletExtend,hz,dite_true])
     exact hi.trans (hav x hx).symm
   · have hsum : (∑' y, (K x y).toReal * f y) = ∫ y, f y ∂transitionRowMeasure K x := by
-      letI := transitionRowMeasure_isProbability K hK x
+      let := transitionRowMeasure_isProbability K hK x
       apply Eq.symm
       apply integral_sum_dirac
       intro y

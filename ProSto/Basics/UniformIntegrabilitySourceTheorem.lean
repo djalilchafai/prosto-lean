@@ -94,7 +94,7 @@ theorem uniformIntegrability_source_criteria
       (∀ x, φ x ≤ x * x) ∧ Tendsto (fun x => φ x / x) atTop atTop ∧
       ∀ i, ∫⁻ ω, (φ (Z i ω) : ENNReal) ∂μ ≤ 1) := by
   let Z := fun i ω => ‖X i ω‖₊
-  have hZ (i : ι) : Measurable (Z i) := measurable_nnnorm.comp (hX i)
+  have hZ (i : ι) : Measurable (Z i) := measurable_nnNorm.comp (hX i)
   have hConstruct (h : IsUniformlyIntegrable μ Z) : ∃ φ : NNReal → NNReal,
       Measurable φ ∧ Monotone φ ∧ UIValleePoussinConstruction.ConvexNNReal φ ∧
       (∀ x, φ x ≤ x * x) ∧ Tendsto (fun x => φ x / x) atTop atTop ∧

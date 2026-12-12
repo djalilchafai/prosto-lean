@@ -45,7 +45,6 @@ theorem pps_source_joint_jump_event_identity
   have hpm := pps_nonnegative_path_monotone (N ω) hm
   have hpc := pps_nonnegative_path_rightContinuous (N ω) hc
   let last : Fin n := ⟨n-1, by omega⟩
-  apply propext
   change ((∀ i : Fin n, ppsSourceLevelTime p (i.val+1) ≤ (time i : ℝ≥0∞)) ∧
       (time last : ℝ≥0∞) < ppsSourceLevelTime p (n+1)) ↔
     ((∀ i : Fin n, i.val+1 ≤ p (time i)) ∧ p (time last) = n)

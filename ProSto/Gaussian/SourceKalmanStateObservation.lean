@@ -82,7 +82,7 @@ theorem kalman_exam_joint_state_observation_gaussian
   let state (k : ℕ) : D →L[ℝ] ℝ := k.rec (coord 0) (fun j S => a • S + coord (j+1))
   have hc (k : ℕ) (hk : k<n+1) (ω : Ω) : coord k (fun i => W i.val ω)=W k ω := by
     dsimp only [coord]
-    rw [dif_pos hk]
+    rw [dite_eq_left hk]
     rfl
   have heval (k : ℕ) (hk : k<n+1) (ω : Ω) :
       state k (fun i => W i.val ω)=gaussianARFromInnovations a W k ω := by
@@ -90,7 +90,7 @@ theorem kalman_exam_joint_state_observation_gaussian
     | zero => exact hc 0 (Nat.zero_lt_succ n) ω
     | succ k ih =>
       change (a • state k + coord (k+1)) (fun i => W i.val ω) = _
-      simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
+      simp only [add_apply,smul_apply,smul_eq_mul]
       rw [hc _ hk,ih (by omega)]
       rfl
   let L (i : Fin (n+1)) : (D × D) →L[ℝ] ℝ := (state i.val).comp (ContinuousLinearMap.snd ℝ D D)

@@ -70,9 +70,9 @@ lemma stableUniversality_no_accepted_affine_stable_limit
     (σ m : ℝ) (hσ : σ≠0) :
     ¬ TendstoInDistribution (stableUniversalityNormalizedSum X a b) Filter.atTop id (fun _ => P)
       (stableUniversalityAffineStableTarget α p hα hα2 hp0 hp1 σ m : Measure ℝ) := by
-  letI : NullSingletonClass (stableLevyContinuousExponentLaw α p hα hα2 hp0 hp1 : Measure ℝ) :=
+  let : NullSingletonClass (stableLevyContinuousExponentLaw α p hα hα2 hp0 hp1 : Measure ℝ) :=
     stableUniversality_accepted_stable_noAtoms α p hα hα2 hp0 hp1
-  letI : NullSingletonClass (stableUniversalityAffineStableTarget α p hα hα2 hp0 hp1 σ m : Measure ℝ) :=
+  let : NullSingletonClass (stableUniversalityAffineStableTarget α p hα hα2 hp0 hp1 σ m : Measure ℝ) :=
     stableUniversality_affine_noAtoms _ σ m hσ
   exact stableUniversality_no_atomless_full_sequence_limit P X hm hi hl a b ha _
 

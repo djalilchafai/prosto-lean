@@ -23,7 +23,7 @@ noncomputable section
     (heA : ∀ᵐ ω : NullMeasurableSpace Ω P ∂P.completion, ∀ t, A t ω=C t ω)
     (heU : ∀ᵐ ω : NullMeasurableSpace Ω P ∂P.completion, ∀ t, U t ω=(X t ω)^2-C t ω) :
     IsSourceContinuousLocalMartingale F P U := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   obtain ⟨L,hCount,hDom⟩ := continuousLocal_originalCountableClockLocalizers_exists P F M A hA
   have huAdapt := hU
   have huCont : ∀ᵐ ω ∂P, Continuous (fun t => U t ω) := by

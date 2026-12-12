@@ -48,7 +48,7 @@ theorem accessible_absorbing_cemetery_unique_law {E : Type*} [Countable E] [Meas
     exact no y h ((canonicalReturnProbability_pos_iff_leads K hr c y).mp (hb ▸ zero_lt_one))
   refine ⟨fun hi => no z hz (hi c z),(absorbing_state_positive_recurrent K hr c hclosed).2.1,ht,fun μ => ⟨?_,?_⟩⟩
   · rintro ⟨hprob,hμ⟩
-    letI := hprob
+    let := hprob
     have he (y : E) (h : y ≠ c) := ((finite_invariant_measure_transient_targets K hr μ hμ.2.2).1 y (ht y h)).2.2
     have hsum := probabilityMeasure_atom_sum μ hprob
     rw [tsum_eq_single c he] at hsum

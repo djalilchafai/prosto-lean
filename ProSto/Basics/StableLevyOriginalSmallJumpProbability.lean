@@ -49,7 +49,7 @@ theorem stableLevyOriginalSmallBadEvent_zero_row {Ω : Type*} (X : ℕ → Ω �
     (a : ℕ → ℝ) (ε : ℝ) (T : ℝ≥0) (r : ℝ) (hr : 0 ≤ r) :
     stableLevyOriginalSmallBadEvent X μ a ε 0 T r = ∅ := by
   ext ω
-  simp only [stableLevyOriginalSmallBadEvent,Set.mem_setOf_eq,stableLevyOriginalSmallWalk_zero_row,abs_zero,Set.mem_empty_iff_false]
+  simp only [stableLevyOriginalSmallBadEvent,mem_ofPred_eq,stableLevyOriginalSmallWalk_zero_row,abs_zero,Set.mem_empty_iff_false]
   exact ⟨fun ⟨t,ht,hcross⟩ => (not_lt.mpr hr) hcross,False.elim⟩
 
 theorem stableLevy_original_small_jump_probability_uniform {Ω : Type*} [MeasurableSpace Ω]

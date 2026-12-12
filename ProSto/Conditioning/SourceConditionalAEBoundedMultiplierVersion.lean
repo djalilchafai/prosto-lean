@@ -17,7 +17,7 @@ def sourceAEBoundedMultiplierVersion {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (B : MeasurableSpace Ω) (Z : Ω → ℝ)
     (hZ : AEStronglyMeasurable[B] Z P) (C : ℝ) :
     Measurable[B] (sourceAEBoundedMultiplierVersion (mΩ:=mΩ) P B Z hZ C) := by
-  letI : MeasurableSpace Ω := B
+  let : MeasurableSpace Ω := B
   have hm : Measurable (hZ.mk Z) := hZ.stronglyMeasurable_mk.measurable
   change Measurable ({ω | ‖hZ.mk Z ω‖ ≤ max C 0}.piecewise (hZ.mk Z) (fun _ => 0))
   exact hm.piecewise (measurableSet_le hm.norm measurable_const) measurable_const
@@ -37,14 +37,14 @@ def sourceAEBoundedMultiplierVersion {Ω : Type*} [mΩ : MeasurableSpace Ω]
     sourceAEBoundedMultiplierVersion (mΩ:=mΩ) P B Z hZ C =ᵐ[P] Z := by
   filter_upwards [hZ.ae_eq_mk,hbound] with ω he hb
   have hm : ‖hZ.mk Z ω‖ ≤ max C 0 := by rw [←he]; exact hb.trans (le_max_left _ _)
-  simp only [sourceAEBoundedMultiplierVersion,if_pos hm]
+  simp only [sourceAEBoundedMultiplierVersion,ite_eq_left hm]
   exact he.symm
 
  theorem sourceAEBoundedMultiplier_memLp_top {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (Z : Ω → ℝ)
     (hZ : AEStronglyMeasurable[B] Z P) (C : ℝ) (hbound : ∀ᵐ ω ∂P, ‖Z ω‖ ≤ C) :
     MemLp Z ∞ P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hm := (sourceAEBoundedMultiplierVersion_measurable P B Z hZ C).mono hB le_rfl
   have hi : MemLp (sourceAEBoundedMultiplierVersion P B Z hZ C) ∞ P :=
     memLp_top_of_bound hm.aestronglyMeasurable (max C 0)
@@ -55,7 +55,7 @@ def sourceAEBoundedMultiplierVersion {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (Z : Ω → ℝ)
     (hZ : AEStronglyMeasurable[B] Z P) :
     (∃ C : ℝ, ∀ᵐ ω ∂P, ‖Z ω‖ ≤ C) ↔ MemLp Z ∞ P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   constructor
   · rintro ⟨C,hC⟩
     exact sourceAEBoundedMultiplier_memLp_top P B hB Z hZ C hC

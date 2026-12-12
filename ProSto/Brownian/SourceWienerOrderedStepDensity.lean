@@ -42,7 +42,7 @@ theorem source_wiener_ordered_steps_eq_range :
     have hu : StrictMono u := fun _ _ h => e.strictMono h
     have hu0 : u 0 = 0 := by
       have h := hu.monotone (Fin.zero_le (e.symm ⟨0,h0⟩))
-      simpa only [u,e.apply_symm_apply,le_zero_iff] using h
+      simpa only [u,e.apply_symm_apply,nonpos_iff_eq_zero] using h
     let v := fun i : Fin n => sourceWienerInterval (u i.castSucc) (u i.succ)
     let V := Submodule.span ℝ (Set.range v)
     have hpre (j : Fin (n+1)) : sourceWienerTimeVector (u j) ∈ V := by

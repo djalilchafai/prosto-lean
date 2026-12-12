@@ -37,7 +37,7 @@ theorem killedOccupation_prefix_le_invariant
         calc
           (∑ k : Fin n, ∑' z, K z y * q k.val z) =
               ∑' k : Fin n, ∑' z, K z y * q k.val z := (tsum_fintype _).symm
-          _ = ∑' z, ∑' k : Fin n, K z y * q k.val z := ENNReal.tsum_comm
+          _ = ∑' z, ∑' k : Fin n, K z y * q k.val z := tsum_comm
           _ = ∑' z, K z y * (∑ k : Fin n, q k.val z) := by
             apply tsum_congr
             intro z
@@ -45,7 +45,7 @@ theorem killedOccupation_prefix_le_invariant
       rw [hsum]
       calc
         (∑' z, K z y * ∑ k : Fin n, q k.val z) ≤ ∑' z, K z y * μ z := by
-          apply ENNReal.tsum_le_tsum
+          apply tsum_le_tsum
           intro z
           exact mul_le_mul_right (ih z) _
         _ = μ y := hμ y

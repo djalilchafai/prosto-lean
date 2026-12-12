@@ -49,7 +49,7 @@ theorem canonical_recurrent_occupation_frequency_of_hits
   let S := finiteSetCanonicalSourceProcess K hK y
   let T := actualPositiveHitTime x
   have hT : IsStoppingTime (sourceMarkovProcessFiltration S) T := actualPositiveHitTime_isStoppingTime x
-  letI := S.probability
+  let := S.probability
   have ha : ∀ᵐ ω ∂S.measure, ω ∈ sourceMarkovEndpointEvent S T x := by
     have hev : ∀ᵐ ω ∂S.measure, ω ∈ firstHitAtYEvent (actualFirstReturn x) x := by
       apply (mem_ae_iff_prob_eq_one (firstHitAtYEvent_measurable actualFirstReturn x actualFirstReturn_isFirstHitFamily)).mpr

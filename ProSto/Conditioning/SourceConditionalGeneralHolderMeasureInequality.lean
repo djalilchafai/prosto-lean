@@ -37,8 +37,10 @@ namespace ProSto.Conditioning
   have hrt : r≠∞ := (ENNReal.toReal_pos_iff.mp hrr).2.ne
   have hrp : r.toReal < p.toReal := lt_of_one_div_lt_one_div hpr
     (by rw [hreal]; exact lt_add_of_pos_right _ (one_div_pos.mpr hqr))
-  have hh := ENNReal.lintegral_Lp_mul_le_Lq_mul_Lr hrr hrp hreal μ hU.aemeasurable hV.aemeasurable
+  have hT : Real.HolderTriple p.toReal q.toReal r.toReal :=
+    ⟨by simpa only [one_div] using hreal.symm, hpr, hqr⟩
+  have hh := ENNReal.lintegral_Lp_mul_le_Lq_mul_Lr hT μ hU.aemeasurable hV.aemeasurable
   change (∫⁻ z, (U z*V z)^r.toReal ∂μ)^(1/r.toReal) ≤ _ at hh
-  simpa only [sourcePositiveMeasureLpNorm,if_neg hrt,if_neg hpt,if_neg hqt] using hh
+  simpa only [sourcePositiveMeasureLpNorm,ite_eq_right hrt,ite_eq_right hpt,ite_eq_right hqt] using hh
 
 end ProSto.Conditioning

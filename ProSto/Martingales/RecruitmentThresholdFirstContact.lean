@@ -28,12 +28,12 @@ theorem recruitment_Snell_contact_before_terminal
       m≤n+1 ∧ recruitmentRelativeRank Z ⟨n,by omega⟩ ω=0 := by
   classical
   rw [recruitment_actual_Snell_envelope P μ Z hZ hl hi n (by omega),
-    recruitmentExplicitSnell, dif_pos (by omega : n<N), recruitmentGain, dif_pos (by omega : n<N)]
+    recruitmentExplicitSnell, dite_eq_left (by omega : n<N), recruitmentGain, dite_eq_left (by omega : n<N)]
   have hp := recruitmentContinuation_positive N (n+1) (by omega)
   have ht := hthreshold (n+1) (by omega) (by omega)
   push_cast at ht
   by_cases hr : recruitmentRelativeRank Z ⟨n,by omega⟩ ω=0
-  · simpa only [recruitmentRankSnellValue, hr, Set.indicator_of_mem, Set.mem_setOf_eq,
+  · simpa only [recruitmentRankSnellValue, hr, Set.indicator_of_mem, mem_ofPred_eq,
       mul_one, max_eq_left_iff, and_true] using ht
   · simp [recruitmentRankSnellValue, hr, max_eq_right hp.le, ne_of_gt hp]
 

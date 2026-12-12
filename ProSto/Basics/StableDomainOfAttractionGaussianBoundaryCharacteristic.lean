@@ -28,7 +28,7 @@ theorem stableDomainGaussianBoundaryLaw_characteristic_cos (u : ℝ) :
     charFun stableDomainGaussianBoundaryLaw u =
       (↑(∫ x : ℝ, Real.cos (x*u) ∂paretoMeasure 1 2) : ℂ) := by
   let μ := paretoMeasure 1 (2 : ℝ)
-  letI : IsProbabilityMeasure μ := isProbabilityMeasure_paretoMeasure (by norm_num) (by norm_num)
+  let : IsProbabilityMeasure μ := isProbabilityMeasure_paretoMeasure (by norm_num) (by norm_num)
   let f : ℝ → ℂ := fun x => Complex.exp ((↑(x*u) : ℂ)*Complex.I)
   let g : ℝ → ℂ := fun x => Complex.exp ((↑((-x)*u) : ℂ)*Complex.I)
   have hi (ν : Measure ℝ) [IsProbabilityMeasure ν] : Integrable f ν := by

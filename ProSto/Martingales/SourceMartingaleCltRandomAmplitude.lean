@@ -20,7 +20,7 @@ def sourceTwoPoint (a b : ℝ) : Measure ℝ := (1/2 : ℝ≥0∞) • (Measure.
 
 instance (a b : ℝ) : IsProbabilityMeasure (sourceTwoPoint a b) := by
   constructor
-  simp only [sourceTwoPoint, Measure.smul_apply, Measure.add_apply, measure_univ, smul_eq_mul]
+  simp only [sourceTwoPoint, smul_apply, add_apply, measure_univ, smul_eq_mul]
   rw [← two_mul, ← mul_assoc, ENNReal.div_mul_cancel (by norm_num) (by norm_num), one_mul]
 
 theorem sourceTwoPoint_integral {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,12 +28,12 @@ theorem sourceTwoPoint_integral {E : Type*} [NormedAddCommGroup E] [NormedSpace 
     (a b : ℝ) (f : ℝ → E) :
     ∫ x, f x ∂sourceTwoPoint a b = (1/2 : ℝ) • (f a + f b) := by
   rw [sourceTwoPoint, integral_smul_measure, integral_add_measure
-    (integrable_dirac enorm_lt_top) (integrable_dirac enorm_lt_top), integral_dirac, integral_dirac]
+    (integrable_dirac eNorm_lt_top) (integrable_dirac eNorm_lt_top), integral_dirac, integral_dirac]
   congr 1
   simp
 
 theorem sourceTwoPoint_ae (a b : ℝ) : ∀ᵐ x ∂sourceTwoPoint a b, x = a ∨ x = b := by
-  rw [ae_iff, sourceTwoPoint, Measure.smul_apply, Measure.add_apply]
+  rw [ae_iff, sourceTwoPoint, smul_apply, add_apply]
   have h1 : Measure.dirac a {x : ℝ | ¬(x = a ∨ x = b)} = 0 := by
     rw [Measure.dirac_apply' _ (by measurability)]; simp
   have h2 : Measure.dirac b {x : ℝ | ¬(x = a ∨ x = b)} = 0 := by
@@ -120,7 +120,8 @@ theorem sourceAmpM_bound : ∀ᵐ ω ∂sourceAmplitudeP, ∀ n, |sourceAmpM n �
 theorem sourceAmpM_memLp (n : ℕ) : MemLp (sourceAmpM n) 2 sourceAmplitudeP := by
   refine MemLp.of_bound ?_ (2 * n) ?_
   · exact (Measurable.mul (measurable_pi_apply 0)
-      (Finset.measurable_sum _ fun k _ => measurable_pi_apply (k+1))).aestronglyMeasurable
+      (Finset.measurable_sum (f := fun k (ω : ℕ → ℝ) => ω (k+1)) (Finset.range n)
+        fun k _ => measurable_pi_apply (k+1))).aestronglyMeasurable
   · filter_upwards [sourceAmpM_bound] with ω h
     simpa [Real.norm_eq_abs] using h n
 
@@ -203,7 +204,7 @@ def sourceGaussianMixture : Measure ℝ :=
 
 instance : IsProbabilityMeasure sourceGaussianMixture := by
   constructor
-  simp only [sourceGaussianMixture, Measure.smul_apply, Measure.add_apply, measure_univ,
+  simp only [sourceGaussianMixture, smul_apply, add_apply, measure_univ,
     smul_eq_mul]
   rw [← two_mul, ← mul_assoc, ENNReal.div_mul_cancel (by norm_num) (by norm_num), one_mul]
 
@@ -239,7 +240,7 @@ theorem sourceAmp_prob_A_two : sourceAmplitudeP {ω | ω 0 = 2} = 1/2 := by
   have hs : MeasurableSet ({2} : Set ℝ) := measurableSet_singleton 2
   have e : {ω : ℕ → ℝ | ω 0 = 2} = sourceAmpW 0 ⁻¹' {2} := by ext ω; simp [sourceAmpW]
   rw [e, ← Measure.map_apply (sourceAmpW_measurable 0) hs, h]
-  simp only [sourceAmplitudeLaw, sourceTwoPoint, Measure.smul_apply, Measure.add_apply,
+  simp only [sourceAmplitudeLaw, sourceTwoPoint, smul_apply, add_apply,
     smul_eq_mul]
   rw [Measure.dirac_apply' _ hs, Measure.dirac_apply' _ hs]
   simp
@@ -249,7 +250,8 @@ def sourceAmpT (n : ℕ) (ω : ℕ → ℝ) : ℝ :=
   (Real.sqrt n)⁻¹ * ∑ k ∈ Finset.range n, sourceAmpW (k+1) ω
 
 theorem sourceAmpT_measurable (n : ℕ) : Measurable (sourceAmpT n) :=
-  measurable_const.mul (Finset.measurable_sum _ fun k _ => sourceAmpW_measurable (k+1))
+  measurable_const.mul (Finset.measurable_sum (f := fun k => sourceAmpW (k+1)) (Finset.range n)
+    fun k _ => sourceAmpW_measurable (k+1))
 
 theorem sourceAmp_indep_A_T (n : ℕ) :
     IndepFun (sourceAmpW 0) (sourceAmpT n) sourceAmplitudeP := by
@@ -261,7 +263,8 @@ theorem sourceAmp_indep_A_T (n : ℕ) :
   have h2 := h.comp (φ := fun v : ({0} : Finset ℕ) → ℝ => v ⟨0, by simp⟩)
     (ψ := fun v : S1 → ℝ => (Real.sqrt n)⁻¹ * ∑ j : S1, v j)
     (show Measurable (fun v : ({0} : Finset ℕ) → ℝ => v ⟨0, by simp⟩) from
-      measurable_pi_apply _) (measurable_const.mul (Finset.measurable_sum _ fun j _ =>
+      measurable_pi_apply _) (measurable_const.mul
+      (Finset.measurable_sum (f := fun (j : S1) (v : S1 → ℝ) => v j) Finset.univ fun j _ =>
       measurable_pi_apply j))
   have hT : sourceAmpT n = (fun v : S1 → ℝ => (Real.sqrt n)⁻¹ * ∑ j : S1, v j) ∘
       (fun a (i : S1) => sourceAmpW i a) := by
@@ -295,11 +298,16 @@ theorem sourceAmp_charFun (n : ℕ) (t : ℝ) :
       ∫ x, cexp (t * x * I) ∂(sourceAmplitudeP.map (fun ω => sourceAmpW 0 ω * sourceAmpT n ω)) := by
     rw [integral_map hpair.aemeasurable hg.aestronglyMeasurable,
       integral_map hprod.aemeasurable (by fun_prop)]
-    congr 1; funext ω; push_cast; ring
+    refine integral_congr_ae (ae_of_all _ fun ω => ?_)
+    beta_reduce; push_cast; ring
   rw [hY, charFun_apply_real, ← e1, hjoint, integral_prod _ hint, sourceAmp_law 0]
   simp only [sourceAmplitudeLaw]
   rw [sourceTwoPoint_integral]
-  congr 2 <;> rw [charFun_apply_real] <;> congr 1 <;> funext x <;> push_cast <;> ring_nf
+  rw [charFun_apply_real, charFun_apply_real]
+  have hc (c : ℝ) : (∫ y, cexp (↑t * (↑c * ↑y) * I) ∂(sourceAmplitudeP.map (sourceAmpT n))) =
+      ∫ y, cexp (↑(t * c) * ↑y * I) ∂(sourceAmplitudeP.map (sourceAmpT n)) :=
+    integral_congr_ae (ae_of_all _ fun y => by push_cast; ring_nf)
+  rw [hc 1, hc 2]
 
 theorem sourceAmp_eps_ident (i : ℕ) :
     IdentDistrib (fun ω : ℕ → ℝ => sourceAmpW (i+1) ω) (fun ω => sourceAmpW (0+1) ω)

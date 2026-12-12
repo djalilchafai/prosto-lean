@@ -44,17 +44,17 @@ theorem stableLevy_left_oscillation_crossing_witness (u : ℕ → ℝ≥0) (v : 
     refine ⟨(fun j => if j < m then l j else l0),(fun j => if j < m then r j else r0),?_,?_⟩
     · intro j hj
       by_cases hjm : j < m
-      · simp only [if_pos hjm]
+      · simp only [ite_eq_left hjm]
         exact hpair j hjm
-      · simp only [if_neg hjm]
+      · simp only [ite_eq_right hjm]
         exact ⟨hAc.trans_lt hcl,hlr,hrt,hvl,hvr⟩
     · intro i j hij hj
       by_cases hjm : j < m
       · have him : i < m := hij.trans hjm
-        simp only [if_pos him,if_pos hjm]
+        simp only [ite_eq_left him,ite_eq_left hjm]
         exact horder i j hij hjm
       · have him : i < m := by omega
-        simp only [if_pos him,if_neg hjm]
+        simp only [ite_eq_left him,ite_eq_right hjm]
         exact (hcle i him).trans_lt hcl
 
 end ProSto.Basics

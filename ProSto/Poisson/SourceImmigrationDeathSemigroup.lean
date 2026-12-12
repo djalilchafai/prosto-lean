@@ -95,11 +95,11 @@ theorem sum_antidiagonal_eq_range_ite (n m : ℕ) (F : ℕ → ℕ → ℝ) (hF 
   have h1 : ∑ i ∈ range (m + 1), F i (m - i) =
       ∑ i ∈ range (m + 1), if i ≤ m then F i (m - i) else 0 :=
     Finset.sum_congr rfl fun i hi => by
-      rw [if_pos (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))]
+      rw [ite_eq_left (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))]
   simp only
   rw [h1, Finset.sum_subset (s₁ := range (m + 1)) (s₂ := range (n + m + 2))
     (fun i hi => by simp only [Finset.mem_range] at hi ⊢; omega)
-    (fun i _ hi => by simp only [Finset.mem_range] at hi; rw [if_neg (by omega)]),
+    (fun i _ hi => by simp only [Finset.mem_range] at hi; rw [ite_eq_right (by omega)]),
     Finset.sum_subset (s₁ := range (n + 1)) (s₂ := range (n + m + 2))
     (fun i hi => by simp only [Finset.mem_range] at hi ⊢; omega)
     (fun i _ hi => by
@@ -155,11 +155,11 @@ theorem mmKer_step_two (lam mu s t : ℝ) (n l : ℕ) :
   rw [← hasSum_nat_add_iff' i]
   have h0 : ∑ m ∈ range i, (if i ≤ m then F i (m - i) else 0) = 0 :=
     Finset.sum_eq_zero fun m hm => by
-      rw [if_neg (by simp only [Finset.mem_range] at hm; omega)]
+      rw [ite_eq_right (by simp only [Finset.mem_range] at hm; omega)]
   rw [h0, sub_zero]
   convert h1 using 1
   funext j
-  rw [if_pos (by omega), Nat.add_sub_cancel]
+  rw [ite_eq_left (by omega), Nat.add_sub_cancel]
 
 theorem mmP_add (mu s t : ℝ) : mmP mu s * mmP mu t = mmP mu (s + t) := by
   unfold mmP; rw [← Real.exp_add]; ring_nf
@@ -237,7 +237,7 @@ theorem mmTerm_hasDerivAt (lam mu : ℝ) (hm : mu ≠ 0) (n i j : ℕ) :
   unfold mmDerivTerm
   rcases Nat.lt_or_ge n i with hni | hin
   · rw [Nat.choose_eq_zero_of_lt hni]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]; simp
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]; simp
   obtain ⟨d, hd⟩ : ∃ d, n = i + d := ⟨n - i, by omega⟩
   subst hd
   rw [show i + d - i = d by omega]
@@ -256,30 +256,30 @@ theorem mmKer_hasDerivAt (lam mu : ℝ) (hm : mu ≠ 0) (n m : ℕ) :
   simp only
   unfold immigrationDeathGenerator bdGen
   by_cases h1 : m + 1 = n
-  · rw [if_pos h1, Finset.sum_eq_single m]
+  · rw [ite_eq_left h1, Finset.sum_eq_single m]
     · subst h1; simp [mmDerivTerm]
     · intro b hb hbm; simp only [Finset.mem_range] at hb
-      unfold mmDerivTerm; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      unfold mmDerivTerm; rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
     · intro h; simp at h
-  rw [if_neg h1]
+  rw [ite_eq_right h1]
   by_cases h2 : m = n + 1
-  · rw [if_pos h2, Finset.sum_eq_single n]
+  · rw [ite_eq_left h2, Finset.sum_eq_single n]
     · simp [mmDerivTerm, h2]
     · intro b hb hbm; simp only [Finset.mem_range] at hb
-      unfold mmDerivTerm; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      unfold mmDerivTerm; rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
     · intro h; simp at h; omega
-  rw [if_neg h2]
+  rw [ite_eq_right h2]
   by_cases h3 : m = n
-  · rw [if_pos h3, Finset.sum_eq_single n]
+  · rw [ite_eq_left h3, Finset.sum_eq_single n]
     · simp [mmDerivTerm, h3]; ring
     · intro b hb hbm; simp only [Finset.mem_range] at hb
-      unfold mmDerivTerm; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      unfold mmDerivTerm; rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
     · intro h; simp at h; omega
-  rw [if_neg h3]
+  rw [ite_eq_right h3]
   symm
   refine Finset.sum_eq_zero fun b hb => ?_
   simp only [Finset.mem_range] at hb
-  unfold mmDerivTerm; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  unfold mmDerivTerm; rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
 
 theorem poiW_hasSum (r : ℝ) : HasSum (poiW r) 1 := by
   have hs := (NormedSpace.expSeries_div_hasSum_exp r).mul_left (exp (-r))
@@ -306,13 +306,13 @@ theorem mmKer_row_hasSum (lam mu t : ℝ) (n : ℕ) : HasSum (fun m => mmKer lam
   rw [← hasSum_nat_add_iff' i]
   have h0 : ∑ m ∈ range i, (if i ≤ m then F i (m - i) else 0) = 0 :=
     Finset.sum_eq_zero fun m hm => by
-      rw [if_neg (by simp only [Finset.mem_range] at hm; omega)]
+      rw [ite_eq_right (by simp only [Finset.mem_range] at hm; omega)]
   rw [h0, sub_zero]
   have h1 := (poiW_hasSum (mmR lam mu t)).mul_left (mmBinW n (mmP mu t) i)
   rw [mul_one] at h1
   convert h1 using 1
   funext j
-  rw [if_pos (by omega), Nat.add_sub_cancel]
+  rw [ite_eq_left (by omega), Nat.add_sub_cancel]
 
 /-- `P_0 = I`. -/
 theorem mmKer_zero (lam mu : ℝ) (n m : ℕ) : mmKer lam mu 0 n m = if n = m then 1 else 0 := by
@@ -326,26 +326,26 @@ theorem mmKer_zero (lam mu : ℝ) (n m : ℕ) : mmKer lam mu 0 n m = if n = m th
     simp only [Finset.mem_range] at hi
     unfold mmBinW poiW
     rcases Nat.lt_trichotomy i n with h | h | h
-    · rw [if_neg (by omega)]
+    · rw [ite_eq_right (by omega)]
       have : n - i ≠ 0 := by omega
       simp [this]
     · subst h
       rcases Nat.eq_zero_or_pos (m - i) with h' | h'
-      · rw [if_pos ⟨rfl, h'⟩, h']; simp
-      · rw [if_neg (by omega)]; simp [h'.ne']
-    · rw [if_neg (by omega), Nat.choose_eq_zero_of_lt h]; simp
+      · rw [ite_eq_left ⟨rfl, h'⟩, h']; simp
+      · rw [ite_eq_right (by omega)]; simp [h'.ne']
+    · rw [ite_eq_right (by omega), Nat.choose_eq_zero_of_lt h]; simp
   simp only
   rw [Finset.sum_congr rfl hterm]
   by_cases hnm : n = m
   · subst hnm
-    rw [if_pos rfl, Finset.sum_eq_single n]
+    rw [ite_eq_left rfl, Finset.sum_eq_single n]
     · simp
-    · intro b _ hb; rw [if_neg (by omega)]
+    · intro b _ hb; rw [ite_eq_right (by omega)]
     · intro h; simp at h
-  · rw [if_neg hnm]
+  · rw [ite_eq_right hnm]
     refine Finset.sum_eq_zero fun i hi => ?_
     simp only [Finset.mem_range] at hi
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
 
 /-- The explicit kernel is the displayed law `Bin(n,e^{-μt}) * Poi(λ(1-e^{-μt})/μ)`. -/
 theorem mmKer_eq_measure (lam mu : ℝ) (hl : 0 ≤ lam) (hm : 0 < mu) {t : ℝ} (ht : 0 ≤ t)

@@ -37,7 +37,7 @@ theorem ctmc_first_jump_toReal (f : E → ℝ → ℝ≥0∞) (hf : ∀ z, Measu
       ∫ u in (0)..t, lam x * Real.exp (-(lam x * (t - u))) *
         (∑' z, K x z * f z u).toReal := by
   set H : ℝ → ℝ≥0∞ := fun u => ∑' z, K x z * f z u with hHdef
-  have hHm : Measurable H := Measurable.ennreal_tsum fun z => measurable_const.mul (hf z)
+  have hHm : Measurable H := Measurable.tsum fun z => measurable_const.mul (hf z)
   have hHb : ∀ u, 0 ≤ u → H u ≤ 1 := by
     intro u hu
     calc H u ≤ ∑' z, K x z * 1 := ENNReal.tsum_le_tsum fun z => by gcongr; exact hfb z u hu
@@ -87,7 +87,7 @@ theorem ctmcJumpAvg_bounds {t : ℝ} (ht : 0 ≤ t) (x y : E) :
 
 omit hlam hK in
 theorem ctmcJumpAvg_measurable (x y : E) : Measurable (fun t => ctmcJumpAvg lam K t x y) :=
-  (Measurable.ennreal_tsum fun z => measurable_const.mul
+  (Measurable.tsum fun z => measurable_const.mul
     (ctmcMinKernel_measurable lam K z y)).ennreal_toReal
 
 /-- Backward integral equation in real form:
@@ -316,7 +316,7 @@ theorem ctmcInRate_le {t : ℝ} (ht : 0 ≤ t) (x y : E) :
     intro S hyS
     have hlim : Tendsto (fun s => ∑ z ∈ S, p t x z * ((p s z y - (if z = y then 1 else 0)) / s))
         (𝓝[>] 0) (𝓝 (∑ z ∈ S, p t x z * sourceCtmcGenerator lam K z y)) :=
-      tendsto_finset_sum _ fun z _ => (hQ z).const_mul _
+      tendsto_finsetSum _ fun z _ => (hQ z).const_mul _
     refine le_of_tendsto_of_tendsto hlim hD ?_
     filter_upwards [self_mem_nhdsWithin] with s hs
     simp only [mem_Ioi] at hs
@@ -820,7 +820,7 @@ theorem ctmc_forward_minimal (R : ℝ → E → E → ℝ)
       gcongr
       simp_rw [ctmcMinTerm_last lam K hlam _ t ht x y]
       have hm : ∀ n, Measurable (fun u => ∑' z, ctmcMinTerm lam K n u x z *
-          ctmcLastWeight lam K z y (t - u)) := fun n => Measurable.ennreal_tsum fun z =>
+          ctmcLastWeight lam K z y (t - u)) := fun n => Measurable.tsum fun z =>
         (ctmcMinTerm_measurable lam K n x z).mul
           ((ctmcLastWeight_measurable lam K z y).comp (measurable_const.sub measurable_id))
       rw [← lintegral_finsetSum _ (fun n _ => hm n)]

@@ -14,7 +14,7 @@ theorem sourceSignedExtendedConditional_measurable
     (hn : Integrable (fun ω => max (-Y ω) 0) P) :
     letI : MeasurableSpace Ω := mΩ
     Measurable[B] (sourceSignedExtendedConditionalExpectation (mΩ:=mΩ) P B hB Y hy hn) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hU : AEMeasurable (fun ω => ENNReal.ofReal (max (Y ω) 0)) P :=
     ENNReal.measurable_ofReal.comp_aemeasurable (hy.max aemeasurable_const)
   have hp := sourcePositiveCandidate_measurable P B hB (hU.mk _) hU.measurable_mk
@@ -27,7 +27,7 @@ theorem sourceSignedExtendedConditional_ne_bot
     (hn : Integrable (fun ω => max (-Y ω) 0) P) (ω : Ω) :
     letI : MeasurableSpace Ω := mΩ
     sourceSignedExtendedConditionalExpectation P B hB Y hy hn ω≠⊥ := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   simp [sourceSignedExtendedConditionalExpectation,sub_eq_add_neg,EReal.add_eq_bot_iff]
 
 theorem sourceSignedExtendedConditional_congr_ae
@@ -39,7 +39,7 @@ theorem sourceSignedExtendedConditional_congr_ae
     letI : MeasurableSpace Ω := mΩ
     sourceSignedExtendedConditionalExpectation P B hB Y hy hn =ᵐ[P]
       sourceSignedExtendedConditionalExpectation P B hB Z hz hm := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hp := sourcePositiveAECandidate_congr_ae P B hB _ _
     (ENNReal.measurable_ofReal.comp_aemeasurable (hy.max (aemeasurable_const (b:= (0:ℝ)))))
     (ENNReal.measurable_ofReal.comp_aemeasurable (hz.max (aemeasurable_const (b:= (0:ℝ)))))
@@ -55,7 +55,7 @@ theorem sourceSignedExtendedConditional_of_integrable
     letI : MeasurableSpace Ω := mΩ
     sourceSignedExtendedConditionalExpectation P B hB Y hi.aemeasurable hi.neg.pos_part =ᵐ[P]
       fun ω => (sourceSignedConditionalCandidate P B hB Y hi ω : EReal) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hp := sourceConvexNormalization_integrable_positive P B hB (fun ω => max (Y ω) 0)
     hi.pos_part (Eventually.of_forall fun _ => le_max_right _ _)
   obtain ⟨hnp,hnn,he⟩ := sourceConvexNormalization_signed_parts P B hB Y hi
@@ -85,7 +85,7 @@ theorem sourceConvexArchive_signed_extended_L1_companion
         sourceSignedExtendedExpectation P (fun ω => φ (X ω))-(φ (∫ ω,X ω ∂P) : EReal) ∧
       ((fun ω => (sourceConvexArchiveExtendedConditionalGap P B hB X hi φ hφ ω).toEReal) =ᵐ[P]
         fun ω => C ω-(φ (sourceSignedConditionalCandidate P B hB X hi ω) : EReal)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   dsimp only
   refine ⟨sourceConvexSignedExtended_image_aemeasurable P X hi φ hφ,
     sourceConvexExtended_negative_part_integrable P X hi φ hφ,
@@ -109,7 +109,7 @@ theorem sourceConvexArchive_signed_extended_L2_companion
         (sourceConvexExtended_negative_part_integrable P X (hi.integrable (by norm_num)) φ hφ) ω-
         (φ (sourceSignedConditionalCandidate P B hB X (hi.integrable (by norm_num)) ω) : EReal)) :=
   by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact ⟨sourceConvexSignedExtended_dispersion P X (hi.integrable (by norm_num)) φ hφ,
     sourceConvexSignedExtended_conditional_gap P B hB X (hi.integrable (by norm_num)) φ hφ⟩
 

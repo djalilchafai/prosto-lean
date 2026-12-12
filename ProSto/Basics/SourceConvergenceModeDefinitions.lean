@@ -47,7 +47,7 @@ theorem source_probability_convergence_strict_threshold (P : Measure Ω) [IsProb
     exact measureReal_mono (fun ω (hω : ε < _) => le_of_lt hω)
   · intro h ε hε
     refine squeeze_zero (fun _ => measureReal_nonneg) (fun n => ?_) (h (ε/2) (half_pos hε))
-    exact measureReal_mono (fun ω (hω : ε ≤ _) => show ε/2 < _ by linarith)
+    exact measureReal_mono (fun ω (hω : ε ≤ _) => show ε/2 < |X n ω - Z ω| by linarith)
 
 /-- Convergence in law (Mathlib's weak convergence of the laws, as probability
 measures) is the convergence `E f(Xₙ) → E f(X)` for every continuous bounded
@@ -139,7 +139,7 @@ private lemma eLpNorm_ofReal_eq_lintegral (P : Measure Ω) (f : Ω → ℝ) {p :
     eLpNorm f (ENNReal.ofReal p) P = (∫⁻ ω, (‖f ω‖₊ : ℝ≥0∞) ^ p ∂P) ^ (1 / p) := by
   rw [eLpNorm_eq_eLpNorm' (ENNReal.ofReal_ne_zero_iff.mpr hp) ENNReal.ofReal_ne_top hf,
     ENNReal.toReal_ofReal hp.le]
-  simp [eLpNorm', enorm_eq_nnnorm]
+  simp [eLpNorm', eNorm_eq_nnNorm]
 
 private lemma integral_abs_rpow_eq_toReal (P : Measure Ω) (f : Ω → ℝ) {p : ℝ} (hp : 0 < p)
     (hf : MemLp f (ENNReal.ofReal p) P) :
@@ -151,8 +151,8 @@ private lemma integral_abs_rpow_eq_toReal (P : Measure Ω) (f : Ω → ℝ) {p :
         (hf.aestronglyMeasurable.norm.aemeasurable.pow_const p).aestronglyMeasurable)]
     congr 1
     refine lintegral_congr fun ω => ?_
-    rw [← ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) hp.le, ← Real.enorm_eq_ofReal_abs,
-      enorm_eq_nnnorm]
+    rw [← ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) hp.le, ← Real.eNorm_eq_ofReal_abs,
+      eNorm_eq_nnNorm]
   · have h := hf.eLpNorm_lt_top
     rw [eLpNorm_ofReal_eq_lintegral P f hp hf.aestronglyMeasurable] at h
     intro htop
@@ -267,7 +267,7 @@ theorem source_mean_convergence_absolute_moments (P : Measure Ω) [IsProbability
           (‖x‖₊ : ℝ≥0∞) ^ q ≤ (‖z‖₊ : ℝ≥0∞) ^ q + (‖x - z‖₊ : ℝ≥0∞) ^ q := by
         have htri : (‖x‖₊ : ℝ≥0∞) ≤ (‖z‖₊ : ℝ≥0∞) + ‖x - z‖₊ := by
           have : ‖x‖₊ ≤ ‖z‖₊ + ‖x - z‖₊ := by
-            simpa using nnnorm_add_le z (x - z)
+            simpa using nnNorm_add_le z (x - z)
           exact_mod_cast this
         calc (‖x‖₊ : ℝ≥0∞) ^ q ≤ ((‖z‖₊ : ℝ≥0∞) + ‖x - z‖₊) ^ q :=
               ENNReal.rpow_le_rpow htri hq.le
@@ -287,7 +287,7 @@ theorem source_mean_convergence_absolute_moments (P : Measure Ω) [IsProbability
             ≤ ∫⁻ ω, (‖X n ω‖₊ : ℝ≥0∞) ^ q + (‖X n ω - Z ω‖₊ : ℝ≥0∞) ^ q ∂P :=
               lintegral_mono fun ω => by
                 have h := hpt (Z ω) (X n ω)
-                rwa [← nnnorm_neg (Z ω - X n ω), neg_sub] at h
+                rwa [← nnNorm_neg (Z ω - X n ω), neg_sub] at h
           _ = _ := lintegral_add_left' (hmX n) _
   have hfin := (ENNReal.tendsto_toReal hB).comp hA
   simpa only [Function.comp_def, ← (integral_abs_rpow_eq_toReal P _ hq (hXq _)).1,
@@ -387,7 +387,7 @@ theorem source_moments_not_preserved_by_other_modes :
   have hm (n : ℕ) : Measurable (X n) :=
     measurable_const.indicator (measurableSet_Icc.preimage measurable_id)
   have hL (n : ℕ) (r : ℝ≥0∞) : MemLp (X n) r P :=
-    (memLp_const _).indicator (measurableSet_Icc.preimage measurable_id)
+    (memLp_const _).indicator ((measurableSet_Icc (a := (0:ℝ))).preimage measurable_id).nullMeasurableSet
   obtain ⟨-, hprob, habs, -⟩ := source_uniform_spike_convergence P id measurable_id hU
   have hnn (n : ℕ) (ω : ℝ) : 0 ≤ X n ω :=
     indicator_nonneg (fun _ _ => by positivity) ω

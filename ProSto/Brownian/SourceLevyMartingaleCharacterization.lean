@@ -17,7 +17,7 @@ theorem levy_filtered_brownian_of_coordinate_martingales
     (hprod : ∀ i j, Martingale (fun t ω => B t ω i*B t ω j-(t:ℝ)*(if i=j then 1 else 0)) F P) :
     IsSourceFilteredBrownianFromStart d P F B := by
   have ha (r) : Measurable[F r] (B r) := by
-    letI : MeasurableSpace Ω := F r
+    let : MeasurableSpace Ω := F r
     exact Measurable.of_eval (fun i => ((hm i).1 r).measurable)
   suffices h : ∀ s t : ℝ≥0, s<t → HasLaw (fun ω => B t ω-B s ω) (sourceBrownianGaussian d (t-s)) P ∧
       Indep (MeasurableSpace.comap (fun ω => B t ω-B s ω) inferInstance) (F s) P from
@@ -30,7 +30,7 @@ theorem levy_filtered_brownian_of_coordinate_martingales
   by_cases hp : P A=0
   · rw [Measure.restrict_eq_zero.mpr hp, Measure.map_zero, hp, zero_smul]
   let Q := ProbabilityTheory.cond P A
-  haveI : IsProbabilityMeasure Q := cond_isProbabilityMeasure hp
+  have : IsProbabilityMeasure Q := cond_isProbabilityMeasure hp
   have hQ : Q.map D = sourceBrownianGaussian d (t-s) := by
     apply source_vector_law_eq_of_dot_laws
     intro u

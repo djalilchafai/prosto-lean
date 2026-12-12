@@ -144,7 +144,8 @@ theorem stable_nonneg (h : Setting P ℱ M a V) (Y : Ω → ℝ) (hYm : Strongly
       (g : Ω → E), ∫ ω, g ω ∂Q = (1 / m) • ∫ ω, Y ω • g ω ∂P := by
     intro E _ _ _ g
     rw [integral_withDensity_eq_integral_smul hw, ← integral_smul]
-    congr 1; funext ω
+    refine integral_congr_ae (ae_of_all _ fun ω => ?_)
+    dsimp only
     rw [NNReal.smul_def, smul_smul]
     congr 1
     simp only [w, Real.coe_toNNReal _ (div_nonneg (hY0 ω) hm.le)]
@@ -155,10 +156,13 @@ theorem stable_nonneg (h : Setting P ℱ M a V) (Y : Ω → ℝ) (hYm : Strongly
     intro u
     have e1 : (fun n => ∫ ω, cexp ((u * (M n ω / a n) : ℝ) * I) ∂Q) =
         fun n => (1 / m) • ∫ ω, (Y ω : ℂ) * cexp ((u * M n ω / a n : ℝ) * I) ∂P := by
-      funext n; rw [hQ]; congr 1; congr 1; funext ω; rw [Complex.real_smul, mul_div_assoc]
+      funext n; rw [hQ]
+      refine congrArg (fun z : ℂ => (1 / m) • z) (integral_congr_ae (ae_of_all _ fun ω => ?_))
+      dsimp only
+      rw [Complex.real_smul, mul_div_assoc]
     have e2 : ∫ ω, (Real.exp (-(u ^ 2 * ((V ω).toNNReal : ℝ) / 2)) : ℂ) ∂Q =
         (1 / m) • ∫ ω, (Y ω : ℂ) * (Real.exp (-(u ^ 2 * V ω / 2)) : ℂ) ∂P := by
-      rw [hQ]; congr 1; refine integral_congr_ae ?_
+      rw [hQ]; refine congrArg (fun z : ℂ => (1 / m) • z) (integral_congr_ae ?_)
       filter_upwards [h.V_nonneg] with ω hω
       have hω' : 0 ≤ V ω := hω
       rw [Complex.real_smul, Real.coe_toNNReal _ hω']

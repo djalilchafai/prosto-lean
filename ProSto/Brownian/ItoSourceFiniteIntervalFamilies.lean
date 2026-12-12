@@ -41,12 +41,12 @@ def integrand (a : ItoSourceIntervalFamily P F ι) (p : ℝ × Ω) : ℝ :=
 
 lemma sum_memLp (hB : IsSourceFilteredBrownianFromStart d P F B) (j : Fin d)
     (a : ItoSourceIntervalFamily P F ι) : MemLp (a.sum (B := B) j) 2 P := by
-  exact memLp_finset_sum Finset.univ (fun i _ =>
+  exact memLp_finsetSum Finset.univ (fun i _ =>
     itoSourceWeightedIncrement_memLp hB j (a.ordered i) (a.measurable i) (a.memLp i))
 
 lemma integrand_memLp (a : ItoSourceIntervalFamily P F ι) :
     MemLp a.integrand 2 ((volume : Measure ℝ).prod P) := by
-  exact memLp_finset_sum Finset.univ (fun i _ => itoSourceTimeAtom_memLp P (a.coefficient i)
+  exact memLp_finsetSum Finset.univ (fun i _ => itoSourceTimeAtom_memLp P (a.coefficient i)
     ((a.measurable i).mono (F.le _) le_rfl) (a.memLp i) (a.ordered i))
 
 lemma sum_product_gram (hB : IsSourceFilteredBrownianFromStart d P F B) (j : Fin d)

@@ -72,7 +72,7 @@ theorem constructCmPathLaw_selectedPrefix_suffix_cylinder
   let I := {a : Fin (t + 1) → E // a ∈ C ∧ a (Fin.last t) = b 0}
   let event (a : I) := {ω | ProSto.Poisson.nonExplosionPathPrefixE t ω = a.val ∧
     constructCmPathSuffixSegment t m ω = b}
-  letI : Countable I := Subtype.val_injective.countable
+  let : Countable I := Subtype.val_injective.countable
   have hDisj : Pairwise (Function.onFun Disjoint event) := by
     intro a₁ a₂ hne
     change Disjoint (event a₁) (event a₂)
@@ -82,6 +82,7 @@ theorem constructCmPathLaw_selectedPrefix_suffix_cylinder
     apply Subtype.ext
     exact hω₁.1.symm.trans hω₂.1
   have hMeas (a : I) : MeasurableSet (event a) := by
+    simp only [event, Set.ofPred_and]
     apply MeasurableSet.inter
     · exact (measurableSet_singleton a.val).preimage
         (ProSto.Poisson.measurable_nonExplosionPathPrefixE (E := E) t)

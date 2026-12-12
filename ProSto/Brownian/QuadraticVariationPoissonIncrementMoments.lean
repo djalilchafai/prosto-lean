@@ -13,20 +13,20 @@ instance qvCenteredPoissonLaw_probability (h : ℝ≥0) : IsProbabilityMeasure (
   infer_instance
 
 theorem qvCenteredPoissonLaw_memLp_four (h : ℝ≥0) : MemLp (id : ℝ → ℝ) 4 (qvCenteredPoissonLaw h) := by
-  haveI : IsProbabilityMeasure (realPoissonUnitLaw h) := by unfold realPoissonUnitLaw;infer_instance
+  have : IsProbabilityMeasure (realPoissonUnitLaw h) := by unfold realPoissonUnitLaw;infer_instance
   have hl : HasLaw (fun x : ℝ => x-(h:ℝ)) (qvCenteredPoissonLaw h) (realPoissonUnitLaw h) := ⟨by fun_prop,rfl⟩
   have hid : HasLaw (id : ℝ → ℝ) (qvCenteredPoissonLaw h) (qvCenteredPoissonLaw h) := ⟨measurable_id.aemeasurable,Measure.map_id⟩
   exact (hl.identDistrib hid).memLp_iff.mp ((qvPoisson_memLp_four h).sub (memLp_const _))
 
 theorem qvCenteredPoissonLaw_mean (h : ℝ≥0) : (∫ x : ℝ,x ∂qvCenteredPoissonLaw h)=0 := by
-  haveI : IsProbabilityMeasure (realPoissonUnitLaw h) := by unfold realPoissonUnitLaw;infer_instance
+  have : IsProbabilityMeasure (realPoissonUnitLaw h) := by unfold realPoissonUnitLaw;infer_instance
   rw [qvCenteredPoissonLaw,integral_map (by fun_prop) (by fun_prop),
     integral_sub (show Integrable (fun x : ℝ => x) (realPoissonUnitLaw h) from integrable_id_realPoissonUnitLaw h) (integrable_const _),
     integral_id_realPoissonUnitLaw,integral_const]
   simp
 
 theorem qvCenteredPoissonLaw_variance (h : ℝ≥0) : Var[id;qvCenteredPoissonLaw h]=(h:ℝ) := by
-  haveI : IsProbabilityMeasure (realPoissonUnitLaw h) := by unfold realPoissonUnitLaw;infer_instance
+  have : IsProbabilityMeasure (realPoissonUnitLaw h) := by unfold realPoissonUnitLaw;infer_instance
   have hl : HasLaw (fun x : ℝ => x-(h:ℝ)) (qvCenteredPoissonLaw h) (realPoissonUnitLaw h) := ⟨by fun_prop,rfl⟩
   rw [← hl.variance_eq,variance_sub_const (X := fun x : ℝ => x) measurable_id.aestronglyMeasurable]
   exact poissonBus_real_poisson_variance h

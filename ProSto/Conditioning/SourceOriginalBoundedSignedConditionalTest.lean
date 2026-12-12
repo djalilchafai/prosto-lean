@@ -81,7 +81,7 @@ theorem source_bounded_signed_test_transported_conditional_kernel
     let ρ := P.map (fun ω => (Y ω,(h (X ω) : ℝ)))
     let _ : IsProbabilityMeasure ρ :=
       (Measure.isProbabilityMeasure_map_iff
-        (hY.prodMk (measurable_subtype_coe.comp (h.measurable.comp hX))).aemeasurable).mpr inferInstance
+        (hY.prodMk (measurable_subtypeVal.comp (h.measurable.comp hX))).aemeasurable).mpr inferInstance
     let K := transportedConditionalKernel ρ z₀ D hD h
     ∀ (φ : E → ℝ), Measurable φ → (∃ C : ℝ, ∀ x, |φ x| ≤ C) →
       P[(fun ω => φ (X ω)) | MeasurableSpace.comap Y inferInstance] =ᵐ[P]

@@ -41,7 +41,7 @@ theorem setVisitCount_hasSum (F : Set E) (a : ℕ) (w : ℕ → E) :
   have hw (n : ℕ) : ENat.toENNRealRingHom (f n) = g n := by
     by_cases h : w (n+a) ∈ F <;> simp [f, g, h, Set.indicator]
   have hh : HasSum g ((setVisitCountFrom F a w : ℕ∞) : ℝ≥0∞) :=
-    (setVisitCount_realSum F a w).symm ▸ ENNReal.summable.hasSum
+    (setVisitCount_realSum F a w).symm ▸ CompleteLattice.summable.hasSum
   apply ENat.isClosedEmbedding_toENNReal.isInducing.tendsto_nhds_iff.mpr
   change Filter.Tendsto (fun s : Finset ℕ => ENat.toENNRealRingHom (∑ i ∈ s, f i)) _ _
   change Filter.Tendsto (fun s : Finset ℕ => ∑ i ∈ s, g i) _ _ at hh

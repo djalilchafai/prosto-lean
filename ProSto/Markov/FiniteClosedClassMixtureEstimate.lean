@@ -22,9 +22,9 @@ theorem finite_class_mixture_limit_estimate (R : Set E) [DecidablePred (· ∈ R
   have van m : Tendsto (D m) atTop (𝓝 0) := by
     have cell (z : E) : Tendsto (fun n => if z∈R then w m z * |h n z-g z| else 0) atTop (𝓝 0) := by
       by_cases hz : z∈R
-      · simpa only [if_pos hz,sub_self,abs_zero,mul_zero] using
+      · simpa only [ite_eq_left hz,sub_self,abs_zero,mul_zero] using
           (tendsto_const_nhds (x:=w m z)).mul ((rec z hz).sub_const (g z)).abs
-      · simp only [if_neg hz];exact tendsto_const_nhds
+      · simp only [ite_eq_right hz];exact tendsto_const_nhds
     simpa only [Finset.sum_const_zero] using tendsto_finsetSum Finset.univ (fun z _ => cell z)
   have estimate m n : |v (m+n)-c m| ≤ D m n + T m := by
     rw [semigroup]
@@ -35,7 +35,7 @@ theorem finite_class_mixture_limit_estimate (R : Set E) [DecidablePred (· ∈ R
     rw [←mul_sub,abs_mul,abs_of_nonneg (pos m z)]
     by_cases hz : z∈R
     · simp [hz]
-    · simpa only [if_neg hz,zero z hz,sub_zero,abs_of_nonneg (bound n z).1,zero_add] using
+    · simpa only [ite_eq_right hz,zero z hz,sub_zero,abs_of_nonneg (bound n z).1,zero_add] using
         (mul_le_mul_of_nonneg_left (bound n z).2 (pos m z)).trans_eq (mul_one _)
   apply Metric.tendsto_atTop.mpr
   intro ε he

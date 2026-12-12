@@ -35,7 +35,7 @@ theorem source_cvAperExp_invariant_law_exists_unique (K : E → E → ℝ)
     constructor
     show sourceReversibleWeightMeasure π Set.univ=1
     rw [sourceReversibleWeightMeasure,Measure.sum_apply _ MeasurableSet.univ]
-    simp only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]
+    simp only [smul_apply,smul_eq_mul,measure_univ,mul_one]
     exact hπs
   refine ⟨μ,⟨hμp,by simpa only [hμs] using hπ⟩,?_⟩
   rintro μ' ⟨hμ',hInv'⟩

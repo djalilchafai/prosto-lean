@@ -140,7 +140,7 @@ theorem source_ereal_limit_finite_of_liminf_enorm (x : ℕ → ℝ) {l : EReal}
       intro M hM
       filter_upwards [(EReal.tendsto_nhds_bot_iff_real.mp hl) (-M)] with n hn
       have hn' : x n < -M := by exact_mod_cast hn
-      rw [Real.enorm_eq_ofReal_abs]
+      rw [Real.eNorm_eq_ofReal_abs]
       exact ENNReal.ofReal_le_ofReal (by rw [abs_of_neg (by linarith)]; linarith)
   | top =>
       exfalso
@@ -148,12 +148,12 @@ theorem source_ereal_limit_finite_of_liminf_enorm (x : ℕ → ℝ) {l : EReal}
       intro M hM
       filter_upwards [(EReal.tendsto_nhds_top_iff_real.mp hl) M] with n hn
       have hn' : M < x n := by exact_mod_cast hn
-      rw [Real.enorm_eq_ofReal_abs]
+      rw [Real.eNorm_eq_ofReal_abs]
       exact ENNReal.ofReal_le_ofReal (by rw [abs_of_pos (by linarith)]; linarith)
   | coe r =>
       have hr : Tendsto x atTop (𝓝 r) := EReal.tendsto_coe.mp hl
       refine ⟨r, hr, ?_⟩
-      exact ((continuous_enorm.tendsto r).comp hr).liminf_eq.symm
+      exact ((continuous_eNorm.tendsto r).comp hr).liminf_eq.symm
 
 /-- Source lines 2216–2221: `N_∞([a,b],X) < ∞` a.s. on a measurable event
 `Ω_{a,b}`; a.s. simultaneously for all rationals `a<b`; hence (lemma `mondes`)
@@ -199,12 +199,12 @@ theorem source_submartingale_L1_bounded_convergence_via_upcrossings
   -- Fatou
   have hXmeas : ∀ n, Measurable (X n) := fun n => ((hAd n).mono (ℱ.le n)).measurable
   set g : Ω → ℝ≥0∞ := fun ω => liminf (fun n => ‖X n ω‖ₑ) atTop with hgdef
-  have hgmeas : Measurable g := Measurable.liminf fun n => (hXmeas n).enorm
+  have hgmeas : Measurable g := Measurable.liminf fun n => (hXmeas n).eNorm
   obtain ⟨C, hC⟩ := hBound
   have hFatou : (∫⁻ ω, g ω ∂μ) ≤ ENNReal.ofReal C := by
-    refine (lintegral_liminf_le' fun n => (hXmeas n).enorm.aemeasurable).trans ?_
+    refine (lintegral_liminf_le' fun n => (hXmeas n).eNorm.aemeasurable).trans ?_
     refine liminf_le_of_frequently_le' (Eventually.of_forall fun n => ?_).frequently
-    rw [← ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)]
+    rw [← ofReal_integral_norm_eq_lintegral_eNorm (hX.integrable n)]
     exact ENNReal.ofReal_le_ofReal (by simpa [Real.norm_eq_abs] using hC ⟨n, rfl⟩)
   have hgfin : (∫⁻ ω, g ω ∂μ) < ⊤ := lt_of_le_of_lt hFatou ENNReal.ofReal_lt_top
   have hglt : ∀ᵐ ω ∂μ, g ω < ⊤ := ae_lt_top hgmeas hgfin.ne
@@ -216,7 +216,7 @@ theorem source_submartingale_L1_bounded_convergence_via_upcrossings
     if h : ∃ r : ℝ, Tendsto (fun n => X n ω) atTop (𝓝 r) ∧ ‖r‖ₑ = g ω then h.choose else 0
   have hL : ∀ᵐ ω ∂μ, Tendsto (fun n => X n ω) atTop (𝓝 (L ω)) ∧ ‖L ω‖ₑ = g ω := by
     filter_upwards [hreal] with ω hω
-    simp only [L, dif_pos hω]
+    simp only [L, dite_eq_left hω]
     exact hω.choose_spec
   have hLmeas : AEStronglyMeasurable L μ :=
     aestronglyMeasurable_of_tendsto_ae atTop (fun n => (hXmeas n).aestronglyMeasurable)

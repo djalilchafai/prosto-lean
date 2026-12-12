@@ -33,9 +33,9 @@ theorem source_scalar_brownian_iff_gaussian_centered_min
     have hB := isBrownianReal_of_gaussian_centered_min_second_moment X hg hmean hmin hc
     refine ⟨fun n u _ hu => hB.hasIndepIncrements n u hu.monotone,?_⟩
     intro s t hst
-    have hv : nndist (t:ℝ) (s:ℝ)=t-s := by
+    have hv : nnDist (t:ℝ) (s:ℝ)=t-s := by
       apply NNReal.eq
-      rw [coe_nndist,Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr (show (s:ℝ)≤t from hst)),NNReal.coe_sub hst]
+      rw [coe_nnDist,Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr (show (s:ℝ)≤t from hst)),NNReal.coe_sub hst]
     convert hB.hasLaw_sub t s using 1
     congr 1
     exact hv.symm

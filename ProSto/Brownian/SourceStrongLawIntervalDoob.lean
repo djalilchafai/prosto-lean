@@ -60,10 +60,10 @@ theorem IsFrenchSourceBrownian.strongLaw_interval_doob
   let d := denseSeq (Icc a b)
   have hX := hB.toIsEnglishSourceBrownian.zeroStart_coordinate_isBrownianReal h0 0
   have hm (t : ℝ≥0) : Measurable (X t) := (measurable_pi_apply 0).comp (hB.measurable t)
-  have hcX := hX.cont.mono fun _ hc => hc.comp (continuous_subtype_val (p := (· ∈ Icc a b)))
+  have hcX := hX.cont.mono fun _ hc => hc.comp (continuous_subtypeVal (p := (· ∈ Icc a b)))
   have hcY : ∀ᵐ ω ∂P, Continuous (fun t : Icc a b => Y t ω) := by
     filter_upwards [hcX] with ω hc
-    exact hc.div (NNReal.continuous_coe.comp continuous_subtype_val)
+    exact hc.div (NNReal.continuous_coe.comp continuous_subtypeVal)
       (fun t => ne_of_gt (by exact_mod_cast ha.trans_le t.prop.1))
   have hAm := intervalSquareSup_aemeasurable hm hcX
   have hRm := intervalSquareSup_aemeasurable (X := Y) (fun t => (hm t).div_const _) hcY

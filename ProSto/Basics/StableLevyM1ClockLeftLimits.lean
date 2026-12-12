@@ -54,7 +54,7 @@ theorem stableLevyM1ClockPlus_leftLim (u : ℕ → ℝ≥0) (hu : ∀ j,0 < u j)
   · subst t
     rw [leftLim_eq_of_isBot (show IsBot (0 : ℝ≥0) from fun _ => bot_le),
       stableLevyM1ClockPlus_zero u hu,stableLevyM1ClockMinus_zero]
-  · haveI : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,pos_iff_ne_zero.mpr ht⟩
+  · have : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,pos_iff_ne_zero.mpr ht⟩
     exact leftLim_eq_of_tendsto (stableLevyM1ClockPlus_left_tendsto u t)
 
 end ProSto.Basics

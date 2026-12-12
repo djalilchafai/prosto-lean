@@ -22,7 +22,7 @@ lemma continuousLocal_localizedClockLimit_adapted (C : SourceLocalizedQuadraticC
   let D : ℕ → Ω → ℝ := fun n => C.clock n t
   have hs (n : ℕ) : StronglyMeasurable[F t] (D n) := (C.intrinsic n).adapted t
   change StronglyMeasurable[F t] (fun ω => (liminf (fun n => (D n ω : EReal)) atTop).toReal)
-  letI : MeasurableSpace Ω := F t
+  let : MeasurableSpace Ω := F t
   have hk (n : ℕ) : Measurable (fun ω => (D n ω : EReal)) :=
     (hs n).measurable.coe_real_ereal
   exact ((Measurable.liminf hk).ereal_toReal).stronglyMeasurable

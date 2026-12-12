@@ -16,7 +16,7 @@ namespace ProSto.Conditioning
     sourceConditionalLpNorm (mΩ:=mΩ) P B hB X hX.aestronglyMeasurable p =ᵐ[P]
       fun ω => ENNReal.ofReal ((sourceSignedConditionalCandidate P B hB (fun ω => |X ω|^p.toReal)
         (sourceGeneralHolder_moment_integrable (mΩ:=mΩ) P X p hp hpt hX) ω)^(1/p.toReal)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let U := sourceEssentialNormInput P X hX.aestronglyMeasurable
   have hU := sourceEssentialNormInput_measurable P X hX.aestronglyMeasurable
   let F := fun ω => |X ω|^p.toReal
@@ -28,7 +28,7 @@ namespace ProSto.Conditioning
     change U ω = _ at hu
     rw [hu,hf]
     change ‖X ω‖ₑ^p.toReal = ENNReal.ofReal (|X ω|^p.toReal)
-    rw [Real.enorm_eq_ofReal_abs,ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) ENNReal.toReal_nonneg]
+    rw [Real.eNorm_eq_ofReal_abs,ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) ENNReal.toReal_nonneg]
   have hce := (sourcePositiveCandidate_congr_ae P B hB (fun ω => (U ω)^p.toReal)
     (sourceIntegrableOfReal P F hF) (hU.pow_const p.toReal)
     (sourceIntegrableOfReal_measurable P F hF) he).trans

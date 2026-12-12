@@ -38,7 +38,7 @@ theorem real_moment_order_tendsto_zero
     intro n
     let f : Ω → ENNReal := fun ω => (‖Y n ω‖₊ : ENNReal)
     have hf : AEMeasurable f μ := by
-      exact (measurable_coe_nnreal_ennreal.comp (measurable_nnnorm.comp (hY n))).aemeasurable
+      exact (measurable_coe_nnreal_ennreal.comp (measurable_nnNorm.comp (hY n))).aemeasurable
     simpa [f] using probability_lintegral_rpow_le μ f hf
       (lt_of_lt_of_le zero_lt_one hp) hpq
 

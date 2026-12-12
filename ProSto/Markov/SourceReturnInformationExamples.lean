@@ -37,12 +37,12 @@ theorem iid_mean_by_survival_series (p : E → ℝ≥0∞) (hs : ∑' y,p y=1) (
   have surv (x : E) (n : ℕ) : (canonicalSourceLawFrom K hr x).measure
       {ω | beforeReturnTime (actualFirstReturn x) n ω}=(1-p x)^n := by
     let L := canonicalSourceLawFrom K hr x
-    letI := L.probability
+    let := L.probability
     let A := fun n => {ω | beforeReturnTime (actualFirstReturn x) n ω}
     change L.measure (A n)=_
     induction n with
     | zero =>
-      have he : A 0=univ := by ext; simp [A,before_actualFirstReturn_iff]; omega
+      have he : A 0=univ := by ext; simp [A,before_actualFirstReturn_iff]
       simp [he]
     | succ n ih =>
       let B := {ω | actualPositiveHitTime x ω=((n+1:ℕ):WithTop ℕ)}
@@ -109,7 +109,7 @@ theorem finite_irreducible_return_information [Finite E] (K : E → E → ℝ≥
     ∀ π : Measure E, IsProbabilityMeasure π → chapterInvariantMeasure K π →
       ∀ x, π {x}=(canonicalMeanReturnTime K hr x)⁻¹ ∧ canonicalMeanReturnTime K hr x=(π {x})⁻¹ := by
   classical
-  letI := Fintype.ofFinite E
+  let := Fintype.ofFinite E
   have hc := finite_irreducible_positiveRecurrent K hr hi x₀
   refine ⟨?_,?_,?_⟩
   · intro ω
@@ -120,7 +120,7 @@ theorem finite_irreducible_return_information [Finite E] (K : E → E → ℝ≥
   · intro μ hf
     have eqμ := congrArg (fun η : Measure E => η univ) (Measure.sum_smul_dirac μ)
     rw [Measure.sum_apply _ MeasurableSet.univ,tsum_fintype] at eqμ
-    simp only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one] at eqμ
+    simp only [smul_apply,smul_eq_mul,measure_univ,mul_one] at eqμ
     exact eqμ ▸ ENNReal.sum_lt_top.mpr fun y _ => lt_top_iff_ne_top.mpr (hf y)
   · rcases (positive_null_invariant_measure_dichotomy K hr hi hc.1 x₀).2 with h|h
     · refine ⟨h.1,h.2.2.1,fun π hπ hμ x => ?_⟩

@@ -13,13 +13,13 @@ theorem stableLevyCompoundPath_second_bounded_marks (μ : Measure ℝ) [IsProbab
     (rate : ℝ) (hr : 0 < rate) (b : ℝ≥0) (hb : ∀ᵐ x : ℝ ∂μ, |x| ≤ (b : ℝ)) (t : ℝ≥0) :
     (∫ ω : StableLevyCompoundPathSample, (stableLevyCompoundPath ω t)^2 ∂stableLevyCompoundPathInput μ rate) =
       rate*(t : ℝ)*Var[id;μ] + ((rate*(t : ℝ))^2+rate*(t : ℝ))*(∫ x : ℝ,x ∂μ)^2 := by
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   let Q := stableLevyCompoundPathInput μ rate
   let N : StableLevyCompoundPathSample → ℕ := fun ω => sourcePoissonCount ω.1.val t
   let G : ℕ → (ℕ → ℝ) → ℝ := fun n z => (∑ i ∈ Finset.range n,z i)^2
   let K : ℕ → ℝ := fun n => ((b : ℝ)*(n : ℝ))^2
-  have hN : Measurable N := (measurable_sourcePoissonCount _).comp (measurable_subtype_coe.comp measurable_fst)
+  have hN : Measurable N := (measurable_sourcePoissonCount _).comp (measurable_subtypeVal.comp measurable_fst)
   have hG (n : ℕ) : Measurable (G n) := (Finset.measurable_sum _ (fun i _ => measurable_pi_apply i)).pow_const 2
   have hK (n : ℕ) : ∀ᵐ ω ∂Q, ‖G n ω.2‖ ≤ K n := by
     filter_upwards [stableLevyCompoundPath_partial_sum_bound_ae μ rate hr b hb] with ω hω
@@ -36,7 +36,7 @@ theorem stableLevyCompoundPath_second_bounded_marks (μ : Measure ℝ) [IsProbab
   have hKC : Integrable (fun ω => K (N ω)) Q :=
     (memLp_two_iff_integrable_sq hn2.aestronglyMeasurable).mp hn2
   have hNX : IndepFun N Prod.snd Q := indepFun_prod
-    ((measurable_sourcePoissonCount _).comp measurable_subtype_coe) measurable_id
+    ((measurable_sourcePoissonCount _).comp measurable_subtypeVal) measurable_id
   have hh := stableLevy_countable_selection_condExp_integrable_bound Q N hN Prod.snd measurable_snd hNX G hG K hK hKC
   have hM : Q.map Prod.snd = stableLevyOriginalIidLaw μ :=
     (measurePreserving_snd : MeasurePreserving Prod.snd Q (stableLevyOriginalIidLaw μ)).map_eq
@@ -63,7 +63,7 @@ theorem stableLevyCompoundPath_variance_bounded_marks (μ : Measure ℝ) [IsProb
     (rate : ℝ) (hr : 0 < rate) (b : ℝ≥0) (hb : ∀ᵐ x : ℝ ∂μ, |x| ≤ (b : ℝ)) (t : ℝ≥0) :
     Var[(fun ω : StableLevyCompoundPathSample => stableLevyCompoundPath ω t);stableLevyCompoundPathInput μ rate] =
       rate*(t : ℝ)*(∫ x : ℝ,x^2 ∂μ) := by
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   have hv := variance_eq_sub (stableLevyCompoundPath_memLp_two_bounded_marks μ rate hr b hb t)
   simp only [Pi.pow_apply] at hv
   rw [stableLevyCompoundPath_second_bounded_marks μ rate hr b hb t,

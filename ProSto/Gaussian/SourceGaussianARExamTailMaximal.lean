@@ -285,7 +285,7 @@ theorem gaussian_ar_tail_borel_cantelli {Ω : Type*} [MeasurableSpace Ω]
     (∑' n, P {ω | ENNReal.ofReal c ≤ ⨆ k, ENNReal.ofReal |gaussianARExamTail θ ε n k ω|}) < ∞ ∧
     ∀ᵐ ω ∂P, ∀ᶠ n : ℕ in atTop, ∀ k, |gaussianARExamTail θ ε n k ω| < c := by
   have hs := (tail_energy_summable θ hθ).div_const (c^2)
-  have hbound := (ENNReal.tsum_le_tsum (fun n => gaussian_ar_tail_infinite_maximal
+  have hbound := (tsum_le_tsum (fun n => gaussian_ar_tail_infinite_maximal
     P θ hθ ε hm hi hl n c hc)).trans_lt hs.tsum_ofReal_ne_top.lt_top
   refine ⟨hbound, ?_⟩
   filter_upwards [ae_eventually_notMem hbound.ne] with ω hω

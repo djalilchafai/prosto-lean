@@ -25,8 +25,8 @@ theorem uniformUnitProjection_has_law :
     HasLaw uniformUnitProjection (volume : Measure unitInterval) uniformUnitLaw := by
   refine ⟨uniformUnitProjection_measurable.aemeasurable, ?_⟩
   have hcoe : (volume : Measure unitInterval).map Subtype.val = uniformUnitLaw := by
-    simpa [uniformUnitLaw] using unitInterval.measurePreserving_coe.map_eq
-  rw [← hcoe, Measure.map_map uniformUnitProjection_measurable measurable_subtype_coe]
+    simpa [uniformUnitLaw] using unitInterval.measurePreserving_subtypeVal.map_eq
+  rw [← hcoe, Measure.map_map uniformUnitProjection_measurable measurable_subtypeVal]
   have h : uniformUnitProjection ∘ (Subtype.val : unitInterval → ℝ) = id := by
     funext x
     exact uniformUnitProjection_coe x
@@ -35,7 +35,7 @@ theorem uniformUnitProjection_has_law :
 theorem standardBorel_uniform_simulation_companion
     {E : Type*} [MeasurableSpace E] [StandardBorelSpace E]
     (μ : Measure E) [IsProbabilityMeasure μ] : UniformSimulable μ := by
-  letI : Nonempty E := nonempty_of_isProbabilityMeasure μ
+  let : Nonempty E := nonempty_of_isProbabilityMeasure μ
   obtain ⟨f, hf, hmap⟩ := μ.exists_measurable_map_eq
   have hlaw : HasLaw f μ (volume : Measure unitInterval) := ⟨hf.aemeasurable,hmap⟩
   exact ⟨f ∘ uniformUnitProjection,hf.comp uniformUnitProjection_measurable,

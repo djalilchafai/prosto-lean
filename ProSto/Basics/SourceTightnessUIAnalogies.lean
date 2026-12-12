@@ -42,16 +42,16 @@ theorem source_compactSublevelPotential_of_bounded_first_moment
     (μ : Measure Ω) (X : ι → Ω → ℝ) (hX : ∀ i, Measurable (X i))
     {C : ℝ≥0∞} (hC : C ≠ ∞) (hbound : ∀ i, ∫⁻ ω, (‖X i ω‖₊ : ℝ≥0∞) ∂μ ≤ C) :
     HasCompactSublevelPotential (tightUiLaws μ X) := by
-  refine ⟨fun x => (‖x‖₊ : ℝ≥0∞), measurable_nnnorm.coe_nnreal_ennreal, ?_, C, hC, ?_⟩
+  refine ⟨fun x => (‖x‖₊ : ℝ≥0∞), measurable_nnNorm.coe_nnreal_ennreal, ?_, C, hC, ?_⟩
   · intro r hr
     have : {x : ℝ | (‖x‖₊ : ℝ≥0∞) ≤ r} = Metric.closedBall 0 r.toReal := by
       ext x
       simp only [mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right]
-      rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm, ENNReal.ofReal_le_iff_le_toReal hr]
+      rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm, ENNReal.ofReal_le_iff_le_toReal hr]
     rw [this]
     exact isCompact_closedBall 0 _
   · intro i
-    rw [lintegral_map measurable_nnnorm.coe_nnreal_ennreal (hX i)]
+    rw [lintegral_map measurable_nnNorm.coe_nnreal_ennreal (hX i)]
     exact hbound i
 
 /-- Source u.i. (tail form) of `(X_i)` gives a uniformly bounded first moment. -/
@@ -91,14 +91,14 @@ theorem source_radial_superlinear_potential_iff_ui
     have hmap : ∫⁻ x, (ψ ‖x‖₊ : ℝ≥0∞) ∂(tightUiLaws μ X i) =
         ∫⁻ ω, (ψ ‖X i ω‖₊ : ℝ≥0∞) ∂μ :=
       lintegral_map (f := fun x : ℝ => (ψ ‖x‖₊ : ℝ≥0∞))
-        (hψ.comp measurable_nnnorm).coe_nnreal_ennreal (hX i)
+        (hψ.comp measurable_nnNorm).coe_nnreal_ennreal (hX i)
     exact hmap ▸ hb i
   · rintro ⟨hψ, hs, C, hC, hb⟩
     refine ⟨hψ, hs, C, hC, fun i => ?_⟩
     have hmap : ∫⁻ x, (ψ ‖x‖₊ : ℝ≥0∞) ∂(tightUiLaws μ X i) =
         ∫⁻ ω, (ψ ‖X i ω‖₊ : ℝ≥0∞) ∂μ :=
       lintegral_map (f := fun x : ℝ => (ψ ‖x‖₊ : ℝ≥0∞))
-        (hψ.comp measurable_nnnorm).coe_nnreal_ennreal (hX i)
+        (hψ.comp measurable_nnNorm).coe_nnreal_ennreal (hX i)
     exact hmap ▸ hb i
 
 /-- **Lines 1024–1025 (commented), continued.** The superlinear radial
@@ -140,7 +140,7 @@ theorem source_superlinear_potential_implies_ui
             have := NNReal.coe_le_coe.2 h
             simpa [Real.norm_eq_abs] using this
           have := hR (X i ω) hR'
-          rwa [← ENNReal.ofReal_coe_nnreal, coe_nnnorm, Real.norm_eq_abs]
+          rwa [← ENNReal.ofReal_coe_nnreal, coe_nnNorm, Real.norm_eq_abs]
         · simp [h]
     _ = (c : ℝ≥0∞) * ∫⁻ ω, φ (X i ω) ∂μ := lintegral_const_mul _ (hφ.comp (hX i))
     _ ≤ (c : ℝ≥0∞) * C := by gcongr; exact hmap ▸ hb i
@@ -195,7 +195,7 @@ theorem tightUiCounterexampleX_nnnorm (n : ℕ) (ω : ℝ) :
   unfold tightUiCounterexampleX
   by_cases h : ω ∈ Ioc (0 : ℝ) ((n : ℝ) + 1)⁻¹
   · rw [indicator_of_mem h, indicator_of_mem h]
-    rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm, Real.norm_eq_abs,
+    rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm, Real.norm_eq_abs,
       abs_of_nonneg (by positivity)]
     rw [ENNReal.ofReal_add (by positivity) zero_le_one]
     simp
@@ -259,13 +259,13 @@ theorem source_ui_iff_uniformIntegrable_one
   have htail (i : ι) (C : ℝ≥0) :
       eLpNorm ({x | C ≤ ‖X i x‖₊}.indicator (X i)) 1 μ =
         uiTail μ (fun ω => ‖X i ω‖₊) C := by
-    rw [eLpNorm_one_eq_lintegral_enorm
-      (((hX i).indicator (measurableSet_le measurable_const (hX i).nnnorm)).aestronglyMeasurable)]
+    rw [eLpNorm_one_eq_lintegral_eNorm
+      (((hX i).indicator (measurableSet_le measurable_const (hX i).nnNorm)).aestronglyMeasurable)]
     unfold uiTail
     refine lintegral_congr fun ω => ?_
     by_cases h : C ≤ ‖X i ω‖₊
     · have hm : ω ∈ {x | C ≤ ‖X i x‖₊} := h
-      simp [h, enorm]
+      simp [h, eNorm_eq_nnNorm]
     · have hm : ω ∉ {x | C ≤ ‖X i x‖₊} := h
       simp [h]
   rw [uniformIntegrable_iff le_rfl ENNReal.one_ne_top]
@@ -294,7 +294,7 @@ theorem source_vitali_ui_L1
   have hLY : MemLp Y 1 μ := memLp_one_iff_integrable.2 hY
   have hconv : (fun n => ∫⁻ ω, ‖X n ω - Y ω‖ₑ ∂μ) = fun n => eLpNorm (X n - Y) 1 μ := by
     funext n
-    rw [eLpNorm_one_eq_lintegral_enorm ((hL n).sub hLY).aestronglyMeasurable]
+    rw [eLpNorm_one_eq_lintegral_eNorm ((hL n).sub hLY).aestronglyMeasurable]
     rfl
   rw [hconv, source_ui_iff_uniformIntegrable_one μ X hX]
   have hV := tendstoInMeasure_iff_tendsto_Lp_finite (μ := μ) le_rfl ENNReal.one_ne_top hL hLY
@@ -315,8 +315,8 @@ theorem source_vitali_ui_L1
       · exact (Finset.single_le_sum (f := fun n => eLpNorm (X n - Y) 1 μ)
           (fun _ _ => zero_le) (Finset.mem_range.2 hn)).trans le_self_add
       · exact (hN n (not_lt.1 hn)).trans le_add_self
-    refine ⟨(B + eLpNorm Y 1 μ).toNNReal, fun n => ?_⟩
-    rw [ENNReal.coe_toNNReal (ENNReal.add_ne_top.2 ⟨hBfin, hLY.eLpNorm_ne_top⟩)]
+    refine (iSup_le fun n => ?_ : ⨆ n, eLpNorm (X n) 1 μ ≤ B + eLpNorm Y 1 μ).trans_lt
+      (ENNReal.add_lt_top.2 ⟨hBfin.lt_top, hLY.eLpNorm_lt_top⟩)
     calc eLpNorm (X n) 1 μ = eLpNorm (X n - Y + Y) 1 μ := by rw [sub_add_cancel]
       _ ≤ eLpNorm (X n - Y) 1 μ + eLpNorm Y 1 μ :=
         eLpNorm_add_le le_rfl

@@ -17,9 +17,9 @@ theorem stableLevyJ1AddConstant_space_error (c d : ℝ) (x y : StableLevyJ1Path)
   intro t
   change edist (c+x.val (σ t)) (d+y.val t) ≤ _
   have hb : edist (c+x.val (σ t)) (d+y.val t) ≤ edist c d+edist (x.val (σ t)) (y.val t) := by
-    simp only [edist_eq_enorm_sub]
+    simp only [eDist_eq_eNorm_sub]
     rw [show c+x.val (σ t)-(d+y.val t) = (c-d)+(x.val (σ t)-y.val t) by ring]
-    exact enorm_add_le _ _
+    exact eNorm_add_le _ _
   exact hb.trans (add_le_add le_rfl (le_iSup (fun t => edist (x.val (σ t)) (y.val t)) t))
 
 theorem stableLevyJ1AddConstant_tendsto (c : ℕ → ℝ) (d : ℝ) (x : ℕ → StableLevyJ1Path) (y : StableLevyJ1Path)

@@ -19,7 +19,7 @@ namespace ProSto.Conditioning
     (sourcePositiveConditionalAECandidate P B hB (fun ω => f (X ω,Y ω))
       (sourceNoiseAE_observation_aemeasurable P B hB X Y hX hY f hf) =ᵐ[P]
       fun ω => sourceConditionalNoisePositiveAverage P X f (Y ω)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let X0 := hX.mk X
   let Y0 := SourceNoiseOriginalPMeasurable.mk (mΩ:=mΩ) Y hY
   have hm : Measurable (fun ω => f (X0 ω,Y0 ω)) :=
@@ -52,7 +52,7 @@ namespace ProSto.Conditioning
       (∀ᵐ ω ∂P, Integrable (fun v => f (X v,Y ω)) P) ∧
       (sourceSignedConditionalCandidate P B hB (fun ω => f (X ω,Y ω)) hi =ᵐ[P]
         fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let X0 := hX.mk X
   let Y0 := SourceNoiseOriginalPMeasurable.mk (mΩ:=mΩ) Y hY
   have he : (fun ω => f (X ω,Y ω)) =ᵐ[P] fun ω => f (X0 ω,Y0 ω) := by

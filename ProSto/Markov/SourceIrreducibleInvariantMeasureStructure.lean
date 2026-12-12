@@ -31,7 +31,7 @@ theorem irreducible_transient_recurrent_measure_alternatives (K : E → E → �
   have mass (μ : Measure E) (hμ : chapterInvariantMeasure K μ) : μ univ=⊤ := by
     have hu := congrArg (fun η : Measure E => η univ) (Measure.sum_smul_dirac μ)
     rw [Measure.sum_apply _ MeasurableSet.univ] at hu
-    simp only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one] at hu
+    simp only [smul_apply,smul_eq_mul,measure_univ,mul_one] at hu
     exact hu.symm.trans (hm _ hμ.2.2 (sourceMeasure_has_positive_atom μ hμ.1))
   exact ⟨mass,inf,fun ⟨μ,hp,hi⟩ => ENNReal.one_ne_top (hp.measure_univ.symm.trans (mass μ hi))⟩
 

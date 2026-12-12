@@ -35,7 +35,7 @@ private theorem gaussian_process_of_positive_zero_grids
   have hu : StrictMono u := fun _ _ hij => e.strictMono hij
   have hu0 : u 0=0 := by
     have hh := hu.monotone (Fin.zero_le (e.symm ⟨0,hz⟩))
-    simpa only [u,e.apply_symm_apply,le_zero_iff] using hh
+    simpa only [u,e.apply_symm_apply,nonpos_iff_eq_zero] using hh
   have hx := h n (by omega) u hu0 hu
   let proj : (Fin (n+1) → ℝ) →L[ℝ] (I → ℝ) := ContinuousLinearMap.pi fun i =>
     ContinuousLinearMap.proj (e.symm ⟨i.1,Finset.mem_insert_of_mem (Finset.mem_insert_of_mem i.2)⟩)

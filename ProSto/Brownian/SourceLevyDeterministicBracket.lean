@@ -32,7 +32,7 @@ theorem levy_deterministic_bracket_centered_martingales
     ((hA.local_martingale.1 0).mono (F.mono bot_le))
   have hu : StronglyAdapted F U := fun t => ((ha t).pow 2).sub stronglyMeasurable_const
   let G := continuousLocalCompletedAugmentedFiltration P F
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   have lift {V : ℝ≥0 → Ω → ℝ} (hV : StronglyAdapted F V) :
       StronglyAdapted G (fun t (ω : NullMeasurableSpace Ω P) => V t ω) := fun t =>
     (show StronglyMeasurable[(continuousLocalCompletionFiltration P F) t] (V t) from hV t).mono

@@ -32,7 +32,7 @@ theorem stableLevyTruncatedJumpLaw_probability (α p ε : ℝ)
     (hα : 0 < α) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hε : 0 < ε) :
     IsProbabilityMeasure (stableLevyTruncatedJumpLaw α p ε) := by
   constructor
-  rw [stableLevyTruncatedJumpLaw,Measure.smul_apply,smul_eq_mul,
+  rw [stableLevyTruncatedJumpLaw,smul_apply,smul_eq_mul,
     stableLevyTruncatedJumpMeasure_mass α p ε hα hp0 hp1 hε]
   exact ENNReal.inv_mul_cancel (by exact ne_of_gt (ENNReal.ofReal_pos.mpr (rpow_pos_of_pos hε _)))
     ENNReal.ofReal_ne_top
@@ -49,6 +49,6 @@ theorem stableLevyTruncatedJumpLaw_support (α p ε : ℝ) :
     rw [stableLevyTruncatedJumpMeasure,Measure.restrict_apply (by measurability)]
     change stableLevyJumpMeasure α p ({x : ℝ | |x| ≤ ε} ∩ {x : ℝ | ε < |x|}) = 0
     rw [Set.disjoint_iff_inter_eq_empty.mp hd,measure_empty]
-  rw [stableLevyTruncatedJumpLaw,Measure.smul_apply,hz,smul_zero]
+  rw [stableLevyTruncatedJumpLaw,smul_apply,hz,smul_zero]
 
 end ProSto.Basics

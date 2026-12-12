@@ -44,7 +44,7 @@ private theorem compactAbsObservation_on_path {f : ℝ≥0 → ℝ} (hf : Contin
   let : Nonempty J := ⟨⟨0, le_rfl, zero_le_one⟩⟩
   let g := fun t : J => |f t|
   change (⨆ n, g (denseSeq J n)) = _
-  have hcg : Continuous g := hf.abs.comp continuous_subtype_val
+  have hcg : Continuous g := hf.abs.comp continuous_subtypeVal
   rw [← iSup_range', (denseRange_denseSeq J).ciSup' hcg,
     ← sSup_range]
   apply congrArg sSup
@@ -102,12 +102,11 @@ private theorem doubled_supremum_tail {Ω : Type*} [MeasurableSpace Ω] {P : Mea
     apply ae_iff.mpr
     simpa using brownian_positive_time_no_atom hX 1 zero_lt_one x
   have hr : R =ᵐ[P] {ω | x ≤ X 1 ω} := hnot.mono fun ω hh =>
-    propext (lt_iff_le_and_ne.trans (and_iff_left hh.symm))
+    lt_iff_le_and_ne.trans (and_iff_left hh.symm)
   have he : {ω | x ≤ |X 1 ω|} =ᵐ[P] L ∪ R := by
     filter_upwards [hnot] with ω hw
-    change (x ≤ |X 1 ω|) = (X 1 ω ≤ -x ∨ x < X 1 ω)
+    change (x ≤ |X 1 ω|) ↔ (X 1 ω ≤ -x ∨ x < X 1 ω)
     rw [le_abs]
-    apply propext
     constructor
     · rintro (h|h)
       · right; exact lt_of_le_of_ne h hw.symm
@@ -217,7 +216,7 @@ theorem reflection_unit_oscillation_subgaussian {Ω : Type*} [MeasurableSpace Ω
     gcongr
     have hn : (n : ℝ) ≤ (n : ℝ)^2 := by exact_mod_cast (Nat.le_self_pow (by decide : 2 ≠ 0) n)
     nlinarith [mul_le_mul_of_nonneg_left hn (sq_nonneg ε)]
-  exact (ENNReal.tsum_le_tsum hbound).trans_lt hsum.tsum_ofReal_ne_top.lt_top
+  exact (tsum_le_tsum hbound).trans_lt hsum.tsum_ofReal_ne_top.lt_top
 
 /-- Integer iid averages and reflection control of the unit-block maxima
 give the full continuous-time strong law on the same original path. -/

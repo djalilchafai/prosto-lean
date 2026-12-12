@@ -32,11 +32,10 @@ private theorem uniformIntegrable_indicator_family
     calc
       eLpNorm ((A n).indicator (f n)) 1 (μ.restrict s) ≤
           eLpNorm (f n) 1 (μ.restrict s) :=
-      eLpNorm_indicator_le (f := f n) (μ := μ.restrict s) (hA n)
+      eLpNorm_indicator_le (f := f n) (μ := μ.restrict s) (hA n).nullMeasurableSet
       _ ≤ ε := hsmall n s hs
-  · obtain ⟨C, hC⟩ := hUI.2
-    refine ⟨C, fun n => ?_⟩
-    exact (eLpNorm_indicator_le (f := f n) (μ := μ) (hA n)).trans (hC n)
+  · exact lt_of_le_of_lt (iSup_mono fun n =>
+      eLpNorm_indicator_le (f := f n) (μ := μ) (hA n).nullMeasurableSet) hUI.2
 
 private def stoppingEventApprox
     {Ω : Type*} (S : Ω → ℕ) (A : Set Ω) (n : ℕ) : Set Ω :=

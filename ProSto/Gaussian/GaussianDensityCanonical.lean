@@ -18,7 +18,7 @@ theorem det_toEuclideanCLM {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
 noncomputable def matrixEuclideanEquiv {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℝ) (hA : IsUnit A) :
     EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
-  ContinuousLinearEquiv.equivOfInverse' (Matrix.toEuclideanCLM (𝕜 := ℝ) A)
+  ContinuousLinearEquiv.ofContinuousLinearMap (Matrix.toEuclideanCLM (𝕜 := ℝ) A)
     (Matrix.toEuclideanCLM (𝕜 := ℝ) A⁻¹)
     (by
       change Matrix.toEuclideanCLM (𝕜 := ℝ) A * Matrix.toEuclideanCLM (𝕜 := ℝ) A⁻¹ = 1

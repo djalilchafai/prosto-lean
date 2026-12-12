@@ -65,7 +65,7 @@ theorem constructCmGeneralStoppingTime_shiftedPrefixAtom
         (ProSto.Poisson.nonExplosionPathPrefixE (E := E) n) ⁻¹' {b} := by
       ext ω
       simp only [constructCmPrefixAtom,
-        ProSto.Poisson.nonExplosionPathPrefixE, Set.mem_setOf_eq,
+        ProSto.Poisson.nonExplosionPathPrefixE, Set.mem_ofPred_eq,
         Set.mem_preimage, Set.mem_singleton_iff]
       constructor
       · intro h
@@ -84,7 +84,7 @@ theorem constructCmGeneralStoppingTime_shiftedPrefixAtom
         (ProSto.Poisson.nonExplosionPathPrefixE (E := E) n') ⁻¹' {c} := by
       ext ω
       simp only [constructCmPrefixAtom,
-        ProSto.Poisson.nonExplosionPathPrefixE, Set.mem_setOf_eq,
+        ProSto.Poisson.nonExplosionPathPrefixE, Set.mem_ofPred_eq,
         Set.mem_preimage, Set.mem_singleton_iff]
       constructor
       · intro h
@@ -105,7 +105,7 @@ theorem constructCmGeneralStoppingTime_shiftedPrefixAtom
         (ProSto.Poisson.nonExplosionPathPrefixE (E := E) n') ⁻¹' {c} by
           ext ω
           simp only [constructCmPrefixAtom,
-            ProSto.Poisson.nonExplosionPathPrefixE, Set.mem_setOf_eq,
+            ProSto.Poisson.nonExplosionPathPrefixE, Set.mem_ofPred_eq,
             Set.mem_preimage, Set.mem_singleton_iff]
           constructor
           · intro h

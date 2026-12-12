@@ -77,7 +77,7 @@ theorem source_step_variance_is_row_variance_k3 (P : E → E → ℝ) (pos : ∀
       finiteMarkovOperator P (fun y => (g y) ^ 2) x - (finiteMarkovOperator P g x) ^ 2 ∧
     finiteMarkovStepVariance P g x = ∑ y, P x y * (g y - finiteMarkovOperator P g x) ^ 2 ∧
     finiteMarkovStepVariance P g x = variance g (sourceRowLawK3 P x) := by
-  haveI := sourceRowLawK3_isProbability P pos row x
+  have := sourceRowLawK3_isProbability P pos row x
   refine ⟨rfl, finiteMarkovStepVariance_eq_centered_square P (row_tsum_c_k3 P row) g x, ?_⟩
   have hint (h : E → ℝ) : ∫ y, h y ∂(sourceRowLawK3 P x) = ∑ y, P x y * h y := by
     rw [integral_fintype (Integrable.of_finite)]
@@ -240,7 +240,7 @@ theorem source_tlc_bracket_k3 (S : SourceMarkovProcess Ω E) (P : E → E → �
     ∀ᵐ ω ∂S.measure, ∀ n, ProSto.Martingales.obliqueBracket (sourceMarkovProcessFiltration S)
       S.measure (finiteMarkovCompensated S P g) n ω =
         ∑ k ∈ Finset.range n, finiteMarkovStepVariance P g (S.trajectory ω k) := by
-  letI := S.probability
+  let := S.probability
   have hrow' := row_tsum_c_k3 P row
   have hinc := finiteMarkov_bracket_increment S P pos hrow' htransition g
   refine ⟨fun n => rfl, fun k ω => ⟨?_, finiteMarkovCompensated_increment S P g k ω⟩, hinc,

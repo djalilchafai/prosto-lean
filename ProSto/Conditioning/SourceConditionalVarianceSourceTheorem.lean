@@ -23,7 +23,7 @@ namespace ProSto.Conditioning
     (B : MeasurableSpace Ω) :
     letI : MeasurableSpace Ω := mΩ
     lpMeas ℝ ℝ ⊥ 2 P ≤ lpMeas ℝ ℝ B 2 P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   intro f hf
   exact mem_lpMeas_iff_aestronglyMeasurable.mpr
     (AEStronglyMeasurable.mono bot_le (mem_lpMeas_iff_aestronglyMeasurable.mp hf))
@@ -35,7 +35,7 @@ namespace ProSto.Conditioning
     IsLeast {v : ℝ | ∃ Y : Ω → ℝ, MemLp Y 2 P ∧ AEStronglyMeasurable[B] Y P ∧
       v=sourceConditionalMeanSquareError P X Y}
       (∫ ω, sourceConditionalVariance (mΩ:=mΩ) P B hB X hX ω ∂P) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let S := sourceSignedConditionalCandidate P B hB X (hX.integrable (by norm_num))
   have hs : MemLp S 2 P := sourceConditionalVariance_candidate_memLp P B hB X hX
   constructor
@@ -53,8 +53,8 @@ namespace ProSto.Conditioning
     letI : Fact (B ≤ mΩ) := ⟨hB⟩
     (∫ ω, sourceConditionalVariance (mΩ:=mΩ) P B hB X hX ω ∂P) =
       Metric.infDist (hX.toLp X) (lpMeas ℝ ℝ B 2 P)^2 := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hB⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hB⟩
   rw [←sourceConditionalVariance_error_identity P B hB X hX,
     sourceConditionalMeanSquareError_eq_dist_sq P X _ hX
       (sourceConditionalVariance_candidate_memLp P B hB X hX),
@@ -66,7 +66,7 @@ namespace ProSto.Conditioning
     (X : Ω → ℝ) (hX : MemLp X 2 P) :
     letI : MeasurableSpace Ω := mΩ
     variance X P = Metric.infDist (hX.toLp X) (lpMeas ℝ ℝ ⊥ 2 P)^2 := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   calc
     _ = sourceConditionalMeanSquareError P X (fun _ => ∫ ω, X ω ∂P) :=
       variance_eq_integral hX.aemeasurable
@@ -90,8 +90,8 @@ namespace ProSto.Conditioning
       Metric.infDist (hX.toLp X) (lpMeas ℝ ℝ B 2 P)^2 +
         Metric.infDist ((sourceConditionalVariance_candidate_memLp P B hB X hX).toLp S)
           (lpMeas ℝ ℝ ⊥ 2 P)^2 := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hB⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hB⟩
   dsimp only
   rw [←sourceConditionalVariance_trivial_distance P X hX,
     ←sourceConditionalVariance_expected_distance P B hB X hX,
@@ -109,7 +109,7 @@ namespace ProSto.Conditioning
       0 ≤ᵐ[P] sourceConditionalVariance (mΩ:=mΩ) P B hB X hX ∧
       sourceConditionalMeanSquareError P X S = ∫ ω, sourceConditionalVariance (mΩ:=mΩ) P B hB X hX ω ∂P ∧
       variance X P = (∫ ω, sourceConditionalVariance (mΩ:=mΩ) P B hB X hX ω ∂P)+variance S P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact ⟨sourceConditionalVariance_candidate_memLp P B hB X hX,
     sourceConditionalVariance_measurable P B hB X hX,
     sourceConditionalVariance_integrable P B hB X hX,

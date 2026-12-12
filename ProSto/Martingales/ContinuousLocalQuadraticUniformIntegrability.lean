@@ -36,7 +36,7 @@ lemma continuousLocal_nonnegative_restricted_norm {Ω : Type*} [MeasurableSpace 
       apply lintegral_congr_ae
       filter_upwards [ae_restrict_of_ae hpos] with ω hω
       rw [← ofReal_norm,Real.norm_eq_abs,abs_of_nonneg hω]
-    _ = _ := (eLpNorm_one_eq_lintegral_enorm hf.aestronglyMeasurable.restrict).symm
+    _ = _ := (eLpNorm_one_eq_lintegral_eNorm hf.aestronglyMeasurable.restrict).symm
 
 end
 end ProSto.Martingales

@@ -60,7 +60,7 @@ theorem pre_return_occupation_support (K : E → E → ℝ≥0∞) (hr : ∀ x, 
         | succ n =>
           have he : countableKernelPower K (n+1) x y=0 := by
             by_contra hne; exact h.2 ⟨n+1,by omega,pos_iff_ne_zero.mpr hne⟩
-          apply measure_mono_null (t := {ω : ℕ → E | ω (n+1)=y}) (fun _ hw => hw.2)
+          refine measure_mono_null (t := {ω : ℕ → E | ω (n+1)=y}) (fun _ hw => hw.2) ?_
           simpa only [canonicalSourceLawFrom_marginal] using he
       change 0 < meanVisitsBeforeReturn (canonicalSourceLawFrom K hr x).measure (fun n ω => ω n) (actualFirstReturn x) y at hy
       rw [meanVisits_eq_tsum_actualReturnKilledMarginal] at hy

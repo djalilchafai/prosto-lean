@@ -48,7 +48,7 @@ lemma SourceItoCutoffFamily.localProcess_integral
         intro t ht
         have he := (sourceItoLocalEnergy_monotone H ω ht).trans_lt hω
         change (if sourceItoLocalEnergy H t ω < ((n+1 : ℕ) : ℝ≥0∞) then H t ω else 0)-H t ω=0
-        rw [if_pos he,sub_self])
+        rw [ite_eq_left he,sub_self])
     filter_upwards [hh] with ω hω he t ht
     exact sub_eq_zero.mp (hω he t ht)
   have hall := ae_all_iff.mpr hloc

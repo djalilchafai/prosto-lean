@@ -15,7 +15,7 @@ namespace ProSto.Conditioning
     (F : @SimpleFunc Ω B ℝ) :
     (∫ ω, X ω*F ω ∂P) =
       ∫ ω, sourceSignedConditionalCandidate P B hB X hX ω*F ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let Y := sourceSignedConditionalCandidate P B hB X hX
   have hY : Integrable Y P := (sourceSignedCandidate_properties P B hB X hX).2.1
   have ht := (sourceSignedCandidate_properties P B hB X hX).2.2

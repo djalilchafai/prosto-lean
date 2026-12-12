@@ -63,11 +63,11 @@ variable (P : Measure Ω) [IsProbabilityMeasure P] (U : ℕ → Ω → I) (hU : 
 omit [IsProbabilityMeasure P] in
 include hU in
 theorem reinfNoneInc_measurable (k : ℕ) : Measurable (reinfNoneInc U k) :=
-  Measurable.ite (measurableSet_le (measurable_subtype_coe.comp (hU (k + 1))) measurable_const)
+  Measurable.ite (measurableSet_le (measurable_subtypeVal.comp (hU (k + 1))) measurable_const)
     measurable_const measurable_const
 
 private lemma half_le_set : MeasurableSet {u : I | (u : ℝ) ≤ 1 / 2} :=
-  measurableSet_le measurable_subtype_coe measurable_const
+  measurableSet_le measurable_subtypeVal measurable_const
 
 private lemma vol_le_half : volume {u : I | (u : ℝ) ≤ 1 / 2} = 2⁻¹ := by
   have : {u : I | (u : ℝ) ≤ 1 / 2} = Iic (⟨1 / 2, by norm_num, by norm_num⟩ : I) := by
@@ -157,7 +157,7 @@ theorem source_exam2425_reinforcement_none_slln (x0 : Bool) :
     have e : ξ 0 = {ω | (U 1 ω : ℝ) ≤ 1 / 2}.indicator (fun _ => (1 : ℝ)) := by
       funext ω; simp only [ξ, reinfNoneInc, Set.indicator_apply, mem_ofPred_eq]; split_ifs <;> simp
     have hs : MeasurableSet {ω | (U 1 ω : ℝ) ≤ 1 / 2} :=
-      measurableSet_le (measurable_subtype_coe.comp (hU 1)) measurable_const
+      measurableSet_le (measurable_subtypeVal.comp (hU 1)) measurable_const
     rw [e, integral_indicator_const _ hs, measureReal_def,
       show P {ω | (U 1 ω : ℝ) ≤ 1 / 2} = 2⁻¹ from reinfNone_prob_le P U hU hlaw 0]
     norm_num
@@ -253,16 +253,16 @@ theorem source_exam2425_reinforcement_none_recurrent_chain (x0 : Bool) :
     · have : {ω | g (x, U 1 ω) = y} = {ω | (U 1 ω : ℝ) ≤ 1 / 2} := by
         ext ω; simp only [g, mem_ofPred_eq]
         constructor
-        · intro h; by_contra hc; rw [if_neg hc] at h; omega
-        · intro hc; rw [if_pos hc]; omega
+        · intro h; by_contra hc; rw [ite_eq_right hc] at h; omega
+        · intro hc; rw [ite_eq_left hc]; omega
       simp only [h1, ↓reduceIte]
       rw [this, show P {ω | (U 1 ω : ℝ) ≤ 1 / 2} = 2⁻¹ from reinfNone_prob_le P U hU hlaw 0]
     · by_cases h2 : y - x = -1
       · have : {ω | g (x, U 1 ω) = y} = {ω | ¬ (U 1 ω : ℝ) ≤ 1 / 2} := by
           ext ω; simp only [g, mem_ofPred_eq]
           constructor
-          · intro h hc; rw [if_pos hc] at h; omega
-          · intro hc; rw [if_neg hc]; omega
+          · intro h hc; rw [ite_eq_left hc] at h; omega
+          · intro hc; rw [ite_eq_right hc]; omega
         simp only [h1, h2, ↓reduceIte]
         rw [this, show P {ω | ¬ (U 1 ω : ℝ) ≤ 1 / 2} = 2⁻¹ from reinfNone_prob_gt P U hU hlaw 0,
           ENNReal.one_sub_inv_two]

@@ -51,7 +51,7 @@ theorem sourcePositiveCandidate_ofReal_real_tests
   let X : Ω → ℝ≥0∞ := fun ω => ENNReal.ofReal (f ω)
   have hX : Measurable[mΩ] X := ENNReal.measurable_ofReal.comp hf
   have hFinite : (∫⁻ ω, X ω ∂μ) < ∞ :=
-    lt_of_le_of_lt (lintegral_ofReal_le_lintegral_enorm (μ := μ) f) (hasFiniteIntegral_iff_enorm.mp hInt.2)
+    lt_of_le_of_lt (lintegral_ofReal_le_lintegral_eNorm (μ := μ) f) (hasFiniteIntegral_iff_eNorm.mp hInt.2)
   obtain ⟨hYFinite, hYInt⟩ := sourcePositiveCandidate_finite_mean μ B hB X hX hFinite
   have hYMeas : Measurable[mΩ] (sourcePositiveConditionalCandidate μ B hB X hX) :=
     (sourcePositiveCandidate_measurable μ B hB X hX).mono hB le_rfl

@@ -24,7 +24,7 @@ namespace ProSto.Conditioning
         (sourceGeneralHolder_moment_integrable (mΩ:=mΩ) P X p hp hpt hX) ω)^(1/p.toReal) *
         (sourceSignedConditionalCandidate P B hB (fun ω => |Y ω|^q.toReal)
           (sourceGeneralHolder_moment_integrable (mΩ:=mΩ) P Y q hq hqt hY) ω)^(1/q.toReal) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hXY := sourceGeneralHolder_product_memLp P X Y p q r heq hX hY
   have hMR := sourceGeneralHolder_moment_integrable P (fun ω => X ω*Y ω) r hr hrt hXY
   have hMP := sourceGeneralHolder_moment_integrable P X p hp hpt hX

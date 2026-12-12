@@ -31,7 +31,7 @@ theorem source_normed_vector_mean_convergence {E : Type*} [NormedAddCommGroup E]
   let : Fact (1 ≤ ENNReal.ofReal p) := ⟨by simpa using ENNReal.ofReal_le_ofReal hp⟩
   have hp0 : 0<p := by linarith
   rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm'']
-  simp only [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simpa using hp0 : ENNReal.ofReal p≠0)
+  simp only [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp0 : ENNReal.ofReal p≠0)
     ENNReal.ofReal_ne_top ((hm _).sub hy).aestronglyMeasurable,ENNReal.toReal_ofReal hp0.le]
   rfl
 

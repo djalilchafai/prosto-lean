@@ -85,7 +85,7 @@ theorem gaussian_ar_exam_weak_law_classification {Ω : Type*} [MeasurableSpace �
     by_cases ht : t=0
     · subst t
       simpa [hφ] using tendsto_const_nhds (x := (1:ℂ))
-    · simp only [hφ, if_neg ht]
+    · simp only [hφ, ite_eq_right ht]
       have hv := (hlarge h).atTop_mul_const (by positivity : 0<t^2/2)
       have hh := Real.tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp hv)
       simpa only [Function.comp_def,neg_mul,Complex.ofReal_zero] using
@@ -97,7 +97,7 @@ theorem gaussian_ar_exam_weak_law_classification {Ω : Type*} [MeasurableSpace �
   have hc := ProbabilityMeasure.tendsto_iff_tendsto_charFun.mp hν t
   simp only [he] at hc
   have heq := tendsto_nhds_unique hc (hsup h t)
-  rw [if_neg ht] at heq
+  rw [ite_eq_right ht] at heq
   simp [heq] at hpos
 
 end ProSto.Gaussian

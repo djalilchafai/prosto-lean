@@ -13,7 +13,7 @@ namespace ProSto.Conditioning
     {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) (X Y : Ω → ℝ)
     (p q r : ℝ≥0∞) (heq : 1/r=1/p+1/q) (hX : MemLp X p P) (hY : MemLp Y q P) :
     MemLp (fun ω => X ω*Y ω) r P := by
-  letI : ENNReal.HolderTriple p q r := ⟨by simpa only [one_div] using heq.symm⟩
+  let : ENNReal.HolderTriple p q r := ⟨by simpa only [one_div] using heq.symm⟩
   exact hX.mul hY
 
  theorem sourceGeneralHolder_moment_integrable
@@ -27,7 +27,7 @@ namespace ProSto.Conditioning
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (X : Ω → ℝ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) (hX : MemLp X p P) :
     ∀ᵐ ω ∂P, sourceConditionalLpNorm (mΩ:=mΩ) P B hB X hX.aestronglyMeasurable p ω < ∞ := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   by_cases hpt : p=∞
   · subst p
     rw [sourceConditionalLpNorm_top]
@@ -35,7 +35,7 @@ namespace ProSto.Conditioning
   · let U := sourceEssentialNormInput P X hX.aestronglyMeasurable
     have hU := sourceEssentialNormInput_measurable P X hX.aestronglyMeasurable
     have hfinite : (∫⁻ ω, (U ω)^p.toReal ∂P) < ∞ := by
-      have hh := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (zero_lt_one.trans_le hp).ne' hpt hX.eLpNorm_lt_top
+      have hh := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (zero_lt_one.trans_le hp).ne' hpt hX.eLpNorm_lt_top
       have he := (sourceEssentialNormInput_ae_eq P X hX.aestronglyMeasurable).mono
         (fun ω h => congrArg (fun u : ℝ≥0∞ => u^p.toReal) h)
       rwa [←lintegral_congr_ae he] at hh

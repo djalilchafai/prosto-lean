@@ -34,7 +34,7 @@ def sourcePositiveMeasureLpNorm {E : Type*} [MeasurableSpace E]
         _ = _ := lintegral_const_mul _ (hV.pow_const q.toReal)
     have hh := ENNReal.rpow_le_rpow hb (by positivity : 0 ≤ 1/q.toReal)
     rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity : 0 ≤ 1/q.toReal)] at hh
-    simpa only [sourcePositiveMeasureLpNorm,if_neg hqt,one_div,ENNReal.rpow_rpow_inv hqr.ne'] using hh
+    simpa only [sourcePositiveMeasureLpNorm,ite_eq_right hqt,one_div,ENNReal.rpow_rpow_inv hqr.ne'] using hh
 
  theorem sourcePositiveMeasureLpNorm_mul_top
     {E : Type*} [MeasurableSpace E] (μ : Measure E) (U V : E → ℝ≥0∞)

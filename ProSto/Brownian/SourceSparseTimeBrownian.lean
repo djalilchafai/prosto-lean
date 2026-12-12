@@ -54,7 +54,7 @@ theorem IsFrenchSourceBrownian.sparseTime_borelCantelli {Ω : Type*} [Measurable
       have hm := hB.sparseTime_markov h0 (t n) (ht n) ε hε 2 (by norm_num)
       simpa only [C, div_self (by norm_num : (2 : ℝ) ≠ 0), Real.rpow_one, mul_one_div] using
         hm.1.trans_eq hm.2
-    exact (ENNReal.tsum_le_tsum hbound).trans_lt (hs.mul_left C).tsum_ofReal_ne_top.lt_top
+    exact (tsum_le_tsum hbound).trans_lt (hs.mul_left C).tsum_ofReal_ne_top.lt_top
   let A := fun ε : ℝ => {ω | ∀ᶠ n in atTop, |Y n ω| ≤ ε}
   have hspec (ε : ℝ) (hε : 0 < ε) : MeasurableSet (A ε) ∧ P (A ε) = 1 := by
     have heq : A ε = ⋃ N : ℕ, ⋂ n ≥ N, {ω | |Y n ω| ≤ ε} := by

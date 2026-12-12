@@ -15,7 +15,7 @@ theorem sourceConvexNormalization_positive_add
     sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB (fun ω => U ω+V ω) (hU.add hV) =ᵐ[P]
       fun ω => sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB U hU ω+
         sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB V hV ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have he : (fun ω => U ω+V ω) =ᵐ[P] fun ω => hU.mk U ω+hV.mk V ω := by
     filter_upwards [hU.ae_eq_mk,hV.ae_eq_mk] with ω hu hv
     rw [hu,hv]
@@ -30,7 +30,7 @@ theorem sourceConvexNormalization_integrable_positive
     sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB (fun ω => ENNReal.ofReal (u ω))
       (ENNReal.measurable_ofReal.comp_aemeasurable hi.aemeasurable) =ᵐ[P]
       fun ω => ENNReal.ofReal (sourceSignedConditionalCandidate P B hB u hi ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourcePositiveAECandidate_eq_raw P B hB _ _
     (ENNReal.measurable_ofReal.comp_aemeasurable hi.aemeasurable)
     (sourceIntegrableOfReal_measurable P u hi) (sourceIntegrableOfReal_ae_eq P u hi).symm).trans

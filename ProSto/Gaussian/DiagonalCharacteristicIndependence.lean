@@ -44,17 +44,16 @@ theorem jointGaussian_charFunDual_factors
   classical
   have hprob := hX.isProbabilityMeasure
   intro L
-  simp_rw [hX.charFunDual_map_eq_fun, fun i ↦ (hX.eval i).charFunDual_map_eq_fun,
-    ← Complex.exp_sum, Finset.sum_sub_distrib, ← Finset.sum_mul]
   have this ω : L (X · ω) = ∑ i, (L ∘L (single ℝ E i)) (X i ω) := by
     simp [← map_sum, LinearMap.sum_single_apply]
-  simp_rw [this]
+  simp_rw [hX.charFunDual_map_eq_fun, fun i ↦ (hX.eval i).charFunDual_map_eq_fun,
+    ← Complex.exp_sum, Finset.sum_sub_distrib, ← Finset.sum_mul, this]
   congr
   · simp_rw [← Complex.ofReal_sum]
-    rw [integral_finsetSum _ fun i _ ↦ ((hX.eval i).map_fun _).integrable.ofReal]
+    rw [integral_finsetSum _ fun i _ ↦ ((hX.eval i).map_fun _).integrable]
   · rw [variance_fun_sum fun i ↦ ((hX.eval i).map_fun _).memLp_two]
     simp only [← Finset.sum_div, ← Complex.ofReal_sum, ne_eq, OfNat.ofNat_ne_zero,
-      not_false_eq_true, div_left_inj', Complex.ofReal_inj]
+      not_false_eq_true, div_left_inj₀, Complex.ofReal_inj]
     congr with i
     rw [Finset.sum_eq_single_of_mem i (by grind)
       (fun j _ hij ↦ h i j hij.symm _ _),

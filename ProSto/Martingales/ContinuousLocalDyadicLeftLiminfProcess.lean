@@ -36,7 +36,7 @@ theorem continuousLocal_dyadicLeftLiminf_stronglyAdapted {Ω : Type*}
   intro t
   have hs (k : ℕ) : StronglyMeasurable[F t] (continuousLocal_globalDyadicLeft M (u k) t) :=
     (continuousLocal_globalDyadicLeft_stronglyAdapted F M hm (u k)) t
-  letI : MeasurableSpace Ω := F t
+  let : MeasurableSpace Ω := F t
   have hk (k : ℕ) : Measurable (fun ω => (continuousLocal_globalDyadicLeft M (u k) t ω : EReal)) :=
     (hs k).measurable.coe_real_ereal
   exact ((Measurable.liminf hk).ereal_toReal).stronglyMeasurable

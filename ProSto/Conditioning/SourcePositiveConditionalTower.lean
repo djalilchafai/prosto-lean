@@ -16,7 +16,7 @@ namespace ProSto.Conditioning
       (sourcePositiveConditionalCandidate P G hG X hX)
       ((sourcePositiveCandidate_measurable P G hG X hX).mono hG le_rfl) =ᵐ[P]
         sourcePositiveConditionalCandidate P B (hBG.trans hG) X hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let Y := sourcePositiveConditionalCandidate P G hG X hX
   have hY : Measurable[mΩ] Y := (sourcePositiveCandidate_measurable P G hG X hX).mono hG le_rfl
   apply sourcePositiveConditional_unique P B (hBG.trans hG) X _ _
@@ -35,7 +35,7 @@ namespace ProSto.Conditioning
       (sourcePositiveConditionalCandidate P B (hBG.trans hG) X hX)
       ((sourcePositiveCandidate_measurable P B (hBG.trans hG) X hX).mono (hBG.trans hG) le_rfl) =ᵐ[P]
         sourcePositiveConditionalCandidate P B (hBG.trans hG) X hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourcePositiveCandidate_projection P G hG _ _
     ((sourcePositiveCandidate_measurable P B (hBG.trans hG) X hX).mono hBG le_rfl)
 
@@ -52,7 +52,7 @@ namespace ProSto.Conditioning
         (sourcePositiveConditionalCandidate P B (hBG.trans hG) X hX)
         ((sourcePositiveCandidate_measurable P B (hBG.trans hG) X hX).mono (hBG.trans hG) le_rfl) ω =
           sourcePositiveConditionalCandidate P B (hBG.trans hG) X hX ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourcePositiveCandidate_tower_coarse P B G hBG hG X hX).and
     (sourcePositiveCandidate_tower_fine P B G hBG hG X hX)
 

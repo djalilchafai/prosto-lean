@@ -421,7 +421,7 @@ theorem core_ae (P : Measure Ω) (X : T → Ω → E) (d p ε : ℝ) (hp : 0 < p
       rw [ENNReal.ofReal_of_nonpos this, ENNReal.ofReal_of_nonpos (le_of_not_ge hG)]
       simp
   have hsum : (∑' n, P (badEvent X x₀ ρ ((1/2 : ℝ)^γ) n)) ≠ ∞ := by
-    refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum hb)
+    refine ne_top_of_le_ne_top ?_ (tsum_le_tsum hb)
     rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
     refine ENNReal.mul_ne_top (ENNReal.mul_ne_top hc ENNReal.ofReal_ne_top) ?_
     refine ENNReal.inv_ne_top.mpr (tsub_pos_of_lt ?_).ne'

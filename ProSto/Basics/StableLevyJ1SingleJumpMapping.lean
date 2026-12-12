@@ -49,7 +49,7 @@ theorem stableLevyJ1SingleJump_tendsto (r : ℕ → StableLevyJ1Time) (z : ℕ �
     (r₀ : StableLevyJ1Time) (z₀ : ℝ) (hr0 : 0 < r₀) (hr1 : r₀ < 1)
     (hr : Tendsto r atTop (𝓝 r₀)) (hz : Tendsto z atTop (𝓝 z₀)) :
     Tendsto (fun n => stableLevyJ1SingleJump (r n) (z n)) atTop (𝓝 (stableLevyJ1SingleJump r₀ z₀)) := by
-  have hrR : Tendsto (fun n => (r n : ℝ)) atTop (𝓝 (r₀ : ℝ)) := continuous_subtype_val.continuousAt.tendsto.comp hr
+  have hrR : Tendsto (fun n => (r n : ℝ)) atTop (𝓝 (r₀ : ℝ)) := continuous_subtypeVal.continuousAt.tendsto.comp hr
   have hc : Tendsto (fun n => ENNReal.ofReal |(r n : ℝ)-(r₀ : ℝ)|) atTop (𝓝 0) := by
     simpa only [Function.comp_def,sub_self,abs_zero,ENNReal.ofReal_zero] using
       ENNReal.continuous_ofReal.continuousAt.tendsto.comp (hrR.sub_const (r₀ : ℝ)).abs

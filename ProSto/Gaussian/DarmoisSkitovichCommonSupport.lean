@@ -35,7 +35,7 @@ theorem darmoisSkitovich_actual_common_support_log_equation {ι Ω : Type*}
       (∑ i ∈ darmoisSkitovichCommonSupport a b,
         darmoisSkitovichLogModulus (P.map (X i)) (b i*z.2)) := by
   classical
-  letI (i : ι) : IsProbabilityMeasure (P.map (X i)) :=
+  let (i : ι) : IsProbabilityMeasure (P.map (X i)) :=
     (Measure.isProbabilityMeasure_map_iff (hm i)).mpr inferInstance
   filter_upwards [darmoisSkitovich_actual_local_log_equation P X hm hi a b hab]
     with z he

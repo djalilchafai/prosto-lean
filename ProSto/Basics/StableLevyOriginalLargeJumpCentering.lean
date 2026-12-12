@@ -31,7 +31,7 @@ theorem stableLevyOriginalLargeMean_restricted_integral (μ : Measure ℝ) [IsPr
     stableLevyContinuousTruncation_continuous.measurable.indicator hS
   have hscalar : n • μ.map (fun x => x/a n) = (n : ℝ≥0∞) • μ.map (fun x => x/a n) := by
     ext s hs
-    simp only [Measure.smul_apply,nsmul_eq_mul,smul_eq_mul]
+    simp only [smul_apply,nsmul_eq_mul,smul_eq_mul]
   change _ = ∫ x,stableLevyContinuousTruncation x ∂(stableDomainScaledJumpMeasure μ a n).restrict {x : ℝ | ε < |x|}
   rw [← integral_indicator hS,stableDomainScaledJumpMeasure,hscalar,integral_smul_measure,
     ENNReal.toReal_natCast,smul_eq_mul,integral_map (φ := fun x : ℝ => x/a n)

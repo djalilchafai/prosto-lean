@@ -57,9 +57,9 @@ theorem source_brownian_existence_and_sharp_holder (d : ℕ) :
   refine ⟨bm_source_all_dimensions_exist d,hB,
     brownian_sharp_holder_every_bounded_interval _ _ brownianSourceScalarModel_measurable
       hB.toIsPreBrownianReal.hasIndepIncrements (fun s t hst => ?_) hB.cont⟩
-  have hdist : nndist (t:ℝ) (s:ℝ) = t-s := by
+  have hdist : nnDist (t:ℝ) (s:ℝ) = t-s := by
     apply NNReal.eq
-    simp only [coe_nndist,Real.dist_eq]
+    simp only [coe_nnDist,Real.dist_eq]
     rw [abs_of_nonneg (sub_nonneg.mpr (show (s:ℝ)≤t from hst)),NNReal.coe_sub hst]
   convert hB.toIsPreBrownianReal.hasLaw_sub t s using 1
   congr 1

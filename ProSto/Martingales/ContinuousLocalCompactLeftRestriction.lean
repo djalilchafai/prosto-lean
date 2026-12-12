@@ -12,7 +12,7 @@ noncomputable section
 def continuousLocal_compactEmbed (T S : ℕ) (hTS : T ≤ S) :
     C(Icc (0 : ℝ≥0) (T : ℝ≥0),Icc (0 : ℝ≥0) (S : ℝ≥0)) :=
   ⟨fun t => ⟨(t : ℝ≥0),⟨t.prop.1,t.prop.2.trans (by exact_mod_cast hTS)⟩⟩,
-    Continuous.subtype_mk continuous_subtype_val _⟩
+    Continuous.subtype_mk continuous_subtypeVal _⟩
 
 def continuousLocal_compactRestriction (T S : ℕ) (hTS : T ≤ S) :
     C(Icc (0 : ℝ≥0) (S : ℝ≥0),ℝ) →L[ℝ] C(Icc (0 : ℝ≥0) (T : ℝ≥0),ℝ) :=
@@ -30,7 +30,7 @@ lemma continuousLocal_compactLeftLift_restriction {Ω : Type*} [MeasurableSpace 
     continuousLocal_compactLeftLift P M hc T n ω t
   by_cases hω : ω ∈ continuousLocal_continuityBadSet P M hc
   · simp [continuousLocal_compactLeftLift,hω]
-  · simp only [continuousLocal_compactLeftLift,dif_neg hω]
+  · simp only [continuousLocal_compactLeftLift,dite_eq_right hω]
     change continuousLocal_physicalLeftProcess M S n (t : ℝ≥0) ω=
       continuousLocal_physicalLeftProcess M T n (t : ℝ≥0) ω
     exact (congrFun (continuousLocal_physicalLeftProcess_consistent M T S n hTS t t.prop.2) ω).symm

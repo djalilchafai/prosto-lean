@@ -42,7 +42,7 @@ theorem continuousLocal_intrinsic_clock_localization {Ω : Type*} [mΩ : Measura
       (∀ (n : ℕ) (t : ℝ≥0),
         MemLp (stoppedProcess X (brownianLevelHittingTime C ((n : ℝ)+1)) t) 2 P.completion ∧
         (∫ ω, (stoppedProcess X (brownianLevelHittingTime C ((n : ℝ)+1)) t ω)^2 ∂P.completion) ≤ (n : ℝ)+1) := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   obtain ⟨N,C,hPair,hnc,hcc,hc0,hmono,he⟩ := continuousLocal_completed_intrinsic_pair P F hA
   let X : ℝ≥0 → NullMeasurableSpace Ω P → ℝ := fun t ω => N t ω-N 0 ω
   have hx : IsSourceContinuousBracket (continuousLocalCompletedAugmentedFiltration P F) P.completion X C := by

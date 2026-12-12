@@ -20,7 +20,7 @@ theorem greenCountableKernelComp_assoc (K L M : E → E → ℝ≥0∞) (x y : E
       countableKernelComp K (countableKernelComp L M) x y := by
   unfold countableKernelComp
   simp_rw [← ENNReal.tsum_mul_right]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   apply tsum_congr
   intro z
   rw [← ENNReal.tsum_mul_left]
@@ -55,15 +55,15 @@ theorem kernelGreenPotential_diag_mul_power_le
       countableKernelPower K (n + m) x y := by
     rw [greenCountableKernelPower_add]
     change _ ≤ ∑' z, countableKernelPower K n x z * countableKernelPower K m z y
-    exact ENNReal.le_tsum (f := fun z =>
+    exact le_tsum (f := fun z =>
       countableKernelPower K n x z * countableKernelPower K m z y) x
   calc
     kernelGreenPotential K x x * countableKernelPower K m x y =
         ∑' n : ℕ, countableKernelPower K n x x * countableKernelPower K m x y :=
       ENNReal.tsum_mul_right.symm
-    _ ≤ ∑' n : ℕ, countableKernelPower K (n + m) x y := ENNReal.tsum_le_tsum hterm
+    _ ≤ ∑' n : ℕ, countableKernelPower K (n + m) x y := tsum_le_tsum hterm
     _ ≤ kernelGreenPotential K x y :=
-      ENNReal.tsum_comp_le_tsum_of_injective (fun _ _ h => Nat.add_right_cancel h)
+      tsum_comp_le_tsum_of_injective (fun _ _ h => Nat.add_right_cancel h)
         (fun n => countableKernelPower K n x y)
 
 /-- Finite incoming Green potential transfers to the diagonal whenever x

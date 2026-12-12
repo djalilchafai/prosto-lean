@@ -23,8 +23,8 @@ theorem stableLevy_bounded_integral_comparison {A : Type*} [MeasurableSpace A]
       (Eventually.of_forall (fun t => by rw [Real.norm_eq_abs,abs_of_nonneg (hf0 n t)];exact hf1 n t))
   have hLp : Tendsto (fun n => eLpNorm (f n) 1 Q) atTop (𝓝 0) := by
     have he (n : ℕ) : eLpNorm (f n) 1 Q = ENNReal.ofReal (∫ t,f n t ∂Q) := by
-      rw [eLpNorm_one_eq_lintegral_enorm (hf n).aestronglyMeasurable,
-        ← ofReal_integral_norm_eq_lintegral_enorm (hfi n)]
+      rw [eLpNorm_one_eq_lintegral_eNorm (hf n).aestronglyMeasurable,
+        ← ofReal_integral_norm_eq_lintegral_eNorm (hfi n)]
       congr 1
       apply integral_congr_ae
       exact Eventually.of_forall (fun t => Real.norm_of_nonneg (hf0 n t))

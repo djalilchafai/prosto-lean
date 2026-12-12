@@ -53,7 +53,7 @@ theorem gaussianIsotropic_invariant_charFun_unit_ray (μ : Measure E) [IsGaussia
   have hm : (∫ x, id x ∂μ)=0 := by simpa using gaussianIsotropic_invariant_mean_zero μ hInv
   rw [hm]
   have hcov : covarianceBilin μ (‖t‖ • e) (‖t‖ • e)=covarianceBilin μ e e*‖t‖^2 := by
-    simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul]
+    simp only [map_smul,smul_apply,smul_eq_mul]
     ring
   rw [hcov,inner_zero_right]
   push_cast

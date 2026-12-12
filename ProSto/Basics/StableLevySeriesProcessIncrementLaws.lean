@@ -16,7 +16,7 @@ theorem stableLevySeriesProcess_increment_vector_law (α p : ℝ)
     HasLaw (fun ω : StableLevySeriesProcessSample => fun j : Fin k =>
       stableLevySeriesProcess α p (v j.succ) ω-stableLevySeriesProcess α p (v j.castSucc) ω)
       (stableLevyOrderedIncrementLaw α p hα hα2 hp0 hp1 v) (stableLevySeriesProcessInput α p) := by
-  haveI := stableLevySeriesProcessInput_probability α p hα hp0 hp1
+  have := stableLevySeriesProcessInput_probability α p hα hp0 hp1
   let P := stableLevySeriesProcessInput α p
   let Y : Fin k → StableLevySeriesProcessSample → ℝ := fun j ω =>
     stableLevySeriesProcess α p (v j.succ) ω-stableLevySeriesProcess α p (v j.castSucc) ω
@@ -43,7 +43,7 @@ theorem stableLevySeriesProcess_increments_independent (α p : ℝ)
     {k : ℕ} (v : Fin (k+1) → ℝ≥0) (hv : Monotone v) :
     iIndepFun (fun j : Fin k => fun ω : StableLevySeriesProcessSample =>
       stableLevySeriesProcess α p (v j.succ) ω-stableLevySeriesProcess α p (v j.castSucc) ω) (stableLevySeriesProcessInput α p) := by
-  haveI := stableLevySeriesProcessInput_probability α p hα hp0 hp1
+  have := stableLevySeriesProcessInput_probability α p hα hp0 hp1
   let P := stableLevySeriesProcessInput α p
   let Q := stableLevyOrderedIncrementLaw α p hα hα2 hp0 hp1 v
   let Z := fun ω : StableLevySeriesProcessSample => fun j : Fin k =>

@@ -20,9 +20,9 @@ theorem pre_return_occupation_offdiagonal_flow (K : E → E → ℝ≥0∞) (hr 
     simpa [u,hxy] using actualReturnKilledMarginal_succ K hr x n y
   calc
     _ = ∑' z, ∑' n, K z y*u n z := by simp_rw [eqv,ENNReal.tsum_mul_left]
-    _ = ∑' n, u (n+1) y := by rw [ENNReal.tsum_comm]; simp_rw [step]
+    _ = ∑' n, u (n+1) y := by rw [tsum_comm]; simp_rw [step]
     _ = ∑' n,u n y := by
-      rw [tsum_eq_zero_add' ENNReal.summable (f := fun n => u n y)]
+      rw [tsum_eq_zero_add' CompleteLattice.summable (f := fun n => u n y)]
       simp [u,actualReturnKilledMarginal_zero,hxy]
     _ = _ := (eqv y).symm
 
@@ -47,7 +47,7 @@ theorem transient_full_green_occupation_flow (K : E → E → ℝ≥0∞) (hr : 
   have hmeas : MeasurableSet {ω : ℕ → E | actualFirstReturn x ω=none} := by
     have he : {ω : ℕ → E | actualFirstReturn x ω=none} =
         ⋂ n : ℕ, {ω | ω (n+1) ≠ x} := by
-      ext ω; simp only [mem_setOf_eq,mem_iInter]
+      ext ω; simp only [mem_ofPred_eq,mem_iInter]
       classical
       unfold actualFirstReturn
       split_ifs with hh

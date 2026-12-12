@@ -25,7 +25,7 @@ def qvCenteredPoissonLaw (h : ℝ≥0) : Measure ℝ :=
   (realPoissonUnitLaw h).map (fun x : ℝ => x-(h : ℝ))
 
 theorem qvPoissonCount_measurable (t : ℝ≥0) : Measurable (qvPoissonCount t) :=
-  (measurable_sourcePoissonCount t).comp measurable_subtype_coe
+  (measurable_sourcePoissonCount t).comp measurable_subtypeVal
 
 theorem qvCompensatedPoisson_measurable (t : ℝ≥0) : Measurable (qvCompensatedPoisson t) :=
   (show Measurable (fun ω => (qvPoissonCount t ω : ℝ)) from
@@ -37,7 +37,7 @@ theorem qvPoissonCount_mono (ω : SourcePoissonGoodClock) : Monotone (fun t : �
 
 theorem qvPoissonCount_hasLaw (t : ℝ≥0) : HasLaw (qvPoissonCount t) (poissonMeasure t) qvPoissonProbability := by
   have hh := sourcePoisson_count_has_poisson_law qvPoissonProbability
-    (fun j w => w.val j) (fun j => (measurable_pi_apply j).comp measurable_subtype_coe)
+    (fun j w => w.val j) (fun j => (measurable_pi_apply j).comp measurable_subtypeVal)
     1 (by norm_num) (sourcePoissonGoodClockLaw_coordinate_law 1 (by norm_num))
     (sourcePoissonGoodClockLaw_independent 1 (by norm_num)) t t.property
   have he : (⟨1*(t:ℝ),mul_nonneg (by norm_num : (0:ℝ) ≤ 1) t.property⟩ : ℝ≥0)=t := by
@@ -49,7 +49,7 @@ theorem qvPoissonCount_hasLaw (t : ℝ≥0) : HasLaw (qvPoissonCount t) (poisson
 theorem qvPoissonCount_increment_hasLaw (s t : ℝ≥0) (hst : s ≤ t) :
     HasLaw (fun ω => qvPoissonCount t ω-qvPoissonCount s ω) (poissonMeasure (t-s)) qvPoissonProbability := by
   have hh := pps_counting_increment_poisson_law qvPoissonProbability
-    (fun j w => w.val j) (fun j => (measurable_pi_apply j).comp measurable_subtype_coe)
+    (fun j w => w.val j) (fun j => (measurable_pi_apply j).comp measurable_subtypeVal)
     1 (by norm_num) (sourcePoissonGoodClockLaw_coordinate_law 1 (by norm_num))
     (sourcePoissonGoodClockLaw_independent 1 (by norm_num)) s t hst
   have he : Real.toNNReal (1*((t:ℝ)-(s:ℝ))) = t-s := by
@@ -75,7 +75,7 @@ theorem qvCompensatedPoisson_increment_hasLaw (s t : ℝ≥0) (hst : s ≤ t) :
 theorem qvCompensatedPoisson_hasIndepIncrements : HasIndepIncrements qvCompensatedPoisson qvPoissonProbability := by
   intro n u hu
   have hi := pps_counting_increment_families_independent qvPoissonProbability
-    (fun j w => w.val j) (fun j => (measurable_pi_apply j).comp measurable_subtype_coe)
+    (fun j w => w.val j) (fun j => (measurable_pi_apply j).comp measurable_subtypeVal)
     1 (by norm_num) (sourcePoissonGoodClockLaw_coordinate_law 1 (by norm_num))
     (sourcePoissonGoodClockLaw_independent 1 (by norm_num)) n u hu
   have hh := hi.comp (fun j (m : ℕ) => (m:ℝ)-((u j.succ : ℝ)-(u j.castSucc : ℝ))) (fun _ => by fun_prop)

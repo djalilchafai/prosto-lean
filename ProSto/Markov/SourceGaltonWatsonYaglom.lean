@@ -539,13 +539,13 @@ theorem source_galtonWatson_yaglom (hM : IsGaltonWatsonModel P μ V)
   let ν : Measure ℕ := Measure.sum fun j => ENNReal.ofReal (c j) • Measure.dirac j
   have hνj : ∀ j, ν {j} = ENNReal.ofReal (c j) := by
     intro j
-    simp only [ν, Measure.sum_apply _ (measurableSet_singleton j), Measure.smul_apply,
+    simp only [ν, Measure.sum_apply _ (measurableSet_singleton j), smul_apply,
       smul_eq_mul, Measure.dirac_apply' _ (measurableSet_singleton j), indicator, mem_singleton_iff,
       Pi.one_apply, mul_ite, mul_one, mul_zero]
     rw [tsum_ite_eq]
   have hνP : IsProbabilityMeasure ν := by
     constructor
-    simp only [ν, Measure.sum_apply _ MeasurableSet.univ, Measure.smul_apply, smul_eq_mul,
+    simp only [ν, Measure.sum_apply _ MeasurableSet.univ, smul_apply, smul_eq_mul,
       measure_univ, mul_one]
     rw [← ENNReal.ofReal_tsum_of_nonneg hc0 hcs, hc1, ENNReal.ofReal_one]
   have hνr : ∀ j, ν.real {j} = c j := fun j => by

@@ -19,7 +19,7 @@ theorem canonical_recurrent_returnEpoch_strongLaw_infiniteMean
     (hrec : sourceStateRecurrent K hK x) (hmean : canonicalMeanReturnTime K hK x = ⊤) :
     ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure,
       Tendsto (fun n => (singletonReturnNat x n ω : ℝ) / (n : ℝ)) atTop atTop := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   have ht : (∫⁻ ω, (singletonReturnGap x 0 ω : ℝ≥0∞)
       ∂(canonicalSourceLawFrom K hK x).measure) = ⊤ := by
     rw [singletonReturnGap_lintegral_eq_meanReturn K hK x hrec, hmean]
@@ -40,7 +40,7 @@ theorem canonical_recurrent_state_occupation_frequency
     ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure,
       Tendsto (fun n => (singletonVisitCount x ω n : ℝ) / (n : ℝ)) atTop
         (𝓝 ((canonicalMeanReturnTime K hK x)⁻¹).toReal) := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   have hz : ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure, ω 0 = x := by
     apply (mem_ae_iff_prob_eq_one ((measurableSet_singleton x).preimage (measurable_pi_apply 0))).mpr
     exact ((canonicalSourceLawFrom K hK x).initial_atom x).trans

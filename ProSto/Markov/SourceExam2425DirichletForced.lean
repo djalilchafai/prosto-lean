@@ -104,7 +104,7 @@ theorem exam2425ForcedPayoff_integrable (μ : Measure (ℕ → E)) [IsFiniteMeas
       (measurable_sourceDirichletHitIndex F)).aestronglyMeasurable, ?_⟩
     · unfold HasFiniteIntegral
       refine lt_of_le_of_lt (lintegral_mono fun ω => ?_) hτ
-      rw [Real.enorm_natCast]
+      rw [Real.eNorm_natCast]
       exact exam2425_hitIndex_le_firstHit F ω
   exact ((integrable_const Ch).add (hidx.const_mul Cg)).mono'
     (measurable_exam2425ForcedPayoff F D h g).aestronglyMeasurable (ae_of_all _ hb)
@@ -250,7 +250,7 @@ theorem exam2425_transitionRowMeasure_eq_sum (K : E → E → ℝ≥0∞) (x : E
     (hs : ∀ y ∉ s, K x y = 0) :
     transitionRowMeasure K x = ∑ y ∈ s, K x y • Measure.dirac y := by
   ext S hS
-  rw [transitionRowMeasure, Measure.sum_apply _ hS, Measure.coe_finsetSum, Finset.sum_apply,
+  rw [transitionRowMeasure, Measure.sum_apply _ hS, FunLike.coe_sum, Finset.sum_apply,
     tsum_eq_sum (s := s) (fun y hy => by simp [hs y hy])]
 
 omit [Countable E] in

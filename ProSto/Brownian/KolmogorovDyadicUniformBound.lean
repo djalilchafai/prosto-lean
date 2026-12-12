@@ -40,7 +40,7 @@ theorem kolcon_actual_dyadic_uniform_bound
   have hE := kolcon_actual_dyadic_edges_eventually P X p ε γ hp hgap c hc hm hbound
   filter_upwards [hE] with ω hω
   let D : (n : ℕ) → Fin (2^n) → ℝ≥0 := fun n i =>
-    nndist (X (kolconDyadicTime n (i.val+1)) ω) (X (kolconDyadicTime n i.val) ω)
+    nnDist (X (kolconDyadicTime n (i.val+1)) ω) (X (kolconDyadicTime n i.val) ω)
   let r : ℕ → ℝ≥0 := fun n => (2 : ℝ≥0)^(-γ*n)
   have hr : ∀ n, 0 < r n := fun n => by positivity
   have hcoe (n : ℕ) : ((r n : ℝ≥0) : ℝ≥0∞) = (2 : ℝ≥0∞)^(-γ*n) := by
@@ -51,12 +51,12 @@ theorem kolcon_actual_dyadic_uniform_bound
     filter_upwards [hω] with n hn
     intro i
     have hi := (hn i).le
-    rw [edist_nndist, ← hcoe n] at hi
+    rw [eDist_nnDist, ← hcoe n] at hi
     exact ENNReal.coe_le_coe.mp hi
   obtain ⟨C, hC, hboundC⟩ := kolcon_finite_prefix_constant D r hr hEr
   refine ⟨C, hC, fun n i => ?_⟩
   have hi := ENNReal.coe_le_coe.mpr (hboundC n i)
   rw [ENNReal.coe_mul, hcoe n] at hi
-  simpa only [D, ← edist_nndist] using hi
+  simpa only [D, ← eDist_nnDist] using hi
 
 end ProSto.Brownian

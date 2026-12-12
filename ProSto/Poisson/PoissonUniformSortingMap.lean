@@ -31,7 +31,7 @@ theorem poissonUniformSort_strictMono (n : ℕ) (w : Fin n → ℝ)
 theorem poissonUniformSort_region_measurable (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     MeasurableSet {w : Fin n → ℝ | Tuple.sort w = σ} := by
   have he : {w : Fin n → ℝ | Tuple.sort w = σ} =
-      {w | Monotone (w ∘ σ) ∧ ∀ i j, i < j → w (σ i) = w (σ j) → σ i < σ j} := by
+      {w | Monotone (w ∘ σ)} ∩ {w | ∀ i j, i ≤ j → w (σ i) = w (σ j) → σ i ≤ σ j} := by
     ext w
     exact eq_comm.trans Tuple.eq_sort_iff
   rw [he]
@@ -40,9 +40,8 @@ theorem poissonUniformSort_region_measurable (n : ℕ) (σ : Equiv.Perm (Fin n))
     simp only [← Set.iInter_ofPred]
     exact MeasurableSet.iInter fun i => MeasurableSet.iInter fun j =>
       MeasurableSet.iInter fun _ => measurableSet_le (measurable_pi_apply _) (measurable_pi_apply _)
-  · change MeasurableSet {w : Fin n → ℝ | ∀ i j, i < j → w (σ i) = w (σ j) → σ i < σ j}
-    have he' : {w : Fin n → ℝ | ∀ i j, i < j → w (σ i) = w (σ j) → σ i < σ j} =
-        ⋂ i, ⋂ j, ⋂ (_ : i < j), {w | w (σ i) = w (σ j) → σ i < σ j} := by ext w; simp
+  · have he' : {w : Fin n → ℝ | ∀ i j, i ≤ j → w (σ i) = w (σ j) → σ i ≤ σ j} =
+        ⋂ i, ⋂ j, ⋂ (_ : i ≤ j), {w | w (σ i) = w (σ j) → σ i ≤ σ j} := by ext w; simp
     rw [he']
     apply MeasurableSet.iInter
     intro i
@@ -50,7 +49,7 @@ theorem poissonUniformSort_region_measurable (n : ℕ) (σ : Equiv.Perm (Fin n))
     intro j
     apply MeasurableSet.iInter
     intro _
-    by_cases h : σ i < σ j
+    by_cases h : σ i ≤ σ j
     · simp [h]
     · simpa only [h, imp_false, Set.compl_ofPred] using
         (measurableSet_eq_fun (measurable_pi_apply (σ i)) (measurable_pi_apply (σ j))).compl

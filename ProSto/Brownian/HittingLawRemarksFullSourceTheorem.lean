@@ -49,7 +49,6 @@ theorem hittingLawRemarks_actual_raw_survival_tail {Ω : Type*} [mΩ : Measurabl
   congr 1
   apply measureReal_congr
   filter_upwards [brownianLevelHittingTime_finite_ae hB hm] with ω hω
-  apply propext
   have hn : brownianLevelHittingTime B a ω≠∞ := (hω a).1.ne
   have he : ENNReal.ofReal t < brownianLevelHittingTime B a ω ↔
       t < brownianLevelHittingReal B a ω := by

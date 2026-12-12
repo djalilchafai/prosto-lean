@@ -40,7 +40,7 @@ private theorem uniform_one_eq_bernoulli :
   apply Measure.ext_of_singleton
   intro v
   rw [latticeStepUniformLaw_atom, bernoulliMeasure_def]
-  simp only [Measure.add_apply, Measure.smul_apply, Measure.dirac_apply' _ (measurableSet_singleton _),
+  simp only [add_apply, smul_apply, Measure.dirac_apply' _ (measurableSet_singleton _),
     Set.indicator_apply, Set.mem_singleton_iff, Pi.one_apply, mem_dirs_one]
   have h2 : (2 * ((1:ℕ) : ℝ≥0∞))⁻¹ = (unitInterval.toNNReal halfUnit : ℝ≥0∞) := by
     simp only [Nat.cast_one, mul_one]

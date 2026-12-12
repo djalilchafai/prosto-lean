@@ -78,12 +78,12 @@ theorem reinfQ_inc_formula (d : ℤ) :
       ρ ^ |d| / (1 + ρ ^ |d|) * (if d ≠ 0 then 1 else 0) + (if d = 0 then 1 else 0) := by
   rcases lt_trichotomy d 0 with h | h | h
   · obtain ⟨m, hm, rfl⟩ : ∃ m : ℕ, 0 < m ∧ d = -(m : ℤ) := ⟨(-d).toNat, by omega, by omega⟩
-    rw [if_neg (by omega), if_pos (by omega), if_pos (by omega), if_neg (by omega),
+    rw [ite_eq_right (by omega), ite_eq_left (by omega), ite_eq_left (by omega), ite_eq_right (by omega),
       reinfQ_neg hρ, reinfQ_natCast hρ, abs_neg, Nat.abs_cast, zpow_natCast]
     ring
   · subst h; simp [reinfQ]
   · obtain ⟨m, hm, rfl⟩ : ∃ m : ℕ, 0 < m ∧ d = (m : ℤ) := ⟨d.toNat, by omega, by omega⟩
-    rw [if_pos (by omega), if_neg (by omega), if_pos (by omega), if_neg (by omega),
+    rw [ite_eq_left (by omega), ite_eq_right (by omega), ite_eq_left (by omega), ite_eq_right (by omega),
       reinfQ_natCast hρ, Nat.abs_cast, zpow_natCast]
     ring
 
@@ -93,13 +93,13 @@ theorem reinfQ_dec_formula (d : ℤ) :
   have hρ0 : 0 < ρ := by linarith
   rcases lt_trichotomy d 0 with h | h | h
   · obtain ⟨m, hm, rfl⟩ : ∃ m : ℕ, 0 < m ∧ d = -(m : ℤ) := ⟨(-d).toNat, by omega, by omega⟩
-    rw [if_pos (by omega), if_neg (by omega), if_pos (by omega),
+    rw [ite_eq_left (by omega), ite_eq_right (by omega), ite_eq_left (by omega),
       reinfQ_neg hρ, reinfQ_natCast hρ, abs_neg, Nat.abs_cast, zpow_natCast]
     have hp : 0 < ρ ^ m := pow_pos hρ0 _
     field_simp; ring
   · subst h; simp
   · obtain ⟨m, hm, rfl⟩ : ∃ m : ℕ, 0 < m ∧ d = (m : ℤ) := ⟨d.toNat, by omega, by omega⟩
-    rw [if_neg (by omega), if_pos (by omega), if_pos (by omega),
+    rw [ite_eq_right (by omega), ite_eq_left (by omega), ite_eq_left (by omega),
       reinfQ_natCast hρ, Nat.abs_cast, zpow_natCast]
     have hp : 0 < ρ ^ m := pow_pos hρ0 _
     field_simp; ring
@@ -157,7 +157,7 @@ theorem reinfQ_harmonic {ρ : ℝ} (hρ : 1 < ρ) (f : ℕ → ℝ)
     have e1 : (-((m + 1 : ℕ) : ℤ) + 1).natAbs = m := by omega
     have e2 : (-((m + 1 : ℕ) : ℤ) - 1).natAbs = m + 2 := by omega
     have e3 : (-((m + 1 : ℕ) : ℤ)).natAbs = m + 1 := by omega
-    rw [e1, e2, e3, if_neg (by omega), reinfQ_neg hρ, reinfQ_natCast hρ]
+    rw [e1, e2, e3, ite_eq_right (by omega), reinfQ_neg hρ, reinfQ_natCast hρ]
     have hr := hrec (m + 1) (by omega)
     simp only [Nat.add_sub_cancel] at hr
     have hp : 0 < ρ ^ (m + 1) := pow_pos hρ0 _
@@ -168,7 +168,7 @@ theorem reinfQ_harmonic {ρ : ℝ} (hρ : 1 < ρ) (f : ℕ → ℝ)
     have e1 : (((m + 1 : ℕ) : ℤ) + 1).natAbs = m + 2 := by omega
     have e2 : (((m + 1 : ℕ) : ℤ) - 1).natAbs = m := by omega
     have e3 : (((m + 1 : ℕ) : ℤ)).natAbs = m + 1 := by omega
-    rw [e1, e2, e3, if_neg (by omega), reinfQ_natCast hρ]
+    rw [e1, e2, e3, ite_eq_right (by omega), reinfQ_natCast hρ]
     have hr := hrec (m + 1) (by omega)
     simp only [Nat.add_sub_cancel] at hr
     have hp : 0 < ρ ^ (m + 1) := pow_pos hρ0 _
@@ -426,7 +426,7 @@ theorem reinf_condExp_ite (n : ℕ) (Y a b : Ω → ℝ) (hY : Measurable[reinfF
   have ham : Measurable a := ha.mono (ℱ.le n) le_rfl
   have hbm : Measurable b := hb.mono (ℱ.le n) le_rfl
   have hset : MeasurableSet {ω | (U (n + 1) ω : ℝ) ≤ Y ω} :=
-    measurableSet_le (measurable_subtype_coe.comp (hU (n + 1))) hYm
+    measurableSet_le (measurable_subtypeVal.comp (hU (n + 1))) hYm
   have hindm : Measurable ind := Measurable.ite hset measurable_const measurable_const
   have hind01 (ω : Ω) : |ind ω| ≤ 1 := by simp only [ind]; split_ifs <;> simp
   have hbint : Integrable b P := (integrable_const C).mono' hbm.aestronglyMeasurable
@@ -604,10 +604,11 @@ theorem source_exam2425_reinforcement_geometric_f_convergence :
       _ ≤ ENNReal.ofReal L := by
           rw [eLpNorm_const _ one_ne_zero (NeZero.ne P)]
           have hL0 : 0 ≤ L := (reinfF_nonneg hρ 0).trans (reinfF_le hρ 0)
-          simp [Real.enorm_eq_ofReal_abs, abs_of_nonneg hL0]
-  have hconv := hsub.ae_tendsto_limitProcess hL1
+          simp [Real.eNorm_eq_ofReal_abs, abs_of_nonneg hL0]
+  have hconv := hsub.ae_tendsto_limitProcess
+    ((iSup_le hL1).trans_lt ENNReal.ofReal_lt_top)
   have hFinf : StronglyMeasurable Finf :=
-    (Filtration.stronglyMeasurable_limitProcess (ℱ := reinfFiltration U hU)).mono
+    (Filtration.stronglyMeasurable_limitProcess (𝓕 := reinfFiltration U hU)).mono
       (iSup_le fun n => (reinfFiltration U hU).le n)
   refine ⟨hsub, hbd, hFinf, hconv, ?_⟩
   have hmem : MemLp Finf 1 P := by
@@ -623,7 +624,7 @@ theorem source_exam2425_reinforcement_geometric_f_convergence :
       rw [Set.indicator_of_notMem]; · rfl
       intro h
       have h' := Real.toNNReal_le_iff_le_coe.mp h
-      rw [coe_nnnorm] at h'
+      rw [coe_nnNorm] at h'
       linarith [hnorm n ω]
     rw [this, eLpNorm_zero]; exact bot_le
   exact tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top
@@ -709,7 +710,7 @@ theorem reinf_geometric_step_bounds (n ℓ : ℕ) (hℓ : 1 ≤ ℓ) (B : Set Ω
   have hphi (ω : Ω) (h : Δ[n, ω] ≠ 0) :
       ρ ^ |Δ[n, ω]| / (1 + ρ ^ |Δ[n, ω]|) * (if Δ[n, ω] ≠ 0 then 1 else 0) +
         (if Δ[n, ω] = 0 then 1 else 0) = reinfQ ρ (Δ[n, ω].natAbs : ℤ) := by
-    rw [if_pos h, if_neg h, Int.abs_eq_natAbs, zpow_natCast, reinfQ_natCast hρ]; ring
+    rw [ite_eq_left h, ite_eq_right h, Int.abs_eq_natAbs, zpow_natCast, reinfQ_natCast hρ]; ring
   rw [reinf_geometric_step_integral P U hU hind hlaw hρ x0 n B hB]
   constructor
   · intro hBℓ
@@ -1045,7 +1046,7 @@ theorem reinf_geometric_level_step (n : ℕ) (c : ℤ) :
   have hY : Measurable[reinfFiltration U hU n] (fun ω => reinfQ ρ Δ[n, ω]) :=
     (measurable_of_countable (reinfQ ρ)).comp hΔ
   have hB : MeasurableSet {ω | (U (n + 1) ω : ℝ) ≤ reinfQ ρ Δ[n, ω]} :=
-    measurableSet_le (measurable_subtype_coe.comp (hU (n + 1)))
+    measurableSet_le (measurable_subtypeVal.comp (hU (n + 1)))
       (hY.mono ((reinfFiltration U hU).le n) le_rfl)
   have h1 : P.real ({ω | Δ[n, ω] = c} ∩ {ω | (U (n + 1) ω : ℝ) ≤ reinfQ ρ Δ[n, ω]}) =
       P.real {ω | Δ[n, ω] = c} * reinfQ ρ c := by
@@ -1076,7 +1077,7 @@ theorem reinf_geometric_law_symm (n : ℕ) (j : ℤ) :
   | succ n ih =>
     set A := {ω | (U (n + 1) ω : ℝ) ≤ reinfQ ρ Δ[n, ω]}
     have hA : MeasurableSet A :=
-      measurableSet_le (measurable_subtype_coe.comp (hU (n + 1)))
+      measurableSet_le (measurable_subtypeVal.comp (hU (n + 1)))
         ((measurable_of_countable (reinfQ ρ)).comp (reinf_geometric_Δ_measurable U hU x0 n))
     have hlev (c : ℤ) : MeasurableSet {ω | Δ[n, ω] = c} :=
       (reinf_geometric_Δ_measurable U hU x0 n) (measurableSet_singleton c)
@@ -1123,7 +1124,7 @@ theorem reinf_geometric_choice_half (n : ℕ) :
       {ω | (U (n + 1) ω : ℝ) ≤ reinfQ ρ Δ[n, ω]} := by
     ext ω; simp only [mem_ofPred_eq]; rw [reinf_geometric_choice hρ]; simp
   have hB : MeasurableSet {ω | (U (n + 1) ω : ℝ) ≤ reinfQ ρ Δ[n, ω]} :=
-    measurableSet_le (measurable_subtype_coe.comp (hU (n + 1))) hYm
+    measurableSet_le (measurable_subtypeVal.comp (hU (n + 1))) hYm
   have hint : Integrable (fun ω => reinfQ ρ Δ[n, ω]) P :=
     (integrable_const (1 : ℝ)).mono' hYm.aestronglyMeasurable (ae_of_all _ fun ω => by
       rw [Real.norm_of_nonneg (reinfQ_mem hρ _).1]; exact (reinfQ_mem hρ _).2)
@@ -1285,15 +1286,15 @@ theorem source_exam2425_reinforcement_geometric_solution_index (hU0 : ∀ ω, U 
       rw [hω, reinfΔ_zero, hU0 ω] at *
       have hq : ((0 : I) : ℝ) ≤ 1 / (1 + ρ ^ (-(0 : ℤ))) := by
         simp only [Set.Icc.coe_zero]; positivity
-      rw [if_pos hq, if_neg (not_lt.mpr hq)] at heq
+      rw [ite_eq_left hq, ite_eq_right (not_lt.mpr hq)] at heq
       simp at hd heq
       omega
     rw [hnull] at hhalf; norm_num at hhalf
   · rw [reinf_geometric_Δ_succ hρ]
     unfold reinfQ
     by_cases h : (U (n + 1) ω : ℝ) ≤ 1 / (1 + ρ ^ (-Δ[n, ω]))
-    · rw [if_pos h, if_pos h, if_neg (not_lt.mpr h)]; ring
-    · rw [if_neg h, if_neg h, if_pos (lt_of_not_ge h)]; ring
+    · rw [ite_eq_left h, ite_eq_left h, ite_eq_right (not_lt.mpr h)]; ring
+    · rw [ite_eq_right h, ite_eq_right h, ite_eq_left (lt_of_not_ge h)]; ring
 
 include hU hind hlaw hρ in
 /-- Solution lines 802–808 as printed (false at `d = 0`): from `|Δ_N| = 0`
@@ -1374,8 +1375,11 @@ theorem reinf_geometric_level_sum (N D : ℕ) :
     constructor
     · intro h; exact ⟨_, ⟨by omega, h⟩, rfl⟩
     · rintro ⟨d, ⟨-, hd⟩, rfl⟩; exact hd
-  rw [he, measureReal_biUnion_finset (fun i _ j _ hij => Set.disjoint_left.mpr fun ω h1 h2 =>
-    hij (h1.symm.trans h2)) (fun d _ => (reinfFiltration U hU).le N _
+  have hdisj : Set.PairwiseDisjoint (↑((Finset.range (N + 1)).filter (fun d => D ≤ d)))
+      (fun d : ℕ => {ω | Δ[N, ω].natAbs = d}) :=
+    fun i _ j _ hij => Set.disjoint_left.mpr fun ω (h1 : _ = i) (h2 : _ = j) =>
+      hij (h1.symm.trans h2)
+  rw [he, measureReal_biUnion_finset hdisj (fun d _ => (reinfFiltration U hU).le N _
       (reinf_geometric_natAbs_eq_measurable (ρ := ρ) U hU x0 N d))]
 
 /-- The series `∑_{d ≥ 0} p_d ℙ(|Δ_N| = d)` of the solution (line 817), and

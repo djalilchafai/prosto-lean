@@ -12,7 +12,7 @@ has finitely many sites. -/
 theorem countable_binary_spin_space_finite_sites (Λ : Type*) [Countable (Λ → Bool)] : Finite Λ := by
   classical
   by_contra h
-  letI : Infinite Λ := not_finite_iff_infinite.mp h
+  let : Infinite Λ := not_finite_iff_infinite.mp h
   obtain ⟨code,hcode⟩ := Countable.exists_injective_nat (Λ → Bool)
   let encode (A : Set Λ) := fun x => decide (x∈A)
   have inj : Function.Injective encode := by
@@ -38,7 +38,7 @@ theorem gibbs_unnormalized_finite_measure {E : Type*} [Countable E] [Nonempty E]
   have law := gibbs_probability_and_atoms H finite
   refine ⟨fun x => by rw [Measure.real,atom,ENNReal.toReal_ofReal (Real.exp_pos _).le],mass,?_,law.2.1⟩
   apply Measure.ext_of_singleton;intro x
-  rw [Measure.smul_apply,smul_eq_mul,mass,atom,gibbsMeasure,sourceReversibleWeightMeasure_singleton,
+  rw [smul_apply,smul_eq_mul,mass,atom,gibbsMeasure,sourceReversibleWeightMeasure_singleton,
     ENNReal.ofReal_div_of_pos law.1,div_eq_mul_inv,mul_comm]
 
 variable {d : ℕ}
@@ -76,7 +76,7 @@ theorem archived_ising_sampler_limit {Ω : Type*} [MeasurableSpace Ω] (Λ : Fin
       Tendsto (fun n => sourceTotalVariation (S.measure.map fun ω => S.trajectory ω n) π) atTop (𝓝 0) := by
   intro H π R
   have law := gibbs_probability_and_atoms (fun s => β*H s) (hasSum_fintype _).summable
-  letI : IsProbabilityMeasure π := law.2.1
+  let : IsProbabilityMeasure π := law.2.1
   have pos s : 0 < π {s} := (ENNReal.toReal_pos_iff.mp (law.2.2 s).2).1
   exact (gibbs_random_scan_metropolis_convergence (Ω := Ω) π pos q sum positive).2.2.2.2
 /-- The ratio of the two conditional spin probabilities has no partition
@@ -92,7 +92,7 @@ theorem archived_ising_conditional_spin_ratio (Λ : Finset (Fin d → ℤ)) (ε 
         Real.exp (β*(H (Function.update x i false)-H (Function.update x i true))) := by
   intro H π C
   have law := gibbs_probability_and_atoms (fun s => β*H s) (hasSum_fintype _).summable
-  letI : IsProbabilityMeasure π := law.2.1
+  let : IsProbabilityMeasure π := law.2.1
   have pos s : 0 < π {s} := (ENNReal.toReal_pos_iff.mp (law.2.2 s).2).1
   have data := gibbs_original_conditional_coordinate π pos π id measurable_id (by simp) i x
   have hc : 0 < ((π (gibbsCoordinateFiber i x))⁻¹).toReal := by

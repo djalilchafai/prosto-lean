@@ -51,7 +51,7 @@ theorem levy_filtered_brownian_iff_local_coordinate_brackets :
       dsimp [Y]; ring
     have ha (t) : Measurable[F t] (B t) := by
       have hai (i : Fin d) : Measurable[F t] (fun ω => B t ω i) := ((hD i).local_martingale.1 t).measurable
-      letI : MeasurableSpace Ω := F t
+      let : MeasurableSpace Ω := F t
       exact Measurable.of_eval hai
     have hc : ∀ᵐ ω ∂P, Continuous (fun t => B t ω) := by
       filter_upwards [ae_all_iff.2 (fun i => (hD i).local_martingale.2.1)] with ω hω

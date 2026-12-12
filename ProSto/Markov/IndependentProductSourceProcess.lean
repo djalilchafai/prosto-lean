@@ -25,15 +25,15 @@ theorem independentProductTrajectory_measurable (S : SourceMarkovProcess Ω E) (
 measure construction, rather than an independence field imposed on a pair. -/
 theorem independentProductTrajectory_independent (S : SourceMarkovProcess Ω E) (R : SourceMarkovProcess Ω' E) :
     IndepFun (fun ω : Ω×Ω' => S.trajectory ω.1) (fun ω => R.trajectory ω.2) (S.measure.prod R.measure) := by
-  letI := S.probability
-  letI := R.probability
+  let := S.probability
+  let := R.probability
   exact indepFun_prod S.measurable_trajectory R.measurable_trajectory
 
 theorem independentProductTrajectory_initial_atom (S : SourceMarkovProcess Ω E) (R : SourceMarkovProcess Ω' E) (a : E×E) :
     (S.measure.prod R.measure) {ω | independentProductTrajectory S R ω 0=a} =
       independentProductWeight S.initialLaw R.initialLaw a := by
-  letI := S.probability
-  letI := R.probability
+  let := S.probability
+  let := R.probability
   have he : {ω | independentProductTrajectory S R ω 0=a} =
       {ω | S.trajectory ω 0=a.1} ×ˢ {ω | R.trajectory ω 0=a.2} := by
     ext ω
@@ -49,21 +49,21 @@ theorem independentProductTrajectory_history_next_joint
       independentProductTrajectory S R ω (n+1)=b} =
       independentProductKernel S.transition (a (Fin.last n)) b *
         (S.measure.prod R.measure) {ω | ∀ i : Fin (n+1), independentProductTrajectory S R ω i.val=a i} := by
-  letI := S.probability
-  letI := R.probability
+  let := S.probability
+  let := R.probability
   let a₁ : Fin (n+1) → E := fun i => (a i).1
   let a₂ : Fin (n+1) → E := fun i => (a i).2
   have heA : {ω | ∀ i : Fin (n+1), independentProductTrajectory S R ω i.val=a i} =
       {ω | ∀ i : Fin (n+1), S.trajectory ω i.val=a₁ i} ×ˢ
         {ω | ∀ i : Fin (n+1), R.trajectory ω i.val=a₂ i} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_prod, independentProductTrajectory, Prod.ext_iff, forall_and, a₁, a₂]
+    simp only [Set.mem_ofPred_eq, Set.mem_prod, independentProductTrajectory, Prod.ext_iff, forall_and, a₁, a₂]
   have heB : {ω | (∀ i : Fin (n+1), independentProductTrajectory S R ω i.val=a i) ∧
       independentProductTrajectory S R ω (n+1)=b} =
       {ω | (∀ i : Fin (n+1), S.trajectory ω i.val=a₁ i) ∧ S.trajectory ω (n+1)=b.1} ×ˢ
         {ω | (∀ i : Fin (n+1), R.trajectory ω i.val=a₂ i) ∧ R.trajectory ω (n+1)=b.2} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_prod, independentProductTrajectory, Prod.ext_iff, forall_and, a₁, a₂]
+    simp only [Set.mem_ofPred_eq, Set.mem_prod, independentProductTrajectory, Prod.ext_iff, forall_and, a₁, a₂]
     tauto
   rw [heA, heB, Measure.prod_prod, Measure.prod_prod,
     sourceMarkovProcess_history_next_joint S, sourceMarkovProcess_history_next_joint R, hK]
@@ -76,7 +76,7 @@ def independentProductSourceProcess
     (S : SourceMarkovProcess Ω E) (R : SourceMarkovProcess Ω' E) (hK : R.transition=S.transition) :
     SourceMarkovProcess (Ω×Ω') (E×E) where
   measure := S.measure.prod R.measure
-  probability := by letI := S.probability; letI := R.probability; infer_instance
+  probability := by let := S.probability; let := R.probability; infer_instance
   trajectory := independentProductTrajectory S R
   measurable_trajectory := independentProductTrajectory_measurable S R
   initialLaw := independentProductWeight S.initialLaw R.initialLaw
@@ -86,8 +86,8 @@ def independentProductSourceProcess
   initial_atom := independentProductTrajectory_initial_atom S R
   markov_conditional := by
     intro n a b hpos
-    letI := S.probability
-    letI := R.probability
+    let := S.probability
+    let := R.probability
     rw [independentProductTrajectory_history_next_joint S R hK,
       ENNReal.mul_div_cancel_right hpos (measure_ne_top _ _)]
 
@@ -98,8 +98,8 @@ theorem independentProductSourceProcess_coordinate_laws
       Measure.map (fun ω => S.trajectory ω n) S.measure ∧
     Measure.map (fun ω : Ω×Ω' => (independentProductTrajectory S R ω n).2) (S.measure.prod R.measure) =
       Measure.map (fun ω => R.trajectory ω n) R.measure := by
-  letI := S.probability
-  letI := R.probability
+  let := S.probability
+  let := R.probability
   constructor
   · change Measure.map ((fun ω => S.trajectory ω n) ∘ Prod.fst) (S.measure.prod R.measure) = _
     rw [← Measure.map_map (sourceMarkovProcess_coordinate_measurable S n) measurable_fst,

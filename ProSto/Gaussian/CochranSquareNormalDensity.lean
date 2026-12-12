@@ -36,7 +36,7 @@ standard normal is exactly the Gamma(1/2, rate 1/2) density. -/
 theorem squareNormalChangeOfVariablesDensity_eq_gammaPDFReal
     (x : ℝ) (hx : 0 < x) :
     squareNormalChangeOfVariablesDensity x = gammaPDFReal (1 / 2) (1 / 2) x := by
-  rw [squareNormalChangeOfVariablesDensity, if_pos hx]
+  rw [squareNormalChangeOfVariablesDensity, ite_eq_left hx]
   rw [gaussianPDFReal_sqrt_eq_neg_sqrt]
   ring_nf
   have hsqrtx : Real.sqrt x ^ 2 = x := Real.sq_sqrt hx.le
@@ -44,7 +44,7 @@ theorem squareNormalChangeOfVariablesDensity_eq_gammaPDFReal
     rw [show (1 / 2 : ℝ) - 1 = (-1 : ℝ) / 2 by norm_num,
       Real.rpow_div_two_eq_sqrt (-1) hx.le]
     simp [Real.rpow_neg_one]
-  simp only [gaussianPDFReal_def, gammaPDFReal, if_pos hx.le,
+  simp only [gaussianPDFReal_def, gammaPDFReal, ite_eq_left hx.le,
     Real.Gamma_one_half_eq, sub_zero, one_mul]
   rw [neg_sq, hsqrtx, hxpow]
   have hconst : (Real.sqrt (2 * Real.pi))⁻¹ =

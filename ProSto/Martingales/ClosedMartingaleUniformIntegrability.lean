@@ -48,8 +48,8 @@ theorem uniformIntegrable_of_vanishing_real_tails
       simp [hh]
   change eLpNorm (A.indicator (Y i)) 1 μ ≤ ε
   rw [← ENNReal.ofReal_toReal hεtop]
-  rw [eLpNorm_one_eq_lintegral_enorm hIndicatorInt.aestronglyMeasurable,
-    ← ofReal_integral_norm_eq_lintegral_enorm hIndicatorInt, hNorm]
+  rw [eLpNorm_one_eq_lintegral_eNorm hIndicatorInt.aestronglyMeasurable,
+    ← ofReal_integral_norm_eq_lintegral_eNorm hIndicatorInt, hNorm]
   exact ENNReal.ofReal_le_ofReal (hR i)
 
 /-- The source conditional Jensen argument for arbitrary sub-sigma-algebras,

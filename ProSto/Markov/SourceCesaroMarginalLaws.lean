@@ -15,7 +15,7 @@ def sourceCesaroLaw (S : SourceMarkovProcess Ω E) (n : ℕ) : Measure E :=
     ∑ k ∈ Finset.range n, sourceKernelLawMeasure S.transition ν k
 
 instance (S : SourceMarkovProcess Ω E) (n : ℕ) : IsProbabilityMeasure (sourceCesaroLaw S n) := by
-  letI := S.probability
+  let := S.probability
   let ν := S.measure.map (fun ω => S.trajectory ω 0)
   have : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff
     (sourceMarkovProcess_coordinate_measurable S 0).aemeasurable).mpr inferInstance
@@ -24,7 +24,7 @@ instance (S : SourceMarkovProcess Ω E) (n : ℕ) : IsProbabilityMeasure (source
   change IsProbabilityMeasure (if n = 0 then ν else _)
   split_ifs with hn
   · infer_instance
-  · exact ⟨by simp [Measure.finsetSum_apply,ENNReal.inv_mul_cancel, Nat.cast_ne_zero.mpr hn]⟩
+  · exact ⟨by simp [sum_apply,ENNReal.inv_mul_cancel, Nat.cast_ne_zero.mpr hn]⟩
 
 theorem source_cesaro_marginal_bounded_tests (S : SourceMarkovProcess Ω E)
     (hi : ∀ a b, sourceKernelLeads S.transition a b)
@@ -34,7 +34,7 @@ theorem source_cesaro_marginal_bounded_tests (S : SourceMarkovProcess Ω E)
       (∑ k ∈ Finset.range n, ∫ ω, f (S.trajectory ω k) ∂S.measure) / n) ∧
     Tendsto (fun n : ℕ => (∑ k ∈ Finset.range n, ∫ ω, f (S.trajectory ω k) ∂S.measure) / n)
       atTop (𝓝 (∫ z, f z ∂μ)) := by
-  letI := S.probability
+  let := S.probability
   have hm := measurable_of_countable f
   have fi (ν : Measure E) [IsProbabilityMeasure ν] : Integrable f ν :=
     (integrable_const C).mono' hm.aestronglyMeasurable (ae_of_all _ fun z => by simpa using hf z)

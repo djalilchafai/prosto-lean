@@ -93,7 +93,7 @@ theorem sourceNullEventsSigma_indep_of_subSigma
     (P : Measure Ω) [IsProbabilityMeasure P]
     (D : MeasurableSpace Ω) (hD : D ≤ mΩ) :
     Indep (m₁ := sourceNullEventsSigma mΩ P) (m₂ := D) (μ := P) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   rw [@Indep_iff Ω (sourceNullEventsSigma mΩ P) D mΩ
     (show @Measure Ω mΩ from P)]
   intro s t hs ht
@@ -130,7 +130,7 @@ theorem sourceNullEventsSigma_indep_observation_sup
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) :
     Indep (m₁ := sourceNullEventsSigma mΩ P)
       (m₂ := MeasurableSpace.comap X inferInstance ⊔ B) (μ := P) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   apply sourceNullEventsSigma_indep_of_subSigma P
   exact sup_le (measurable_iff_comap_le.mp hX) hB
 

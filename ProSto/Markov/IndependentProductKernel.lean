@@ -18,7 +18,7 @@ def independentProductWeight (π ρ : E → ℝ≥0∞) (a : E×E) : ℝ≥0∞ 
 
 theorem independentProduct_tsum (f g : E → ℝ≥0∞) :
     (∑' p : E×E, f p.1*g p.2) = (∑' x, f x)*(∑' y, g y) := by
-  rw [ENNReal.tsum_prod']
+  rw [tsum_prod']
   simp_rw [ENNReal.tsum_mul_left]
   exact ENNReal.tsum_mul_right
 

@@ -27,7 +27,7 @@ private lemma prob_eq_of_away (ν κ : Measure E) [IsProbabilityMeasure ν] [IsP
   · subst y
     let A (M : Measure E) := ∑' j : E, if j=x then 0 else M {j}
     have eq (M : Measure E) [IsProbabilityMeasure M] : M {x} + A M = 1 := by
-      have split := (ENNReal.tsum_eq_add_tsum_ite (f := fun j => M {j}) x).symm.trans
+      have split := (tsum_eq_add_tsum_ite (f := fun j => M {j}) x).symm.trans
         (probabilityMeasure_atom_sum M inferInstance)
       convert split using 1
       apply congrArg (M {x} + ·)

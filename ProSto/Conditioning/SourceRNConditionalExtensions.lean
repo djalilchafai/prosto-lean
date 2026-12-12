@@ -73,7 +73,7 @@ theorem source_rn_signed_parts_extension
     let F := fun ω => ENNReal.ofReal (f ω)
     have hm : Measurable[mΩ] F := ENNReal.measurable_ofReal.comp hf
     have hfin : (∫⁻ ω, F ω ∂P) < ∞ :=
-      (lintegral_ofReal_le_lintegral_enorm f).trans_lt (hasFiniteIntegral_iff_enorm.mp hfi.2)
+      (lintegral_ofReal_le_lintegral_eNorm f).trans_lt (hasFiniteIntegral_iff_eNorm.mp hfi.2)
     have h := source_trimmed_rn_derivative_conditional_expectation P B hB F hm hfin
     refine ⟨ae_lt_top (h.1.mono hB le_rfl) h.2.1.ne, ?_⟩
     have hr := h.2.2.2.2.1

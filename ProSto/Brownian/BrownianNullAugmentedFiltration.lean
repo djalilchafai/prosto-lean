@@ -11,7 +11,7 @@ namespace ProSto.Brownian
 @[instance_reducible] def brownianNullAugmentedField {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (m : MeasurableSpace Ω) : MeasurableSpace Ω where
   MeasurableSet' A := @MeasurableSet Ω mΩ A ∧ ∃ E, MeasurableSet[m] E ∧ A =ᵐ[P] E
-  measurableSet_empty := ⟨@MeasurableSet.empty Ω mΩ, ∅, @MeasurableSet.empty Ω m, Filter.EventuallyEq.rfl⟩
+  measurableSet_empty := ⟨@MeasurableSet.empty Ω mΩ, ∅, @MeasurableSet.empty Ω m, Filter.EventuallyEqSet.rfl⟩
   measurableSet_compl A hA := by
     obtain ⟨hAm, E, hEm, hAE⟩ := hA
     refine ⟨hAm.compl, Eᶜ, hEm.compl, ?_⟩
@@ -22,9 +22,9 @@ namespace ProSto.Brownian
     refine ⟨MeasurableSet.iUnion (fun n => (hA n).1), ⋃ n, E n,
       MeasurableSet.iUnion hE, ?_⟩
     filter_upwards [ae_all_iff.mpr he] with ω hω
-    change (ω ∈ ⋃ n, A n) = (ω ∈ ⋃ n, E n)
+    change (ω ∈ ⋃ n, A n) ↔ (ω ∈ ⋃ n, E n)
     simp only [mem_iUnion]
-    exact propext (exists_congr fun n => Eq.to_iff (hω n))
+    exact exists_congr fun n => hω n
 
 lemma brownianNullAugmentedField_le {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (m : MeasurableSpace Ω) : @brownianNullAugmentedField Ω mΩ P m ≤ mΩ :=
@@ -33,7 +33,7 @@ lemma brownianNullAugmentedField_le {Ω : Type*} [mΩ : MeasurableSpace Ω]
 lemma brownianNullAugmentedField_base_le {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (m : MeasurableSpace Ω) (hm : m ≤ mΩ) :
     m ≤ @brownianNullAugmentedField Ω mΩ P m :=
-  fun A hA => ⟨hm A hA, A, hA, Filter.EventuallyEq.rfl⟩
+  fun A hA => ⟨hm A hA, A, hA, Filter.EventuallyEqSet.rfl⟩
 
 def brownianNullAugmentedFiltration {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (F : Filtration ℝ≥0 mΩ) : Filtration ℝ≥0 mΩ where

@@ -52,7 +52,7 @@ theorem sourceCyclePath_of_power_positive (K : E → E → ℝ≥0∞)
       by_contra! hz
       have ht : countableKernelPower K (n+1) x y = 0 := by
         change (∑' z, countableKernelPower K n x z * K z y) = 0
-        apply ENNReal.tsum_eq_zero.mpr
+        apply tsum_eq_zero_iff.mpr
         intro z
         exact le_antisymm (hz z) bot_le
       rw [ht] at h

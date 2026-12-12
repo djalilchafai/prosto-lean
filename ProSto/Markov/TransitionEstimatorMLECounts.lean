@@ -47,7 +47,7 @@ theorem transitionMLEPairCount_tsum [Countable E] (η : ℕ → E) (n : ℕ) (x 
     intro k hk
     split_ifs <;> norm_num
   simp_rw [hcount]
-  rw [Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]
+  rw [Summable.tsum_finsetSum (fun _ _ => CompleteLattice.summable)]
   simp [transitionMLERowCount]
 
 theorem transitionMLECompletedKernel_row_sum [Countable E] (η : ℕ → E) (n : ℕ) (x : E) :

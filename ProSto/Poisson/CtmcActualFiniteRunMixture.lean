@@ -74,8 +74,7 @@ theorem sourceCtmc_actual_finite_run_mixture (S : SourceMarkovProcess Ω E)
   funext m
   rw [sourceCtmc_actual_run_clock_restricted_law S A hA rate hr hlaw hi hZA hnonexplosion x
     (sourceCtmcExtendRunCounts m) r,sourceCtmcRunAtom_mass S x (sourceCtmcExtendRunCounts m) r hxy]
-  congr 2
-  funext j
-  simp [sourceCtmcExtendRunCounts,j.isLt]
-
+  have hm : ∀ j : Fin r, sourceCtmcExtendRunCounts m j.val = m j := fun j => by
+    simp [sourceCtmcExtendRunCounts, j.isLt]
+  simp only [hm]
 end ProSto.Poisson

@@ -51,10 +51,10 @@ theorem sourceJointDensityConditionalMeanValue_integrable
   have hM : Measurable M := sourceJointDensityFirstAbsMoment_measurable f hf
   have hglobal : ∫⁻ z, ENNReal.ofReal |z.1| * f z ∂volume.prod volume < ∞ := by
     have hfinite := hFirst.hasFiniteIntegral
-    rw [hasFiniteIntegral_iff_enorm] at hfinite
+    rw [hasFiniteIntegral_iff_eNorm] at hfinite
     rw [lintegral_withDensity_eq_lintegral_mul (volume.prod volume) hf
       (by fun_prop)] at hfinite
-    simpa [Real.enorm_eq_ofReal_abs, mul_comm] using hfinite
+    simpa [Real.eNorm_eq_ofReal_abs, mul_comm] using hfinite
   have hsections : ∫⁻ y, M y ∂volume =
       ∫⁻ z, ENNReal.ofReal |z.1| * f z ∂volume.prod volume := by
     rw [lintegral_prod_symm (fun z : ℝ × ℝ =>
@@ -78,9 +78,9 @@ theorem sourceJointDensityConditionalMeanValue_integrable
         calc
           ‖∫ x, x ∂sourceJointDensityConditionalRow f y‖ₑ ≤
               ∫⁻ x, ‖(x : ℝ)‖ₑ ∂sourceJointDensityConditionalRow f y :=
-            enorm_integral_le_lintegral_enorm _
+            eNorm_integral_le_lintegral_eNorm _
           _ = M y / m y := by
-            simpa [M, Real.enorm_eq_ofReal_abs] using
+            simpa [M, Real.eNorm_eq_ofReal_abs] using
               sourceJointDensityConditionalRow_absMoment f hf y hyM.1 hyM.2
       _ ≤ ∫⁻ y, M y ∂volume := by
         calc
@@ -92,7 +92,7 @@ theorem sourceJointDensityConditionalMeanValue_integrable
             lintegral_mono fun y => ENNReal.mul_div_le
       _ < ∞ := hMfinite
   refine ⟨(sourceJointDensityConditionalMeanValue_measurable f hf).aestronglyMeasurable, ?_⟩
-  rw [hasFiniteIntegral_iff_enorm]
+  rw [hasFiniteIntegral_iff_eNorm]
   exact hbound
 
 end ProSto.Conditioning

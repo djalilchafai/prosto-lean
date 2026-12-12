@@ -24,7 +24,6 @@ theorem sourcePoisson_count_zero_probability
     (P {ω | sourcePoissonCount (fun i => E i ω) t = 0}).toReal = Real.exp (-(rate*t)) := by
   have he : {ω | sourcePoissonCount (fun i => E i ω) t = 0} =ᵐ[P] {ω | t < E 0 ω} := by
     filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind] with ω hw
-    apply propext
     simpa [sourcePoissonArrival, ht] using
       sourcePoissonCount_eq_iff_bracket (fun i => E i ω) t ht hw.1 hw.2 0
   rw [measure_congr he]

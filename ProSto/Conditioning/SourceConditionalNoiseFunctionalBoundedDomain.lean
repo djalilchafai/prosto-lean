@@ -25,7 +25,7 @@ namespace ProSto.Conditioning
     (f : E × F → ℝ) (hf : Measurable f) (C : ℝ) (hb : ∀ p, ‖f p‖ ≤ C) :
     letI : MeasurableSpace Ω := mΩ
     Integrable (fun ω => f (X ω,Y ω)) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact Integrable.of_bound (hf.comp (hX.prodMk (hY.mono hB le_rfl))).aestronglyMeasurable C
     (Eventually.of_forall fun ω => hb (X ω,Y ω))
 
@@ -45,7 +45,7 @@ namespace ProSto.Conditioning
     (f : E × F → ℝ) (hf : Measurable f) (C : ℝ) (hb : ∀ p, ‖f p‖ ≤ C) :
     letI : MeasurableSpace Ω := mΩ
     Integrable (fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω)) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact Integrable.of_bound
     ((sourceConditionalNoiseSignedAverage_measurable P X hX f hf).comp (hY.mono hB le_rfl)).aestronglyMeasurable C
       (Eventually.of_forall fun ω => sourceNoiseFunctional_average_bound P X f C hb (Y ω))

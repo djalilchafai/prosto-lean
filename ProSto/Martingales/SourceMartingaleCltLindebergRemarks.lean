@@ -45,7 +45,7 @@ theorem source_bounded_increments_lindeberg (P : Measure Ω) [IsProbabilityMeasu
       have h0 : (fun z => martingaleCltTailSquare (δ*σ n) (M (k+1) z - M k z)) =ᵐ[P] 0 := by
         filter_upwards [hC k] with z hz
         simp only [martingaleCltTailSquare, Pi.zero_apply]
-        rw [if_neg (by linarith)]
+        rw [ite_eq_right (by linarith)]
       have h1 : P[(fun z => martingaleCltTailSquare (δ*σ n) (M (k+1) z - M k z)) | ℱ k] =ᵐ[P]
           P[(0 : Ω → ℝ) | ℱ k] := condExp_congr_ae h0
       rw [condExp_zero] at h1
@@ -60,7 +60,7 @@ theorem source_bounded_increments_lindeberg (P : Measure Ω) [IsProbabilityMeasu
   filter_upwards [hev] with n hn
   apply measure_mono_null (t := {ω | martingaleCltOriginalLindeberg P ℱ M σ δ n ω ≠ 0})
   · intro ω hω
-    simp only [Set.mem_setOf_eq, Pi.zero_apply, Real.dist_eq, sub_zero] at hω ⊢
+    simp only [Set.mem_ofPred_eq, Pi.zero_apply, Real.dist_eq, sub_zero] at hω ⊢
     intro h0; rw [h0] at hω; simp at hω; linarith
   · exact hn
 
@@ -264,7 +264,7 @@ theorem source_uniform_moments_imply_lyapunov (P : Measure Ω) [IsProbabilityMea
   apply measure_mono_null (t := {ω | ¬ ∀ k, condLExp (ℱ k) P
       (fun z => ENNReal.ofReal (|M (k+1) z - M k z| ^ (2*p))) ω ≤ ENNReal.ofReal C})
   · intro ω hω hall
-    simp only [Set.mem_setOf_eq] at hω
+    simp only [Set.mem_ofPred_eq] at hω
     apply absurd hω
     rw [not_le]
     have hnpos : (0:ℝ) < n := by exact_mod_cast hn1

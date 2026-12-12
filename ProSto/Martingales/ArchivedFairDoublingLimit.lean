@@ -37,7 +37,8 @@ theorem archived_fair_doubling_ae_not_L1 :
     norm_num [μ,integral_bernoulliMeasure,g,p,unitInterval.coe_symm_eq]
   have hn n : 0 ≤ᵐ[P] Y n := ae_of_all P fun ω => by dsimp [Y,g]; split_ifs <;> norm_num
   let M := sourceIndependentProduct Y 1
-  have hMm n : Measurable (M n) := measurable_const.mul (Finset.measurable_prod _ fun j _ => hm j.val)
+  have hMm n : Measurable (M n) :=
+    Measurable.const_mul (Finset.measurable_prod (Finset.univ : Finset (Fin n)) fun (j : Fin n) _ => hm j.val) 1
   let F := Filtration.natural M (fun n => (hMm n).stronglyMeasurable)
   obtain ⟨h0,hr,hiM,hnM,_,hmart⟩ := source_independent_product_martingale P Y hm hi hI hn 1 1
     zero_lt_one zero_lt_one hmean

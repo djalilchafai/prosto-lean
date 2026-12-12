@@ -121,10 +121,10 @@ private theorem chiSquareLaw_succ_eq_conv
                           rw [Measure.map_snd_prod]
                           simp
     _ = chiSquareLaw n ∗ standardNormalSquareLaw := by
-          haveI : SFinite (chiSquareLaw n) := by
+          have : SFinite (chiSquareLaw n) := by
             rw [← hRestMap]
             infer_instance
-          haveI : SFinite standardNormalSquareLaw := by
+          have : SFinite standardNormalSquareLaw := by
             rw [← hSquareMap]
             infer_instance
           rw [hRestMap, hSquareMap, Measure.conv_comm]

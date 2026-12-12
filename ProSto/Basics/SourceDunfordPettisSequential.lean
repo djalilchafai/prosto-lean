@@ -198,7 +198,7 @@ theorem relSeqCompact_of_relCompact {I : Type*} (X : I → Lp ℝ 1 P) (hX : Rel
   let Ψ : K → (Finset (ℕ × ℚ) → ℝ) := fun Z F =>
     pairing P (ofWeak P Z.1) (indTest (genSet xf F) (measurableSet_genSet xf hxm F))
   have hΨc : Continuous Ψ :=
-    continuous_pi fun F => (continuous_pairing P _).comp continuous_subtype_val
+    continuous_pi fun F => (continuous_pairing P _).comp continuous_subtypeVal
   have hΨi : Injective Ψ := by
     intro Z Z' hZZ'
     apply Subtype.ext
@@ -215,6 +215,6 @@ theorem relSeqCompact_of_relCompact {I : Type*} (X : I → Lp ℝ 1 P) (hX : Rel
   obtain ⟨z, rfl⟩ := ha
   have hz : Tendsto (xK ∘ φ) atTop (𝓝 z) :=
     hemb.isInducing.tendsto_nhds_iff.2 hlim
-  exact ⟨z.1, φ, hφ, (continuous_subtype_val.tendsto z).comp hz⟩
+  exact ⟨z.1, φ, hφ, (continuous_subtypeVal.tendsto z).comp hz⟩
 
 end ProSto.Basics.DunfordPettis

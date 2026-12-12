@@ -172,9 +172,11 @@ theorem source_v2_exam2425_reinforcement_p0_solution_sup :
       constructor
       · intro h; exact ⟨_, by omega, rfl, h⟩
       · rintro ⟨d, -, -, h⟩; exact h
-    rw [hcover, measureReal_biUnion_finset (fun i _ j _ hij => Set.disjoint_left.mpr
+    rw [hcover, measureReal_biUnion_finset (f := fun d => B N d ∩ E N)
+      (fun i _ j _ hij => Set.disjoint_left.mpr
       fun ω h1 h2 => hij (h1.1.symm.trans h2.1))
-      (fun d _ => (hBm N d).inter (reinf_geometric_run_event_measurable (ρ := ρ) U hU x0 N))]
+      (fun d _ => (hBm N d).inter (reinf_geometric_run_event_measurable (ρ := ρ) U hU x0 N))
+      (fun _ _ => measure_ne_top _ _)]
     exact Finset.sum_congr rfl fun d _ => reinf_v2_level_run P U hU hind hlaw hρ x0 N d
   have hTS0 (N : ℕ) : S 0 N = T N := by simp only [hSdef, hTdef, zero_le, ite_true]
   -- bounds

@@ -59,7 +59,7 @@ theorem filtered_stationary_dyadic_shift_factorization
   have hmass : P (A ∩ {ω | T ω < ∞}) = ∑' k : ℕ, P (A ∩ C k) := by
     rw [hApart, measure_iUnion hAdis hAC]
   ext D hD
-  rw [Measure.map_apply hf hD, Measure.restrict_apply (hD.preimage hf), Measure.smul_apply]
+  rw [Measure.map_apply hf hD, Measure.restrict_apply (hD.preimage hf), smul_apply]
   let R := fun k : ℕ => (sourceBrownianDeterministicShift B (s k) ⁻¹' D) ∩ (A ∩ C k)
   have hR (k : ℕ) : MeasurableSet (R k) :=
     (hD.preimage (Measurable.of_eval fun t => (hB _).sub (hB _))).inter (hAC k)
@@ -85,7 +85,7 @@ theorem filtered_stationary_dyadic_shift_factorization
     have he := congrArg (fun μ : Measure (ℝ≥0 → V) => μ D)
       (filtered_stationary_weak_restricted_shift P F B hadapt ν hind hlaw (s k) (A ∩ C k) (hACpast k))
     rw [Measure.map_apply (hdet k) hD,
-      Measure.restrict_apply (hD.preimage (hdet k)), Measure.smul_apply] at he
+      Measure.restrict_apply (hD.preimage (hdet k)), smul_apply] at he
     exact he
   simp_rw [hfactor]
   rw [ENNReal.tsum_mul_right, ← hmass]

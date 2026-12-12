@@ -23,7 +23,7 @@ namespace ProSto.Conditioning
     (sourceSignedConditionalCandidate P (B ⊔ C) (sup_le hB hC) X hX =ᵐ[P]
       sourceSignedConditionalCandidate P B hB X hX) ∧
       SourceConditionalIndependentOfSigma (mΩ:=mΩ) P B hB C hC X hX.aemeasurable := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact ⟨sourceSignedCandidate_enlargement P B C hB hC X hX hIndep,
     sourceConditionalIndependentOfSigma_of_indep_join P B C hB hC X hX.aemeasurable hIndep⟩
 
@@ -36,7 +36,7 @@ namespace ProSto.Conditioning
     (sourcePositiveConditionalCandidate P (B ⊔ C) (sup_le hB hC) X hX =ᵐ[P]
       sourcePositiveConditionalCandidate P B hB X hX) ∧
       SourceConditionalIndependentOfSigma (mΩ:=mΩ) P B hB C hC X hX.aemeasurable := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact ⟨sourcePositiveCandidate_enlargement P B C hB hC X hX hIndep,
     sourceConditionalIndependentOfSigma_of_indep_join P B C hB hC X hX.aemeasurable hIndep⟩
 
@@ -47,7 +47,7 @@ namespace ProSto.Conditioning
     sourceSignedConditionalCandidate P (B ⊔ sourceNullGeneratedSigma (mΩ:=mΩ) P)
       (sup_le hB (sourceNullGeneratedSigma_le P)) X hX =ᵐ[P]
         sourceSignedConditionalCandidate P B hB X hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourceSignedCandidate_enlargement P B _ hB (sourceNullGeneratedSigma_le P) X hX
     (sourceNullGeneratedSigma_independent P _)
 
@@ -58,7 +58,7 @@ namespace ProSto.Conditioning
     sourcePositiveConditionalCandidate P (B ⊔ sourceNullGeneratedSigma (mΩ:=mΩ) P)
       (sup_le hB (sourceNullGeneratedSigma_le P)) X hX =ᵐ[P]
         sourcePositiveConditionalCandidate P B hB X hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourcePositiveCandidate_enlargement P B _ hB (sourceNullGeneratedSigma_le P) X hX
     (sourceNullGeneratedSigma_independent P _)
 
@@ -69,7 +69,7 @@ namespace ProSto.Conditioning
     letI : MeasurableSpace Ω := mΩ
     SourceConditionalIndependentOfSigma (mΩ:=mΩ) P B hB (sourceNullGeneratedSigma (mΩ:=mΩ) P)
       (sourceNullGeneratedSigma_le P) X hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourceConditionalIndependentOfSigma_of_indep_join P B _ hB (sourceNullGeneratedSigma_le P)
     X hX (sourceNullGeneratedSigma_independent P _)
 

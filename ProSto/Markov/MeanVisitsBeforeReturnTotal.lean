@@ -126,7 +126,7 @@ theorem tsum_meanVisitsBeforeReturn_eq_expectedReturnDuration
   rw [← lintegral_tsum (fun y => (Measurable.tsum (hterm y)).aemeasurable)]
   apply lintegral_congr_ae
   filter_upwards with ω
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   calc
     (∑' n : ℕ, ∑' y : E,
         if beforeReturnTime T n ω ∧ X n ω = y then (1 : ℝ≥0∞) else 0)
@@ -134,11 +134,11 @@ theorem tsum_meanVisitsBeforeReturn_eq_expectedReturnDuration
       apply tsum_congr
       intro n
       by_cases hn : beforeReturnTime T n ω
-      · simp only [hn, true_and, if_pos]
+      · simp only [hn, true_and, ite_eq_left]
         rw [tsum_eq_single (X n ω)]
         · simp
         · intro y hy
-          exact if_neg (fun hEq => hy hEq.symm)
+          exact ite_eq_right (fun hEq => hy hEq.symm)
       · simp [hn]
     _ = returnTimeCount T ω := by
       simp only [returnTimeCount]

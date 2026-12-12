@@ -51,7 +51,7 @@ theorem continuousLocalCompletedAugmentedFiltration_complete :
 theorem continuousLocalCompletedAugmentation_isLocal (hM : IsSourceContinuousLocalMartingale F P M) :
     IsSourceContinuousLocalMartingale (continuousLocalCompletedAugmentedFiltration P F) P.completion
       (fun t (ω : NullMeasurableSpace Ω P) => M t ω) := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   exact continuousLocalNullAugmentation_isLocal P.completion (continuousLocalCompletionFiltration P F)
     (continuousLocalCompletion_isLocal P F hM)
 

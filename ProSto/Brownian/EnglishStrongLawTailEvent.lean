@@ -28,7 +28,7 @@ theorem english_strong_law_grid_event_continuous {Ω : Type*} (X : ℝ≥0 → �
     obtain ⟨R,hR⟩ := eventually_atTop.mp (eventually_comap.mp hg)
     refine ⟨max R 1,fun t ht => ?_⟩
     have htpos : 0 < t := lt_of_lt_of_le zero_lt_one ((le_max_right R 1).trans ht)
-    have hf : ContinuousAt f t := hc.continuousAt.div continuous_subtype_val.continuousAt (by exact_mod_cast htpos.ne')
+    have hf : ContinuousAt f t := hc.continuousAt.div continuous_subtypeVal.continuousAt (by exact_mod_cast htpos.ne')
     have hlim := (hf.tendsto.comp (poissonDyadicUpper_tendsto t)).dist (tendsto_const_nhds (x := (0:ℝ)))
     have hbound : ∀ n, dist (f (poissonDyadicUpper n t)) 0 ≤ ε/2 := fun n =>
       (hR (poissonDyadicUpper n t) (((le_max_left R 1).trans ht).trans (poissonDyadicUpper_gt n t).le)
@@ -87,7 +87,7 @@ theorem english_strong_law_original_tail_version {Ω : Type*} [mΩ : MeasurableS
   have hm := english_strong_law_grid_event_tail X
   have he : A =ᵐ[P] englishStrongLawGridEvent X := by
     filter_upwards [hB.continuous_ae] with ω h
-    exact propext (english_strong_law_grid_event_continuous X ω ((continuous_apply 0).comp h)).symm
+    exact (english_strong_law_grid_event_continuous X ω ((continuous_apply 0).comp h)).symm
   refine ⟨hm,he,?_,fun hc => ?_⟩
   · change P A = 0 ∨ P A = 1
     rw [measure_congr he]

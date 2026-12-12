@@ -62,7 +62,7 @@ theorem fairBitsValue_measurable : Measurable fairBitsValue :=
   Real.continuous_ofDigits.measurable
 
 theorem uniformBinaryDigits_measurable : Measurable uniformBinaryDigits := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro n
   unfold uniformBinaryDigits Real.digits
   exact (measurable_of_countable (Fin.ofNat 2)).comp

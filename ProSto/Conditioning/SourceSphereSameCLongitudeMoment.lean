@@ -28,7 +28,7 @@ private theorem angles_measurable (n : ℕ) : MeasurableSet (angles n) := by
   apply measurableSet_le <;> fun_prop
 
 private theorem wedge_measurable (n : ℕ) : MeasurableSet (A n) :=
-  (ambientWedge_measurable n).preimage measurable_subtype_coe
+  (ambientWedge_measurable n).preimage measurable_subtypeVal
 
 private theorem chart_wedge (n : ℕ) {φ : ℝ} (hφ : φ ∈ L) (θ : ℝ) :
     (sourceSphere3AngularPoint φ θ).1 ∈ ambientWedge n ↔ θ ∈ angles n := by

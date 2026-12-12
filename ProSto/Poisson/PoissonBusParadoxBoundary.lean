@@ -10,7 +10,7 @@ namespace ProSto.Poisson
 theorem poissonBus_backward_law_singleton (rate t x : ℝ) (hr : 0 < rate) (ht : 0 ≤ t) :
     poissonBusBackwardLaw rate t {x}=
       if x=t then ENNReal.ofReal (Real.exp (-rate*t)) else 0 := by
-  rw [poissonBus_clipped_density_atom rate t hr ht,Measure.add_apply,Measure.smul_apply]
+  rw [poissonBus_clipped_density_atom rate t hr ht,add_apply,smul_apply]
   have hd : volume.withDensity ((Icc 0 t).indicator
       (fun u : ℝ => ENNReal.ofReal (rate*Real.exp (-rate*u)))) {x}=0 := by
     rw [withDensity_apply _ (measurableSet_singleton x)]
@@ -102,13 +102,13 @@ theorem poissonBus_positive_time_jump_null
   have he : {ω | ∃ n : ℕ, sourcePoissonArrival (fun i => E i ω) n=t} =ᵐ[P]
       {ω | poissonBusBackward t (fun i => E i ω)=0} := by
     filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind] with ω hw
-    exact propext (poissonBus_backward_zero_iff_arrival _ t ht.le hw.1 hw.2).symm
+    exact (poissonBus_backward_zero_iff_arrival _ t ht.le hw.1 hw.2).symm
   rw [measure_congr he]
   calc
     _ = poissonBusBackwardLaw rate t {0} := by
       rw [← hU.map_eq,Measure.map_apply_of_aemeasurable hU.aemeasurable (measurableSet_singleton 0)]
       rfl
-    _ = 0 := by rw [poissonBus_backward_law_singleton rate t 0 hr ht.le,if_neg (ne_of_lt ht)]
+    _ = 0 := by rw [poissonBus_backward_law_singleton rate t 0 hr ht.le,ite_eq_right (ne_of_lt ht)]
 
 /-- Actual canonical model, not an assumed output-law contract. The
 unqualified active1171–1172/archived1134–1135 nonexponential assertion needs
@@ -117,7 +117,7 @@ theorem poissonBus_zero_time_source_counterexample :
     IsProbabilityMeasure (sourcePoissonWaitLaw 1) ∧
       HasLaw (poissonBusIntervalLength 0) (expMeasure 1) (sourcePoissonWaitLaw 1) ∧
       ¬(∀ t : ℝ≥0, ¬HasLaw (poissonBusIntervalLength t) (expMeasure 1) (sourcePoissonWaitLaw 1)) := by
-  letI := sourcePoissonWaitLaw_isProbability 1 (by norm_num)
+  let := sourcePoissonWaitLaw_isProbability 1 (by norm_num)
   have hh := poissonBus_zero_time_length_hasLaw (sourcePoissonWaitLaw 1)
     (fun n w => w n) 1 (by norm_num) (sourcePoissonWaitLaw_coordinate_law 1 (by norm_num))
       (sourcePoissonWaitLaw_independent 1 (by norm_num))

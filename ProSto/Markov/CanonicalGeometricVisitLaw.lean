@@ -86,7 +86,6 @@ theorem canonical_returnFailures_tail
   rw [← canonical_returnCount_tail K hK x n]
   apply measure_congr
   filter_upwards [canonical_afterZero_finite_ae K hK x hρ] with ω hω
-  apply propext
   change (n ≤ sourceReturnFailures x ω) ↔ (n : ℝ≥0∞) ≤ pathVisitCountAfterZero x ω
   rw [sourceAfterZeroCount_eq_nat x ω hω]
   norm_cast
@@ -99,7 +98,7 @@ theorem canonical_returnFailures_atom
     (canonicalSourceLawFrom K hK x).measure {ω | sourceReturnFailures x ω = n} =
       (canonicalReturnProbability K hK x x)^n * (1-canonicalReturnProbability K hK x x) := by
   let P := (canonicalSourceLawFrom K hK x).measure
-  letI : IsProbabilityMeasure P := (canonicalSourceLawFrom K hK x).probability
+  let : IsProbabilityMeasure P := (canonicalSourceLawFrom K hK x).probability
   have he : {ω | sourceReturnFailures x ω = n} =
       {ω | n ≤ sourceReturnFailures x ω} \ {ω | n+1 ≤ sourceReturnFailures x ω} := by
     ext ω
@@ -160,7 +159,7 @@ theorem canonical_totalVisits_geometric_law
       (geometricMeasure (sourceEscapeParameter (canonicalReturnProbability K hK x x))).map
         (fun n : ℕ => ((n+1 : ℕ) : ℝ≥0∞)) := by
   let P := (canonicalSourceLawFrom K hK x).measure
-  letI : IsProbabilityMeasure P := (canonicalSourceLawFrom K hK x).probability
+  let : IsProbabilityMeasure P := (canonicalSourceLawFrom K hK x).probability
   have hinit : ∀ᵐ ω ∂P, ω 0 = x := by
     apply (prob_compl_eq_zero_iff ((measurableSet_singleton x).preimage
       (measurable_pi_apply 0))).mpr

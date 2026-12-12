@@ -29,7 +29,7 @@ theorem dermanKernel_row_sum : ∀ x, ∑' y, dermanKernel x y = 1 := by
   | succ n =>
     change (∑' y, ((if y = n + 2 then (dermanUpMass n : ℝ≥0∞) else 0) +
       (if y = 0 then (dermanResetMass n : ℝ≥0∞) else 0))) = 1
-    rw [ENNReal.tsum_add]
+    rw [tsum_add]
     simp only [tsum_ite_eq]
     rw [← ENNReal.coe_add]
     exact_mod_cast (tsub_add_cancel_of_le (dermanResetMass_pos_lt_one n).2.le)
@@ -88,7 +88,7 @@ theorem dermanInvariant_product (μ : ℕ → ℝ≥0∞)
 theorem dermanInvariant_reset_balance (μ : ℕ → ℝ≥0∞) (hμ : InvariantENNWeight dermanKernel μ) :
     μ 0 = ∑' n : ℕ, (dermanResetMass n : ℝ≥0∞) * μ (n + 1) := by
   have h := hμ 0
-  rw [tsum_eq_zero_add' ENNReal.summable] at h
+  rw [tsum_eq_zero_add' CompleteLattice.summable] at h
   simpa [dermanKernel] using h.symm
 
 /-- Source coordinate masses decrease along the upward branch. -/

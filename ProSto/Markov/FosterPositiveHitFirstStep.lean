@@ -93,7 +93,7 @@ theorem canonicalMeanPositiveSetHit_firstStep
     (K : E → E → ℝ≥0∞) (hK : ∀ x,∑' y,K x y=1) (F : Set E) (x : E) :
     canonicalMeanPositiveSetHit K hK F x=
       1+∑' y,K x y*sourceFirstHitMean K hK F y := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   let g : (ℕ → E) → ℝ≥0∞ := fun ω => ENat.toENNReal (sourcePathFirstHit F ω)
   have hg : Measurable g := measurable_sourcePathFirstHit_value F (Set.to_countable F).measurableSet
   have hshift : Measurable (fun ω : ℕ → E => fun i => ω (i+1)) :=

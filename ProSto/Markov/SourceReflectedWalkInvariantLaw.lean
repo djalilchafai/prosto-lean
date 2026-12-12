@@ -29,7 +29,7 @@ theorem reflected_walk_transition (p : ℝ≥0) (hp : 0<p) (h1 : p<1) :
   have ent (x : ℕ) : K x (x+1)=p ∧ K (x+1) x=((1-p:ℝ≥0):ℝ≥0∞) := by
     constructor <;> simp [K,reflectedWalkKernel] <;> omega
   refine ⟨?_,ent,by simp [K,reflectedWalkKernel],(ent 0).1,?_⟩
-  · intro x; cases x <;> simpa [K,reflectedWalkKernel,ENNReal.tsum_add] using mass
+  · intro x; cases x <;> simpa [K,reflectedWalkKernel,tsum_add] using mass
   · exact naturalNearestNeighbor_irreducible K (fun x => (ent x).1 ▸ ENNReal.coe_pos.mpr hp)
       (fun x => (ent x).2 ▸ ENNReal.coe_pos.mpr (tsub_pos_of_lt h1))
 
@@ -51,12 +51,12 @@ theorem reflected_walk_weight_invariance (p : ℝ≥0) (hp : 0<p) (h1 : p<1) :
     intro y
     cases y with
     | zero =>
-      simp only [K,reflectedWalkKernel,add_mul,ite_mul,zero_mul,ENNReal.tsum_add,atoms]
+      simp only [K,reflectedWalkKernel,add_mul,ite_mul,zero_mul,tsum_add,atoms]
       simp
       change (q:ℝ≥0∞) + (q:ℝ≥0∞)*(r:ℝ≥0∞)=1
       exact_mod_cast qr ▸ total
     | succ n =>
-      simp [K,reflectedWalkKernel,add_mul,ite_mul,ENNReal.tsum_add,atoms]
+      simp [K,reflectedWalkKernel,add_mul,ite_mul,tsum_add,atoms]
       change (p:ℝ≥0∞)*(r:ℝ≥0∞)^n + (q:ℝ≥0∞)*(r:ℝ≥0∞)^(n+2)=(r:ℝ≥0∞)^(n+1)
       exact_mod_cast (show p*r^n+q*r^(n+2)=r^(n+1) by
         rw [←hpow n,hpow (n+1),←add_mul,total,one_mul])

@@ -77,7 +77,7 @@ theorem ergodic_frequency_of_actual_entrance (S : SourceMarkovProcess Ω E) (x :
     intro y hy
     let P := canonicalSourceLawFrom S.transition S.transition_row_sum y
     let _ := P.probability
-    have hz : P.measure Hᶜ = 0 := (mul_eq_zero.mp (ENNReal.tsum_eq_zero.mp hnull y)).resolve_left hy
+    have hz : P.measure Hᶜ = 0 := (mul_eq_zero.mp (tsum_eq_zero_iff.mp hnull y)).resolve_left hy
     exact canonical_recurrent_occupation_frequency_of_hits _ _ x y hr ((prob_compl_eq_zero_iff hH).mp hz)
 
 /-- A transient target or almost-sure entrance to a recurrent target suffices

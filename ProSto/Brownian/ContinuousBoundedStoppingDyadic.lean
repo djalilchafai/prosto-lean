@@ -87,7 +87,7 @@ theorem continuousBoundedStopping_integral {Ω : Type*}
     hUI.aestronglyMeasurable hz hUI.unifIntegrable hlim
   have hL1 : Tendsto (fun n => ∫⁻ ω, ‖g n ω - z ω‖ₑ ∂P) atTop (𝓝 0) := by
     have he (n : ℕ) : eLpNorm (g n - z) 1 P = ∫⁻ ω, ‖g n ω - z ω‖ₑ ∂P :=
-      eLpNorm_one_eq_lintegral_enorm ((hUI.aestronglyMeasurable n).sub hz.aestronglyMeasurable)
+      eLpNorm_one_eq_lintegral_eNorm ((hUI.aestronglyMeasurable n).sub hz.aestronglyMeasurable)
     simpa only [he] using hLp
   have hintlim := tendsto_integral_of_L1 z hz.aestronglyMeasurable
     (Eventually.of_forall (fun n => (hUI.memLp n).integrable le_rfl)) hL1

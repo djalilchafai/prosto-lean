@@ -73,7 +73,9 @@ theorem Yeps_condDistrib_and_density {Ω : Type*} [MeasurableSpace Ω] (P : Meas
   · -- the kernel `x ↦ N(x, ε² I_n)`
     let κ : Kernel (Rn n) (Rn n) :=
       ⟨fun x => multivariateGaussian x (ε ^ 2 • (1 : Matrix (Fin n) (Fin n) ℝ)),
-        measurable_multivariateGaussian.comp (measurable_id.prodMk measurable_const)⟩
+        (measurable_multivariateGaussian (ι := Fin n)).comp
+          (f := fun x : Rn n => (x, ε ^ 2 • (1 : Matrix (Fin n) (Fin n) ℝ)))
+          (measurable_id.prodMk measurable_const)⟩
     have : IsMarkovKernel κ := ⟨fun x => by
       change IsProbabilityMeasure (multivariateGaussian x _); infer_instance⟩
     have hjoint : P.map (fun ω => (X ω, Yeps X Z ε ω)) = P.map X ⊗ₘ κ := by
@@ -132,14 +134,16 @@ theorem pEps_act {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) {n : ℕ} (X
       ((measurable_act _).comp_aemeasurable hX) hg.aestronglyMeasurable,
       hinv _ hOt, integral_map hX hg.aestronglyMeasurable]
   unfold pEps
-  congr 1
-  rw [← key]
-  congr 1; funext ω
-  simp only [g]
-  congr 4
-  rw [← norm_act hOt, show act O.transpose (act O y - X ω) =
-      act O.transpose (act O y) - act O.transpose (X ω) from map_sub _ _ _, ← act_mul,
-    show O.transpose * O = 1 from hO, act_one]
+  refine congrArg (fun t => (2 * Real.pi * ε ^ 2) ^ (-(n : ℝ) / 2) * t) ?_
+  refine (integral_congr_ae (ae_of_all _ fun ω => ?_)).trans key
+  have hn : ‖act O y - X ω‖ = ‖y - act O.transpose (X ω)‖ := by
+    rw [← norm_act hOt, show act O.transpose (act O y - X ω) =
+        act O.transpose (act O y) - act O.transpose (X ω) from
+          (Matrix.toEuclideanLin O.transpose).map_sub _ _, ← act_mul,
+      show O.transpose * O = 1 from hO, act_one]
+  change Real.exp (-‖act O y - X ω‖ ^ 2 / (2 * ε ^ 2)) =
+    Real.exp (-‖y - act O.transpose (X ω)‖ ^ 2 / (2 * ε ^ 2))
+  rw [hn]
 
 theorem continuous_pEps {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} {X : Ω → Rn n} (hX : AEMeasurable X P) (ε : ℝ) : Continuous (pEps P X ε) := by

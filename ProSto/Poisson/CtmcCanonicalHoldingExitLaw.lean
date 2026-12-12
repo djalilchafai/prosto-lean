@@ -25,7 +25,7 @@ theorem sourceCtmcGeometricSumMap_law (p : unitInterval) (hp : p ≠ 0)
       ((geometricMeasure p).prod (sourcePoissonWaitLaw rate)) := by
   let W := sourcePoissonWaitLaw rate
   let μ := (geometricMeasure p).prod W
-  letI := sourcePoissonWaitLaw_isProbability rate hr
+  let := sourcePoissonWaitLaw_isProbability rate hr
   have hrow : HasLaw (Prod.snd : ℕ × (ℕ → ℝ) → (ℕ → ℝ)) W μ :=
     measurePreserving_snd.hasLaw
   have hcoord (i : ℕ) : HasLaw (fun q : ℕ × (ℕ → ℝ) => q.2 i) (expMeasure rate) μ :=
@@ -76,9 +76,9 @@ theorem sourceCtmcCanonicalHoldingExit_law (K : E → E → ℝ≥0∞)
     ((measurable_of_countable Nat.pred).comp sourceCtmcFirstExitCount_measurable).prodMk
       sourceCtmcFirstExitDestination_measurable
   have hBlaw : HasLaw B (G.prod R) L := sourceCtmc_actual_exit_pair_law K hK x hx
-  letI := (canonicalSourceLawFrom K hK x).probability
-  letI := sourceCtmcDiscreteExitMeasure_probability K hK x hx
-  letI := sourcePoissonWaitLaw_isProbability rate hr
+  let := (canonicalSourceLawFrom K hK x).probability
+  let := sourceCtmcDiscreteExitMeasure_probability K hK x hx
+  let := sourcePoissonWaitLaw_isProbability rate hr
   have hm : MeasurePreserving B L (G.prod R) := ⟨hB,hBlaw.map_eq⟩
   have hi : MeasurePreserving (id : (ℕ → ℝ) → (ℕ → ℝ)) W W := ⟨measurable_id,Measure.map_id⟩
   have hs := sourceCtmc_shuffle_three_preserving G R W

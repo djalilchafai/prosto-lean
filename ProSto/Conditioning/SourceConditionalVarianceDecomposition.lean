@@ -58,7 +58,7 @@ namespace ProSto.Conditioning
     letI : MeasurableSpace Ω := mΩ
     variance X P = (∫ ω, sourceConditionalVariance (mΩ:=mΩ) P B hB X hX ω ∂P) +
       variance (sourceSignedConditionalCandidate P B hB X (hX.integrable (by norm_num))) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hp := sourceConditionalVariance_pythagoras P B hB X hX
     (fun _ => ∫ ω, X ω ∂P) (memLp_const _) stronglyMeasurable_const.aestronglyMeasurable
   dsimp only at hp

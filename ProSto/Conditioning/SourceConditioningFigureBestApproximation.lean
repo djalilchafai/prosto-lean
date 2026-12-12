@@ -26,8 +26,8 @@ theorem sourceConditionalExpectation_givenY_best_approximation
       ‖hX.toLp X - (condExpL2 ℝ ℝ hY.comap_le (hX.toLp X) : Lp ℝ 2 P)‖ ^ 2 ≤
         ‖hX.toLp X - (g : Lp ℝ 2 P)‖ ^ 2 := by
   let B := MeasurableSpace.comap Y (borel ℝ)
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hY.comap_le⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hY.comap_le⟩
   simpa [B] using
     sourceL2_condExpL2_least_squares P B hY.comap_le (hX.toLp X)
 

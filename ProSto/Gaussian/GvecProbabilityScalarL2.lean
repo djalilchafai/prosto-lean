@@ -22,7 +22,7 @@ theorem gvecProbability_scalar_L2
   have hui := (ProSto.Martingales.lpSource_subcritical_power_UI Y hYm 4 2
     (by norm_num) (by norm_num) hm).2.2.2
   have hpow (n : ℕ) : Measurable (fun ω => ‖Y n ω‖₊^(2 : ℝ)) :=
-    (NNReal.continuous_rpow_const (by norm_num : (0 : ℝ) ≤ 2)).measurable.comp (hYm n).nnnorm
+    (NNReal.continuous_rpow_const (by norm_num : (0 : ℝ) ≤ 2)).measurable.comp (hYm n).nnNorm
   have huac := (ProSto.Basics.uniformAbsoluteContinuity_iff_source_tails P _ hpow).mpr hui
   have hprob : ∀ ε : ℝ, 0 < ε →
       Tendsto (fun n => P {ω | ε ≤ |Y n ω-y ω|}) atTop (𝓝 0) := by

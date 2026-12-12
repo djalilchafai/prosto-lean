@@ -36,7 +36,7 @@ theorem nonclosed_class_strict_substochastic (hC : C ∈ sourceIrreducibleClasse
   have ht : sourceIsTransientClass K hK C := (source_irreducibleClass_homogeneous K hK hC).1.resolve_left
     (fun hr => hc ((source_recurrenceClass_criterion_and_closed K hK C).2 hr))
   have hedge := mt (closedSet_iff_no_exit_edge K hK C).mpr hc
-  push_neg at hedge
+  push Not at hedge
   obtain ⟨x,hx,y,hy,hxy⟩ := hedge
   exact ⟨ht,dirichlet_killed_substochastic K hK C ⟨y,hy,x,hx,pos_iff_ne_zero.mpr hxy⟩⟩
 

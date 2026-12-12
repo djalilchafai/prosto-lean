@@ -87,7 +87,7 @@ theorem sourceCtmc_actual_reconstruction_all_times (C : SourceCtmcOriginalConstr
 statement for each observation time. -/
 theorem sourceCtmc_actual_whole_path_reconstructed_ae (C : SourceCtmcOriginalConstruction Ω E) (d : E) :
     C.path =ᵐ[C.chain.measure] sourceCtmcReconstructPath d ∘ C.marks := by
-  letI := C.chain.probability
+  let := C.chain.probability
   have hp := sourceCtmc_waits_positive_ae C.chain.measure (fun k ω => C.chain.trajectory ω k)
     C.waits C.rate C.rate_pos C.wait_law
   filter_upwards [hp,C.nonexplosion] with ω hp hn

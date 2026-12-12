@@ -16,7 +16,7 @@ theorem iidRealLIL_measurable_of_ae_eq {Ω V : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (m : MeasurableSpace Ω) (hm : m ≤ mΩ)
     (hc : ∀ N : Set Ω, P N = 0 → MeasurableSet[m] N)
     (f g : Ω → V) (hg : Measurable[m] g) (he : f =ᵐ[P] g) : Measurable[m] f := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let F : Filtration ℝ≥0 mΩ := Filtration.const ℝ≥0 m hm
   have hF : BrownianCompleteFiltration P F := hc
   intro A hA
@@ -31,7 +31,7 @@ theorem iidRealLIL_stopped_value_measurable {Ω : Type*} [mΩ : MeasurableSpace 
     (T : Ω → ℝ≥0∞) (hT : IsStoppingTime F T) (hf : ∀ᵐ ω ∂P, T ω < ∞) :
     Measurable[@sourcePoissonStoppingSigma Ω mΩ F T hT] (fun ω => B (T ω).toNNReal ω) := by
   let m := @sourcePoissonStoppingSigma Ω mΩ F T hT
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hle : m ≤ mΩ := sourcePoissonStoppingSigma_le F T hT
   have hnull (N : Set Ω) (hN : P N = 0) : MeasurableSet[m] N :=
     iidRealLIL_initial_le_stoppingSigma F T hT N (hF N hN)
@@ -52,7 +52,7 @@ theorem iidRealLIL_stoppingSigma_mono_time {Ω : Type*} [mΩ : MeasurableSpace �
   have he : A ∩ {ω | U ω ≤ (t : ℝ≥0∞)} =
       (A ∩ {ω | T ω ≤ (t : ℝ≥0∞)}) ∩ {ω | U ω ≤ (t : ℝ≥0∞)} := by
     ext ω
-    simp only [mem_inter_iff, mem_setOf_eq]
+    simp only [mem_inter_iff, mem_ofPred_eq]
     constructor
     · rintro ⟨ha, hu⟩
       exact ⟨⟨ha, (hle ω).trans hu⟩, hu⟩

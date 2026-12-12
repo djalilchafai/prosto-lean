@@ -8,10 +8,13 @@ noncomputable section
 set_option autoImplicit false
 namespace ProSto.Brownian.SimpleWalkReflection
 
-def wordLaw (n : ℕ) : Measure (Word n) := (PMF.uniformOfFintype (Word n)).toMeasure
+def wordLaw (n : ℕ) : Measure (Word n) := Measure.uniformOfFinset Finset.univ
 instance wordLaw_probability (n : ℕ) : IsProbabilityMeasure (wordLaw n) := by
-  unfold wordLaw
-  infer_instance
+  constructor
+  classical
+  rw [wordLaw, Measure.uniformOfFinset_apply]
+  simp only [Set.mem_univ, Finset.filter_true]
+  exact ENNReal.div_self (by simp) (by simp)
 
 theorem range_nonempty (n : ℕ) : (Finset.range (n+1)).Nonempty := ⟨0,by simp⟩
 
@@ -21,7 +24,9 @@ def maximum {n : ℕ} (w : Word n) : ℤ :=
 theorem wordLaw_apply (n : ℕ) (S : Set (Word n)) :
     wordLaw n S=Fintype.card S/(Fintype.card (Word n) : ℝ≥0∞) := by
   classical
-  exact PMF.toMeasure_uniformOfFintype_apply S MeasurableSet.of_discrete
+  rw [wordLaw, Measure.uniformOfFinset_apply, Finset.card_univ]
+  congr 2
+  exact (Fintype.card_subtype (· ∈ S)).symm.trans (Fintype.card_congr (Equiv.refl _))
 
 theorem wordLaw_below_above (n : ℕ) (a : ℤ) (ha : 0 ≤ a) :
     wordLaw n {w | Below w a}=wordLaw n {w | Above w a} := by

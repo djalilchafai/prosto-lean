@@ -124,10 +124,10 @@ theorem jointSectionMeasure_eq_conditionalSectionMeasure
     {B : Set F} (hB : MeasurableSet B) :
     jointSectionMeasure ρ B = conditionalSectionMeasure ρ z₀ B := by
   classical
-  letI : IsProbabilityMeasure (jointFirstMarginal ρ) := by
+  let : IsProbabilityMeasure (jointFirstMarginal ρ) := by
     dsimp [jointFirstMarginal]
     infer_instance
-  letI : IsMarkovKernel (conditionalProbabilityKernel ρ z₀) :=
+  let : IsMarkovKernel (conditionalProbabilityKernel ρ z₀) :=
     conditionalProbabilityKernel_isMarkovKernel ρ z₀
   have hRational (r : ℚ) :
       jointSectionMeasure ρ B (Set.Iic (r : ℝ)) =
@@ -151,7 +151,7 @@ theorem jointSectionMeasure_eq_conditionalSectionMeasure
             apply setLIntegral_congr_fun hB
             intro y hy
             exact measure_univ.symm
-  letI : IsFiniteMeasure (jointSectionMeasure ρ B) := by
+  let : IsFiniteMeasure (jointSectionMeasure ρ B) := by
     refine ⟨?_⟩
     calc
       jointSectionMeasure ρ B Set.univ = ρ (B ×ˢ (Set.univ : Set ℝ)) :=
@@ -178,16 +178,16 @@ theorem jointMeasure_rectangle_eq_compProd
     {B : Set F} (hB : MeasurableSet B) {C : Set ℝ} (hC : MeasurableSet C) :
     ρ (B ×ˢ C) =
       (jointFirstMarginal ρ ⊗ₘ conditionalProbabilityKernel ρ z₀) (B ×ˢ C) := by
-  letI : IsProbabilityMeasure (jointFirstMarginal ρ) := by
+  let : IsProbabilityMeasure (jointFirstMarginal ρ) := by
     dsimp [jointFirstMarginal]
     infer_instance
-  letI : IsMarkovKernel (conditionalProbabilityKernel ρ z₀) :=
+  let : IsMarkovKernel (conditionalProbabilityKernel ρ z₀) :=
     conditionalProbabilityKernel_isMarkovKernel ρ z₀
-  letI : SFinite (jointFirstMarginal ρ) := inferInstance
-  letI : IsFiniteKernel (conditionalProbabilityKernel ρ z₀) := by
+  let : SFinite (jointFirstMarginal ρ) := inferInstance
+  let : IsFiniteKernel (conditionalProbabilityKernel ρ z₀) := by
     refine ⟨1, ENNReal.one_lt_top, ?_⟩
     intro y
-    haveI : IsProbabilityMeasure (conditionalProbabilityKernel ρ z₀ y) :=
+    have : IsProbabilityMeasure (conditionalProbabilityKernel ρ z₀ y) :=
       (conditionalProbabilityKernel_isMarkovKernel ρ z₀).isProbabilityMeasure y
     simp
   calc
@@ -208,16 +208,16 @@ theorem jointMeasure_eq_firstMarginal_compProd
     (ρ : Measure (F × ℝ)) [IsProbabilityMeasure ρ] (z₀ : ℝ) :
     ρ = jointFirstMarginal ρ ⊗ₘ conditionalProbabilityKernel ρ z₀ := by
   classical
-  letI : IsProbabilityMeasure (jointFirstMarginal ρ) := by
+  let : IsProbabilityMeasure (jointFirstMarginal ρ) := by
     dsimp [jointFirstMarginal]
     infer_instance
-  letI : IsMarkovKernel (conditionalProbabilityKernel ρ z₀) :=
+  let : IsMarkovKernel (conditionalProbabilityKernel ρ z₀) :=
     conditionalProbabilityKernel_isMarkovKernel ρ z₀
-  letI : SFinite (jointFirstMarginal ρ) := inferInstance
-  letI : IsFiniteKernel (conditionalProbabilityKernel ρ z₀) := by
+  let : SFinite (jointFirstMarginal ρ) := inferInstance
+  let : IsFiniteKernel (conditionalProbabilityKernel ρ z₀) := by
     refine ⟨1, ENNReal.one_lt_top, ?_⟩
     intro y
-    haveI : IsProbabilityMeasure (conditionalProbabilityKernel ρ z₀ y) :=
+    have : IsProbabilityMeasure (conditionalProbabilityKernel ρ z₀ y) :=
       (conditionalProbabilityKernel_isMarkovKernel ρ z₀).isProbabilityMeasure y
     simp
   have hRect : ∀ s ∈ image2 (· ×ˢ ·)

@@ -33,7 +33,7 @@ theorem independent_increments_of_gaussian_min_covariance
       ∫ ω, B (time k) ω * B (time l) ω ∂P = min (time k) (time l)) :
     iIndepFun (fun (i : Fin n) ω =>
       B (time i.succ) ω - B (time i.castSucc) ω) P := by
-  letI : IsProbabilityMeasure P := hValues.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hValues.isProbabilityMeasure
   let dB : Fin n → Ω → ℝ := fun i ω =>
     B (time i.succ) ω - B (time i.castSucc) ω
   have hIncGaussian : HasGaussianLaw (fun ω i => dB i ω) P := by

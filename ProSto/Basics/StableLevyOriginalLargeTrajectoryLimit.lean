@@ -16,7 +16,7 @@ theorem stableLevy_original_large_J1_distribution {Ω : Type*} [MeasurableSpace 
     letI := stableLevyLargeJumpInput_probability α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε
     TendstoInDistribution (fun n => stableLevyOriginalLargeJ1Trajectory X μ a ε n T) atTop
       (stableLevyLargeJumpJ1Trajectory α p ε T) (fun _ => P) (stableLevyLargeJumpInput α p ε) := by
-  haveI := stableLevyLargeJumpInput_probability α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε
+  have := stableLevyLargeJumpInput_probability α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε
   apply stableLevy_distribution_coupled_metric_transfer _ _ _ _ _
     (stableLevy_original_large_linear_J1_distribution P X hm μ hi hl h a ha ε hε T hT)
     (fun n => stableLevyOriginalLargeLinearJ1Trajectory_measurable X hm μ a ε n T)

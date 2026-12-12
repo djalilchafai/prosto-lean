@@ -170,7 +170,7 @@ theorem source_past_next_lintegral (S : SourceMarkovProcess Ω E) (n : ℕ) (A :
     simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq]
     tauto
   change ∫⁻ ω in A, g (Xs ω) ∂S.measure = ∫⁻ ω in A, (∑' y, S.transition (Xn ω) y * g y) ∂S.measure
-  rw [hl, hr, ENNReal.tsum_prod']
+  rw [hl, hr, tsum_prod']
   apply tsum_congr
   intro x
   rw [← ENNReal.tsum_mul_right]
@@ -470,14 +470,14 @@ theorem foster_inside_first_step_bound (K : E → E → ℝ≥0∞) (hK : ∀ z,
     simp_rw [sourceFirstHitMean_eq_entrance]
   have h2 : canonicalMeanPositiveSetHit K hK F x ≤ 1 + e⁻¹ * ∑' y, K x y * (if y ∈ F then 0 else V y) := by
     rw [h1, ← ENNReal.tsum_mul_left]
-    refine add_le_add le_rfl (ENNReal.tsum_le_tsum fun y => ?_)
+    refine add_le_add le_rfl (tsum_le_tsum fun y => ?_)
     split_ifs with hy
     · simp
     · rw [mul_left_comm]
       gcongr
       exact (foster_outside_mean_entrance_bound K hK F V e he het hdrift y hy).1
   have h3 : 1 + e⁻¹ * ∑' y, K x y * (if y ∈ F then 0 else V y) ≤ 1 + e⁻¹ * ∑' y, K x y * V y := by
-    refine add_le_add le_rfl (mul_le_mul_right (ENNReal.tsum_le_tsum fun y => ?_) _)
+    refine add_le_add le_rfl (mul_le_mul_right (tsum_le_tsum fun y => ?_) _)
     split_ifs <;> simp
   refine ⟨h1, h2, h3, fun hfin => (h2.trans h3).trans_lt ?_⟩
   exact ENNReal.add_lt_top.mpr ⟨ENNReal.one_lt_top, ENNReal.mul_lt_top

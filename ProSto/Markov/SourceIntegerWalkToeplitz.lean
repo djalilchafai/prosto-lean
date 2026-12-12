@@ -29,8 +29,8 @@ theorem integerWalkStepKernel_diagonals (p : ℝ≥0∞) (x y : ℤ) :
     integerWalkStepKernel p x {y} =
       if y - x = 1 then p else if y - x = -1 then 1 - p else 0 := by
   change (p • Measure.dirac (x + 1) + (1 - p) • Measure.dirac (x - 1)) {y} = _
-  rw [Measure.add_apply]
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply,
+  rw [add_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply,
     Set.indicator_apply, Set.mem_singleton_iff, Pi.one_apply]
   split_ifs <;> first | omega | simp_all
 

@@ -23,7 +23,7 @@ theorem itoSource_compact_continuous_representative
     exact hω (hsub hn)
   let X (ω : Ω) : C(Icc (0 : ℝ≥0) T,ℝ) :=
     if hω : ω ∈ N then 0 else
-      ⟨fun t => M t ω,(hgood ω hω).comp continuous_subtype_val⟩
+      ⟨fun t => M t ω,(hgood ω hω).comp continuous_subtypeVal⟩
   have he (t : Icc (0 : ℝ≥0) T) : (fun ω => X ω t)=(fun ω => if ω∈N then 0 else M t ω) := by
     funext ω
     by_cases hω : ω∈N <;> simp [X,hω]

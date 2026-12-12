@@ -20,7 +20,7 @@ theorem canonical_null_invariant_time_strongLaw
     (f : E → ℝ) (hf : Integrable f μ) :
     ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure,
       Tendsto (fun n => pathRewardSum f n ω/(n : ℝ)) atTop (𝓝 0) := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   have hp := canonical_invariant_reward_per_visit_strongLaw K hK hirr μ hfinite hne hInv x hrec f hf
   have hq := canonical_recurrent_state_occupation_frequency K hK x hrec
   rw [hnull, ENNReal.inv_top, ENNReal.toReal_zero] at hq
@@ -66,7 +66,7 @@ theorem sourceMarkov_probability_invariant_time_strongLaw
     (∀ᵐ ω ∂S.measure, Tendsto (fun n => pathRewardSum f n (S.trajectory ω)/(n : ℝ)) atTop
       (𝓝 (∫ y, f y ∂μ))) ∧
     (∫ y, f y ∂μ) = ∑' y, f y * (μ {y}).toReal := by
-  letI := hprob
+  let := hprob
   have hfinite : ∀ y, μ {y} ≠ ⊤ := fun y => measure_ne_top μ {y}
   have hne : μ ≠ 0 := by
     intro hz

@@ -59,7 +59,7 @@ noncomputable section
     cases j with
     | zero =>
       change c ≤ continuousLocal_stoppingEventGate (r m) (continuousLocal_noEarlyCandidate (fun k => s (m+k)) τ) ω
-      rw [continuousLocal_stoppingEventGate,if_neg hn]
+      rw [continuousLocal_stoppingEventGate,ite_eq_right hn]
       exact le_top
     | succ j =>
       change c ≤ if s (m+j) ω < τ ω then s (m+j) ω else ⊤

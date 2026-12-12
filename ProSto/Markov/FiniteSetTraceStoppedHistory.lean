@@ -41,7 +41,7 @@ including the chosen value on the infinite stopping-time fiber. -/
 theorem finiteSetStoppedState_measurable (T : (ℕ → E) → WithTop ℕ)
     (hT : IsStoppingTime (constructCmNaturalPathFiltration (E := E)) T) (default : E) :
     Measurable[hT.measurableSpace] (finiteSetStoppedState T default) := by
-  letI : MeasurableSpace (ℕ → E) := hT.measurableSpace
+  let : MeasurableSpace (ℕ → E) := hT.measurableSpace
   have hfiber (y : E) : MeasurableSet[hT.measurableSpace]
       {ω | finiteSetStoppedState T default ω=y} := by
     have he : {ω | finiteSetStoppedState T default ω=y}=
@@ -75,7 +75,7 @@ last return. This is the stopping-field condition needed by strong Markov. -/
 theorem actualFiniteSetTrace_prefix_stopped_measurable (F : Set E) (default : E) (k : ℕ) :
     Measurable[(actualSuccessiveSetReturnTime_isStoppingTime F k).measurableSpace]
       (fun ω : ℕ → E => fun i : Fin (k+1) => actualFiniteSetTrace F default ω i.val) := by
-  letI : MeasurableSpace (ℕ → E) := (actualSuccessiveSetReturnTime_isStoppingTime F k).measurableSpace
+  let : MeasurableSpace (ℕ → E) := (actualSuccessiveSetReturnTime_isStoppingTime F k).measurableSpace
   apply measurable_pi_iff.mpr
   intro i
   have hi := actualSuccessiveSetReturnTime_isStoppingTime F i.val

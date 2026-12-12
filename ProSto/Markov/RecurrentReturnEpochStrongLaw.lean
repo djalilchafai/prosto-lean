@@ -90,7 +90,7 @@ theorem canonical_recurrent_returnEpoch_strongLaw_finiteMean
     ∀ᵐ ω ∂(canonicalSourceLawFrom K hK x).measure,
       Tendsto (fun n => (singletonReturnNat x n ω : ℝ) / (n : ℝ)) atTop
         (𝓝 (canonicalMeanReturnTime K hK x).toReal) := by
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   let Z : ℕ → (ℕ → E) → ℝ := fun k ω => singletonReturnGap x k ω
   have hi : iIndepFun Z (canonicalSourceLawFrom K hK x).measure :=
     (singletonReturnGap_iIndepFun K hK x hrec).comp

@@ -23,7 +23,7 @@ theorem english_wiener_no_global_holder {d : ℕ} (hd : 0 < d) :
   have hX := (sourceWiener_canonical_Brownian d).isEnglishSourceBrownian.zeroStart_coordinate_isBrownianReal
     (sourceWienerEvaluation_zero_ae d) i
   have hN (n : ℕ) : HasLaw (D n) (gaussianReal 0 1) P := by
-    simpa [D,X,sourceWienerEvaluation,nndist_eq_nnnorm,Real.nnnorm_of_nonneg,Pi.sub_def] using
+    simpa [D,X,sourceWienerEvaluation,nnDist_eq_nnNorm,Real.nnNorm_of_nonneg,Pi.sub_def] using
       hX.toIsPreBrownianReal.hasLaw_sub ((n : ℝ≥0)+1) n
   have hI : iIndepFun D P := hX.hasIndepIncrements.nat (t := fun n : ℕ => (n : ℝ≥0))
     fun _ _ hn => Nat.cast_le.mpr hn

@@ -77,7 +77,7 @@ theorem marcinkiewiczGaussian_local_polynomial_charFun_integrable_exp
         apply tsum_congr
         intro k
         exact (ofReal_integral_eq_lintegral_ofReal (hInt k) (Eventually.of_forall (hBpos k))).symm
-      _ ≤ _ := ENNReal.tsum_le_tsum (fun k ↦ ENNReal.ofReal_le_ofReal (hBound k))
+      _ ≤ _ := tsum_le_tsum (fun k ↦ ENNReal.ofReal_le_ofReal (hBound k))
   have hCosh : Integrable (fun x : ℝ ↦ Real.cosh (c*x)) μ := by
     refine ⟨by fun_prop, ?_⟩
     rw [hasFiniteIntegral_iff_norm]

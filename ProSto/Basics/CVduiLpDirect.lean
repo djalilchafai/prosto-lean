@@ -235,14 +235,14 @@ theorem probability_and_uniformIntegrability_of_error_moment_tendsto_zero
   have hZmeas : ∀ n, Measurable (Z n) := by
     intro n
     exact (NNReal.continuous_rpow_const (le_trans (by norm_num) hp)).measurable.comp
-      (measurable_nnnorm.comp (hEmeas n))
+      (measurable_nnNorm.comp (hEmeas n))
   have hVmeas : Measurable V :=
     (NNReal.continuous_rpow_const (le_trans (by norm_num) hp)).measurable.comp
-      (measurable_nnnorm.comp hXmeas)
+      (measurable_nnNorm.comp hXmeas)
   have hYmeas : ∀ n, Measurable (Y n) := by
     intro n
     exact (NNReal.continuous_rpow_const (le_trans (by norm_num) hp)).measurable.comp
-      (measurable_nnnorm.comp (hXnmeas n))
+      (measurable_nnNorm.comp (hXnmeas n))
   have hZfinite : ∀ n, ∫⁻ ω, (Z n ω : ENNReal) ∂μ < ∞ := by
     intro n
     simpa only [Z, E, ENNReal.coe_rpow_of_nonneg _ (le_trans (by norm_num) hp)] using hErrfinite n

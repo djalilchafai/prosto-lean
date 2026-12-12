@@ -53,7 +53,7 @@ theorem source_partiel2526_ar_model {Ω : Type*} [MeasurableSpace Ω]
     funext k ω
     rcases k with _ | k
     · simp [h0]
-    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel]
+    · simp only [Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel]
       exact hinc k ω
   refine ⟨fun n ω => by rw [hsum]; simp, hinc, by rw [h0]; exact hε 0, ?_, ?_, by rw [hD]; exact hi⟩
   · rw [hincf]; exact hi.precomp (Nat.succ_injective)

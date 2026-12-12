@@ -104,6 +104,7 @@ theorem measurableSet_constructCmFiniteStoppedEndpoint
         · simpa [constructCmRandomTimeShift, hTval] using hAt]
     apply MeasurableSet.iUnion
     intro t
+    rw [Set.ofPred_and]
     apply MeasurableSet.inter
     · exact (le_iSup (fun n => constructCmNaturalPathFiltration (E := E) n) t)
         _ (hT.measurableSet_eq t)
@@ -128,7 +129,7 @@ theorem measurableSet_constructCmFiniteStoppedEndpoint
       exact hFiber.inter hCoord
     · have hEmpty : {ω | T ω = (t : WithTop ℕ) ∧ ω t = x ∧ t ≤ i} = ∅ := by
         ext ω
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨_, _, hle⟩
         exact hti hle
       rw [hEmpty]

@@ -31,7 +31,7 @@ theorem kolmogorov_dense_extension_unique {S E : Type*} [MetricSpace S] [MetricS
   have h := hD.uniformContinuous_extend hf
   refine ⟨h, hD.extend f, ⟨h.continuous,hD.extend_of_ind hf⟩, ?_⟩
   intro g hg
-  exact hD.denseRange_val.equalizer hg.1 h.continuous
+  exact hD.denseRange_subtypeVal.equalizer hg.1 h.continuous
     (funext (fun s => (hg.2 s).trans (hD.extend_of_ind hf s).symm))
 
 /-- The unique extension preserves every Hölder bound and its same constant. -/
@@ -45,7 +45,7 @@ theorem kolmogorov_holder_dense_extension {S E : Type*} [MetricSpace S] [MetricS
   have hc := (hD.uniformContinuous_extend hu).continuous
   refine ⟨hu,hD.extend_of_ind hu,?_,(kolmogorov_dense_extension_unique hD f hu).2⟩
   intro s t
-  refine hD.denseRange_val.induction_on₂ (p := fun u v => edist (hD.extend f u) (hD.extend f v) ≤ C * edist u v ^ (γ : ℝ)) ?_ ?_ s t
+  refine hD.denseRange_subtypeVal.induction_on₂ (p := fun u v => edist (hD.extend f u) (hD.extend f v) ≤ C * edist u v ^ (γ : ℝ)) ?_ ?_ s t
   · apply isClosed_le ((hc.comp continuous_fst).edist (hc.comp continuous_snd))
       ((ENNReal.continuous_const_mul ENNReal.coe_ne_top).comp (ENNReal.continuous_rpow_const.comp (continuous_fst.edist continuous_snd)))
   · intro x y

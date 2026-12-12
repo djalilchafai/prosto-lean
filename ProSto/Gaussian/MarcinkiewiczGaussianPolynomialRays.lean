@@ -17,11 +17,11 @@ theorem marcinkiewiczGaussian_monomial_ratio_tendsto (i n : ℕ) (hi : i ≤ n) 
     Tendsto (fun r : ℝ ↦ r^i / r^n) atTop (𝓝 (if i=n then 1 else 0)) := by
   by_cases he : i=n
   · subst i
-    simp only [if_pos rfl]
+    simp only [ite_eq_left rfl]
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with r hr
     simp [hr.ne']
-  · simp only [if_neg he]
+  · simp only [ite_eq_right he]
     have hm : n-i ≠ 0 := by omega
     have ht : Tendsto (fun r : ℝ ↦ 1/r^(n-i)) atTop (𝓝 (0 : ℝ)) :=
       tendsto_const_nhds.div_atTop (tendsto_pow_atTop hm)

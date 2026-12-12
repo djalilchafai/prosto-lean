@@ -39,16 +39,16 @@ theorem source_wiener_step_tonelli_limit (T : ℝ≥0) (f : SourceWienerHilbert)
           (sourceWienerStepIntegrand (a (n+1)))
       _ ≤ _ := by nlinarith [ha n, ha (n+1), pow_succ (1/2:ℝ) n, pow_nonneg (by norm_num : 0 ≤ (1/2:ℝ)) n]
   have hbound (n) : eLpNorm (D n) 2 P ≤ ENNReal.ofReal (4 * (1/2:ℝ)^n) := by
-    rw [he n, ← Lp.enorm_toLp (sourceWienerCompactStep_memLp P B hB hm T (d n)), ← ofReal_norm]
+    rw [he n, ← Lp.eNorm_toLp (sourceWienerCompactStep_memLp P B hB hm T (d n)), ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal ((sourceWienerCompactStepLp_norm_le P B hB hm T (d n)).trans
       (by linarith [hnat n]))
   have hfinite : ∑' n, eLpNorm (D n) 2 P < ∞ := lt_of_le_of_lt
-    (ENNReal.tsum_le_tsum hbound) (((summable_geometric_of_lt_one (by norm_num : 0 ≤ (1/2:ℝ))
+    (tsum_le_tsum hbound) (((summable_geometric_of_lt_one (by norm_num : 0 ≤ (1/2:ℝ))
       (by norm_num)).mul_left 4).tsum_ofReal_lt_top)
   have hext : (∫⁻ ω, ∑' n, ‖D n ω‖ₑ ∂P) < ∞ := by
-    rw [lintegral_tsum (fun n => (h2 n).aestronglyMeasurable.enorm)]
-    refine lt_of_le_of_lt (ENNReal.tsum_le_tsum (fun n => ?_)) hfinite
-    rw [← eLpNorm_one_eq_lintegral_enorm (h2 n).aestronglyMeasurable]
+    rw [lintegral_tsum (fun n => (h2 n).aestronglyMeasurable.eNorm)]
+    refine lt_of_le_of_lt (tsum_le_tsum (fun n => ?_)) hfinite
+    rw [← eLpNorm_one_eq_lintegral_eNorm (h2 n).aestronglyMeasurable]
     exact eLpNorm_le_eLpNorm_of_exponent_le (by norm_num)
   have hsum := summable_norm_of_tsum_eLpNorm_ne_top (by norm_num : (1:ℝ≥0∞) ≤ 2) hfinite.ne
   have hconv : Tendsto (fun n => sourceWienerStepIntegrand (a n)) atTop (𝓝 f) := by

@@ -29,7 +29,7 @@ private theorem sourceGaussianARAffineLaw_normSq_integral {d : ℕ}
   let c := Real.sqrt v
   let G : E → E := fun z => m + c • z
   let μ := stdGaussian E
-  letI : IsGaussian μ := isGaussian_stdGaussian
+  let : IsGaussian μ := isGaussian_stdGaussian
   have hstd : HasGaussianLaw (id : E → E) μ := IsGaussian.hasGaussianLaw_id
   have hGmeas : Measurable G := by fun_prop
   have hnorm : Integrable (fun z : E => ‖z‖ ^ 2) μ :=

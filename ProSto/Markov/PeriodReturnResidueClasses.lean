@@ -26,7 +26,7 @@ private theorem countableKernelPower_add_lower_bound_classes
     countableKernelPower K m x y * countableKernelPower K n y z ≤
       countableKernelPower K (m + n) x z := by
   rw [countableKernelPower_add]
-  exact ENNReal.le_tsum (f := fun w =>
+  exact le_tsum (f := fun w =>
     countableKernelPower K m x w * countableKernelPower K n w z) y
 
 /-- The stabilized return PGCD is positive when the enumerated return times

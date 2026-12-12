@@ -31,14 +31,14 @@ theorem poisson_conditional_independence_of_restricted_maps
   have hAm : MeasurableSet A := hmS _ hA
   have hfactor : P ((f ⁻¹' S) ∩ (A ∩ C)) = P (A ∩ C) * ν S := by
     have he := congrArg (fun μ : Measure B => μ S) (hraw A hA)
-    rw [Measure.map_apply hf hS, Measure.restrict_apply (hS.preimage hf), Measure.smul_apply] at he
+    rw [Measure.map_apply hf hS, Measure.restrict_apply (hS.preimage hf), smul_apply] at he
     exact he
   have hSmap : Q (f ⁻¹' S) = ν S := by
     rw [← Measure.map_apply hf hS, hmap]
   rw [hSmap]
   change ((P C)⁻¹ • P.restrict C) ((f ⁻¹' S) ∩ A) = ν S * ((P C)⁻¹ • P.restrict C) A
-  rw [Measure.smul_apply, Measure.restrict_apply ((hS.preimage hf).inter hAm),
-    Measure.smul_apply, Measure.restrict_apply hAm, Set.inter_assoc, hfactor]
+  rw [smul_apply, Measure.restrict_apply ((hS.preimage hf).inter hAm),
+    smul_apply, Measure.restrict_apply hAm, Set.inter_assoc, hfactor]
   simp only [smul_eq_mul]
   ring
 

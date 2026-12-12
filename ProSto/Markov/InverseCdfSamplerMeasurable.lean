@@ -38,7 +38,7 @@ private theorem inverseCdfCumulativeMass_le_one
   unfold inverseCdfCumulativeMass
   calc
     (∑ k ∈ Finset.range (m + 1), p k) ≤ ∑' k, p k :=
-      ENNReal.sum_le_tsum (Finset.range (m + 1))
+      sum_le_tsum (Finset.range (m + 1))
     _ = 1 := hp
 
 private theorem inverseCdfCumulativeMass_ne_top
@@ -207,10 +207,11 @@ theorem measurable_inverseCdfSamplerFromMass
       rw [inverseCdfSamplerFromMass_zero_fiber p hp]
       have hinterior : MeasurableSet
           {u : ℝ | 0 < u ∧ u < 1 ∧
-            u ≤ inverseCdfRealCumulativeMass p 0} :=
-        (measurableSet_lt measurable_const measurable_id).inter
-          ((measurableSet_lt measurable_id measurable_const).inter
-            (measurableSet_le measurable_id measurable_const))
+            u ≤ inverseCdfRealCumulativeMass p 0} := by
+        rw [Set.ofPred_and, Set.ofPred_and]
+        exact (measurableSet_lt measurable_const measurable_id).inter
+            ((measurableSet_lt measurable_id measurable_const).inter
+              (measurableSet_le measurable_id measurable_const))
       exact (measurableSet_Iic.union measurableSet_Ici).union hinterior
     · have hmpos : 0 < m := Nat.pos_of_ne_zero hm
       rw [inverseCdfSamplerFromMass_fiber_of_pos p hp m hmpos]

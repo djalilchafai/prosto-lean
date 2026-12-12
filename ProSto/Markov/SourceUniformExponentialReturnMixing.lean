@@ -44,7 +44,7 @@ theorem uniform_exponential_returns_give_geometric_mixing (K : E → E → ℝ) 
     simpa only [pow_one,canonicalMeanReturnTime] using bound x
   have finite := (uniform_return_moment_implies_polynomial_mixing K hn hr hi z aper μ inv 1 (by decide) fin).1
   refine ⟨finite,?_⟩
-  letI := Fintype.ofFinite E
+  let := Fintype.ofFinite E
   obtain ⟨r,hp,ρ,hρ,hρ',_,rates⟩ := cv_aper_exp_fini_full_source_theorem K hn hr hi z aper
   exact ⟨r,hp,ρ,hρ,hρ',(rates μ inferInstance inv).1⟩
 end ProSto.Markov

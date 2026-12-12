@@ -106,7 +106,7 @@ theorem lintegral_sourceMarkov_marginal (S : SourceMarkovProcess Ω E) (n : ℕ)
     exact sourceMarkovProcess_marginal S n y
   rw [← lintegral_map (measurable_of_countable f) hX, lintegral_countable']
   simp_rw [hmap, ← ENNReal.tsum_mul_left]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   refine tsum_congr fun x => tsum_congr fun y => ?_
   ring
 

@@ -18,7 +18,7 @@ def sourceWienerIntegralFiltration : Filtration ℝ≥0 mΩ := Filtration.natura
 include hB in
 theorem sourceWienerBrownian_condExp (s t : ℝ≥0) :
     P[B t | sourceWienerIntegralFiltration B hBm s] =ᵐ[P] B (min s t) := by
-  letI := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
+  let := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
   have hstr (u : ℝ≥0) (hu : u ≤ s) : StronglyMeasurable[sourceWienerIntegralFiltration B hBm s] (B u) := by
     apply (comap_measurable (B u)).stronglyMeasurable.mono
     change MeasurableSpace.comap (B u) inferInstance ≤ ⨆ j ≤ s,MeasurableSpace.comap (B j) inferInstance
@@ -52,7 +52,7 @@ def sourceWienerConditionalL2 (s : ℝ≥0) : Lp ℝ 2 P →L[ℝ] Lp ℝ 2 P :=
 include hB in
 theorem sourceWienerConditionalL2_ae (s : ℝ≥0) (f : Lp ℝ 2 P) :
     sourceWienerConditionalL2 P B hBm s f =ᵐ[P] P[f | sourceWienerIntegralFiltration B hBm s] := by
-  letI := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
+  let := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
   have he := (Lp.memLp f).condExpL2_ae_eq_condExp (𝕜 := ℝ) (sourceWienerIntegralFiltration B hBm |>.le s)
   simp only [Lp.toLp_coeFn] at he
   exact he

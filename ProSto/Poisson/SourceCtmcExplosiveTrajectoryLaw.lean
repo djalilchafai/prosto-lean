@@ -86,7 +86,7 @@ theorem sourceCtmc_embedded_run_clock_restricted_law (S : SourceMarkovProcess Ω
         (sourceCtmcEmbeddedDurationVector S A r) =
       S.measure (S.trajectory ⁻¹' sourceCtmcRunAtom x m r) •
         Measure.pi (fun j : Fin r => gammaMeasure ((m j.val : ℝ)+1) (rate (x j.val))) := by
-  letI := S.probability
+  let := S.probability
   have hC := sourceCtmcRunAtom_measurable S x m r
   have hp := sourceCtmc_waits_positive_ae S.measure (fun k ω => S.trajectory ω k) A rate hr hlaw
   have hp' := Filter.Eventually.filter_mono (Measure.absolutelyContinuous_restrict
@@ -138,9 +138,9 @@ theorem sourceCtmc_embedded_finite_run_mixture (S : SourceMarkovProcess Ω E)
   funext m
   rw [sourceCtmc_embedded_run_clock_restricted_law S A hA rate hr hlaw hi hZA x
     (sourceCtmcExtendRunCounts m) r,sourceCtmcRunAtom_mass S x (sourceCtmcExtendRunCounts m) r hxy]
-  congr 2
-  funext j
-  simp [sourceCtmcExtendRunCounts,j.isLt]
+  have hm : ∀ j : Fin r, sourceCtmcExtendRunCounts m j.val = m j := fun j => by
+    simp [sourceCtmcExtendRunCounts, j.isLt]
+  simp only [hm]
 
 theorem sourceCtmc_embedded_finite_run_exponential_law (S : SourceMarkovProcess Ω E)
     (A : E × ℕ → Ω → ℝ) (hA : ∀ q, Measurable (A q)) (rate : E → ℝ)
@@ -183,8 +183,7 @@ theorem sourceCtmc_embedded_finite_run_exponential_law (S : SourceMarkovProcess 
   rw [hm]
   rw [← mul_smul]
   apply congrArg (fun M : Measure (Fin r → ℝ) => c • M)
-  congr 1
-  funext j
+  refine congrArg Measure.pi (funext fun j => ?_)
   rw [sourceCtmcGenerator_exit_rate rate S.transition S.transition_row_sum]
 
 /-- The complete finite actual jump-state/holding-duration prefix measure
@@ -233,7 +232,7 @@ theorem sourceCtmc_embedded_generator_prefix_law (S : SourceMarkovProcess Ω E)
         rw [hp,mul_zero]
       simp_rw [hzero,zero_smul] at hraw
       simpa [sourceCtmcGeneratorPrefixLaw,hxy,hprod] using hraw
-  · push_neg at hxy
+  · push Not at hxy
     obtain ⟨j,hjr,he⟩ := hxy
     have hfalse : ¬ ∀ j,j < r → x (j+1) ≠ x j := by
       intro h
@@ -283,7 +282,7 @@ theorem sourceCtmc_embedded_marked_prefix_on_states (S : SourceMarkovProcess Ω 
       (sourceCtmcKilledPrefix r ∘ sourceCtmcActualMarkedPath S A) =
       (sourceCtmcGeneratorPrefixLaw S.initialLaw (sourceCtmcGenerator rate S.transition) x r).map
         (sourceCtmcPrefixFromDurations x r) := by
-  letI := S.probability
+  let := S.probability
   let C := S.trajectory ⁻¹' sourceCtmcFiniteJumpStateEvent x r
   have hC : MeasurableSet C := sourceCtmcFiniteJumpStateEvent_measurable S x r
   have hp := sourceCtmc_waits_positive_ae S.measure (fun k ω => S.trajectory ω k) A rate hr hlaw
@@ -398,11 +397,11 @@ theorem sourceCtmcRaw_marked_law_only_generator
     (C : SourceCtmcRawConstruction Ω E) (D : SourceCtmcRawConstruction Ω' E)
     (hν : C.chain.initialLaw = D.chain.initialLaw) (hQ : C.generator = D.generator) :
     C.chain.measure.map C.marks = D.chain.measure.map D.marks := by
-  letI := C.chain.probability
-  letI := D.chain.probability
+  let := C.chain.probability
+  let := D.chain.probability
   have hne : Nonempty E := by
     by_contra h
-    letI : IsEmpty E := not_nonempty_iff.mp h
+    let : IsEmpty E := not_nonempty_iff.mp h
     have hs := C.chain.initialLaw_sum
     simp at hs
   obtain ⟨d⟩ := hne
@@ -562,7 +561,7 @@ def killedPath (C : SourceCtmcRawConstruction Ω E) (ω : Ω) (t : ℝ≥0) : E 
 theorem rows_diverge_ae (C : SourceCtmcRawConstruction Ω E) :
     ∀ᵐ ω ∂C.chain.measure, ∀ x : E, (∀ i, 0 < C.waits (x, i) ω) ∧
       ∀ b : ℝ, ∃ n, b < sourcePoissonArrival (fun i => C.waits (x, i) ω) n := by
-  letI := C.chain.probability
+  let := C.chain.probability
   rw [ae_all_iff]
   intro x
   have hinj : Function.Injective (fun i : ℕ => (x, i)) := fun i j h => congrArg Prod.snd h
@@ -594,7 +593,7 @@ theorem markSup_eq_explosion (C : SourceCtmcRawConstruction Ω E) (ω : Ω)
     · refine iSup_le fun k => ?_
       refine le_trans ?_ (le_iSup _ k)
       exact sourceCtmcEmbeddedClock_lower z w hp k
-  · push_neg at hall
+  · push Not at hall
     obtain ⟨n, hn⟩ := hall
     have htop : sourceCtmcActualEmbeddedTime C.chain C.waits n ω = ∞ := by
       change sourceCtmcClockAt w (sourceCtmcEmbeddedIndex z n) = ∞
@@ -621,7 +620,7 @@ theorem markSup_eq_explosion (C : SourceCtmcRawConstruction Ω E) (ω : Ω)
     have hrowmono := (sourcePoissonArrival_strictMono _ (hrow x).1).monotone
     have hNu : u ≤ N := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have := hrowmono hlt.le
       have hr0 : (0 : ℝ) ≤ r := r.prop
       linarith
@@ -645,7 +644,7 @@ theorem markSup_eq_explosion (C : SourceCtmcRawConstruction Ω E) (ω : Ω)
 /-- Almost surely the killed path is read from the marked jump sequence. -/
 theorem killedPath_ae_eq (C : SourceCtmcRawConstruction Ω E) (d : E) :
     C.killedPath =ᵐ[C.chain.measure] sourceCtmcKilledReconstruct d ∘ C.marks := by
-  letI := C.chain.probability
+  let := C.chain.probability
   filter_upwards [sourceCtmc_waits_positive_ae C.chain.measure (fun k ω => C.chain.trajectory ω k)
     C.waits C.rate C.rate_pos C.wait_law, C.rows_diverge_ae] with ω hp hrow
   funext t
@@ -691,7 +690,7 @@ theorem source_ctmc_trajectory_law_only_generator
     C.chain.measure.map C.killedPath = D.chain.measure.map D.killedPath := by
   have hne : Nonempty E := by
     by_contra h
-    letI : IsEmpty E := not_nonempty_iff.mp h
+    let : IsEmpty E := not_nonempty_iff.mp h
     have hs := C.chain.initialLaw_sum
     simp at hs
   obtain ⟨d⟩ := hne
@@ -712,7 +711,7 @@ theorem source_ctmc_nonexplosive_killedPath (C : SourceCtmcOriginalConstruction 
     change (t : ℝ≥0∞) < nonExplosionTotalTime
       (sourceCtmcHolding (fun k ω => C.chain.trajectory ω k) C.waits) ω
     rw [h]; exact ENNReal.coe_lt_top
-  simp only [SourceCtmcRawConstruction.killedPath, if_pos ht]
+  simp only [SourceCtmcRawConstruction.killedPath, ite_eq_left ht]
   rfl
 
 end Endpoint

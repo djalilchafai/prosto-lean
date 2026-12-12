@@ -17,7 +17,7 @@ private def restrictToUnit (g : ActualBrownianHilbert) : SourcePreBrownianHilber
   ((Lp.memLp g).mono_measure Measure.restrict_le_self).toLp g
 
 private def extendFromUnit (f : SourcePreBrownianHilbert) : ActualBrownianHilbert :=
-  ((memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp f)).toLp
+  ((memLp_indicator_iff_restrict measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp f)).toLp
     (intervalSet.indicator (f : ℝ → ℝ))
 
 private theorem extendFromUnit_ae (f : SourcePreBrownianHilbert) :

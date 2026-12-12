@@ -49,7 +49,7 @@ theorem sourcePoissonPath_rightContinuous_all (w : ℕ → ℝ) (t : ℝ≥0) :
     ContinuousWithinAt (sourcePoissonPath w) (Ici t) t := by
   obtain ⟨b, hb, hconst⟩ := sourcePoissonCount_rightLocallyConstant w t
   have hU : ∀ᶠ u : ℝ≥0 in 𝓝 t, (u : ℝ) < b :=
-    continuous_subtype_val.continuousAt.preimage_mem_nhds (Iio_mem_nhds hb)
+    continuous_subtypeVal.continuousAt.preimage_mem_nhds (Iio_mem_nhds hb)
   apply tendsto_const_nhds.congr'
   filter_upwards [nhdsWithin_le_nhds hU, self_mem_nhdsWithin] with u hu htu
   exact (hconst u (by exact_mod_cast htu) hu).symm

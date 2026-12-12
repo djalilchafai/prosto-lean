@@ -83,7 +83,7 @@ theorem source_class_zero_law_carried_by_class (K : E → E → ℝ)
     sourceKernelLawMeasure (realKernelENN K) ν r {y}=0 := by
   obtain ⟨bounds,sums⟩ := realKernelPower_bounds_and_convolution_summable K hK hrow
   rw [sourceKernelLawMeasure_singleton]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply tsum_eq_zero_iff.mpr
   intro x
   by_cases hx : x∈sourcePeriodClass K hirr z ⟨0,sourceKernelPeriod_pos K hirr z⟩
   · have hzero : realKernelPower K r x y≤0 := by
@@ -185,7 +185,7 @@ theorem source_class_zero_invariant_law_exists (K : E → E → ℝ)
     constructor
     show sourceReversibleWeightMeasure π Set.univ=1
     rw [sourceReversibleWeightMeasure,Measure.sum_apply _ MeasurableSet.univ]
-    simp only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]
+    simp only [smul_apply,smul_eq_mul,measure_univ,mul_one]
     exact hπs
   have hInv : InvariantENNWeight (realKernelENN K) (fun x => μ0 {x}) := by simpa only [hμs] using hπ
   let i0 : Fin (sourceKernelPeriod K z) := ⟨0,sourceKernelPeriod_pos K hirr z⟩
@@ -206,7 +206,7 @@ theorem source_finite_irreducible_unique_positive_law (K : E → E → ℝ)
   intro π hπ hsum x
   apply invariantENNWeight_pos_of_irreducible _ _ hπ _ hi x
   by_contra! h
-  have : (∑' y,π y)=0 := ENNReal.tsum_eq_zero.mpr (fun y => nonpos_iff_eq_zero.mp (h y))
+  have : (∑' y,π y)=0 := tsum_eq_zero_iff.mpr (fun y => nonpos_iff_eq_zero.mp (h y))
   rw [hsum] at this
   exact one_ne_zero this
 

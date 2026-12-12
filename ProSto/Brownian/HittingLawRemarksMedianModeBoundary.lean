@@ -20,7 +20,6 @@ theorem levyGaussianInverseLaw_one_cdf_mode_bound :
   rw [hs] at hb
   have he : (levyInverseSquare 1) ⁻¹' Iic (1/3:ℝ) =ᵐ[gaussianReal 0 1] {x : ℝ | 3 ≤ x^2} := by
     filter_upwards [levyGaussian_nonzero_ae] with x hx
-    apply propext
     change (1:ℝ)^2/x^2 ≤ 1/3 ↔ 3 ≤ x^2
     rw [div_le_iff₀ (sq_pos_of_ne_zero hx)]
     constructor <;> intro h <;> nlinarith

@@ -56,11 +56,11 @@ theorem donsker_trajectory_compact_containment {Ω : Type*} [MeasurableSpace Ω]
     _ ≤ P (⋃ R : ℕ, A R n) + P (⋃ R : ℕ, ⋃ j : ℕ, D R j n) := measure_union_le _ _
     _ ≤ (∑' R : ℕ, P (A R n)) + (∑' R : ℕ, ∑' j : ℕ, P (D R j n)) :=
       add_le_add (measure_iUnion_le _) ((measure_iUnion_le _).trans
-        (ENNReal.tsum_le_tsum fun R => measure_iUnion_le _))
+        (tsum_le_tsum fun R => measure_iUnion_le _))
     _ ≤ (∑' R : ℕ, ENNReal.ofReal (donskerBoundBudget ε R)) +
         (∑' R : ℕ, ∑' j : ℕ, ENNReal.ofReal (donskerModulusBudget ε R j)) :=
-      add_le_add (ENNReal.tsum_le_tsum fun R => hMprob R n)
-        (ENNReal.tsum_le_tsum fun R => ENNReal.tsum_le_tsum fun j => hδprob R j n)
+      add_le_add (tsum_le_tsum fun R => hMprob R n)
+        (tsum_le_tsum fun R => tsum_le_tsum fun j => hδprob R j n)
     _ = ENNReal.ofReal ε := donsker_tightness_budgets_sum ε hε.le
 
 theorem donsker_trajectory_laws_tight {Ω : Type*} [MeasurableSpace Ω]

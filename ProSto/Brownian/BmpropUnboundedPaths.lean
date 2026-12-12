@@ -90,7 +90,7 @@ theorem pathSupremum_gt_iff_exists_time
 
 /-- A rational-time representative of the event that the path exceeds a level
 somewhere on `[0,t]`. -/
-def bmpropRationalSupLevelEvent
+noncomputable def bmpropRationalSupLevelEvent
     {Ω : Type*} {B : ℝ≥0 → Ω → ℝ} (t : ℝ≥0) (a : ℝ) : Set Ω :=
   ⋃ q : ℚ, if 0 ≤ q ∧ Real.toNNReal q ≤ t
     then {ω | a < B (Real.toNNReal q) ω} else ∅
@@ -115,7 +115,7 @@ theorem bmpropRationalSupLevelEvent_measurable
     simp
 
 /-- The same rational-time level event on product path space. -/
-def bmpropPathSupLevelSet (t : ℝ≥0) (a : ℝ) : Set (ℝ≥0 → ℝ) :=
+noncomputable def bmpropPathSupLevelSet (t : ℝ≥0) (a : ℝ) : Set (ℝ≥0 → ℝ) :=
   ⋃ q : ℚ, if 0 ≤ q ∧ Real.toNNReal q ≤ t
     then {x | a < x (Real.toNNReal q)} else ∅
 
@@ -243,19 +243,19 @@ theorem bmprop_compactSup_scaling_probability
   have hRawEq : {ω | (ε : ℝ) < pathSupremum (B := B) 1 ω} =ᵐ[P]
       {ω | 1 < pathSupremum (B := C) T ω} := by
     filter_upwards [hPathwise] with ω hω
-    exact propext hω
+    exact hω
   have hRawRatB : {ω | (ε : ℝ) < pathSupremum (B := B) 1 ω} =ᵐ[P]
       bmpropRationalSupLevelEvent (B := B) 1 (ε : ℝ) := by
     filter_upwards [brownian.cont] with ω hω
-    exact propext (pathSupremum_gt_iff_rational_aux 1 (by norm_num) (ε : ℝ) ω hω)
+    exact (pathSupremum_gt_iff_rational_aux 1 (by norm_num) (ε : ℝ) ω hω)
   have hRawRatC : {ω | 1 < pathSupremum (B := C) T ω} =ᵐ[P]
       bmpropRationalSupLevelEvent (B := C) T 1 := by
     filter_upwards [hC.cont] with ω hω
-    exact propext (pathSupremum_gt_iff_rational_aux T (inv_pos.mpr hcpos) 1 ω hω)
+    exact (pathSupremum_gt_iff_rational_aux T (inv_pos.mpr hcpos) 1 ω hω)
   have hRawRatBT : {ω | 1 < pathSupremum (B := B) T ω} =ᵐ[P]
       bmpropRationalSupLevelEvent (B := B) T 1 := by
     filter_upwards [brownian.cont] with ω hω
-    exact propext (pathSupremum_gt_iff_rational_aux T (inv_pos.mpr hcpos) 1 ω hω)
+    exact (pathSupremum_gt_iff_rational_aux T (inv_pos.mpr hcpos) 1 ω hω)
   let E := bmpropPathSupLevelSet T 1
   have hE : MeasurableSet E := bmpropPathSupLevelSet_measurable T 1
   have hRatLaw : P (bmpropRationalSupLevelEvent (B := C) T 1) =
@@ -342,7 +342,7 @@ theorem ae_pathSupremum_gt_rational
     {ω | a < pathSupremum (B := B) t ω} =ᵐ[P]
       bmpropRationalSupLevelEvent (B := B) t a := by
   filter_upwards [brownian.cont] with ω hcont
-  exact propext (pathSupremum_gt_iff_rational t ht a ω hcont)
+  exact (pathSupremum_gt_iff_rational t ht a ω hcont)
 
 /-- The (ii) conclusion that the unit-interval supremum is positive almost
 surely implies that its probabilities at levels `1/(n+1)` tend to one. This
@@ -625,11 +625,11 @@ theorem bmprop_finiteHorizonSup_probability_one_at_level
   have hRatB : {ω | 0 < pathSupremum (B := B) 1 ω} =ᵐ[P]
       bmpropRationalSupLevelEvent (B := B) 1 0 := by
     filter_upwards [brownian.cont] with ω hω
-    exact propext (pathSupremum_gt_iff_rational_aux 1 (by norm_num) 0 ω hω)
+    exact (pathSupremum_gt_iff_rational_aux 1 (by norm_num) 0 ω hω)
   have hRatC : {ω | 0 < pathSupremum (B := C) 1 ω} =ᵐ[P]
       bmpropRationalSupLevelEvent (B := C) 1 0 := by
     filter_upwards [hC.cont] with ω hω
-    exact propext (pathSupremum_gt_iff_rational_aux 1 (by norm_num) 0 ω hω)
+    exact (pathSupremum_gt_iff_rational_aux 1 (by norm_num) 0 ω hω)
   have hRatLaw : P (bmpropRationalSupLevelEvent (B := C) 1 0) =
       P (bmpropRationalSupLevelEvent (B := B) 1 0) := by
     let E := bmpropPathSupLevelSet 1 0
@@ -678,7 +678,7 @@ theorem bmprop_finiteHorizonSup_probability_one_at_level
   have hAE : bmpropFiniteHorizonSupEvent (B := B) (R : ℝ) =ᵐ[P]
       bmpropFiniteHorizonSupEvent (B := C) 1 := by
     filter_upwards [brownian.cont, hC.cont] with ω hBcont hCcont
-    exact propext (hPathwise ω hBcont hCcont)
+    exact (hPathwise ω hBcont hCcont)
   calc
     P (bmpropFiniteHorizonSupEvent (B := B) (R : ℝ)) =
         P (bmpropFiniteHorizonSupEvent (B := C) 1) :=

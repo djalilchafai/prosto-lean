@@ -13,11 +13,11 @@ theorem continuousLocal_Lp_two_probability_bound {Ω E : Type*} [MeasurableSpace
     [NormedAddCommGroup E] (P : Measure Ω) (f : Lp E 2 P)
     (r s : ℝ) (hr : 0 < r) (hs : 0 ≤ s) (hbound : ‖f‖ ≤ s) :
     P {ω | ENNReal.ofReal r ≤ ‖(f : Ω → E) ω‖ₑ} ≤ ENNReal.ofReal ((s/r)^2) := by
-  have hm := meas_ge_le_mul_pow_eLpNorm_enorm P (p := 2) (by norm_num) (by norm_num)
+  have hm := meas_ge_le_mul_pow_eLpNorm_eNorm P (p := 2) (by norm_num) (by norm_num)
     (f := (f : Ω → E)) (ε := ENNReal.ofReal r)
     (ne_of_gt (ENNReal.ofReal_pos.mpr hr)) (by intro h;exact False.elim (ENNReal.ofReal_ne_top h))
   have hf : eLpNorm (f : Ω → E) 2 P ≤ ENNReal.ofReal s := by
-    rw [← Lp.enorm_def,← ofReal_norm]
+    rw [← Lp.eNorm_def,← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal hbound
   calc
     _ ≤ (ENNReal.ofReal r)⁻¹^(2 : ℝ)*eLpNorm (f : Ω → E) 2 P^(2 : ℝ) := hm

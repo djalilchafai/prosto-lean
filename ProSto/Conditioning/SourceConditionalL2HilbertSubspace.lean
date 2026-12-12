@@ -17,9 +17,9 @@ theorem sourceL2_measurableSubspace_complete
     letI : MeasurableSpace Ω := mΩ
     letI : Fact (B ≤ mΩ) := ⟨hB⟩
     CompleteSpace (lpMeas ℝ ℝ B 2 μ) := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hB⟩
-  letI : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hB⟩
+  let : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
   infer_instance
 
 /-- As a subspace of the original L² space, the B-measurable classes form a
@@ -30,8 +30,8 @@ theorem sourceL2_measurableSubspace_closed
     letI : MeasurableSpace Ω := mΩ
     letI : Fact (B ≤ mΩ) := ⟨hB⟩
     IsClosed (lpMeas ℝ ℝ B 2 μ : Set (Lp ℝ 2 μ)) := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
   exact isClosed_aestronglyMeasurable hB
 
 /-- The source projection is the unique element of the measurable L²
@@ -46,9 +46,9 @@ theorem sourceL2_projection_inner_characterization
       ∀ z : lpMeas ℝ ℝ B 2 μ,
         inner ℝ (y : Lp ℝ 2 μ) (z : Lp ℝ 2 μ) =
           inner ℝ (hX.toLp X : Lp ℝ 2 μ) (z : Lp ℝ 2 μ) := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hB⟩
-  letI : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hB⟩
+  let : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
   let K := lpMeas ℝ ℝ B 2 μ
   let x : Lp ℝ 2 μ := hX.toLp X
   refine ⟨K.orthogonalProjectionOnto x, ?_, ?_⟩
@@ -78,9 +78,9 @@ theorem sourceL2_frechetRiesz_surjective
     letI : MeasurableSpace Ω := mΩ
     letI : Fact (B ≤ mΩ) := ⟨hB⟩
     Function.Surjective (InnerProductSpace.toDualMap ℝ (lpMeas ℝ ℝ B 2 μ)) := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : Fact (B ≤ mΩ) := ⟨hB⟩
-  letI : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+  let : MeasurableSpace Ω := mΩ
+  let : Fact (B ≤ mΩ) := ⟨hB⟩
+  let : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
   let K := lpMeas ℝ ℝ B 2 μ
   exact (InnerProductSpace.toDual ℝ K).surjective
 

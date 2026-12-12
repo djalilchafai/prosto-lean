@@ -88,7 +88,6 @@ theorem discreteConditionalCandidate_approximation_on_event
         (discreteConditionalCandidate μ B X) S hB hDisjoint hXU hYU hAtom)
   have hUnionAE : A =ᵐ[μ] U := by
     filter_upwards [hCover] with ω hω
-    apply propext
     obtain ⟨n, hωn⟩ := Set.mem_iUnion.mp hω
     have hex : ∃ k, ω ∈ B k := ⟨n, hωn⟩
     have hIndex : index ω = some n := by

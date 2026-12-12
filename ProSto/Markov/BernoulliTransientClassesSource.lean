@@ -35,7 +35,7 @@ theorem sourceBernoulliKernel_entries (p : ℝ) (x y : ℕ) :
 
 theorem sourceBernoulliKernel_rows (p : ℝ) (hp0 : 0≤p) (hp1 : p≤1) (x : ℕ) :
     ∑' y,sourceBernoulliKernel p x y=1 := by
-  simp only [sourceBernoulliKernel,ENNReal.tsum_add]
+  simp only [sourceBernoulliKernel,tsum_add]
   simp only [tsum_ite_eq]
   rw [← ENNReal.ofReal_add (sub_nonneg.mpr hp1) hp0]
   norm_num
@@ -47,7 +47,7 @@ private theorem bernoulli_power_no_descent (p : ℝ) (n x y : ℕ) (hy : y<x) :
   | succ n ih =>
     change (∑' z,countableKernelPower (sourceBernoulliKernel p) n x z*
       sourceBernoulliKernel p z y)=0
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro z
     by_cases hz : z<x
     · rw [ih z hz,zero_mul]

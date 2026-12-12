@@ -89,7 +89,7 @@ theorem sourceIidPath_rightLocConst {Ω : Type*} (E : ℕ → Ω → ℝ) (ω : 
   intro t
   obtain ⟨b, hb, hconst⟩ := sourcePoissonCount_rightLocallyConstant (fun i => E i ω) t
   have hU : ∀ᶠ u : ℝ≥0 in 𝓝 t, (u : ℝ) < b :=
-    continuous_subtype_val.continuousAt.preimage_mem_nhds (Iio_mem_nhds hb)
+    continuous_subtypeVal.continuousAt.preimage_mem_nhds (Iio_mem_nhds hb)
   filter_upwards [nhdsWithin_le_nhds hU, self_mem_nhdsWithin] with u hu htu
   exact hconst u (by exact_mod_cast htu) hu
 
@@ -409,7 +409,7 @@ theorem source_arrival_hitting_ae
       rw [ENNReal.ofReal_le_iff_le_toReal ENNReal.coe_ne_top]
       simpa using hb.1
   · filter_upwards [h1] with ω hω
-    exact propext (hω n t)
+    exact hω n t
 
 /-! ## Labelled counterexample: the literal claim on the canonical clock space -/
 

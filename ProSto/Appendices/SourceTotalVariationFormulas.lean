@@ -66,7 +66,7 @@ theorem sourceTotalVariation_attained (μ ν : Measure E)
     linarith
   have hmass : (μ A).toReal - (ν A).toReal = s := by
     rw [← sourceProbabilityMass_set μ A, ← sourceProbabilityMass_set ν A]
-    exact (Summable.tsum_sub (hp.summable.subtype A) (hq.summable.subtype A)).symm
+    exact (Summable.tsum_sub (hp.summable.subtype (· ∈ A)) (hq.summable.subtype (· ∈ A))).symm
   change sourceTotalVariation μ ν = |(μ A).toReal - (ν A).toReal|
   rw [sourceTotalVariation_halfL1, hmass, abs_of_nonneg hs]
   change (∑' x, |d x|) / 2 = s

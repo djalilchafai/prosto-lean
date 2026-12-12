@@ -47,7 +47,7 @@ theorem sourceClassWeightExtend_invariant (K : E → E → ℝ≥0∞) (C : Set 
       _ = μ ⟨y,hy⟩ := hμ ⟨y,hy⟩
       _ = sourceClassWeightExtend C μ y := by simp [sourceClassWeightExtend,hy]
   · rw [show sourceClassWeightExtend C μ y=0 by simp [sourceClassWeightExtend,hy]]
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro z
     by_cases hz : z∈C
     · simp [hclosed z hz y hy]

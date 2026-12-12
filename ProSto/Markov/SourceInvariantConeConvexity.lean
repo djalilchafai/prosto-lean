@@ -16,7 +16,7 @@ theorem invariant_measure_positive_combination (K : E → E → ℝ≥0∞)
   let A := ENNReal.ofReal a
   let B := ENNReal.ofReal b
   change chapterInvariantMeasure K (A • μ + B • ν)
-  have he (s : Set E) : (A • μ + B • ν) s=A*μ s + B*ν s := by simp [Measure.add_apply,Measure.smul_apply]
+  have he (s : Set E) : (A • μ + B • ν) s=A*μ s + B*ν s := by simp [add_apply,smul_apply]
   have hm : μ univ ≠ 0 := by simpa using hμ.1
   have hn : ν univ ≠ 0 := by simpa using hν.1
   refine ⟨?_,?_,?_⟩
@@ -33,7 +33,7 @@ theorem invariant_measure_positive_combination (K : E → E → ℝ≥0∞)
       ⟨ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hμ.2.1 x),ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hν.2.1 x)⟩
   · intro y
     simp_rw [he,mul_add,mul_left_comm (K _ y) A,mul_left_comm (K _ y) B]
-    rw [ENNReal.tsum_add,ENNReal.tsum_mul_left,ENNReal.tsum_mul_left,hμ.2.2 y,hν.2.2 y]
+    rw [tsum_add,ENNReal.tsum_mul_left,ENNReal.tsum_mul_left,hμ.2.2 y,hν.2.2 y]
 
 theorem invariant_laws_convex (K : E → E → ℝ≥0∞) (μ ν : Measure E)
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
@@ -43,7 +43,7 @@ theorem invariant_laws_convex (K : E → E → ℝ≥0∞) (μ ν : Measure E)
     IsProbabilityMeasure mix ∧ chapterInvariantMeasure K mix := by
   intro mix
   refine ⟨⟨?_⟩,invariant_measure_positive_combination K μ ν hμ hν a b ha hb (by linarith)⟩
-  simp [mix,Measure.add_apply,Measure.smul_apply,← ENNReal.ofReal_add ha hb,hab]
+  simp [mix,add_apply,smul_apply,← ENNReal.ofReal_add ha hb,hab]
 
 theorem invariant_measure_positive_multiple (K : E → E → ℝ≥0∞) (μ : Measure E)
     (hμ : chapterInvariantMeasure K μ) (a : ℝ) (ha : 0<a) :
@@ -56,11 +56,11 @@ theorem invariant_measure_finite_normalized_law (K : E → E → ℝ≥0∞) (μ
       IsProbabilityMeasure ((μ univ)⁻¹ • μ) ∧ chapterInvariantMeasure K ((μ univ)⁻¹ • μ)) := by
   refine ⟨?_,finite_invariant_measure_normalization K μ hμ⟩
   intro hE
-  letI := Fintype.ofFinite E
+  let := Fintype.ofFinite E
   have he := congrArg (fun ξ : Measure E => ξ univ) (Measure.sum_smul_dirac μ)
   change (Measure.sum (fun a => μ {a} • Measure.dirac a)) univ=μ univ at he
   rw [Measure.sum_apply _ MeasurableSet.univ] at he
-  simp only [Measure.smul_apply,smul_eq_mul,Measure.dirac_apply_of_mem (mem_univ _),mul_one,tsum_fintype] at he
+  simp only [smul_apply,smul_eq_mul,Measure.dirac_apply_of_mem (mem_univ _),mul_one,tsum_fintype] at he
   rw [←he]
   exact ENNReal.sum_ne_top.mpr fun x _ => hμ.2.1 x
 

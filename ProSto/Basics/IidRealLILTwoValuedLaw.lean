@@ -58,7 +58,7 @@ theorem iidRealLILTwoValuedLaw {Ω : Type*} [MeasurableSpace Ω]
     have hV : v = ((a / (a + b) : ℝ≥0) : ℝ≥0∞) := by
       apply (ENNReal.toReal_eq_toReal_iff' hv ENNReal.coe_ne_top).mp
       simpa only [ENNReal.coe_toReal, NNReal.coe_div, NNReal.coe_add] using heV
-    simpa only [iidRealLILTwoPointLaw, if_neg hz] using
+    simpa only [iidRealLILTwoPointLaw, ite_eq_right hz] using
       (hmap.trans (by rw [show P (X ⁻¹' {-(a : ℝ)}) = u from rfl,
         show P (X ⁻¹' {(b : ℝ)}) = v from rfl, hU, hV]))
 

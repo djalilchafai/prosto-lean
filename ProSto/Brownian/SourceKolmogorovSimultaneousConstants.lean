@@ -36,7 +36,7 @@ private theorem common_dense_constants {Ω E : Type*} [MeasurableSpace Ω]
       (hd n i j).div_const _).ennreal_toNNReal
   · filter_upwards [hm.holder_paths, he] with ω hω heq n γ hγ hγp
     let f (z : I n) := Y z.1 ω
-    have hf : Continuous f := (hm.continuous ω).comp continuous_subtype_val
+    have hf : Continuous f := (hm.continuous ω).comp continuous_subtypeVal
     obtain ⟨C, hC⟩ := hω n γ hγ hγp
     have hc : HolderWith C γ.toNNReal f := by
       intro s t

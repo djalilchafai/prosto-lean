@@ -26,7 +26,7 @@ theorem source_recruitment_relative_le_absolute (Z : Fin N → Ω → ℝ) (i : 
   unfold recruitmentRelativeRankZero recruitmentAbsoluteRankZero
   refine Finset.card_le_card_of_injOn (lastEmb i) ?_ ?_
   · intro j hj
-    simp only [Finset.coe_filter, Finset.mem_univ, true_and, mem_setOf_eq] at hj ⊢
+    simp only [Finset.coe_filter, Finset.mem_univ, true_and, mem_ofPred_eq] at hj ⊢
     exact hj
   · intro a _ b _ h
     exact Fin.ext (by simpa [lastEmb] using congrArg Fin.val h)
@@ -84,7 +84,7 @@ theorem source_recruitment_model
       P {ω | ∀ i, recruitmentAbsoluteRank Z i ω = σ i} = (N.factorial : ENNReal)⁻¹) ∧
     iIndepFun (recruitmentRelativeRank Z) P ∧
     (∀ i : Fin N, HasLaw (recruitmentRelativeRank Z i)
-      (PMF.uniformOfFintype (Fin (i.val + 1))).toMeasure P) := by
+      (Measure.uniformOfFinset (Finset.univ : Finset (Fin (i.val + 1)))) P) := by
   refine ⟨fun i ω => ?_, fun i ω => ?_, fun i h ω => source_recruitment_first_rank Z i h ω,
     fun i h ω => source_recruitment_last_relative_eq_absolute Z i h ω,
     source_recruitment_relative_le_absolute Z, ?_, fun σ =>
@@ -114,7 +114,7 @@ theorem recruitmentRankFiltration_zero {Ω : Type*} [MeasurableSpace Ω] {N : �
   apply le_antisymm _ bot_le
   refine iSup_le fun i => iSup_le fun h0 => ?_
   have h0' : i.val = 0 := by omega
-  haveI : Subsingleton (Fin (i.val + 1)) :=
+  have : Subsingleton (Fin (i.val + 1)) :=
     ⟨fun a b => Fin.ext (by have := a.isLt; have := b.isLt; omega)⟩
   intro t ht
   obtain ⟨s, -, rfl⟩ := ht
@@ -135,7 +135,7 @@ theorem source_recruitment_filtration {Ω : Type*} [MeasurableSpace Ω] {N : ℕ
     intro n
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · simp [sourceRecruitmentFiltration, recruitmentRankFiltration_zero]
-    · simp only [sourceRecruitmentFiltration, if_neg hn.ne']
+    · simp only [sourceRecruitmentFiltration, ite_eq_right hn.ne']
       change _ = ⨆ i : Fin N, ⨆ (_ : i.val ≤ n - 1), _
       refine iSup_congr fun i => ?_
       exact iSup_congr_Prop (by omega) (fun _ => rfl)
@@ -162,7 +162,7 @@ theorem source_recruitment_gain_conditional_probability
       P[{ω | recruitmentAbsoluteRankZero Z i ω = 0}.indicator (fun _ => (1 : ℝ)) |
         sourceRecruitmentFiltration Z (i.val + 1)] = sourceRecruitmentGain Z (i.val + 1) := by
   refine ⟨by simp [sourceRecruitmentGain], fun i => ?_⟩
-  rw [(source_recruitment_filtration Z hZ).2.1, sourceRecruitmentGain, if_neg (by omega)]
+  rw [(source_recruitment_filtration Z hZ).2.1, sourceRecruitmentGain, ite_eq_right (by omega)]
   simpa using recruitment_conditional_gain_pointwise P μ Z hZ hl hi i
 
 /-- Lines 1079–1080: `{A_n = 1}` depends on future candidates; for every `n < N` it is not in
@@ -204,7 +204,7 @@ theorem source_recruitment_best_not_observed
     rw [← nonpos_iff_eq_zero]
     refine (measure_mono_ae ?_).trans (le_of_eq (measure_empty (μ := P)))
     filter_upwards [hce] with ω hω hR
-    simp only [recruitmentGain, dif_pos i.isLt, indicator_of_mem (show ω ∈ {ω |
+    simp only [recruitmentGain, dite_eq_left i.isLt, indicator_of_mem (show ω ∈ {ω |
       recruitmentRelativeRank Z i ω = 0} from hR), mul_one] at hω
     have hN : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
     have hlt : ((i.val : ℝ) + 1) / N < 1 := by
@@ -218,7 +218,7 @@ theorem source_recruitment_best_not_observed
     have he : {ω | recruitmentAbsoluteRankZero Z i ω = 0} =
         (recruitmentRelativeRank Z i) ⁻¹' {0} := by
       ext ω
-      simp only [mem_setOf_eq, mem_preimage, mem_singleton_iff, ← source_recruitment_last_relative_eq_absolute Z i hiN ω]
+      simp only [mem_ofPred_eq, mem_preimage, mem_singleton_iff, ← source_recruitment_last_relative_eq_absolute Z i hiN ω]
       constructor
       · intro h; exact Fin.ext (by simpa [recruitmentRelativeRank] using h)
       · intro h; simpa [recruitmentRelativeRank] using congrArg Fin.val h
@@ -252,7 +252,7 @@ theorem source_recruitment_success_chain
     | zero => simpa only [hj, Nat.le_zero] using hstop 0
     | succ k =>
       have he : {ω | T ω = k + 1} = {ω | T ω ≤ k + 1} \ {ω | T ω ≤ k} := by
-        ext ω; simp only [mem_diff, mem_setOf_eq]; omega
+        ext ω; simp only [Set.mem_sdiff, mem_ofPred_eq]; omega
       rw [he]
       exact (hstop (k + 1)).diff ((recruitmentRankFiltration Z hZ).mono (Nat.le_succ k) _ (hstop k))
   have hsliceA (j : Fin N) : MeasurableSet {ω | T ω = j.val} :=
@@ -275,7 +275,7 @@ theorem source_recruitment_success_chain
       _ = ∫ ω, ∑ j : Fin N, {ω | T ω = j.val}.indicator
           ({ω | recruitmentAbsoluteRankZero Z j ω = 0}.indicator (fun _ => (1 : ℝ))) ω ∂P :=
           integral_congr_ae (Eventually.of_forall (recruitment_success_indicator_sum Z T hT))
-      _ = _ := integral_finset_sum _ (fun j _ => (hbest j).indicator (hsliceA j))
+      _ = _ := integral_finsetSum _ (fun j _ => (hbest j).indicator (hsliceA j))
   · refine Finset.sum_congr rfl fun j _ => ?_
     rw [integral_indicator (hsliceA j), integral_indicator (hsliceA j),
       setIntegral_condExp ((recruitmentRankFiltration Z hZ).le j.val) (hbest j) (hslice j)]
@@ -283,10 +283,10 @@ theorem source_recruitment_success_chain
         (fun _ => (1 : ℝ)) | recruitmentRankFiltration Z hZ j.val] = recruitmentGain Z j.val :=
       recruitment_conditional_gain_pointwise P μ Z hZ hl hi j
     simp only [hterm]
-    rw [← integral_finset_sum _ (fun j _ =>
+    rw [← integral_finsetSum _ (fun j _ =>
       (recruitmentGain_integrable P Z hZ j.val).indicator (hsliceA j))]
     refine integral_congr_ae (Eventually.of_forall fun ω => ?_)
-    simp only [sourceRecruitmentGain, if_neg (Nat.succ_ne_zero _), Nat.add_sub_cancel]
+    simp only [sourceRecruitmentGain, ite_eq_right (Nat.succ_ne_zero _), Nat.add_sub_cancel]
     exact (recruitment_sampled_finite_sum (recruitmentGain Z) T hT ω).symm
 
 /-- Lines 1099–1100: optimizing the stopping rule is the optimal stopping problem for the Snell

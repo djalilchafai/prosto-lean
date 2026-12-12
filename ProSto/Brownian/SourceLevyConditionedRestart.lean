@@ -15,7 +15,7 @@ theorem levy_martingale_condition_initial {F : Filtration ℝ≥0 mΩ} {M : ℝ�
     (hM : Martingale M F P) {A : Set Ω} (ha : MeasurableSet[F 0] A) (hp : P A ≠ 0) :
     Martingale M F (cond P A) := by
   let Q := cond P A
-  letI : IsProbabilityMeasure Q := cond_isProbabilityMeasure hp
+  let : IsProbabilityMeasure Q := cond_isProbabilityMeasure hp
   have hi (r) : Integrable (M r) Q :=
     (hM.integrable r).integrableOn.smul_measure (ENNReal.inv_ne_top.mpr hp)
   refine ⟨hM.1,fun i j hij => ?_⟩
@@ -70,7 +70,7 @@ theorem levy_scalar_conditioned_increment {F : Filtration ℝ≥0 mΩ} {M : ℝ�
     nlinarith [congrArg (fun z : ℝ => z*(r:ℝ)) hs2]
   have ha0 : MeasurableSet[G 0] A := by change MeasurableSet[F (q 0)] A; rwa [hq0]
   let Q := cond P A
-  letI : IsProbabilityMeasure Q := cond_isProbabilityMeasure hp
+  let : IsProbabilityMeasure Q := cond_isProbabilityMeasure hp
   have hcQ : ∀ᵐ ω ∂Q, Continuous (fun r => N r ω) := cond_absolutelyContinuous.ae_le
     (hc.mono fun ω h => ((h.comp (show Continuous q by dsimp [q];fun_prop)).sub continuous_const).div_const _)
   have hN0 : N 0 =ᵐ[Q] 0 := ae_of_all _ (fun ω => by simp [N,hq0])

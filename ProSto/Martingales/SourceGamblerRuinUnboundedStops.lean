@@ -51,8 +51,9 @@ theorem source_ruin_stopped_not_necessarily_bounded :
     rw [← Measure.map_apply_of_aemeasurable (hl i).aemeasurable (measurableSet_singleton _),(hl i).map_eq]
     dsimp [w]
     split <;> norm_num [ν,p,bernoulliMeasure_apply,measurableSet_singleton] <;> intro h <;> have hh := congrArg NNReal.toReal h <;> norm_num [unitInterval.toNNReal,unitInterval.symm] at hh
-    · change (3/4:ℝ)=0 at hh; norm_num at hh
-    · change (1/4:ℝ)=0 at hh; norm_num at hh
+    all_goals first
+      | (change (3/4:ℝ)=0 at hh; norm_num at hh)
+      | (change (1/4:ℝ)=0 at hh; norm_num at hh)
   refine ⟨n,pos.trans_le (measure_mono ?_)⟩
   intro ω hω
   have word (j : ℕ) (hj : j<n) : Z j ω = w j :=

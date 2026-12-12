@@ -20,13 +20,13 @@ namespace ProSto.Conditioning
     sourcePositiveConditionalLpNorm (mΩ:=mΩ) P B hB (fun ω => U ω*V ω) (hU.mul hV) r ≤ᵐ[P]
       fun ω => sourcePositiveConditionalLpNorm (mΩ:=mΩ) P B hB U hU p ω *
         sourcePositiveConditionalLpNorm (mΩ:=mΩ) P B hB V hV q ω := by
-  letI : MeasurableSpace Ω := mΩ
-  letI : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
+  let : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace (ULift.{0} Ω) := MeasurableSpace.comap ULift.down B
   let W := fun ω => (U ω,V ω)
   have hW : Measurable W := hU.prodMk hV
   obtain ⟨K,hK,hJoint,_⟩ := conditionalLaw_source_theorem P W
     (ULift.up : Ω → ULift.{0} Ω) hW (sourceSubtribuLift_measurable B hB)
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   have hx := sourcePositiveConditionalLpNorm_kernel_identification P B hB W hW
     (Prod.fst : ℝ≥0∞ × ℝ≥0∞ → ℝ≥0∞) measurable_fst p K hK hJoint
   have hy := sourcePositiveConditionalLpNorm_kernel_identification P B hB W hW

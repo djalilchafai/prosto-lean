@@ -19,11 +19,11 @@ theorem source_conditional_laplace_restricted_law
     (A : Set Ω) (hA : MeasurableSet[m] A) :
     letI : MeasurableSpace Ω := mΩ
     (P.restrict A).map D = P A • sourceBrownianGaussian d v := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   by_cases hp : P A=0
   · rw [Measure.restrict_eq_zero.mpr hp, Measure.map_zero, hp, zero_smul]
   let Q := ProbabilityTheory.cond P A
-  haveI : IsProbabilityMeasure Q := cond_isProbabilityMeasure hp
+  have : IsProbabilityMeasure Q := cond_isProbabilityMeasure hp
   have hQ : Q.map D = sourceBrownianGaussian d v := by
     apply source_vector_law_eq_of_dot_laws
     intro freq
@@ -66,7 +66,7 @@ theorem source_conditional_laplace_law_independent
     letI : MeasurableSpace Ω := mΩ
     HasLaw D (sourceBrownianGaussian d v) P ∧
       Indep (MeasurableSpace.comap D inferInstance) m P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hraw := source_conditional_laplace_restricted_law P m hm D hD v hint hCE
   have hl : P.map D=sourceBrownianGaussian d v := by
     simpa only [Measure.restrict_univ, measure_univ, one_smul] using hraw Set.univ MeasurableSet.univ
@@ -75,7 +75,7 @@ theorem source_conditional_laplace_law_independent
   intro U A hU hA
   obtain ⟨S,hS,rfl⟩ := MeasurableSpace.measurableSet_comap.mp hU
   have h := congrArg (fun μ : Measure (Fin d → ℝ) => μ S) (hraw A hA)
-  rw [Measure.map_apply hD hS, Measure.restrict_apply (hS.preimage hD), Measure.smul_apply] at h
+  rw [Measure.map_apply hD hS, Measure.restrict_apply (hS.preimage hD), smul_apply] at h
   rw [← Measure.map_apply hD hS, hl]
   simpa only [smul_eq_mul, Set.inter_comm, mul_comm] using h
 

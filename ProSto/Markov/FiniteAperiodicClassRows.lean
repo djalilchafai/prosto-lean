@@ -30,7 +30,7 @@ theorem finite_aperiodic_recurrent_class_rows (K : E → E → ℝ≥0∞) (hr :
     intro w hn
     by_contra h
     exact hn (noexit _ z.property _ h)
-  have qfinite z w := ENNReal.ne_top_of_tsum_ne_top ((rows z).trans_ne ENNReal.one_ne_top) w
+  have qfinite z w := ne_top_of_tsum_ne_top ((rows z).trans_ne ENNReal.one_ne_top) w
   have ar z : ∑' w, A z w=1 := by
     simpa only [A,ENNReal.tsum_toReal_eq (qfinite z),rows,ENNReal.toReal_one] using
       (ENNReal.tsum_toReal_eq (qfinite z)).symm.trans (congrArg ENNReal.toReal (rows z))
@@ -60,7 +60,7 @@ theorem finite_aperiodic_recurrent_class_rows (K : E → E → ℝ≥0∞) (hr :
       tsum_subtype_eq_of_support_subset (s:=C) (fun y h => by by_contra hy;exact h (data.2.2 y hy)),data.2.1]
   have prob : IsProbabilityMeasure μ := by
     constructor
-    simpa [μ,sourceReversibleWeightMeasure,Measure.sum_apply,Measure.smul_apply] using total
+    simpa [μ,sourceReversibleWeightMeasure,Measure.sum_apply,smul_apply] using total
   have mean : ∀ u, canonicalMeanReturnTime (realKernelENN A) (sourcePeriodENN_rows A an ar) u < ⊤ := by
     have transport (J : C → C → ℝ≥0∞) (r : ∀ z, ∑' u,J z u=1) (e : J=Q) : ∀ u,canonicalMeanReturnTime J r u < ⊤ := by
       subst J;exact (finite_irreducible_positiveRecurrent Q rows conn a).2.1

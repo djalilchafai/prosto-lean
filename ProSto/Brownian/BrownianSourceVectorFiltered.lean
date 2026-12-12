@@ -35,12 +35,12 @@ theorem brownianSourceVectorModel_increment_law (d : ℕ) (s t : ℝ≥0) (hst :
     HasLaw (fun ω => brownianSourceVectorModel d t ω-brownianSourceVectorModel d s ω)
       (sourceBrownianGaussian d (t-s)) (brownianSourceVectorProbability d) := by
   have hl := brownianSourceScalarModel_isBrownian.toIsPreBrownianReal.hasLaw_sub t s
-  have hv : nndist (t : ℝ) (s : ℝ) = t-s := by
+  have hv : nnDist (t : ℝ) (s : ℝ) = t-s := by
     apply NNReal.eq
     have hR : (s : ℝ) ≤ (t : ℝ) := hst.le
-    rw [coe_nndist, Real.dist_eq, NNReal.coe_sub hst.le, abs_of_nonneg (sub_nonneg.mpr hR)]
+    rw [coe_nnDist, Real.dist_eq, NNReal.coe_sub hst.le, abs_of_nonneg (sub_nonneg.mpr hR)]
   change HasLaw (fun ω => brownianSourceScalarModel t ω-brownianSourceScalarModel s ω)
-    (gaussianReal 0 (nndist (t : ℝ) (s : ℝ))) preBrownianNormalProduct at hl
+    (gaussianReal 0 (nnDist (t : ℝ) (s : ℝ))) preBrownianNormalProduct at hl
   rw [hv] at hl
   have hm : Measurable (fun ω => brownianSourceScalarModel t ω-brownianSourceScalarModel s ω) :=
     (brownianSourceScalarModel_measurable t).sub (brownianSourceScalarModel_measurable s)

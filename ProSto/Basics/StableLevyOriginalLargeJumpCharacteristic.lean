@@ -19,9 +19,9 @@ theorem stableLevyOriginalLargeTransformLaw_characteristic (μ : Measure ℝ) [I
           charFun (stableLevyLargeJumpMarkProbability μ a ε n) θ := by
   let A := stableLevyLargeJumpEvent (a n) ε
   have hA : MeasurableSet A := stableLevyLargeJumpEvent_measurable _ _
-  haveI : IsFiniteMeasure (μ Aᶜ • Measure.dirac (0 : ℝ)) := by
+  have : IsFiniteMeasure (μ Aᶜ • Measure.dirac (0 : ℝ)) := by
     constructor
-    simpa only [Measure.smul_apply,measure_univ,smul_eq_mul,mul_one] using measure_lt_top μ Aᶜ
+    simpa only [smul_apply,measure_univ,smul_eq_mul,mul_one] using measure_lt_top μ Aᶜ
   have hadd : charFun (μ Aᶜ • Measure.dirac (0 : ℝ)+(stableLevyLargeJumpMarkFiniteMeasure μ a ε n : Measure ℝ)) θ =
       charFun (μ Aᶜ • Measure.dirac (0 : ℝ)) θ+
         charFun (stableLevyLargeJumpMarkFiniteMeasure μ a ε n : Measure ℝ) θ := by

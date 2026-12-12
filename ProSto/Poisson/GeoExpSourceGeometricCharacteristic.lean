@@ -42,7 +42,7 @@ theorem sourceScaledPositiveGeometric_charFun (p : unitInterval)
       dsimp only [z]
       push_cast
       ring
-    rw [ha, Complex.exp_add, Complex.exp_nat_mul]
+    rw [ha, Complex.exp_add, exp_natCast_mul]
     simp only [Complex.real_smul, Complex.ofReal_mul, Complex.ofReal_pow,
       Complex.ofReal_sub, Complex.ofReal_one, q, mul_pow]
     ring

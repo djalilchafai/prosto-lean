@@ -29,7 +29,7 @@ theorem returnOccupationMeasure_eq_inv_smul_invariant
     returnOccupationMeasure K hK x = (μ {x})⁻¹ • μ := by
   apply Measure.ext_of_singleton
   intro y
-  rw [returnOccupationMeasure, Measure.sum_smul_dirac_singleton, Measure.smul_apply, smul_eq_mul]
+  rw [returnOccupationMeasure, Measure.sum_smul_dirac_singleton, smul_apply, smul_eq_mul]
   rw [← invariant_ratio_eq_canonicalReturnOccupation_of_recurrent K hK
     (fun z => μ {z}) hInv hfinite (sourceMeasure_has_positive_atom μ hne) hirr x
     ((sourceStateRecurrent_iff_actual_return K hK x).mp hrec) y]

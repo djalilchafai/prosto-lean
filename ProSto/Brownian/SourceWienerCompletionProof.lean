@@ -17,7 +17,7 @@ theorem source_wiener_ordered_unique_extension :
         Continuous J ∧ Set.EqOn J I sourceWienerOrderedSteps := by
   let I := sourceWienerIntegralToGaussianSpan P B hB
   have hiso : Isometry (fun f : sourceWienerOrderedSteps => I f.val) :=
-    I.isometry.comp isometry_subtype_coe
+    I.isometry.comp isometry_subtypeVal
   refine ⟨hiso, hiso.uniformContinuous, I, ⟨I.continuous, fun _ _ => rfl⟩, ?_⟩
   rintro J ⟨hc,he⟩
   exact funext fun f => he.closure hc I.continuous (source_wiener_ordered_steps_dense f)
@@ -104,7 +104,7 @@ theorem source_wiener_closed_span_gaussian_limit (g : sourceWienerGaussianSpan P
     sourceWienerStepIntegralRaw_integral P B hB (a n)⟩, ?_, ?_⟩
   · exact he ▸ sourceWienerIntegral_tendsto_of_step_approximation P B hB f a ha
   · have hl := sourceWienerVariable_law P B hB f
-    have hn : ‖f‖₊ = ‖g‖₊ := (sourceWienerIntegralEquiv P B hB).symm.nnnorm_map g
+    have hn : ‖f‖₊ = ‖g‖₊ := (sourceWienerIntegralEquiv P B hB).symm.nnNorm_map g
     simpa only [sourceWienerVariable, he, hn] using hl
 
 /-- The archived observation that the completed isometry is continuous. -/

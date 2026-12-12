@@ -23,7 +23,7 @@ theorem finite_transient_green_and_capture (K : E → E → ℝ≥0∞) (hr : �
       P {w | sourcePathFirstHit R w = ⊤} = 0 := by
   classical
   intro R P
-  letI : IsProbabilityMeasure P := (canonicalSourceLawFrom K hr x).probability
+  let : IsProbabilityMeasure P := (canonicalSourceLawFrom K hr x).probability
   have green (y : E) (ht : sourceStateTransient K hr y) :=
     canonicalGreen_incoming_finite_of_returnProbability_lt_one K hr y ht x
   have tend (y : E) (ht : sourceStateTransient K hr y) :=

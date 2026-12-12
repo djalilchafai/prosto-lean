@@ -28,7 +28,7 @@ theorem iidRealLIL_array_step_restricted_law {Ω : Type*} [MeasurableSpace Ω]
           (iidRealLILAuxiliaryProduct Q G).completion E • iidRealLILStepLaw G := by
   let P := iidRealLILAuxiliaryProduct Q G
   let S := NullMeasurableSpace (Ω × (ℕ → ℝ≥0 × ℝ≥0)) P
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   obtain ⟨Y, hY, heY, hpair⟩ := iidRealLIL_array_fresh_path_pair Q G B hB hm n
   have hmZraw : Measurable (fun z : Ω × (ℕ → ℝ≥0 × ℝ≥0) => z.2 n) :=
     (measurable_pi_apply n).comp measurable_snd
@@ -59,7 +59,7 @@ theorem iidRealLIL_array_step_law_independent_past {Ω : Type*} [MeasurableSpace
       Indep (MeasurableSpace.comap (iidRealLILArrayStep Q G B n) inferInstance)
         (iidRealLILArrayPastSigma Q G B hB hm n) (iidRealLILAuxiliaryProduct Q G).completion := by
   let P := iidRealLILAuxiliaryProduct Q G
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hh := iidRealLIL_array_step_restricted_law Q G B hB hm n
   have hmPast : iidRealLILArrayPastSigma Q G B hB hm n ≤
       (inferInstance : MeasurableSpace (NullMeasurableSpace (Ω × (ℕ → ℝ≥0 × ℝ≥0)) P)) :=

@@ -135,9 +135,10 @@ theorem constructCmPathLaw_firstReturnSuffix_cylinder_stoppedEvent
     apply MeasurableSet.inter
     · exact (constructCmNaturalPathFiltration (E := E)).le t _
         (hT.measurableSet_eq t)
-    · apply MeasurableSet.inter hAambient
+    · change MeasurableSet (A ∩ {ω | constructCmPathSuffixSegment t m ω = b})
+      apply MeasurableSet.inter hAambient
       apply (measurableSet_singleton b).preimage
-      apply measurable_pi_lambda
+      apply Measurable.of_eval
       intro j
       exact measurable_pi_apply (t + j.val)
   rw [show constructCmStoppedFiniteSuffixEvent x T A m b =

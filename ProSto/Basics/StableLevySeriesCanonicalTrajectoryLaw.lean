@@ -15,7 +15,7 @@ theorem stableLevySeriesJ1Law_eq_canonical (α p : ℝ)
     (hα : 0 < α) (hα2 : α < 2) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (T : ℝ≥0) :
     stableLevySeriesJ1Law α p hα2 T =
       (stableLevyCanonicalLaw α p hα hα2 hp0 hp1).map (stableLevyCanonicalJ1Trajectory α p hα hα2 hp0 hp1 T) := by
-  haveI := stableLevySeriesProcessInput_probability α p hα hp0 hp1
+  have := stableLevySeriesProcessInput_probability α p hα hp0 hp1
   apply stableLevyJ1_coordinate_model_law_unique
     (stableLevySeriesProcessInput α p) (stableLevyCanonicalLaw α p hα hα2 hp0 hp1)
     (stableLevySeriesJ1Trajectory α p hα2 T) (stableLevyCanonicalJ1Trajectory α p hα hα2 hp0 hp1 T)
@@ -31,14 +31,12 @@ theorem stableLevySeriesTruncation_J1_canonical_distribution (α p : ℝ)
     TendstoInDistribution (fun N => stableLevySeriesTruncationJ1Trajectory α p N T) atTop
       (stableLevyCanonicalJ1Trajectory α p hα hα2 hp0 hp1 T) (fun _ => stableLevySeriesProcessInput α p)
       (stableLevyCanonicalLaw α p hα hα2 hp0 hp1) := by
-  haveI := stableLevySeriesProcessInput_probability α p hα hp0 hp1
-  haveI := stableLevySeriesJ1Law_probability α p hα hα2 hp0 hp1 T
+  have := stableLevySeriesProcessInput_probability α p hα hp0 hp1
+  have := stableLevySeriesJ1Law_probability α p hα hα2 hp0 hp1 T
   have hs := stableLevySeriesTruncation_J1_distribution α p hα hα2 hp0 hp1 T
   refine ⟨hs.forall_aemeasurable,(stableLevyCanonicalJ1Trajectory_measurable α p hα hα2 hp0 hp1 T).aemeasurable,?_⟩
-  have he : (⟨stableLevySeriesJ1Law α p hα2 T,inferInstance⟩ : ProbabilityMeasure StableLevyJ1Path) =
-      ⟨(stableLevyCanonicalLaw α p hα hα2 hp0 hp1).map (stableLevyCanonicalJ1Trajectory α p hα hα2 hp0 hp1 T),inferInstance⟩ :=
-    Subtype.ext (stableLevySeriesJ1Law_eq_canonical α p hα hα2 hp0 hp1 T)
-  rw [← he]
+  have he := stableLevySeriesJ1Law_eq_canonical α p hα hα2 hp0 hp1 T
+  simp only [← he]
   exact hs.tendsto
 
 end ProSto.Basics

@@ -25,7 +25,7 @@ theorem finiteMarkovBoundaryTerm_measurable (S : SourceMarkovProcess Ω E) (g : 
 
 theorem finiteMarkovBoundaryTerm_tendsto (S : SourceMarkovProcess Ω E) (g : E → ℝ) :
     TendstoInMeasure S.measure (finiteMarkovBoundaryTerm S g) atTop (0 : Ω → ℝ) := by
-  letI := S.probability
+  let := S.probability
   obtain ⟨C,hC,hg⟩ := finiteMarkov_test_bound g
   have hs : Tendsto (fun n : ℕ => Real.sqrt (n : ℝ)) atTop atTop :=
     Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop

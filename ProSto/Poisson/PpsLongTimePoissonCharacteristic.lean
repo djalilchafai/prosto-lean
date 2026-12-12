@@ -48,7 +48,7 @@ theorem charFun_centeredScaledPoissonLaw
     charFun_map_cast_poissonMeasure]
   simp only [Real.inner_apply]
   rw [hr', ← Complex.exp_add]
-  congr 1
+  refine congrArg Complex.exp ?_
   simp [a, c]
   field_simp [hs]
   ring

@@ -11,7 +11,7 @@ namespace ProSto.Basics
 def stableLevyM1UnitNNReal (t : StableLevyJ1Time) : ℝ≥0 := ⟨t.val,t.property.1⟩
 
 theorem stableLevyM1UnitNNReal_continuous : Continuous stableLevyM1UnitNNReal :=
-  continuous_subtype_val.subtype_mk _
+  continuous_subtypeVal.subtype_mk _
 
 theorem stableLevyM1UnitNNReal_strictMono : StrictMono stableLevyM1UnitNNReal := fun _ _ h => h
 
@@ -27,7 +27,7 @@ theorem stableLevyM1UnitClock_left_value (u : ℕ → ℝ≥0) (hu : ∀ j,0 < u
   · subst t
     rw [stableLevyM1LeftValue_zero]
     exact (stableLevyM1ClockPlus_zero u hu).trans (stableLevyM1ClockMinus_zero u).symm
-  · haveI : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,lt_of_le_of_ne bot_le (Ne.symm ht)⟩
+  · have : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,lt_of_le_of_ne bot_le (Ne.symm ht)⟩
     have hc : Tendsto stableLevyM1UnitNNReal (𝓝[<] t) (𝓝[<] stableLevyM1UnitNNReal t) :=
       tendsto_nhdsWithin_iff.mpr ⟨stableLevyM1UnitNNReal_continuous.continuousWithinAt.tendsto,by
         filter_upwards [self_mem_nhdsWithin] with s hs

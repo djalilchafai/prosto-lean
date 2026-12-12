@@ -34,13 +34,13 @@ theorem cvloiper_full_source_theorem
         (𝓝 ((periodicClassLimitMeasure (sourcePeriodClass K hirr z i) μ) {y}).toReal)) := by
   let C := sourcePeriodClass K hirr z i
   let μi := periodicClassLimitMeasure C μ
-  haveI : IsProbabilityMeasure μi := periodicClassLimitMeasure_probability C μ hμ
+  have : IsProbabilityMeasure μi := periodicClassLimitMeasure_probability C μ hμ
     (periodicClass_positive_mass K hK hrow hirr z i μ hμ hInv)
   have ht := periodicClassLaw_totalVariation_tendsto K hK hrow hirr z i μ hμ hInv
   have hb (ν : Measure E) (hν : IsProbabilityMeasure ν) (hs : ν Cᶜ=0) :
       ProSto.Appendices.SourceBoundedIntegralConvergence μi
         (fun n => sourceKernelLawMeasure (realKernelENN K) ν (n*sourceKernelPeriod K z)) := by
-    letI : ∀ n,IsProbabilityMeasure (sourceKernelLawMeasure (realKernelENN K) ν (n*sourceKernelPeriod K z)) :=
+    let : ∀ n,IsProbabilityMeasure (sourceKernelLawMeasure (realKernelENN K) ν (n*sourceKernelPeriod K z)) :=
       fun n => sourceKernelLawMeasure_probability _ (sourcePeriodENN_rows K hK hrow) ν hν _
     exact (ProSto.Appendices.sourceTotalVariation_convergence_three μi _).1.mpr
       ((ProSto.Appendices.sourceTotalVariation_convergence_three μi _).2.mpr (ht ν hν hs))
@@ -49,7 +49,7 @@ theorem cvloiper_full_source_theorem
   let ν : Measure E := Measure.dirac x
   have hν : IsProbabilityMeasure ν := by dsimp [ν]; infer_instance
   have hs : ν Cᶜ=0 := by simp [ν,hx,C]
-  letI : ∀ n,IsProbabilityMeasure (sourceKernelLawMeasure (realKernelENN K) ν (n*sourceKernelPeriod K z)) :=
+  let : ∀ n,IsProbabilityMeasure (sourceKernelLawMeasure (realKernelENN K) ν (n*sourceKernelPeriod K z)) :=
     fun n => sourceKernelLawMeasure_probability _ (sourcePeriodENN_rows K hK hrow) ν hν _
   have hh := ((ProSto.Appendices.sourceTotalVariation_convergence_three μi _).2.mpr (ht ν hν hs)) y
   have he (n : ℕ) : sourceKernelLawMeasure (realKernelENN K) ν (n*sourceKernelPeriod K z) {y}=
@@ -81,7 +81,7 @@ theorem sourceMarkov_cvloiper_full_source_theorem
     ProSto.Appendices.SourceBoundedIntegralConvergence
       (periodicClassLimitMeasure (sourcePeriodClass K hirr z i) μ)
       (fun n => Measure.map (fun ω => S.trajectory ω (n*sourceKernelPeriod K z)) S.measure) := by
-  letI := S.probability
+  let := S.probability
   let ν := Measure.map (fun ω => S.trajectory ω 0) S.measure
   have hh := cvloiper_full_source_theorem K hK hrow hirr z hpositive μ hμ hInv i
   have he (n : ℕ) : Measure.map (fun ω => S.trajectory ω (n*sourceKernelPeriod K z)) S.measure=
@@ -108,8 +108,8 @@ theorem sourceMarkov_cvloiper_weak_full_source
       (periodicClass_positive_mass K hK hrow hirr z i μ hμ hInv)
     Tendsto (fun n => (Measure.map (fun ω => S.trajectory ω (n*sourceKernelPeriod K z)) S.measure).toProbabilityMeasure)
       atTop (𝓝 (periodicClassLimitMeasure (sourcePeriodClass K hirr z i) μ).toProbabilityMeasure) := by
-  letI := S.probability
-  letI := periodicClassLimitMeasure_probability (sourcePeriodClass K hirr z i) μ hμ
+  let := S.probability
+  let := periodicClassLimitMeasure_probability (sourcePeriodClass K hirr z i) μ hμ
     (periodicClass_positive_mass K hK hrow hirr z i μ hμ hInv)
   exact (ProSto.Appendices.sourceTotalVariation_convergence_weak _ _).mp
     (sourceMarkov_cvloiper_full_source_theorem S K hK hrow hirr z hpositive htransition μ hμ hInv i hs).2

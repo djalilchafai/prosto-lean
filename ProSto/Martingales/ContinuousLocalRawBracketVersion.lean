@@ -40,20 +40,20 @@ noncomputable section
     exact hω (hsub hb)
   have hnc (ω : Ω) : Continuous (fun t => N t ω) := by
     by_cases hω : ω ∈ E
-    · simpa only [N,if_pos hω] using (continuous_const : Continuous (fun _ : ℝ≥0 => (0 : ℝ)))
-    · simpa only [N,if_neg hω] using (hgood ω hω).1
+    · simpa only [N,ite_eq_left hω] using (continuous_const : Continuous (fun _ : ℝ≥0 => (0 : ℝ)))
+    · simpa only [N,ite_eq_right hω] using (hgood ω hω).1
   have hcc (ω : Ω) : Continuous (fun t => C t ω) := by
     by_cases hω : ω ∈ E
-    · simpa only [C,if_pos hω] using (continuous_const : Continuous (fun _ : ℝ≥0 => (0 : ℝ)))
-    · simpa only [C,if_neg hω] using (hgood ω hω).2.1
+    · simpa only [C,ite_eq_left hω] using (continuous_const : Continuous (fun _ : ℝ≥0 => (0 : ℝ)))
+    · simpa only [C,ite_eq_right hω] using (hgood ω hω).2.1
   have hc0 (ω : Ω) : C 0 ω=0 := by
     by_cases hω : ω ∈ E
     · simp [C,hω]
-    · simpa only [C,if_neg hω] using (hgood ω hω).2.2.1
+    · simpa only [C,ite_eq_right hω] using (hgood ω hω).2.2.1
   have hmono (ω : Ω) : Monotone (fun t => C t ω) := by
     by_cases hω : ω ∈ E
-    · simpa only [C,if_pos hω] using (monotone_const : Monotone (fun _ : ℝ≥0 => (0 : ℝ)))
-    · simpa only [C,if_neg hω] using (hgood ω hω).2.2.2
+    · simpa only [C,ite_eq_left hω] using (monotone_const : Monotone (fun _ : ℝ≥0 => (0 : ℝ)))
+    · simpa only [C,ite_eq_right hω] using (hgood ω hω).2.2.2
   have he : ∀ᵐ ω ∂P, ∀ t, M t ω=N t ω ∧ A t ω=C t ω := by
     have hne : ∀ᵐ ω ∂P, ω ∉ E := by apply ae_iff.mpr; simpa using hE
     filter_upwards [hne] with ω hω
@@ -73,7 +73,7 @@ theorem continuousLocal_completed_intrinsic_pair {Ω : Type*} [mΩ : MeasurableS
       (∀ ω, Continuous (fun t => C t ω)) ∧ (∀ ω, C 0 ω=0) ∧
       (∀ ω, Monotone (fun t => C t ω)) ∧
       (∀ᵐ ω : NullMeasurableSpace Ω P ∂P.completion, ∀ t, M t ω=N t ω ∧ A t ω=C t ω) := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   apply continuousLocal_raw_intrinsic_pair_aux
     (continuousLocalCompletedAugmentedFiltration_complete P F)
   exact continuousLocalNullAugmentation_intrinsicBracket P.completion (continuousLocalCompletionFiltration P F)

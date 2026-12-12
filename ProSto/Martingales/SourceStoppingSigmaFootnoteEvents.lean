@@ -24,7 +24,8 @@ theorem source_ae_constant_time_probabilities {Ω : Type*} [MeasurableSpace Ω]
       refine measure_mono_null (fun ω hω => ?_) (ae_iff.mp h)
       exact hω
     rw [measure_congr (ae_eq_univ.mpr hc), measure_univ]
-  · exact measure_mono_null (fun ω (hω : T ω = k) (hn : T ω = n) => hk (hω.symm.trans hn))
+  · exact measure_mono_null (fun ω (hω : ω ∈ {ω | T ω = k}) =>
+        show ω ∈ {a | ¬ T a = n} from fun hn => hk ((mem_ofPred_eq ▸ hω).symm.trans hn))
       (ae_iff.mp h)
 
 /-- The time `0, 1, 2` on the points `0, 1, 2`. -/
@@ -39,13 +40,13 @@ theorem footnoteTime3_isStoppingTime : IsStoppingTime footnoteFiltration footnot
     ext ω; fin_cases ω <;> simp [footnoteTime3]
   · change MeasurableSet[if n = 0 then
       MeasurableSpace.comap (fun ω : FootnoteOmega => decide (ω = 0)) ⊤ else ⊤] _
-    rw [if_neg hn]; trivial
+    rw [ite_eq_right hn]; trivial
 
 theorem footnote_not_measurable_zero (s : Set FootnoteOmega) (h1 : (1 : FootnoteOmega) ∈ s)
     (h2 : (2 : FootnoteOmega) ∉ s) : ¬ MeasurableSet[footnoteFiltration 0] s := by
   change ¬ MeasurableSet[if (0 : ℕ) = 0 then
     MeasurableSpace.comap (fun ω : FootnoteOmega => decide (ω = 0)) ⊤ else ⊤] _
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   rintro ⟨t, _, ht⟩
   have h1' : (1 : FootnoteOmega) ∈ (fun ω : FootnoteOmega => decide (ω = 0)) ⁻¹' t := by
     rw [ht]; exact h1
@@ -82,7 +83,7 @@ theorem source_ae_constant_time_events_not_in_filtration :
     -- a set in `ℱ₀` containing `2` contains `1`
     change MeasurableSet[if (0 : ℕ) = 0 then
       MeasurableSpace.comap (fun ω : FootnoteOmega => decide (ω = 0)) ⊤ else ⊤] _ at h
-    rw [if_pos rfl] at h
+    rw [ite_eq_left rfl] at h
     obtain ⟨t, _, ht⟩ := h
     have h2' : (2 : FootnoteOmega) ∈ (fun ω : FootnoteOmega => decide (ω = 0)) ⁻¹' t := by
       rw [ht]; exact this

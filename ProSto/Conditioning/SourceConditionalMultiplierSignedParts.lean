@@ -16,7 +16,7 @@ namespace ProSto.Conditioning
     (hZp : 0 ≤ᵐ[P] Z) :
     sourceSignedConditionalCandidate P B hB (fun ω => X ω*Z ω) hXZ =ᵐ[P]
       fun ω => Z ω*sourceSignedConditionalCandidate P B hB X hX ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let Xp := fun ω => max (X ω) 0
   let Xn := fun ω => max (-X ω) 0
   have hp : Integrable Xp P := hX.pos_part

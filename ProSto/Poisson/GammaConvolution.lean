@@ -28,7 +28,7 @@ private theorem gammaPDFReal_succ_nat (rate : ℝ) (n : ℕ) (x : ℝ)
     (hx : 0 ≤ x) :
     ProbabilityTheory.gammaPDFReal ((n : ℝ) + 1) rate x =
       rate ^ (n + 1) / (n.factorial : ℝ) * x ^ n * Real.exp (-(rate * x)) := by
-  rw [ProbabilityTheory.gammaPDFReal, if_pos hx, Real.Gamma_nat_eq_factorial]
+  rw [ProbabilityTheory.gammaPDFReal, ite_eq_left hx, Real.Gamma_nat_eq_factorial]
   have hshape : (n : ℝ) + 1 - 1 = (n : ℝ) := by ring
   rw [hshape, Real.rpow_natCast]
   have hrate : (n : ℝ) + 1 = ((n + 1 : ℕ) : ℝ) := by norm_num
@@ -73,7 +73,7 @@ theorem lconvolution_gammaPDF_expPDF
         rw [ProbabilityTheory.gammaPDF, ProbabilityTheory.exponentialPDF,
           gammaPDFReal_succ_nat rate n y hy0,
           ProbabilityTheory.exponentialPDFReal, ProbabilityTheory.gammaPDFReal]
-        simp only [if_pos hyx, one_rpow, Real.Gamma_one, div_one, sub_self,
+        simp only [ite_eq_left hyx, one_rpow, Real.Gamma_one, div_one, sub_self,
           Real.rpow_zero, mul_one]
         change ENNReal.ofReal _ * ENNReal.ofReal _ =
           ENNReal.ofReal (Set.indicator (Icc (0 : ℝ) x) f y)
@@ -99,7 +99,7 @@ theorem lconvolution_gammaPDF_expPDF
                 Real.exp (-(rate * x)) := by rw [hexp]; ring
       · have hyneg : y < 0 ∨ x - y < 0 := by
           by_contra h
-          push_neg at h
+          push Not at h
           exact hy ⟨h.1, by linarith⟩
         rcases hyneg with hyneg | hyxneg
         · rw [ProbabilityTheory.gammaPDF_of_neg hyneg, zero_mul]

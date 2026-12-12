@@ -15,7 +15,7 @@ theorem stableDomainDyadicSquareShell_integral (μ : Measure ℝ) [IsProbability
       {x : ℝ | R/(2 : ℝ)^(k+1) < |x|}.indicator
         (fun _ => ENNReal.ofReal ((R/(2 : ℝ)^k)^2)) := by
     funext x
-    simp only [stableDomainDyadicSquareShell,hk,true_and,Set.indicator_apply,mem_setOf_eq]
+    simp only [stableDomainDyadicSquareShell,hk,true_and,Set.indicator_apply,mem_ofPred_eq]
   rw [he,lintegral_indicator_const (by measurability),ENNReal.ofReal_mul (sq_nonneg _)]
   congr 1
   rw [stableDomainAbsoluteTail,measureReal_def,ENNReal.ofReal_toReal (measure_ne_top _ _)]

@@ -39,9 +39,9 @@ theorem bm_source_scalar_exists_full :
   apply bm_full_source_regularity _ _ brownianSourceScalarModel_measurable
     hB.toIsPreBrownianReal.hasIndepIncrements _ hB.cont
   intro s t hst
-  have hdist : nndist (t:ℝ) (s:ℝ)=t-s := by
+  have hdist : nnDist (t:ℝ) (s:ℝ)=t-s := by
     apply NNReal.eq
-    simp only [coe_nndist,Real.dist_eq]
+    simp only [coe_nnDist,Real.dist_eq]
     rw [abs_of_nonneg (sub_nonneg.mpr (show (s:ℝ)≤t from hst)),NNReal.coe_sub hst]
   convert hB.toIsPreBrownianReal.hasLaw_sub t s using 1
   congr 1

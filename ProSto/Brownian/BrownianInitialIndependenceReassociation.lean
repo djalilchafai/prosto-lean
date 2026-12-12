@@ -19,9 +19,9 @@ theorem brownianInitial_independence_reassociate
   have hla : HasLaw a μa P := ⟨ha.aemeasurable,rfl⟩
   have hld : HasLaw d μd P := ⟨hd.aemeasurable,rfl⟩
   have hly : HasLaw y μy P := ⟨hy.aemeasurable,rfl⟩
-  haveI : IsProbabilityMeasure μa := (Measure.isProbabilityMeasure_map_iff ha.aemeasurable).mpr inferInstance
-  haveI : IsProbabilityMeasure μd := (Measure.isProbabilityMeasure_map_iff hd.aemeasurable).mpr inferInstance
-  haveI : IsProbabilityMeasure μy := (Measure.isProbabilityMeasure_map_iff hy.aemeasurable).mpr inferInstance
+  have : IsProbabilityMeasure μa := (Measure.isProbabilityMeasure_map_iff ha.aemeasurable).mpr inferInstance
+  have : IsProbabilityMeasure μd := (Measure.isProbabilityMeasure_map_iff hd.aemeasurable).mpr inferInstance
+  have : IsProbabilityMeasure μy := (Measure.isProbabilityMeasure_map_iff hy.aemeasurable).mpr inferInstance
   have hpair := hdy.hasLaw_prod hld hly
   have htriple := had.hasLaw_prod hla hpair
   have hswap := (measurePreserving_prodAssoc μd μa μy).comp

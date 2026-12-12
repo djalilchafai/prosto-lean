@@ -86,7 +86,7 @@ theorem source_threshold_sequence_footnote (a : ℕ → ℝ) :
       exact_mod_cast hlt
     · exact WithTop.coe_lt_top N
   · simp only [t]
-    rw [dif_neg]
+    rw [dite_eq_right]
     rintro ⟨n, hn⟩
     have := le_csSup hB ⟨n, rfl⟩
     linarith

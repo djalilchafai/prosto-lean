@@ -15,7 +15,7 @@ def sourceComplexAtom (x : E) : E → ℂ := Set.indicator {x} (fun _ => 1)
 
 theorem sourceComplexAtom_memLp (μ : Measure E) (x : E) (hx : μ {x} ≠ ∞) :
     MemLp (sourceComplexAtom x) 2 μ :=
-  memLp_indicator_const 2 (measurableSet_singleton x) 1 (Or.inr hx)
+  memLp_indicator_const 2 (measurableSet_singleton x).nullMeasurableSet 1 (Or.inr hx)
 
 theorem sourceComplexKernelAverage_atom (K : E → E → ℝ≥0∞) (x y : E) :
     sourceComplexKernelAverage K (sourceComplexAtom x) y = ((K y x).toReal : ℂ) := by

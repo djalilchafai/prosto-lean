@@ -25,7 +25,7 @@ private theorem countableKernelPower_add_lower_bound_skeleton
     countableKernelPower K m x y * countableKernelPower K n y z ≤
       countableKernelPower K (m + n) x z := by
   rw [countableKernelPower_add]
-  exact ENNReal.le_tsum (f := fun w =>
+  exact le_tsum (f := fun w =>
     countableKernelPower K m x w * countableKernelPower K n w z) y
 
 /-- A positive countable ENNReal sum has a positive summand. -/
@@ -36,7 +36,7 @@ private theorem exists_pos_of_ennreal_tsum_pos_skeleton {f : α → ℝ≥0∞}
     intro y
     by_contra hne
     exact hnone ⟨y, pos_iff_ne_zero.mpr hne⟩
-  have hzero : (∑' y, f y) = 0 := ENNReal.tsum_eq_zero.mpr hall
+  have hzero : (∑' y, f y) = 0 := tsum_eq_zero_iff.mpr hall
   rw [hzero] at h
   exact (lt_irrefl 0 h)
 

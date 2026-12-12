@@ -14,7 +14,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω)
     (B : ℝ≥0 → Ω → ℝ) (hB : IsBrownianReal B P) (hBm : ∀ t,Measurable (B t))
 
 def sourceWienerCompactStep (T : ℝ≥0) (a : SourceWienerStepCoefficients) (ω : Ω) : C(Icc (0 : ℝ≥0) T,ℝ) :=
-  (sourceWienerStepPath P B hB hBm a ω).comp ⟨Subtype.val,continuous_subtype_val⟩
+  (sourceWienerStepPath P B hB hBm a ω).comp ⟨Subtype.val,continuous_subtypeVal⟩
 
 theorem sourceWienerCompactStep_measurable (T : ℝ≥0) (a : SourceWienerStepCoefficients) :
     Measurable (sourceWienerCompactStep P B hB hBm T a) :=
@@ -31,7 +31,7 @@ theorem sourceWienerMartingale_second_moment (f : SourceWienerHilbert) (T : ℝ�
 theorem sourceWienerCompactStep_lintegral_bound (T : ℝ≥0) (a : SourceWienerStepCoefficients) :
     ∫⁻ ω,ENNReal.ofReal (‖sourceWienerCompactStep P B hB hBm T a ω‖^2) ∂P ≤
       ENNReal.ofReal (4 * ‖sourceWienerStepIntegrand a‖^2) := by
-  letI := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
+  let := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
   have hh := sourceWiener_continuous_doob P (sourceWienerIntegralFiltration B hBm)
     (sourceWienerMartingale P B hB hBm (sourceWienerStepIntegrand a))
     (sourceWienerMartingale_isMartingale P B hB hBm _) T (sourceWienerCompactStep P B hB hBm T a)

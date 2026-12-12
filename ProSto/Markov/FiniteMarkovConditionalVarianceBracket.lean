@@ -17,7 +17,7 @@ theorem finiteMarkov_bracket_increment (S : SourceMarkovProcess Ω E)
     ProSto.Martingales.obliqueBracketIncrement (sourceMarkovProcessFiltration S) S.measure
       (finiteMarkovCompensated S K g) k =ᵐ[S.measure]
       fun ω => finiteMarkovStepVariance K g (S.trajectory ω k) := by
-  letI := S.probability
+  let := S.probability
   let ℱ := sourceMarkovProcessFiltration S
   let A : Ω → ℝ := fun ω => g (S.trajectory ω (k+1))
   let B : Ω → ℝ := fun ω => finiteMarkovOperator K g (S.trajectory ω k)

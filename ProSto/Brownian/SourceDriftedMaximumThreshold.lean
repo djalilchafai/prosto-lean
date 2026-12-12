@@ -131,7 +131,6 @@ theorem source_drifted_exponential_maximum_probability {Ω : Type*} [MeasurableS
       unfold M Y lliBrownianDrift
       congr 1
       ring
-    apply propext
     constructor
     · intro h
       obtain ⟨u,hu,he⟩ := hM.sSup_mem ⟨_,0,⟨le_rfl,zero_le⟩,rfl⟩
@@ -148,7 +147,7 @@ theorem source_drifted_exponential_maximum_probability {Ω : Type*} [MeasurableS
   have hStrict : {ω | β < pathSupremum (B := Y) t ω} =ᵐ[P]
       {ω | β ≤ pathSupremum (B := Y) t ω} := by
     filter_upwards [source_drifted_maximum_ne_level P B hB hm α β hβ t] with ω hn
-    exact propext ⟨le_of_lt,fun h => lt_of_le_of_ne h hn.symm⟩
+    exact ⟨le_of_lt,fun h => lt_of_le_of_ne h hn.symm⟩
   refine ⟨scalarBrownian_exponential_martingale hB hm α,
     (measure_congr hStrict).trans (measure_congr hExp).symm,?_⟩
   rw [measure_congr hExp]

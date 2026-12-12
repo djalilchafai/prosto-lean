@@ -39,8 +39,8 @@ theorem sourceCtmc_actual_marked_law_only_generator
     (C : SourceCtmcOriginalConstruction Ω E) (D : SourceCtmcOriginalConstruction Ω' E)
     (d : E) (hν : C.chain.initialLaw = D.chain.initialLaw) (hQ : C.generator = D.generator) :
     C.chain.measure.map C.marks = D.chain.measure.map D.marks := by
-  letI := C.chain.probability
-  letI := D.chain.probability
+  let := C.chain.probability
+  let := D.chain.probability
   apply sourceCtmc_killed_whole_law_unique _ _ (sourceCtmc_mark_law_initial_alive C)
     (sourceCtmc_mark_law_initial_alive D)
   intro r

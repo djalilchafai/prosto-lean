@@ -86,6 +86,6 @@ theorem levy_haar_canonical_uniform_brownian {Ω : Type*} [MeasurableSpace Ω]
   refine ⟨?_,levy_haar_limit_path_law preBrownianNormalProduct Q _ (fun k => measurable_pi_apply k)
     preBrownianNormalProduct_law preBrownianNormalProduct_independent B hB hmB⟩
   filter_upwards [levy_product_series_uniform.2.2] with ω hω
-  exact ⟨hω.1.comp (fun t : unitInterval => (t : ℝ)),hω.2.comp continuous_subtype_val⟩
+  exact ⟨hω.1.comp (fun t : unitInterval => (t : ℝ)),hω.2.comp continuous_subtypeVal⟩
 
 end ProSto.Brownian

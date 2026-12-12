@@ -30,6 +30,7 @@ theorem recruitment_future_past_independent
       (recruitmentRankFiltration Z hZ n) P := by
   exact indep_iSup_of_disjoint (fun i => (recruitmentRelativeRank_measurable Z hZ i).comap_le)
     (recruitment_relative_rank_independent P μ Z hZ hl hi)
+    (S := {i : Fin N | n < i.val}) (T := {i : Fin N | i.val ≤ n})
     (Set.disjoint_left.mpr (by
       intro i hni hin
       change n < i.val at hni

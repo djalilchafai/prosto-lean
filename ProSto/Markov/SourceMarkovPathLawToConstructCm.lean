@@ -53,7 +53,7 @@ theorem sourceMarkovPathLaw_joint_eq_kernel_mul_of_positive
     (hpos : L.measure (pathHistoryCylinder n a) ≠ 0) :
     L.measure (sourceHistoryNextEvent n a y) =
       L.transition (a (Fin.last n)) y * L.measure (pathHistoryCylinder n a) := by
-  letI := L.probability
+  let := L.probability
   have hfinite : L.measure (pathHistoryCylinder n a) ≠ ⊤ := by
     have hbound : L.measure (pathHistoryCylinder n a) ≤ 1 := by
       calc
@@ -185,7 +185,7 @@ theorem sourceMarkovPathLaw_eq_constructCm
     (L : SourceHomogeneousMarkovPathLaw (E := E)) (default : E) :
     L.measure = ProSto.Poisson.nonExplosionConstructCmPathLaw
       L.initialLaw L.initialLaw_sum L.transition L.transition_row_sum default := by
-  letI := L.probability
+  let := L.probability
   have hPrefix (n : ℕ) (a : Fin (n + 1) → E) :
       L.measure (pathHistoryCylinder n a) =
         (ProSto.Poisson.nonExplosionConstructCmPathLaw
@@ -195,7 +195,7 @@ theorem sourceMarkovPathLaw_eq_constructCm
     rw [show pathHistoryCylinder n a =
         (ProSto.Poisson.nonExplosionPathPrefixE (E := E) n) ⁻¹' {a} by
           ext ω
-          simp only [pathHistoryCylinder, Set.mem_setOf_eq, Set.mem_preimage,
+          simp only [pathHistoryCylinder, Set.mem_ofPred_eq, Set.mem_preimage,
             Set.mem_singleton_iff, ProSto.Poisson.nonExplosionPathPrefixE]
           constructor
           · intro h

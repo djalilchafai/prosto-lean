@@ -52,7 +52,7 @@ theorem sourceWiener_finite_time_doob (T : ℝ≥0) (F : Finset ℝ≥0)
     (Finset.le_max' _ T (Finset.mem_insert_self _ _))
   have hNt : t N = T := by
     have hn : N < G.card := by dsimp [N];omega
-    simp only [t,dif_pos hn]
+    simp only [t,dite_eq_left hn]
     exact (Finset.orderEmbOfFin_last rfl hc).trans hmax
   let D := ProSto.Martingales.doobFiniteMaximum (fun n ω => |M (t n) ω|) N
   have hd := finite_grid_doob_l2_bound P (sourceWienerSampleFiltration ℱ t ht)
@@ -67,7 +67,7 @@ theorem sourceWiener_finite_time_doob (T : ℝ≥0) (F : Finset ℝ≥0)
     have huRange : (u : ℝ≥0) ∈ Set.range e := by rw [Finset.range_orderEmbOfFin];exact huG
     obtain ⟨k,hk⟩ := huRange
     have hkn : (k : ℕ) ≤ N := by dsimp [N];omega
-    have htk : t k=u := by simp only [t,dif_pos k.isLt];exact hk
+    have htk : t k=u := by simp only [t,dite_eq_left k.isLt];exact hk
     have hle : |M u ω| ≤ D ω := by
       rw [← htk]
       have hle (n k : ℕ) (hk : k ≤ n) : |M (t k) ω| ≤ ProSto.Martingales.doobFiniteMaximum (fun j ω => |M (t j) ω|) n ω := by

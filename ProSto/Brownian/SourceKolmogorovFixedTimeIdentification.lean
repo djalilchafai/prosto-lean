@@ -178,7 +178,7 @@ theorem kolmogorov_source_fixed_time_identification {Ω E : Type*} [MeasurableSp
     obtain ⟨u,hu,_⟩ := hd t
     have hu' : Tendsto (fun n => kolconUnitTime (u n)) atTop (𝓝 (kolconUnitTime t)) := by
       apply NNReal.tendsto_coe.mp
-      exact (continuous_subtype_val.tendsto t).comp hu
+      exact (continuous_subtypeVal.tendsto t).comp hu
     obtain ⟨φ,hφ,horig⟩ := (kolmogorov_original_subsequence P X p ε c hp hε hc hM _ _ hu').2
     refine ⟨u,φ,hu,hφ,?_⟩
     filter_upwards [hAae,horig] with ω hω hlim

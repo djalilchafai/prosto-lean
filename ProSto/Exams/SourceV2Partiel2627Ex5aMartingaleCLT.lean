@@ -78,10 +78,12 @@ theorem taylor1_nonneg {x : ℝ} (hx : 0 ≤ x) : ‖cexp (x * I) - 1 - x * I‖
 
 theorem taylor2_nonneg {x : ℝ} (hx : 0 ≤ x) :
     ‖cexp (x * I) - 1 - x * I + (x : ℂ) ^ 2 / 2‖ ≤ |x| ^ 3 / 6 := by
+  have hcont : Continuous (fun s : ℝ => cexp (s * I) - 1 - s * I + (s : ℂ) ^ 2 / 2) := by
+    fun_prop
   have key := image_norm_le_of_norm_deriv_right_le_deriv_boundary (a := 0) (b := x)
     (f := fun s : ℝ => cexp (s * I) - 1 - s * I + (s : ℂ) ^ 2 / 2)
     (f' := fun s => I * (cexp (s * I) - 1 - s * I))
-    (B := fun s => s ^ 3 / 6) (B' := fun s => s ^ 2 / 2) (by fun_prop) ?_ (by simp) ?_ ?_
+    (B := fun s => s ^ 3 / 6) (B' := fun s => s ^ 2 / 2) hcont.continuousOn ?_ (by simp) ?_ ?_
   · rw [abs_of_nonneg hx]; exact key ⟨hx, le_rfl⟩
   · intro s _
     have h := (((hasDerivAt_cexp_mul_I s).sub_const 1).sub

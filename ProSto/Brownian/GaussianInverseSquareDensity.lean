@@ -80,7 +80,7 @@ theorem gaussianInverseSquare_map_apply {a : ℝ} (ha : 0 < a)
   let μ := gaussianReal 0 1
   let E : Set ℝ := {x | 0 < x ∧ levyInverseSquare a x ∈ S}
   have hm : Measurable (levyInverseSquare a) := by unfold levyInverseSquare; fun_prop
-  have hE : MeasurableSet E := measurableSet_Ioi.inter (hS.preimage hm)
+  have hE : MeasurableSet E := (measurableSet_Ioi (a := (0 : ℝ))).inter (hS.preimage hm)
   have hnegE : MeasurableSet ((fun x : ℝ => -x) ⁻¹' E) := hE.preimage measurable_neg
   have hνneg : μ.map (fun x : ℝ => -x) = μ := by
     simpa [μ] using (gaussianReal_map_neg (μ := (0 : ℝ)) (v := (1 : ℝ≥0)))
@@ -94,11 +94,10 @@ theorem gaussianInverseSquare_map_apply {a : ℝ} (ha : 0 < a)
       rw [he]
       exact h0
     filter_upwards [hne] with x hx
-    change (levyInverseSquare a x ∈ S) =
+    change (levyInverseSquare a x ∈ S) ↔
       ((0 < x ∧ levyInverseSquare a x ∈ S) ∨
         (0 < -x ∧ levyInverseSquare a (-x) ∈ S))
     simp only [levyInverseSquare, neg_sq]
-    apply propext
     constructor
     · intro h
       rcases lt_or_gt_of_ne hx with hneg | hpos

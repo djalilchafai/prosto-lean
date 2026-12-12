@@ -40,15 +40,15 @@ theorem source_measure_tv_contraction_steps (K : E → E → ℝ) (hk : ∀ x y,
     simp only [sourceProbabilityMass,ENNReal.toReal_mul,ENNReal.toReal_ofReal (hk x y)]
   have contract (η ξ : Measure E) [IsProbabilityMeasure η] [IsProbabilityMeasure ξ] :
       sourceTotalVariation (A η 1) (A ξ 1) ≤ sourceTotalVariation η ξ := by
-    letI := prob η 1
-    letI := prob ξ 1
+    let := prob η 1
+    let := prob ξ 1
     rw [sourceTotalVariation_eq_mass,sourceTotalVariation_eq_mass,mass,mass]
     exact source_markov_totalVariation_contraction K hk row _ _
       (sourceProbabilityMass_hasSum η) (sourceProbabilityMass_hasSum ξ)
       (fun _ => ENNReal.toReal_nonneg) (fun _ => ENNReal.toReal_nonneg)
   refine ⟨contract μ ν,?_,?_⟩
   · intro inv n
-    letI := prob ν n
+    let := prob ν n
     have h := contract (A ν n) μ
     change sourceTotalVariation (sourceKernelLawMeasure _ (sourceKernelLawMeasure _ ν n) 1)
       (sourceKernelLawMeasure _ μ 1) ≤ _ at h

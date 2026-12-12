@@ -328,9 +328,9 @@ theorem source_stato_proof_gamma
       funext w
       rw [poissonArrivalOrderedDensity]
       by_cases hw : w ∈ poissonUniformSimplex n x
-      · rw [if_pos ((poisson_arrival_snoc_cone n x w).mpr ⟨hx, hw⟩), Set.indicator_of_mem hw]
+      · rw [ite_eq_left ((poisson_arrival_snoc_cone n x w).mpr ⟨hx, hw⟩), Set.indicator_of_mem hw]
         simp
-      · rw [if_neg (fun h => hw ((poisson_arrival_snoc_cone n x w).mp h).2),
+      · rw [ite_eq_right (fun h => hw ((poisson_arrival_snoc_cone n x w).mp h).2),
           Set.indicator_of_notMem hw]
     rw [hint, lintegral_indicator_const (poissonUniformSimplex_measurable n x),
       orderStatisticsUniform_simplex_volume n x hx]
@@ -368,7 +368,7 @@ theorem source_stato_proof_conditional_ratio
     unfold poissonArrivalGammaDensity
     have : (0 : ℝ) < n.factorial := by exact_mod_cast Nat.factorial_pos n
     positivity
-  rw [← poisson_arrival_conditional_density_ratio rate hr n t w, if_pos ht,
+  rw [← poisson_arrival_conditional_density_ratio rate hr n t w, ite_eq_left ht,
     ENNReal.eq_div_iff (by simpa using hg) ENNReal.ofReal_ne_top]
 
 /-- `ch-poisson.tex` 809–814, proof of (iv). Almost surely
@@ -402,7 +402,7 @@ theorem source_stato_proof_count_law
         t < sourcePoissonArrival (fun k => E k ω) (n+1)} := by
     intro n
     filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind] with ω hω
-    exact propext (sourcePoissonCount_eq_iff_bracket _ t ht hω.1 hω.2 n)
+    exact sourcePoissonCount_eq_iff_bracket _ t ht hω.1 hω.2 n
   have hdiff : ∀ n : ℕ, {ω | sourcePoissonArrival (fun k => E k ω) n ≤ t ∧
       t < sourcePoissonArrival (fun k => E k ω) (n+1)} =
       {ω | sourcePoissonArrival (fun k => E k ω) n ≤ t} \
@@ -426,7 +426,6 @@ theorem source_stato_proof_count_law
     have hB : MeasurableSet B := measurableSet_le (hT _) measurable_const
     have hinter : A ∩ B =ᵐ[P] B := by
       filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind] with ω hw
-      apply propext
       constructor
       · exact fun h => h.2
       · intro h

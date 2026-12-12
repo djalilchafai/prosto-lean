@@ -35,7 +35,7 @@ theorem real_uniform_return_moment_mixing (K : E → E → ℝ) (hn : ∀ x y,0�
     simpa only [pow_one,canonicalMeanReturnTime] using bounded x
   have finite := (uniform_return_moment_implies_polynomial_mixing K hn hr hi z aper μ inv 1 (by decide) hm).1
   refine ⟨finite,?_⟩
-  letI := Fintype.ofFinite E
+  let := Fintype.ofFinite E
   obtain ⟨r,hp,ρ,hρ,hρ',_,rates⟩ := cv_aper_exp_fini_full_source_theorem K hn hr hi z aper
   intro ν hν d
   let j := ⌈k⌉₊

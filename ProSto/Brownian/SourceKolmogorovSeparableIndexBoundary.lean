@@ -57,8 +57,13 @@ instance : MetricSpace KolmogorovStarTime where
 
 abbrev KolmogorovStarSample := (n : ℕ) → Fin ((n+1)^2)
 
-private def markLaw (n : ℕ) : Measure (Mark n) := (PMF.uniformOfFintype _).toMeasure
-private instance (n : ℕ) : IsProbabilityMeasure (markLaw n) := PMF.toMeasure.isProbabilityMeasure _
+private def markLaw (n : ℕ) : Measure (Mark n) := Measure.uniformOfFinset Finset.univ
+private instance (n : ℕ) : IsProbabilityMeasure (markLaw n) := by
+  constructor
+  classical
+  rw [markLaw, Measure.uniformOfFinset_apply]
+  simp only [Set.mem_univ, Finset.filter_true]
+  exact ENNReal.div_self (by simp) (by simp)
 
 def kolmogorovStarProbability : Measure KolmogorovStarSample := Measure.infinitePi markLaw
 instance : IsProbabilityMeasure kolmogorovStarProbability :=
@@ -101,7 +106,7 @@ private theorem star_mean (a : KolmogorovStarTime) :
           hl.integral_comp (f := ({i} : Set (Mark n)).indicator (fun _ => (1:ℝ)))
             ((measurable_const.indicator (measurableSet_singleton i)).aestronglyMeasurable)
     rw [eq,integral_indicator_const _ (measurableSet_singleton i), smul_eq_mul, mul_one, Measure.real, markLaw,
-      PMF.toMeasure_apply_singleton _ i (measurableSet_singleton i),PMF.uniformOfFintype_apply]
+      Measure.uniformOfFinset_apply_singleton]
     simp [Fintype.card_fin, radius, ENNReal.toReal_inv]
     rw [ENNReal.toReal_add (a := (n : ℝ≥0∞)) (b := 1) (by finiteness) (by simp)]
     simp

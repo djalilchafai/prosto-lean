@@ -56,7 +56,7 @@ lemma sourceItoElementaryCompensator_eq_integral {Ω : Type*}
     (fun r hr => congrArg (fun x : ℝ => x^2) hr)
   rw [integral_congr_ae (ae_restrict_of_ae hae)]
   simp_rw [itoSourceElementaryIntegrand_square τ hτ U n]
-  haveI : IsFiniteMeasure ((volume : Measure ℝ).restrict (Ioc 0 (t : ℝ))) :=
+  have : IsFiniteMeasure ((volume : Measure ℝ).restrict (Ioc 0 (t : ℝ))) :=
     ⟨by simp [Real.volume_Ioc]⟩
   have hi (i : ℕ) : Integrable
       (fun r : ℝ => if r ∈ Ioc (τ i : ℝ) (τ (i+1) : ℝ) then (U i ω)^2 else 0)

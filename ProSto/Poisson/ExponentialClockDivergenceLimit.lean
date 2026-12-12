@@ -75,7 +75,7 @@ theorem exponentialClock_partial_sum_le_total_toReal
   have hle : ENNReal.ofReal (∑ i ∈ Finset.range n, E i ω) ≤
       exponentialClockTotal E ω := by
     rw [hpartial, exponentialClockTotal]
-    exact ENNReal.sum_le_tsum (Finset.range n)
+    exact sum_le_tsum (Finset.range n)
   exact (ENNReal.ofReal_le_iff_le_toReal hT).mp hle
 
 /-- The finite ENNReal product of exponential terms is the real exponential

@@ -12,7 +12,7 @@ theorem realKernelPower_product_le_composition (K : E → E → ℝ)
   apply (ENNReal.ofReal_le_ofReal_iff (bounds _ _ _).1).mp
   rw [ENNReal.ofReal_mul (bounds m x y).1]
   simp only [ofReal_realKernelPower_eq_countableKernelPower K hk sums, countableKernelPower_add]
-  exact ENNReal.le_tsum (f := fun w => countableKernelPower (realKernelENN K) m x w *
+  exact le_tsum (f := fun w => countableKernelPower (realKernelENN K) m x w *
     countableKernelPower (realKernelENN K) n w z) y
 
 theorem source_period_two_loop_connection (K : E → E → ℝ) (hk : ∀ x y, 0 ≤ K x y)

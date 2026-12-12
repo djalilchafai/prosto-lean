@@ -16,7 +16,7 @@ theorem sourceKernelLawMeasure_compose (K : E → E → ℝ≥0∞) (ν : Measur
   intro y
   simp only [sourceKernelLawMeasure_singleton]
   simp_rw [← ENNReal.tsum_mul_right]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   simp_rw [mul_assoc,ENNReal.tsum_mul_left]
   simp_rw [← countableKernelPower_add]
 
@@ -42,10 +42,10 @@ theorem finiteSourceKernelLawMeasure_TV_contraction (K : E → E → ℝ)
     (ν μ : Measure E) (hν : IsProbabilityMeasure ν) (hμ : IsProbabilityMeasure μ) (n : ℕ) :
     ProSto.Appendices.sourceTotalVariation (sourceKernelLawMeasure (realKernelENN K) ν n)
       (sourceKernelLawMeasure (realKernelENN K) μ n)≤ProSto.Appendices.sourceTotalVariation ν μ := by
-  letI := hν
-  letI := hμ
-  haveI := sourceKernelLawMeasure_probability (realKernelENN K) (sourcePeriodENN_rows K hK hrow) ν hν n
-  haveI := sourceKernelLawMeasure_probability (realKernelENN K) (sourcePeriodENN_rows K hK hrow) μ hμ n
+  let := hν
+  let := hμ
+  have := sourceKernelLawMeasure_probability (realKernelENN K) (sourcePeriodENN_rows K hK hrow) ν hν n
+  have := sourceKernelLawMeasure_probability (realKernelENN K) (sourcePeriodENN_rows K hK hrow) μ hμ n
   rw [ProSto.Appendices.sourceTotalVariation_eq_mass,ProSto.Appendices.sourceTotalVariation_eq_mass,
     finiteSourceKernelLawMeasure_probabilityMass K hK hrow ν hν n,
     finiteSourceKernelLawMeasure_probabilityMass K hK hrow μ hμ n]

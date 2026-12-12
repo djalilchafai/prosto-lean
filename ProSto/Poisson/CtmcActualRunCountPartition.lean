@@ -43,7 +43,7 @@ theorem sourceCtmc_finite_state_eq_union_counts {E : Type*} (x : ℕ → E) (r :
         intro hj
         rw [sourceCtmcRunBoundary_succ,ih (by omega)]
         have hs := hstep j (by omega)
-        simp only [sourceCtmcExtendRunCounts,dif_pos (show j < r by omega),m]
+        simp only [sourceCtmcExtendRunCounts,dite_eq_left (show j < r by omega),m]
         omega
     apply mem_iUnion.mpr
     refine ⟨m,fun j hj => ?_⟩
@@ -71,7 +71,7 @@ theorem sourceCtmc_run_count_atoms_disjoint {E : Type*} (x : ℕ → E) (r : ℕ
   have hnext : sourceCtmcRunBoundary (sourceCtmcExtendRunCounts m) (j.val+1) =
       sourceCtmcRunBoundary (sourceCtmcExtendRunCounts l) (j.val+1) :=
     WithTop.coe_injective ((hm (j.val+1) (by omega)).1.symm.trans (hl (j.val+1) (by omega)).1)
-  simp only [sourceCtmcRunBoundary_succ,sourceCtmcExtendRunCounts,dif_pos j.isLt] at hnext
+  simp only [sourceCtmcRunBoundary_succ,sourceCtmcExtendRunCounts,dite_eq_left j.isLt] at hnext
   rw [hcurr] at hnext
   change sourceCtmcRunBoundary (sourceCtmcExtendRunCounts l) j.val + (m j+1) =
     sourceCtmcRunBoundary (sourceCtmcExtendRunCounts l) j.val + (l j+1) at hnext

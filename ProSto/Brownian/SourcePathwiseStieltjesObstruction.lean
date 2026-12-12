@@ -19,7 +19,7 @@ theorem partitionLeftStieltjes_apply {u v : ℝ} (δ : IntervalPartition u v)
     (b : ℝ → ℝ) (f : ℝ →ᵇ ℝ) :
     partitionLeftStieltjes δ b f = ∑ i : Fin δ.numSteps,
       (b (δ.point (i.val+1)) - b (δ.point i.val)) * f (δ.point i.val) := by
-  simp [partitionLeftStieltjes,ContinuousLinearMap.sum_apply]
+  simp [partitionLeftStieltjes,sum_apply]
 
 theorem partitionLeftStieltjes_norm_lower_bound {u v : ℝ} (δ : IntervalPartition u v)
     (b : ℝ → ℝ) :

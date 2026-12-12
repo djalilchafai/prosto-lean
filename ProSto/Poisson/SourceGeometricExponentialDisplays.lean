@@ -88,7 +88,7 @@ theorem geoexp_original_floor_fraction_display (Y : Ω → ℝ) (hm : Measurable
   have ha : P A = P A' := by
     apply measure_congr
     filter_upwards [hnon] with ω hω
-    change (_ ∧ _) = (_ ∧ _)
+    change (_ ∧ _) ↔ (_ ∧ _)
     dsimp only [D,F]
     rw [← Int.natCast_floor_eq_floor hω]
     simp only [Int.natCast_inj,Int.cast_natCast]
@@ -96,7 +96,7 @@ theorem geoexp_original_floor_fraction_display (Y : Ω → ℝ) (hm : Measurable
     ha.trans (exponential_floor_fraction_probability_formula P Y hm rate hr hl n u hu hu'),?_⟩
   · apply measure_congr
     filter_upwards [hnon] with ω hω
-    exact propext (floor_fraction_event_iff_interval (Y ω) u n hω hu hu')
+    exact floor_fraction_event_iff_interval (Y ω) u n hω hu hu'
   · have hi := (geoexp_integer_floor_independent P Y hm rate hr hl).measure_inter_preimage_eq_mul
       ({(n:ℤ)} : Set ℤ) (Iic u) (measurableSet_singleton _) measurableSet_Iic
     exact hi
@@ -120,7 +120,7 @@ theorem geoexp_original_floor_fraction_marginals (Y : Ω → ℝ) (hm : Measurab
       _ = P (Y ⁻¹' D) := by
         apply measure_congr
         filter_upwards [hnon] with ω hω
-        change (Y ω - (Int.floor (Y ω):ℝ) ≤ u) = (Y ω - (Nat.floor (Y ω):ℝ) ≤ u)
+        change (Y ω - (Int.floor (Y ω):ℝ) ≤ u) ↔ (Y ω - (Nat.floor (Y ω):ℝ) ≤ u)
         rw [natCast_floor_eq_intCast_floor hω]
       _ = (P.map Y) D := (Measure.map_apply hm hD).symm
       _ = _ := hl ▸ exponential_fraction_probability rate hr u hu hu'

@@ -41,7 +41,7 @@ theorem setIntegral_eq_sum_stoppingPartition
     · obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
       have hEq : {ω | S ω = k + 1} = {ω | S ω ≤ k + 1} \ {ω | S ω ≤ k} := by
         ext ω
-        simp only [Set.mem_diff, Set.mem_setOf_eq]
+        simp only [Set.mem_sdiff, Set.mem_ofPred_eq]
         omega
       rw [hEq]
       exact hA.inter ((hS (k + 1)).diff (hS k))

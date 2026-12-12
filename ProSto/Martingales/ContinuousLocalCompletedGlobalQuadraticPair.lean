@@ -22,7 +22,7 @@ noncomputable section
       (∀ ω, Continuous (fun t => A t ω)) ∧ (∀ ω, A 0 ω=0) ∧
       (∀ ω, Monotone (fun t => A t ω)) ∧
       ∀ᵐ ω : NullMeasurableSpace Ω P ∂P.completion, ∀ t, M t ω-M 0 ω=X t ω := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   obtain ⟨X,L,C,hx,hxc,hx0,he⟩ := continuousLocal_completed_localizedClockFamily P F M hM
   obtain ⟨A,ha,hq,hac,ha0,ham⟩ := continuousLocal_complete_global_quadratic_pair
     (continuousLocalCompletedAugmentedFiltration_complete P F) hx hxc C

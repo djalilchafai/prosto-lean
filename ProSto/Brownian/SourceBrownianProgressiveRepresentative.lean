@@ -39,13 +39,13 @@ theorem sourceBrownian_dyadicLower_progressive
     (hadapt : ∀ t, Measurable[F t] (B t)) (n : ℕ) :
     IsStronglyProgressive F (fun t ω => B (brownianDyadicLower n t) ω) := by
   intro t
-  letI : MeasurableSpace Ω := F t
+  let : MeasurableSpace Ω := F t
   have heval : Measurable (fun p : ℕ × Ω => B (min ((p.1 : ℝ≥0)/2^n) t) p.2) :=
     measurable_from_prod_countable_right fun k => by
       simpa only using (hadapt (min ((k : ℝ≥0)/2^n) t)).mono
         (F.mono (min_le_right _ _)) le_rfl
   have hi : Measurable (fun p : Iic t × Ω => Nat.floor (((p.1.val : ℝ≥0) : ℝ)*(2 : ℝ)^n)) :=
-    (measurable_fst.subtype_val.coe_nnreal_real.mul_const _).nat_floor
+    (measurable_fst.subtypeVal.coe_nnreal_real.mul_const _).nat_floor
   have hh := heval.comp (hi.prodMk measurable_snd)
   have hm : Measurable (fun p : Iic t × Ω => B (brownianDyadicLower n p.1.val) p.2) := by
     convert hh using 1
@@ -67,7 +67,7 @@ theorem sourceBrownianProgressiveRepresentative_progressive
     (hadapt : ∀ t, Measurable[F t] (B t)) :
     IsStronglyProgressive F (sourceBrownianProgressiveRepresentative B) := by
   intro t
-  letI : MeasurableSpace Ω := F t
+  let : MeasurableSpace Ω := F t
   exact StronglyMeasurable.limUnder (fun n => sourceBrownian_dyadicLower_progressive (mΩ := mΩ) F B hadapt n t)
 
 theorem sourceBrownianProgressiveRepresentative_eq_of_continuous

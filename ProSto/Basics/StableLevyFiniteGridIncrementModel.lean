@@ -14,7 +14,7 @@ def stableLevyFiniteGridDuration {k : ℕ} (u : Fin (k+1) → ℝ≥0) (j : ℕ)
 
 theorem stableLevyFiniteGridDuration_fin {k : ℕ} (u : Fin (k+1) → ℝ≥0) (j : Fin k) :
     stableLevyFiniteGridDuration u j.val = u j.succ-u j.castSucc := by
-  simp only [stableLevyFiniteGridDuration,dif_pos j.isLt]
+  simp only [stableLevyFiniteGridDuration,dite_eq_left j.isLt]
 
 theorem stableLevyIndependentIncrementSequenceLaw_prefix (α p : ℝ)
     (hα : 0 < α) (hα2 : α < 2) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (d : ℕ → ℝ≥0) (k : ℕ) :

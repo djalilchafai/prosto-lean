@@ -50,7 +50,7 @@ theorem heatC0_integral_mem_closed_submodule {α B : Type*} [MeasurableSpace α]
     (∫ x, f x ∂μ) ∈ H := by
   by_cases hμ : μ = 0
   · simpa only [hμ,integral_zero_measure] using H.zero_mem
-  · haveI : NeZero μ := ⟨hμ⟩
+  · have : NeZero μ := ⟨hμ⟩
     have ha := H.convex.average_mem hH hmem hint
     rw [← measure_smul_average]
     exact H.smul_mem _ ha

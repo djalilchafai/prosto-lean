@@ -22,8 +22,8 @@ theorem galtonWatson_prefix_sum_fiber_test
   let S : (ℕ → ℕ) → ℝ := fun r => ∑ k ∈ Finset.range z, (r k : ℝ)
   let X : GaltonWatsonOffspringArray → ℝ := fun ω => S (row ω)
   let A : Set GaltonWatsonOffspringArray := {ω | galtonWatsonPopulation n ω = z}
-  letI : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
-  letI : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
+  let : MeasurableSpace GaltonWatsonOffspringArray := MeasurableSpace.pi
+  let : IsProbabilityMeasure P := galtonWatson_arrayLaw_probability μ
   have houter : Measurable (fun ω : GaltonWatsonOffspringArray => ω n) :=
     measurable_pi_apply n
   have hrowmeas : Measurable row := by

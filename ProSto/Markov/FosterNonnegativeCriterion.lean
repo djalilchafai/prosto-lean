@@ -43,7 +43,7 @@ theorem foster_nonnegative_source_theorem
   have hbound : canonicalMeanPositiveSetHit K hK F x≤1+(∑' y,K x y*W y) := by
     rw [canonicalMeanPositiveSetHit_firstStep]
     apply add_le_add le_rfl
-    exact ENNReal.tsum_le_tsum fun y =>
+    exact tsum_le_tsum fun y =>
       mul_le_mul_of_nonneg_left (foster_sourceFirstHitMean_le K hK F W hW y) bot_le
   apply hbound.trans_lt
   apply ENNReal.add_lt_top.mpr

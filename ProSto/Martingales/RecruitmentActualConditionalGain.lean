@@ -23,7 +23,7 @@ theorem recruitment_best_indicator_factorization
     constructor
     · intro h j hij
       have hh := h j
-      rw [if_pos (show i.val < j.val from hij)] at hh
+      rw [ite_eq_left (show i.val < j.val from hij)] at hh
       exact fun hz => hh (Fin.ext hz)
     · intro h j
       split_ifs with hij

@@ -64,7 +64,7 @@ theorem source_strong_markov_as_finite_case (P : Measure Ω) [IsProbabilityMeasu
   refine ⟨fun A hA => ?_, hl, hi⟩
   have hA' : A ∩ {ω | T ω < ∞} =ᵐ[P] A := by
     filter_upwards [hae] with ω hω
-    exact propext ⟨fun h => h.1, fun h => ⟨h, hω⟩⟩
+    exact ⟨fun h => h.1, fun h => ⟨h, hω⟩⟩
   have h := h2 A hA
   rwa [Measure.restrict_congr_set hA', measure_congr hA'] at h
 
@@ -115,7 +115,7 @@ theorem source_dyadic_literal_formula (T : Ω → ℝ≥0∞) (n : ℕ) :
   · intro ω hω
     unfold sourceDyadicLiteral
     rw [hω]
-    refine ENNReal.tsum_eq_zero.mpr fun k => indicator_of_notMem ?_ _
+    refine tsum_eq_zero_iff.mpr fun k => indicator_of_notMem ?_ _
     intro h
     exact not_top_lt h.2
 
@@ -382,7 +382,7 @@ theorem sourcePathJumpTime_path {w : ℕ → ℝ} (hp : ∀ i, 0 < w i)
       obtain ⟨d, hdD, hd⟩ := sourceDenseNNReal_dense.exists_between
         (lt_add_of_pos_right a hε)
       refine (biInf_le (fun d => if k ≤ sourcePoissonPath w d then (d : ℝ≥0∞) else ⊤) hdD).trans ?_
-      rw [if_pos ((hiff d).mpr hd.1.le)]
+      rw [ite_eq_left ((hiff d).mpr hd.1.le)]
       exact_mod_cast hd.2.le
     · refine le_iInf₂ fun d _ => ?_
       split_ifs with h
@@ -583,7 +583,7 @@ theorem source_strong_markov_count_measurability
     simp only [mem_inter_iff, mem_ofPred_eq]
     constructor <;> rintro ⟨h1, h2⟩ <;> refine ⟨?_, h2⟩ <;>
       have hfin : T ω ≠ ∞ := (h2.trans_lt ENNReal.coe_lt_top).ne <;>
-      simp only [sourcePoissonStoppedCount, hfin, if_false, min_eq_left h2] at h1 ⊢ <;> exact h1
+      simp only [sourcePoissonStoppedCount, hfin, ite_false, min_eq_left h2] at h1 ⊢ <;> exact h1
   refine ⟨hset, fun m t => ?_, fun t n => ⟨(poissonStoppingDyadic_isStoppingTime _ T hT n).min_const t,
     fun ω => min_le_right _ _, poissonStoppingDyadic_clipped_countable_range T n t⟩,
     fun t ω a b hab => min_le_min_right _ (poissonStoppingDyadic_antitone T ω hab),
@@ -595,7 +595,7 @@ theorem source_strong_markov_count_measurability
         {ω | T ω ≤ (t : ℝ≥0∞)} := by
     ext ω
     simp only [mem_inter_iff, mem_ofPred_eq, mem_preimage, mem_Iic]
-    constructor <;> rintro ⟨h1, h2⟩ <;> refine ⟨?_, h2⟩ <;> simpa only [h2, if_true] using h1
+    constructor <;> rintro ⟨h1, h2⟩ <;> refine ⟨?_, h2⟩ <;> simpa only [h2, ite_true] using h1
   rw [he]
   exact (hloc measurableSet_Iic).inter (hT t)
 
@@ -696,9 +696,12 @@ theorem source_strong_markov_laplace (P : Measure Ω) [IsProbabilityMeasure P]
   -- the conditional expectation of the increment factor
   have hY : P[Y | sourcePoissonStoppingSigma (sourcePoissonNaturalFiltration E hE) T hT] =ᵐ[P] fun ω => c * ind ω := by
     have hpath := sourcePoisson_iid_path_law P E hE rate hr hlaw hind
-    have hg : Measurable (fun p : ℝ≥0 → ℕ => Real.exp (-∑ i, (θ i : ℝ) * (p (t i) : ℝ))) :=
-      Real.measurable_exp.comp (Measurable.neg (Finset.measurable_sum _ fun i _ =>
-        measurable_const.mul (hcast.comp (measurable_pi_apply (t i)))))
+    have hg : Measurable (fun p : ℝ≥0 → ℕ => Real.exp (-∑ i, (θ i : ℝ) * (p (t i) : ℝ))) := by
+      refine Real.measurable_exp.comp
+        (Measurable.neg (f := fun p : ℝ≥0 → ℕ => ∑ i, (θ i : ℝ) * (p (t i) : ℝ)) ?_)
+      exact Finset.measurable_sum _ fun i _ =>
+        measurable_const.mul (show Measurable fun p : ℝ≥0 → ℕ => ((p (t i) : ℕ) : ℝ) from
+          hcast.comp (measurable_pi_apply (t i)))
     have hcl : ∫ p, Real.exp (-∑ i, (θ i : ℝ) * (p (t i) : ℝ)) ∂(sourcePoissonProcessLaw rate) = c := by
       rw [← hpath.map_eq, integral_map hpath.aemeasurable hg.aestronglyMeasurable]
     have hindic : ∀ (f : Ω → ℝ), (fun ω => f ω * ind ω) = {ω | T ω < ∞}.indicator f := by

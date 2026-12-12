@@ -300,7 +300,7 @@ theorem sourcePotentialNN_superlinear (τ : ℕ → NNReal)
   have hratioMono :
       (∑' m, (reLUTermRatio x₀ (τ m) : ENNReal)) ≤
         ∑' m, (reLUTermRatio x (τ m) : ENNReal) :=
-    ENNReal.tsum_le_tsum fun m =>
+    tsum_le_tsum fun m =>
       ENNReal.coe_le_coe.mpr (reLUTermRatio_mono hx)
   have hratioX : (1 / c : ENNReal) ≤
       (sourcePotentialNN τ x / x : NNReal) := by
@@ -443,7 +443,7 @@ private theorem reLUTerm_mono {x y a : NNReal} (hxy : x ≤ y) :
 theorem sourcePotential_monotone (τ : ℕ → NNReal) : Monotone (sourcePotential τ) := by
   intro x y hxy
   unfold sourcePotential
-  exact ENNReal.tsum_le_tsum fun n => ENNReal.coe_le_coe.mpr (reLUTerm_mono hxy)
+  exact tsum_le_tsum fun n => ENNReal.coe_le_coe.mpr (reLUTerm_mono hxy)
 
 /-- Measurability of the NNReal-valued potential. -/
 theorem sourcePotentialNN_measurable (τ : ℕ → NNReal) :
@@ -490,6 +490,6 @@ theorem sourcePotential_integral_le_one
   rw [lintegral_tsum (fun n => (htermMeas n).aemeasurable)]
   calc
     (∑' n, ∫⁻ ω, (reLUTerm (X i ω) (threshold μ X hT n) : ENNReal) ∂μ) ≤
-        ∑' n, err n := ENNReal.tsum_le_tsum hmomentTerm
+        ∑' n, err n := tsum_le_tsum hmomentTerm
     _ = 1 := err_tsum
 

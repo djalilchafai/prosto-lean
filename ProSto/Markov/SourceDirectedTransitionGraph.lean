@@ -23,7 +23,7 @@ theorem kernelPower_pos_iff_transitionWalk [Countable E] (n : ℕ) (x y : E) :
     have hprefix := ih (fun i hi => edges i (Nat.lt_succ_of_lt hi))
     have last := edges n (Nat.lt_succ_self n)
     exact lt_of_lt_of_le (ENNReal.mul_pos hprefix.ne' last.ne')
-      (ENNReal.le_tsum (f := fun z => countableKernelPower K n (w 0) z * K z (w (n+1))) (w n))
+      (le_tsum (f := fun z => countableKernelPower K n (w 0) z * K z (w (n+1))) (w n))
 
 /-- A state leads to another precisely along a nonempty walk in the directed
 graph of positive one-step probabilities. Both witnesses use the same length. -/

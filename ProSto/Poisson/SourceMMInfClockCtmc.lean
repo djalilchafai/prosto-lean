@@ -98,14 +98,14 @@ theorem mmc_step_law (lam mu : ℝ) (hl : 0 < lam) (hm : 0 < mu) (c : Ω → ℕ
   by_cases hn : n = 0
   · subst hn
     have hA := (hlaw 0).map_eq
-    simp only [mmcClockRate, if_true] at hA
+    simp only [mmcClockRate, ite_true] at hA
     have hH : ∀ ω, mmcHold 0 (c ω) = c ω 0 := fun ω => by simp [mmcHold]
     have hN : ∀ ω, mmcNext 0 (c ω) = 1 := fun ω => by simp [mmcNext, hH]
     rw [hK.2 m]
     simp only [hN, hH, immigrationDeathRate, Nat.cast_zero, zero_mul, add_zero]
     by_cases h1 : (1 : ℕ) = m
     · subst h1
-      simp only [true_and, if_true, one_mul]
+      simp only [true_and, ite_true, one_mul]
       rw [← hA, Measure.map_apply (hcm 0) hB]; rfl
     · simp [h1, Ne.symm h1]
   · have hn1 : 1 ≤ n := Nat.one_le_iff_ne_zero.2 hn
@@ -159,41 +159,41 @@ theorem mmc_step_law (lam mu : ℝ) (hl : 0 < lam) (hm : 0 < mu) (c : Ω → ℕ
     by_cases hup : m = n + 1
     · subst hup
       have hne : ¬ (n + 1 + 1 = n) := by omega
-      simp only [if_true, hne, if_false, add_zero]
+      simp only [ite_true, hne, ite_false, add_zero]
       have : {ω | mmcNext n (c ω) = n + 1 ∧ mmcHold n (c ω) ∈ B} =
           {ω | sourceImmigrationT hn1 A V ω ∈ B ∧
             decide (sourceImmigrationT hn1 A V ω = A ω) = true} := by
         ext ω
-        simp only [mem_setOf_eq, mmcNext, hT, decide_eq_true_eq]
+        simp only [mem_ofPred_eq, mmcNext, hT, decide_eq_true_eq]
         by_cases h : sourceImmigrationT hn1 A V ω = A ω
         · simp [h, A]
         · have : ¬ sourceImmigrationT hn1 A V ω = c ω 0 := h
-          simp only [this, if_false]
+          simp only [this, ite_false]
           constructor
           · rintro ⟨h1, -⟩; omega
           · rintro ⟨-, h2⟩; exact absurd h2 h
       rw [this, hmul, hPyes, mul_comm]
     · by_cases hdown : m + 1 = n
       · subst hdown
-        simp only [hup, if_false, zero_add, if_true]
+        simp only [hup, ite_false, zero_add, ite_true]
         have : {ω | mmcNext (m + 1) (c ω) = m ∧ mmcHold (m + 1) (c ω) ∈ B} =
             {ω | sourceImmigrationT hn1 A V ω ∈ B ∧
               decide (sourceImmigrationT hn1 A V ω = A ω) = false} := by
           ext ω
-          simp only [mem_setOf_eq, mmcNext, hT, decide_eq_false_iff_not]
+          simp only [mem_ofPred_eq, mmcNext, hT, decide_eq_false_iff_not]
           by_cases h : sourceImmigrationT hn1 A V ω = A ω
           · have : sourceImmigrationT hn1 A V ω = c ω 0 := h
-            simp only [this, if_true]
+            simp only [this, ite_true]
             constructor
             · rintro ⟨h1, -⟩; omega
             · rintro ⟨-, h2⟩; exact absurd rfl h2
           · have : ¬ sourceImmigrationT hn1 A V ω = c ω 0 := h
             simp [this, h]
         rw [this, hmul, hPnot, mul_comm]
-      · simp only [hup, hdown, if_false, add_zero, zero_mul]
+      · simp only [hup, hdown, ite_false, add_zero, zero_mul]
         have : {ω | mmcNext n (c ω) = m ∧ mmcHold n (c ω) ∈ B} = ∅ := by
           ext ω
-          simp only [mem_setOf_eq, mmcNext, mem_empty_iff_false, iff_false, not_and]
+          simp only [mem_ofPred_eq, mmcNext, mem_empty_iff_false, iff_false, not_and]
           intro h; split_ifs at h <;> omega
         rw [this, measure_empty]
 
@@ -298,7 +298,7 @@ theorem mmc_prefixEvent_prob (lam mu : ℝ) (hl : 0 < lam) (hm : 0 < mu) (G : �
     have hset : mmcPrefixEvent G z B (k + 1) = mmcPrefixEvent G z B k ∩
         G k ⁻¹' {c | mmcNext (z k) c = z (k + 1) ∧ mmcHold (z k) c ∈ B k} := by
       ext ω
-      simp only [mmcPrefixEvent, mem_inter_iff, mem_setOf_eq, mem_preimage]
+      simp only [mmcPrefixEvent, mem_inter_iff, mem_ofPred_eq, mem_preimage]
       constructor
       · rintro ⟨h1, h2⟩
         refine ⟨⟨fun j hj => h1 j (by omega), fun j hj => h2 j (by omega)⟩, ?_, h2 k (by omega)⟩
@@ -407,19 +407,19 @@ theorem mmc_seq_law_ext {μ ν : Measure (ℕ → ℕ × ℝ)} [IsProbabilityMea
       have hpre : (Finset.range (N + 1)).restrict ⁻¹' (pi univ t) =
           {s : ℕ → ℕ × ℝ | ∀ j ≤ N, (s j).1 = z j ∧ (s j).2 ∈ B' j} := by
         ext s
-        simp only [mem_preimage, mem_pi, mem_univ, true_implies, Finset.restrict, mem_setOf_eq]
+        simp only [mem_preimage, mem_pi, mem_univ, true_implies, Finset.restrict, mem_ofPred_eq]
         constructor
         · intro hs j hj
           have hj' : j ∈ Finset.range (N + 1) := Finset.mem_range.2 (by omega)
           have := hs ⟨j, hj'⟩
           rw [hnB] at this
-          simp only [z, B', dif_pos hj']
+          simp only [z, B', dite_eq_left hj']
           simpa [Set.mem_prod] using this
         · intro hs i
           have hi : (i : ℕ) ≤ N := by have := Finset.mem_range.1 i.2; omega
           rw [hnB]
           have := hs i hi
-          simp only [z, B', dif_pos i.2] at this
+          simp only [z, B', dite_eq_left i.2] at this
           simpa [Set.mem_prod] using this
       have hmeas : MeasurableSet (pi univ t) := by
         refine MeasurableSet.univ_pi fun i => ?_
@@ -570,7 +570,7 @@ theorem prefix_prob (M : SourceMMInfClockModel Ω lam mu) (k : ℕ) (z : ℕ →
   have hset : {ω | ∀ j ≤ k, M.state j ω = z j ∧ M.hold j ω ∈ B j} =
       M.initial ⁻¹' {z 0} ∩ Gall ⁻¹' T := by
     ext ω
-    simp only [mem_setOf_eq, mem_inter_iff, mem_preimage, mem_singleton_iff, T, mmcPrefixEvent,
+    simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_singleton_iff, T, mmcPrefixEvent,
       Gall, state, hold]
     constructor
     · intro h
@@ -637,7 +637,7 @@ theorem mmc_ctmc_prefix_prob (C : SourceCtmcRawConstruction Ω' ℕ) (k : ℕ) (
   have hset : {ω | ∀ j ≤ k, (mmcCtmcSeq C ω j).1 = z j ∧ (mmcCtmcSeq C ω j).2 ∈ B j} =
       C.chain.trajectory ⁻¹' H ∩ (fun ω q => C.waits q ω) ⁻¹' W := by
     ext ω
-    simp only [mmcCtmcSeq, sourceCtmcWait, mem_setOf_eq, mem_inter_iff, mem_preimage, H, W]
+    simp only [mmcCtmcSeq, sourceCtmcWait, mem_ofPred_eq, mem_inter_iff, mem_preimage, H, W]
     constructor
     · intro h
       exact ⟨fun j hj => (h j hj).1, fun j hj => by have := (h j hj).2; rwa [(h j hj).1] at this⟩
@@ -653,7 +653,7 @@ theorem mmc_ctmc_prefix_prob (C : SourceCtmcRawConstruction Ω' ℕ) (k : ℕ) (
     rw [← this]
     congr 1
     ext ω
-    simp only [mem_preimage, mem_setOf_eq, H]
+    simp only [mem_preimage, mem_ofPred_eq, H]
     exact ⟨fun h i => h i.val (Nat.lt_succ_iff.1 i.2), fun h j hj => h ⟨j, Nat.lt_succ_iff.2 hj⟩⟩
   · -- the clocks
     let idx : ℕ → ℕ × ℕ := fun j => (z j, j)
@@ -662,7 +662,7 @@ theorem mmc_ctmc_prefix_prob (C : SourceCtmcRawConstruction Ω' ℕ) (k : ℕ) (
     have hW' : (fun ω q => C.waits q ω) ⁻¹' W =
         ⋂ q ∈ (Finset.range (k + 1)).image idx, C.waits q ⁻¹' B q.2 := by
       ext ω
-      simp only [mem_preimage, mem_setOf_eq, W, mem_iInter, Finset.mem_image, Finset.mem_range,
+      simp only [mem_preimage, mem_ofPred_eq, W, mem_iInter, Finset.mem_image, Finset.mem_range,
         idx]
       constructor
       · rintro h q ⟨j, hj, rfl⟩; exact h j (by omega)
@@ -692,7 +692,7 @@ theorem source_mminf_clock_zero_state (M : SourceMMInfClockModel Ω lam mu) (k :
   have hh : M.hold k ω = M.clock k ω 0 := by
     simp [SourceMMInfClockModel.hold, h, mmcHold]
   refine ⟨hh, ?_⟩
-  rw [SourceMMInfClockModel.state_succ, if_pos hh, h]
+  rw [SourceMMInfClockModel.state_succ, ite_eq_left hh, h]
 
 /-- Lines 2143–2149 (clock model side): the construction renewed independently after each
 jump time gives the finite-dimensional laws of a continuous-time Markov chain with rates

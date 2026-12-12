@@ -36,7 +36,7 @@ theorem sourcePositiveOriginalAEMultiplier_simple_mct {Ω : Type*}
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (X Z : Ω → ℝ≥0∞)
     (hX : AEMeasurable[mΩ] X P) (hZ : AEStronglyMeasurable[B] Z P) :
     SourcePositiveOriginalAEMultiplierResult (mΩ:=mΩ) P B hB X Z hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let W := sourcePositiveOriginalAEMultiplierVersion (mΩ:=mΩ) P B Z hZ
   let F := sourcePositiveOriginalAEMultiplierSimple (mΩ:=mΩ) P B Z hZ
   let Y := sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB X hX
@@ -100,7 +100,7 @@ theorem sourcePositiveOriginalAEMultiplier_raw_source_simple_mct {Ω : Type*}
       Tendsto (fun n => ∫⁻ ω, sourcePositiveConditionalCandidate P B hB X hX ω*F n ω ∂P)
         atTop (𝓝 (∫⁻ ω, sourcePositiveConditionalCandidate P B hB X hX ω*Z ω ∂P)) ∧
       (∫⁻ ω, X ω*Z ω ∂P)=∫⁻ ω, sourcePositiveConditionalCandidate P B hB X hX ω*Z ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let F := sourcePositiveOriginalAEMultiplierSimple (mΩ:=mΩ) P B Z hZ
   let Y := sourcePositiveConditionalCandidate P B hB X hX
   have hY : Measurable[mΩ] Y := (sourcePositiveCandidate_measurable P B hB X hX).mono hB le_rfl

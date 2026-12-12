@@ -57,7 +57,7 @@ theorem source_exam2425_reinforcement_linear_solution_chain (x0 : Bool) (n : ℕ
         rw [Real.norm_of_nonneg (by linarith)]; linarith)
   have hindX_eq : indX = indU := funext hXU
   have hs : MeasurableSet {ω | (U (n + 1) ω : ℝ) ≤ M ω} :=
-    measurableSet_le (measurable_subtype_coe.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
+    measurableSet_le (measurable_subtypeVal.comp (hU (n + 1))) (reinfLinM_measurable U hU x0 n)
   have hindU_int : Integrable indU P := by
     have : indU = {ω | (U (n + 1) ω : ℝ) ≤ M ω}.indicator (fun _ => 1) := by
       funext ω; simp [indU, Set.indicator_apply]
@@ -77,7 +77,7 @@ theorem source_exam2425_reinforcement_linear_solution_chain (x0 : Bool) (n : ℕ
       (fun _ => hx) univ MeasurableSet.univ
     rw [univ_inter, Measure.restrict_univ, lintegral_const, measure_univ, mul_one] at hm
     have hsx : MeasurableSet {ω | (U (n + 1) ω : ℝ) ≤ x} :=
-      measurableSet_le (measurable_subtype_coe.comp (hU (n + 1))) measurable_const
+      measurableSet_le (measurable_subtypeVal.comp (hU (n + 1))) measurable_const
     have e : (fun ω => if (U (n + 1) ω : ℝ) ≤ x then (1 : ℝ) else 0) =
         {ω | (U (n + 1) ω : ℝ) ≤ x}.indicator (fun _ => 1) := by
       funext ω; simp [Set.indicator_apply]

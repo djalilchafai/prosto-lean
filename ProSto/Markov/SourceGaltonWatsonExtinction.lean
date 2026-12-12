@@ -309,7 +309,7 @@ theorem IsGaltonWatsonModel.extinction_ae_of_critical (hM : IsGaltonWatsonModel 
 /-- One-step probability of extinction from `z`: `𝐏(z,0) = p₀^z`. -/
 theorem gw_transition_to_zero (z : ℕ) :
     (galtonWatsonTransitionMeasure μ z).real {0} = (μ.real {0}) ^ z := by
-  letI := galtonWatsonTransitionMeasure_probability μ z
+  let := galtonWatsonTransitionMeasure_probability μ z
   have h := galtonWatson_pgf_row μ (0 : unitInterval) z
   have hz : (fun y : ℕ => ((0 : unitInterval) : ℝ) ^ y) = ({0} : Set ℕ).indicator 1 := by
     ext y; rcases y with _ | y <;> simp
@@ -319,7 +319,7 @@ theorem gw_transition_to_zero (z : ℕ) :
 
 private lemma transition_zero_row (y : ℕ) :
     galtonWatsonTransitionMeasure μ 0 {y} = if y = 0 then 1 else 0 := by
-  letI := galtonWatson_rowLaw_probability μ
+  let := galtonWatson_rowLaw_probability μ
   have : galtonWatsonTransitionMeasure μ 0 = Measure.dirac 0 := by
     unfold galtonWatsonTransitionMeasure
     have : (fun row : ℕ → ℕ => galtonWatsonNextPopulation 0 row) = fun _ => 0 := by
@@ -359,7 +359,7 @@ theorem gw_positive_states_transient (hp0 : 0 < μ.real {0})
     rw [this]
     exact ENNReal.toReal_pos_iff.1 hpos |>.1
   · rintro ⟨n, -, hn⟩
-    rw [habs, if_neg hz] at hn
+    rw [habs, ite_eq_right hz] at hn
     exact lt_irrefl 0 hn
 
 /-- Pathwise consequence of finitely many visits to each state of `ℕ*` together

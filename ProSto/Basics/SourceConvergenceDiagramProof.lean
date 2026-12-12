@@ -21,7 +21,7 @@ theorem source_convergence_holder_display (X Z : Ω → ℝ) (hx : Measurable X)
         (∫⁻ _ : Ω, (1 : ℝ≥0∞) ^ r ∂P) ^ (1/r)) ∧
         (∫⁻ _ : Ω, (1 : ℝ≥0∞) ^ r ∂P) ^ (1/r) = 1) := by
   intro E
-  have hm : AEMeasurable E P := (hx.sub hz).aemeasurable.enorm
+  have hm : AEMeasurable E P := (hx.sub hz).aemeasurable.eNorm
   have hpos := zero_lt_one.trans_le hp
   exact ⟨probability_lintegral_rpow_le P E hm hpos hpq, fun r hlt hr =>
     ⟨probability_lintegral_rpow_le_of_lt P E hm hpos hlt hr, probability_constant_r_moment P r⟩⟩
@@ -32,7 +32,7 @@ theorem source_convergence_markov_display (X Z : Ω → ℝ) (hx : Measurable X)
     {p : ℝ} (hp : 0 < p) (ε : ℝ≥0) (hε : 0 < ε) :
     P {ω | (ε:ℝ) ≤ |X ω-Z ω|} ≤
       (∫⁻ ω, ((‖X ω - Z ω‖₊ ^ p : ℝ≥0) : ℝ≥0∞) ∂P) / (ε ^ p : ℝ≥0) := by
-  exact markov_moment_bound P (fun ω => ‖X ω-Z ω‖₊) (hx.sub hz).nnnorm hp ε hε
+  exact markov_moment_bound P (fun ω => ‖X ω-Z ω‖₊) (hx.sub hz).nnNorm hp ε hε
 
 omit [MeasurableSpace Ω] in
 /-- The source event identity uses all positive integers as reciprocal tolerances. -/

@@ -32,12 +32,12 @@ theorem iidRealLIL_bounded_optional_setIntegral {Ω : Type*} [mΩ : MeasurableSp
     hUI.aestronglyMeasurable hz hUI.unifIntegrable hlim
   have hL1 : Tendsto (fun n => ∫⁻ ω, ‖g n ω - z ω‖ₑ ∂P) atTop (𝓝 0) := by
     have he (n : ℕ) : eLpNorm (g n - z) 1 P = ∫⁻ ω, ‖g n ω - z ω‖ₑ ∂P :=
-      eLpNorm_one_eq_lintegral_enorm ((hUI.aestronglyMeasurable n).sub hz.aestronglyMeasurable)
+      eLpNorm_one_eq_lintegral_eNorm ((hUI.aestronglyMeasurable n).sub hz.aestronglyMeasurable)
     simpa only [he] using hLp
   have hAM := sourcePoisson_stoppingSigma_finite_transfer F T hT A hA
   have hfinite : {ω | T ω < ∞} = univ := by
     ext ω
-    simp only [mem_setOf_eq, mem_univ, iff_true]
+    simp only [mem_ofPred_eq, mem_univ, iff_true]
     exact (hb ω).trans_lt ENNReal.coe_lt_top
   rw [hfinite, inter_univ] at hAM
   have hval (n : ℕ) : (∫ ω in A, g n ω ∂P) = ∫ ω in A, M (R+1) ω ∂P := by

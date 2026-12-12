@@ -17,7 +17,7 @@ theorem galtonWatson_fixed_prefix_mean
       fun ω => ∑ k ∈ Finset.range z, (ω n k : ℝ) := by
     funext ω
     simp [galtonWatsonRowPrefixSum, Nat.cast_sum]
-  rw [hsumEq, integral_finset_sum]
+  rw [hsumEq, integral_finsetSum]
   · rw [show (∑ k ∈ Finset.range z,
         ∫ ω : GaltonWatsonOffspringArray, (ω n k : ℝ)
           ∂galtonWatsonOffspringArrayLaw μ) =

@@ -57,7 +57,7 @@ theorem marcinkiewiczGaussian_polynomial_degree_le_two
     nlinarith [mul_lt_mul_of_pos_left hnR Real.pi_pos]
   let w := Complex.exp ((θ : ℂ)*Complex.I)
   have hwPow : w^n = -1 := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     have he : (n : ℂ)*((θ : ℂ)*Complex.I) = Real.pi*Complex.I := by
       have hnC : (n : ℂ) ≠ 0 := by exact_mod_cast hnpos.ne'
       dsimp [θ]

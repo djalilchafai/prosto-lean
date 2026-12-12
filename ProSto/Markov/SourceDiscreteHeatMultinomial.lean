@@ -58,16 +58,16 @@ theorem heatLatticeWalkStepKernel_eq_sum (d : ℕ) (hd : 0 < d) (w y : Fin d →
   simp_rw [hiff]
   by_cases h : y - w ∈ latticeStepDirections d
   · obtain ⟨s0, -, hs0⟩ := Finset.mem_image.mp h
-    rw [if_pos h]
+    rw [ite_eq_left h]
     have he (s : Fin d × Bool) : signedCoordinateStep s = y - w ↔ s = s0 := by
       rw [← hs0]; exact (heatSignedCoordinateStep_inj d).eq_iff
     simp_rw [he]
     simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     symm
     apply Finset.sum_eq_zero
     intro s _
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hs
     exact h (Finset.mem_image.mpr ⟨s, Finset.mem_univ _, hs⟩)
 
@@ -88,7 +88,7 @@ theorem heatLatticeWalk_power_eq_coeff (d : ℕ) (hd : 0 < d) (n : ℕ) (x y : F
   | succ n ih =>
     rw [countableKernelPower, countableKernelComp]
     simp_rw [ih, heatLatticeWalkStepKernel_eq_sum, Finset.mul_sum]
-    rw [Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]
+    rw [Summable.tsum_finsetSum (fun _ _ => CompleteLattice.summable)]
     have hp : heatLatticeStepPoly d ^ (n+1) = ∑ s : Fin d × Bool,
         heatLatticeStepPoly d ^ n * AddMonoidAlgebra.single (signedCoordinateStep s) 1 := by
       rw [pow_succ, ← Finset.mul_sum]; rfl
@@ -96,10 +96,10 @@ theorem heatLatticeWalk_power_eq_coeff (d : ℕ) (hd : 0 < d) (n : ℕ) (x y : F
     apply Finset.sum_congr rfl
     intro s _
     rw [tsum_eq_single (y - signedCoordinateStep s)]
-    · rw [if_pos rfl, AddMonoidAlgebra.coeff_mul_single_apply, mul_one, sub_right_comm, pow_succ]
+    · rw [ite_eq_left rfl, AddMonoidAlgebra.coeff_mul_single_apply, mul_one, sub_right_comm, pow_succ]
       ring
     · intro w hw
-      rw [if_neg hw, mul_zero]
+      rw [ite_eq_right hw, mul_zero]
 
 /-- **Discrete Laplacian and discrete heat semigroup (multinomial law).**
 For the simple random walk on `ℤ^d` (`d ≥ 1`) with transition `P`:
@@ -136,7 +136,7 @@ theorem source_lattice_laplacian_multinomial_heat (d : ℕ) (hd : 0 < d) :
     · rw [h]; abel
     · rw [← h]; abel
   by_cases h : x + ∑ s : Fin d × Bool, k s • signedCoordinateStep s = y
-  · rw [if_pos (hiff.mpr h), if_pos h, mul_comm]
-  · rw [if_neg (fun e => h (hiff.mp e)), if_neg h]; simp
+  · rw [ite_eq_left (hiff.mpr h), ite_eq_left h, mul_comm]
+  · rw [ite_eq_right (fun e => h (hiff.mp e)), ite_eq_right h]; simp
 
 end ProSto.Markov

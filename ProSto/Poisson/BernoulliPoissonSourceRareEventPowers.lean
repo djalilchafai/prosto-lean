@@ -50,7 +50,7 @@ theorem sourceRareEvent_power_limit (r : ℕ → ℕ) (p : ℕ → unitInterval)
   apply hexp.congr'
   filter_upwards [hp0.eventually (Iio_mem_nhds (by norm_num : (0 : ℝ)<1))] with n hn
   dsimp only [Function.comp_def]
-  rw [Real.exp_nat_mul, Real.exp_log (sub_pos.mpr hn)]
+  rw [Real.exp_natCast_mul, Real.exp_log (sub_pos.mpr hn)]
 
 theorem sourceRareEvent_choose_power_limit (r : ℕ → ℕ) (p : ℕ → unitInterval) (a : ℝ)
     (hr : Tendsto r atTop atTop)

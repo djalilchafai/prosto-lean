@@ -20,7 +20,7 @@ noncomputable section
     Tendsto (fun k => P (continuousLocal_stoppingWindowError R τ n k)) atTop (𝓝 0) := by
   have hE (k) : MeasurableSet (continuousLocal_stoppingWindowError R τ n k) := by
     unfold continuousLocal_stoppingWindowError
-    simp only [setOf_exists]
+    simp only [ofPred_exists]
     apply MeasurableSet.iUnion
     intro i
     exact (measurableSet_lt (hR k) measurable_const).inter
@@ -59,7 +59,7 @@ noncomputable section
   have hq : Summable (fun n : ℕ => (1/2 : ℝ)^n) :=
     summable_geometric_of_norm_lt_one (by norm_num)
   have hsum : (∑' n, P (continuousLocal_stoppingWindowError (R n) (τ n) n (k n))) ≠ ⊤ :=
-    ne_top_of_le_ne_top hq.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hk)
+    ne_top_of_le_ne_top hq.tsum_ofReal_ne_top (tsum_le_tsum hk)
   refine ⟨k,?_⟩
   filter_upwards [ae_eventually_notMem hsum,hEscape] with ω herr hesc
   intro t

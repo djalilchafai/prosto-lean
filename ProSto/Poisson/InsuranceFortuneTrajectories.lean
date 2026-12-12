@@ -27,7 +27,7 @@ theorem insuranceFortune_rightContinuous (w X : ℕ → ℝ) (c p : ℝ)
   have hb := (sourcePoissonCount_eq_iff_bracket w t t.prop hw hu _).mp rfl
   have hU : ∀ᶠ u : ℝ≥0 in 𝓝 t,
       (u:ℝ) < sourcePoissonArrival w (sourcePoissonCount w t+1) :=
-    continuous_subtype_val.continuousAt.preimage_mem_nhds (Iio_mem_nhds hb.2)
+    continuous_subtypeVal.continuousAt.preimage_mem_nhds (Iio_mem_nhds hb.2)
   have he : (fun u : ℝ≥0 => c+p*(u:ℝ)-∑ i ∈ Finset.range (sourcePoissonCount w t), X i)
       =ᶠ[𝓝[Ici t] t] insuranceRuinFortune w X c p := by
     filter_upwards [nhdsWithin_le_nhds hU, self_mem_nhdsWithin] with u hu' htu
@@ -65,7 +65,7 @@ theorem insuranceFortune_leftLimit_at_arrival (w X : ℕ → ℝ) (c p : ℝ)
   have hstep : sourcePoissonArrival w n < (T:ℝ) :=
     sourcePoissonArrival_strictMono w hw (Nat.lt_succ_self n)
   have hU : ∀ᶠ u : ℝ≥0 in 𝓝 T, sourcePoissonArrival w n < (u:ℝ) :=
-    continuous_subtype_val.continuousAt.preimage_mem_nhds (Ioi_mem_nhds hstep)
+    continuous_subtypeVal.continuousAt.preimage_mem_nhds (Ioi_mem_nhds hstep)
   have he : (fun u : ℝ≥0 => c+p*(u:ℝ)-∑ i ∈ Finset.range n, X i)
       =ᶠ[𝓝[Iio T] T] insuranceRuinFortune w X c p := by
     filter_upwards [nhdsWithin_le_nhds hU, self_mem_nhdsWithin] with u hu' hut

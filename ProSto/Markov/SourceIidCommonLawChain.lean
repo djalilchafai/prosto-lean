@@ -83,7 +83,7 @@ theorem iid_common_law_powers_green (p : E → ℝ≥0∞) (hs : ∑' y, p y = 1
   · have h := ENNReal.tsum_const_eq_top_of_ne_zero (α := ℕ) (hpos x).ne'
     refine ⟨?_, h⟩
     change (∑' n, countableKernelPower (iidProbabilityKernel p) n x x) = _
-    rw [tsum_eq_zero_add' ENNReal.summable]
+    rw [tsum_eq_zero_add' CompleteLattice.summable]
     simp_rw [power]
     rw [h, add_top]
 

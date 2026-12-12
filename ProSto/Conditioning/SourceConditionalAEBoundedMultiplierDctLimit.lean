@@ -18,7 +18,7 @@ namespace ProSto.Conditioning
       (∀ n, Integrable (fun ω => X ω*sourceAEBoundedMultiplierSimple (mΩ:=mΩ) P B Z hZ C n ω) P) ∧
       Tendsto (fun n => ∫ ω, X ω*sourceAEBoundedMultiplierSimple (mΩ:=mΩ) P B Z hZ C n ω ∂P)
         atTop (𝓝 (∫ ω, X ω*Z ω ∂P)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let W := sourceAEBoundedMultiplierVersion (mΩ:=mΩ) P B Z hZ C
   have hmW := sourceAEBoundedMultiplierVersion_measurable (mΩ:=mΩ) P B Z hZ C
   have hw := sourceAEBoundedMultiplierVersion_ae_eq (mΩ:=mΩ) P B Z hZ C hbound

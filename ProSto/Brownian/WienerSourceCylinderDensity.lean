@@ -38,10 +38,9 @@ theorem sourceWiener_cumulative_heat_density {d n : ℕ} (u : Fin n → ℝ≥0)
     Finset.measurable_prod _ (fun i _ => (sourceWiener_heat_kernel_measurable d (τ i)).comp (measurable_pi_apply i))
   rw [sourceWiener_map_density_equiv (sourceWienerCumulative d n) volume volume
     (sourceWienerCumulative_volume d n) _ hm]
-  congr 1
-  funext x
-  apply Finset.prod_congr rfl
-  intro i _
+  refine congrArg (fun g => (volume : Measure (Fin n → Fin d → ℝ)).withDensity g) (funext fun x => ?_)
+  simp only [sourceWienerCylinderDensity]
+  refine Finset.prod_congr rfl (fun i _ => ?_)
   rw [sourceWienerCumulative_inverse_adjacent]
 
 theorem sourceBrownian_positive_position_density

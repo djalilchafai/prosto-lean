@@ -18,7 +18,7 @@ instance (w : ℕ → E) (n : ℕ) : IsProbabilityMeasure (pathEmpiricalMeasure 
   refine ⟨?_⟩
   by_cases hn : n = 0
   · simp [pathEmpiricalMeasure,hn]
-  · simp [pathEmpiricalMeasure,hn,Measure.finsetSum_apply,ENNReal.inv_mul_cancel, Nat.cast_ne_zero.mpr hn]
+  · simp [pathEmpiricalMeasure,hn,sum_apply,ENNReal.inv_mul_cancel, Nat.cast_ne_zero.mpr hn]
 
 omit [Countable E] [DecidableEq E] in
 theorem ergodic_empirical_measure_integral (w : ℕ → E) (n : ℕ) (hn : 0 < n) (f : E → ℝ) :

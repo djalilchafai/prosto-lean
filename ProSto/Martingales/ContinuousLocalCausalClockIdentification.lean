@@ -20,10 +20,10 @@ noncomputable section
   · apply iSup_le
     intro q
     by_cases hq : 0 ≤ (q : ℝ) ∧ (q : ℝ) < t
-    · rw [if_pos hq,max_eq_right (hnonneg _)]
+    · rw [ite_eq_left hq,max_eq_right (hnonneg _)]
       apply ENNReal.ofReal_le_ofReal
       exact min_le_min_left K (hm (Real.toNNReal_le_iff_le_coe.mpr hq.2.le))
-    · rw [if_neg hq]
+    · rw [ite_eq_right hq]
       exact bot_le
   · by_cases ht : t = 0
     · subst t
@@ -47,7 +47,7 @@ noncomputable section
           apply ENNReal.ofReal_le_ofReal
           rw [max_eq_right (hnonneg _)]
           exact min_le_min_left K (hm (Real.toNNReal_mono hqs.le))
-        exact hb.trans (le_iSup_of_le q (by rw [if_pos ⟨hq0,hqt⟩]))
+        exact hb.trans (le_iSup_of_le q (by rw [ite_eq_left ⟨hq0,hqt⟩]))
 
  theorem continuousLocal_causalClockEnvelope_eq_ae {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {F : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω)}

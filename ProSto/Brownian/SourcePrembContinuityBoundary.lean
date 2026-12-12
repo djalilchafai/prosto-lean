@@ -67,7 +67,7 @@ theorem premb_source_discontinuous_representatives :
     have hnc : ¬ Continuous (fun u => V u ω) := by
       intro hv
       have hbase := (brownianSourceScalarModel_modification.continuous ω).comp
-        (show Continuous kolconUnitTime from continuous_subtype_val.subtype_mk _)
+        (show Continuous kolconUnitTime from continuous_subtypeVal.subtype_mk _)
       have hj : Continuous J := by
         have h := hv.sub hbase
         change Continuous (fun u => (brownianSourceScalarModel (kolconUnitTime u) ω + J u) - brownianSourceScalarModel (kolconUnitTime u) ω) at h

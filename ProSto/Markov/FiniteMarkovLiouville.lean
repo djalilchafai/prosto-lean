@@ -39,7 +39,7 @@ theorem finiteMarkov_harmonic_constant (K : E → E → ℝ)
     (hK : ∀ x y,0≤K x y) (hrow : ∀ x,∑' y,K x y=1)
     (hirr : RealKernelIrreducible K) (z : E) (g : E → ℝ)
     (hg : finiteMarkovOperator K g=g) : ∃ c : ℝ,∀ x,g x=c := by
-  letI : Nonempty E := ⟨z⟩
+  let : Nonempty E := ⟨z⟩
   obtain ⟨x,_,hx⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty g
   have hmax (y : E) : g y≤g x := hx ▸ Finset.le_sup' g (Finset.mem_univ y)
   refine ⟨g x,fun y => ?_⟩

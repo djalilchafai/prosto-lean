@@ -31,7 +31,7 @@ def heatC0Operator (n : ℕ) (t : ℝ≥0) : HeatC0Space n →L[ℝ] HeatC0Space
         intro f g
         apply ZeroAtInftyContinuousMap.ext
         intro x
-        simp only [heatC0Action_apply,ZeroAtInftyContinuousMap.add_apply,sourceHeatTestAction]
+        simp only [heatC0Action_apply,add_apply,sourceHeatTestAction]
         exact integral_add
           (sourceHeatTest_integrable n t (map_continuous f) (heatC0_apply_norm_le f) x)
           (sourceHeatTest_integrable n t (map_continuous g) (heatC0_apply_norm_le g) x)
@@ -39,7 +39,7 @@ def heatC0Operator (n : ℕ) (t : ℝ≥0) : HeatC0Space n →L[ℝ] HeatC0Space
         intro a f
         apply ZeroAtInftyContinuousMap.ext
         intro x
-        simp only [heatC0Action_apply,ZeroAtInftyContinuousMap.smul_apply,sourceHeatTestAction]
+        simp only [heatC0Action_apply,smul_apply,sourceHeatTestAction]
         exact integral_smul a _ }
     1 (fun f => by simpa using heatC0Action_norm_le t f)
 

@@ -64,9 +64,8 @@ theorem bmreflec_hitting_reflection {Ω : Type*} [mΩ : MeasurableSpace Ω]
     by_cases ht : T ω ≤ (t : ℝ≥0∞)
     · have hv : Y ω (u (T ω)) = B t ω-a :=
         (scalarBrownianStoppedShift_reconstruct B T ω t ht).trans (by rw [hh])
-      change (T ω ≤ t ∧ B t ω ≤ b) = (T ω ≤ t ∧ Y ω (u (T ω)) ≤ b-a)
+      change (T ω ≤ t ∧ B t ω ≤ b) ↔ (T ω ≤ t ∧ Y ω (u (T ω)) ≤ b-a)
       rw [hv]
-      apply propext
       constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨h1, by linarith⟩
     · simp [X, K, ht]
   have hR : {ω | T ω ≤ t ∧ 2*a-b ≤ B t ω} =ᵐ[P] Z ⁻¹' K := by
@@ -75,9 +74,8 @@ theorem bmreflec_hitting_reflection {Ω : Type*} [mΩ : MeasurableSpace Ω]
     by_cases ht : T ω ≤ (t : ℝ≥0∞)
     · have hv : Y ω (u (T ω)) = B t ω-a :=
         (scalarBrownianStoppedShift_reconstruct B T ω t ht).trans (by rw [hh])
-      change (T ω ≤ t ∧ 2*a-b ≤ B t ω) = (T ω ≤ t ∧ -Y ω (u (T ω)) ≤ b-a)
+      change (T ω ≤ t ∧ 2*a-b ≤ B t ω) ↔ (T ω ≤ t ∧ -Y ω (u (T ω)) ≤ b-a)
       rw [hv]
-      apply propext
       constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨h1, by linarith⟩
     · simp [Z, K, ht]
   exact (measure_congr hL).trans (he.trans (measure_congr hR).symm)

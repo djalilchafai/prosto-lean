@@ -156,7 +156,7 @@ theorem tendsto_longTimePoisson_charFun_seq
             (((lam * t n) / Real.sqrt (t n)) * ξ) * I) := by
     filter_upwards [hpos] with n hn
     rw [longTimePoissonFluctuationLaw]
-    simp only [dif_pos hn, ProbabilityMeasure.toMeasure_map]
+    simp only [dite_eq_left hn, ProbabilityMeasure.toMeasure_map]
     exact charFun_longTimePoissonFluctuationLaw lam (t n) ξ hlam hn
   have htarget : charFun (gaussianReal 0 (Real.toNNReal lam)) ξ =
       Complex.exp (-(lam * ξ ^ 2 : ℝ) / 2 : ℂ) := by
@@ -177,7 +177,7 @@ theorem charFun_longTimePoisson_zero_rate
     (t ξ : ℝ) (ht : 0 < t) :
     charFun (longTimePoissonFluctuationLaw 0 t) ξ = 1 := by
   rw [longTimePoissonFluctuationLaw]
-  simp only [dif_pos ht, ProbabilityMeasure.toMeasure_map]
+  simp only [dite_eq_left ht, ProbabilityMeasure.toMeasure_map]
   change charFun (centeredScaledPoissonLaw (0 * t) (Real.sqrt t)) ξ = 1
   rw [charFun_longTimePoissonFluctuationLaw 0 t ξ (by norm_num) ht]
   simp

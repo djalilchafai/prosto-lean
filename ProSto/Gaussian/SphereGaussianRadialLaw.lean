@@ -46,7 +46,7 @@ theorem sphereGaussian_radial_direction_law (f : ℝ → ℝ≥0∞) (hf : Measu
   change (∫⁻ θ : sphere (0 : E) 1, H θ ∂(volume : Measure E).toSphere) * I = _
   rw [hI]
   simp only [sphereGaussianUnitSurfaceLaw, lintegral_smul_measure,
-    lintegral_map hH measurable_subtype_coe, smul_eq_mul]
+    lintegral_map hH measurable_subtypeVal, smul_eq_mul]
   exact mul_comm _ _
 
 end ProSto.Gaussian

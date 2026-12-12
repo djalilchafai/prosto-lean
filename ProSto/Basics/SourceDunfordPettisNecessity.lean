@@ -27,7 +27,7 @@ theorem Lp_top_ae_abs_le_norm (g : Lp ℝ ∞ P) : ∀ᵐ ω ∂P, |g ω| ≤ �
   rw [Lp.norm_def]
   rw [eLpNorm_exponent_top (Lp.aestronglyMeasurable g)] at hfin ⊢
   filter_upwards [ae_le_eLpNormEssSup (f := ⇑g) (μ := P)] with ω hω
-  rw [Real.enorm_eq_ofReal_abs] at hω
+  rw [Real.eNorm_eq_ofReal_abs] at hω
   exact (ENNReal.ofReal_le_iff_le_toReal hfin).1 hω
 
 /-- The functional `g ↦ ∫ X g` on `L^∞`. -/
@@ -156,7 +156,7 @@ theorem exists_disjoint_bad [IsFiniteMeasure P] {I : Type*} (f : I → Ω → �
       have := hηpos (m + 1); positivity
     calc P (U m) ≤ ∑' s, P (A (m + 1 + s)) := measure_iUnion_le _
       _ ≤ ∑' s, ENNReal.ofReal (η (m + 1) / 2 / 2 ^ s) := by
-          refine ENNReal.tsum_le_tsum fun s => (hPA _).trans (ENNReal.ofReal_le_ofReal ?_)
+          refine tsum_le_tsum fun s => (hPA _).trans (ENNReal.ofReal_le_ofReal ?_)
           have h1 : η (m + 1 + s) ≤ η (m + 1) := hηanti (Nat.le_add_right _ _)
           have h2 : (2:ℝ) ^ s ≤ 2 ^ (m + 1 + s) :=
             pow_le_pow_right₀ (by norm_num) (Nat.le_add_left _ _)

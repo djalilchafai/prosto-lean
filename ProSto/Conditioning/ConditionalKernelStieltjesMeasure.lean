@@ -79,7 +79,7 @@ theorem measurable_conditionalStieltjesMeasure_apply
       exact conditionalStieltjesMeasure_Iic ρ z₀ y t
     rw [hEq]
     exact (hCDF t).ennreal_ofReal
-  letI (y : F) : IsProbabilityMeasure (conditionalStieltjesMeasure ρ z₀ y) :=
+  let (y : F) : IsProbabilityMeasure (conditionalStieltjesMeasure ρ z₀ y) :=
     conditionalStieltjesMeasure_isProbabilityMeasure ρ z₀ y
   have hμ : Measurable (conditionalStieltjesMeasure ρ z₀) :=
     Measurable.measure_of_isPiSystem_of_isProbabilityMeasure

@@ -22,13 +22,13 @@ private theorem heat_cylinders_zero_iff (hm : ∀ t, Measurable (B t))
     exact sourceBrownian_heat_cylinder_probability P _ B (h.natural_filtered_of_zero hz) u hu hp D hD
   · intro rect
     obtain ⟨W,hmW,he⟩ := source_continuous_path_representative P B hm hc
-    letI : IsProbabilityMeasure (P.map W) := (Measure.isProbabilityMeasure_map_iff hmW.aemeasurable).mpr inferInstance
+    let : IsProbabilityMeasure (P.map W) := (Measure.isProbabilityMeasure_map_iff hmW.aemeasurable).mpr inferInstance
     have hW : P.map W=sourceWienerMeasure d := by
       apply sourceWienerMeasure_unique
       intro n hn u hu hp D hD
       have hE : MeasurableSet {w : SourceWienerPath d | ∀ i,w (u i) ∈ D i} :=
         by
-          rw [Set.setOf_forall]
+          rw [ofPred_forall]
           apply MeasurableSet.iInter
           intro i
           exact (hD i).preimage (ContinuousMap.measurable_eval (u i))
@@ -37,7 +37,7 @@ private theorem heat_cylinders_zero_iff (hm : ∀ t, Measurable (B t))
       apply congrArg ENNReal.toReal
       apply measure_congr
       filter_upwards [he] with ω hω
-      simp only [Set.mem_preimage,Set.mem_setOf_eq,hω]
+      simp only [Set.mem_preimage,mem_ofPred_eq,hω]
     have law : IdentDistrib W (id : SourceWienerPath d → SourceWienerPath d) P (sourceWienerMeasure d) :=
       ⟨hmW.aemeasurable,aemeasurable_id,by simpa using hW⟩
     have hb := (englishBrownian_iff_of_continuous_path_law W id hmW measurable_id law).mpr

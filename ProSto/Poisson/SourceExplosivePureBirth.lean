@@ -42,7 +42,7 @@ theorem source_pureBirth_generator_determined (a : ℕ → ℝ) (Q : ℕ → ℕ
     have hR0 : ∀ z, 0 ≤ R z := by
       intro z; simp only [R]; split_ifs with hz
       · exact le_rfl
-      · push_neg at hz; exact hoff x z (Ne.symm hz.2)
+      · push Not at hz; exact hoff x z (Ne.symm hz.2)
     have hdecomp : ∀ z, Q x z = R z + ((if z = x + 1 then a x else 0) + (if z = x then -a x else 0)) := by
       intro z; simp only [R]
       by_cases hz1 : z = x + 1
@@ -61,7 +61,7 @@ theorem source_pureBirth_generator_determined (a : ℕ → ℝ) (Q : ℕ → ℕ
     have hRz := (hasSum_zero_iff_of_nonneg hR0).1 hRs
     have := congrFun hRz y
     simp only [R, Pi.zero_apply] at this
-    rw [if_neg (by push_neg; exact ⟨h1, h2⟩)] at this
+    rw [ite_eq_right (by push Not; exact ⟨h1, h2⟩)] at this
     exact this
 
 /-- Lines 2112–2115: the canonical representation `Q = D_λ(P - I)`:
@@ -97,13 +97,13 @@ theorem source_pureBirth_canonical_representation (a : ℕ → ℝ) (ha : ∀ x,
     unfold sourcePureBirthKernel
     by_cases h1 : y = x + 1
     · subst h1
-      simp only [show x + 1 ≠ x by omega, if_false, sub_zero, if_true] at hQxy ⊢
+      simp only [show x + 1 ≠ x by omega, ite_false, sub_zero, ite_true] at hQxy ⊢
       have : (K x (x + 1)).toReal = 1 := by
         have := mul_left_cancel₀ (ha x).ne' (hQxy.trans (mul_one _).symm); exact this
       rw [← ENNReal.ofReal_toReal hfin, this, ENNReal.ofReal_one]
     · by_cases h2 : y = x
       · subst h2; simp [h1, hK0 y]
-      · simp only [h1, h2, if_false, sub_zero] at hQxy ⊢
+      · simp only [h1, h2, ite_false, sub_zero] at hQxy ⊢
         have : (K x y).toReal = 0 := by
           rcases mul_eq_zero.1 hQxy with h | h
           · exact absurd h (ha x).ne'

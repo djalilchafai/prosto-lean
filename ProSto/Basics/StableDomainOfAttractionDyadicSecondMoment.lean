@@ -52,7 +52,7 @@ theorem stableDomain_truncated_square_dyadic_bound (R R₀ x : ℝ)
         exact ENNReal.ofReal_le_ofReal hs
       have ht : stableDomainDyadicSquareShell R R₀ k x ≤
           ∑' j : ℕ, stableDomainDyadicSquareShell R R₀ j x :=
-        ENNReal.le_tsum (f := fun j : ℕ => stableDomainDyadicSquareShell R R₀ j x) k
+        le_tsum (f := fun j : ℕ => stableDomainDyadicSquareShell R R₀ j x) k
       exact hk.trans (ht.trans le_add_self)
   · rw [stableDomainTruncate,ite_eq_right hx,zero_pow (by norm_num),ENNReal.ofReal_zero]
     exact bot_le

@@ -31,7 +31,7 @@ theorem iidRealLIL_indepFun_completion {Ω U V : Type*}
     (X : Ω → U) (Y : Ω → V) (hX : Measurable X) (hY : Measurable Y)
     (hi : IndepFun X Y P) :
     @IndepFun (NullMeasurableSpace Ω P) U V inferInstance inferInstance inferInstance X Y P.completion := by
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hXc : @Measurable (NullMeasurableSpace Ω P) U inferInstance inferInstance X :=
     fun A hA => (hX hA).nullMeasurableSet
   have hYc : @Measurable (NullMeasurableSpace Ω P) V inferInstance inferInstance Y :=
@@ -50,7 +50,7 @@ theorem iidRealLIL_indep_stoppingSigma_of_terminal {Ω : Type*} [mΩ : Measurabl
   intro A E hA hE
   have he : E ∩ {ω | T ω < ∞} =ᵐ[P] E := by
     filter_upwards [hf] with ω hω
-    simp only [mem_inter_iff, mem_setOf_eq, hω, and_true]
+    simp only [mem_inter_iff, mem_ofPred_eq, hω, and_true]
   have hE' : MeasurableSet[m₂] (E ∩ {ω | T ω < ∞}) := by
     rw [sourcePoisson_finite_stop_union, inter_iUnion]
     exact MeasurableSet.iUnion fun n => hF n _ (hE.2 n)

@@ -22,7 +22,7 @@ lemma continuousLocal_L2_setIntegral_limit {Ω : Type*} [MeasurableSpace Ω]
   have hlin : Tendsto (fun n => ∫⁻ ω, ‖f n ω-g ω‖ₑ ∂P.restrict E) atTop (𝓝 0) := by
     have he (n : ℕ) : eLpNorm (f n-g) 1 (P.restrict E)=
         ∫⁻ ω, ‖f n ω-g ω‖ₑ ∂P.restrict E :=
-      eLpNorm_one_eq_lintegral_enorm (((hf n).aestronglyMeasurable.sub hg.aestronglyMeasurable).restrict)
+      eLpNorm_one_eq_lintegral_eNorm (((hf n).aestronglyMeasurable.sub hg.aestronglyMeasurable).restrict)
     simpa only [he] using h1
   exact tendsto_integral_of_L1 g hg.aestronglyMeasurable.restrict
     (Eventually.of_forall (fun n => ((hf n).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)).integrableOn)) hlin

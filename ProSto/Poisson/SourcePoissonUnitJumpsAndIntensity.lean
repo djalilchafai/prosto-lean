@@ -28,7 +28,7 @@ private theorem count_continuous_off_arrivals (w : ℕ → ℝ) (hw : ∀ i, 0<w
     cases hn : n with
     | zero => exact ht (Subtype.ext (by simpa [hn,sourcePoissonArrival] using eq.symm))
     | succ k => exact hoff k (hn ▸ eq.symm)
-  have hU := continuous_subtype_val.continuousAt (x:=t) |>.preimage_mem_nhds (Ioo_mem_nhds hlt hb.2)
+  have hU := continuous_subtypeVal.continuousAt (x:=t) |>.preimage_mem_nhds (Ioo_mem_nhds hlt hb.2)
   apply tendsto_const_nhds.congr'
   filter_upwards [hU] with u hu'
   exact ((sourcePoissonCount_eq_iff_bracket w _ u.prop hw hu n).mpr ⟨hu'.1.le,hu'.2⟩).symm

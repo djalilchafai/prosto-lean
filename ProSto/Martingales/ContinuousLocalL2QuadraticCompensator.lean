@@ -28,7 +28,7 @@ noncomputable section
     Martingale (fun t ω => (M t ω-M 0 ω)^2-A t ω) F P ∧
       Martingale (fun t ω => (M t ω)^2-(M 0 ω)^2-A t ω) F P ∧
       Martingale (fun t ω => (M t ω)^2-A t ω) F P := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   have hlocal := continuousSourceMartingale_isLocal hM hc
   obtain ⟨X,C,hi,hq,hxc,hx0,hcc,hc0,hcm,heM⟩ :=
     continuousLocal_completed_global_quadratic_pair P F M hlocal

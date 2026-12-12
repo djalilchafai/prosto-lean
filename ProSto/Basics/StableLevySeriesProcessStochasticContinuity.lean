@@ -34,7 +34,7 @@ theorem stableLevySeriesProcess_gap_tail (α p : ℝ)
         (isClosed_le continuous_const continuous_abs).measurableSet]
     congr 1
     ext z
-    simp only [Set.mem_preimage,Set.mem_setOf_eq,Real.dist_eq,abs_sub_comm]
+    simp only [Set.mem_preimage,mem_ofPred_eq,Real.dist_eq,abs_sub_comm]
 
 theorem stableLevySeriesProcess_stochastic_continuity (α p : ℝ)
     (hα : 0 < α) (hα2 : α < 2) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)

@@ -68,7 +68,7 @@ theorem continuous_dyadicBlockRatioPath
   have hNumerator : Continuous (fun x : ℝ => B (dyadicBlockClip n x) ω) :=
     hPath.comp hClip
   have hDenominator : Continuous (fun x : ℝ => (dyadicBlockClip n x : ℝ)) :=
-    continuous_subtype_val.comp hClip
+    continuous_subtypeVal.comp hClip
   have hNonzero : ∀ x, (dyadicBlockClip n x : ℝ) ≠ 0 := by
     intro x
     have hx := (dyadicBlockClip_mem n x).1

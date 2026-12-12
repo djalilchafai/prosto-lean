@@ -20,13 +20,13 @@ lemma brownian_completed_event_of_ae {Ω : Type*} [mΩ : MeasurableSpace Ω]
   have hAE : P (A \ E) = 0 := by
     have hae : ∀ᵐ ω ∂P, ω ∉ A \ E := by
       filter_upwards [heq] with ω hω
-      change (ω ∈ A) = (ω ∈ E) at hω
+      change (ω ∈ A) ↔ (ω ∈ E) at hω
       simp only [mem_sdiff, hω, and_not_self, not_false_eq_true]
     simpa only [not_not, Set.ofPred_mem_eq] using ae_iff.mp hae
   have hEA : P (E \ A) = 0 := by
     have hae : ∀ᵐ ω ∂P, ω ∉ E \ A := by
       filter_upwards [heq] with ω hω
-      change (ω ∈ A) = (ω ∈ E) at hω
+      change (ω ∈ A) ↔ (ω ∈ E) at hω
       simp only [mem_sdiff, hω, and_not_self, not_false_eq_true]
     simpa only [not_not, Set.ofPred_mem_eq] using ae_iff.mp hae
   have h1 : MeasurableSet[F t] (A \ E) :=
@@ -68,5 +68,5 @@ theorem brownian_pathSupremum_adapted {Ω : Type*} [mΩ : MeasurableSpace Ω]
     · rw [ite_eq_right hq]
       exact MeasurableSet.empty
   · filter_upwards [hc] with ω hω
-    exact propext (pathSupremum_gt_iff_rational t htpos a ω hω)
+    exact pathSupremum_gt_iff_rational t htpos a ω hω
 end ProSto.Brownian

@@ -101,7 +101,7 @@ theorem doobPositiveTransform_source_contracts
   have hCore : Continuous (fun x : ℝ≥0 => (f x).val) := by
     have hCoreOn : ContinuousOn (fun x : ℝ≥0 => φ (x : ℝ)) Set.univ :=
       ContinuousOn.comp (f := Subtype.val) (g := φ) hContOn
-        continuous_subtype_val.continuousOn (by intro x hx; exact x.property)
+        continuous_subtypeVal.continuousOn (by intro x hx; exact x.property)
     have hCoreOn' := continuousOn_univ.mp hCoreOn
     convert hCoreOn' using 1
     funext x

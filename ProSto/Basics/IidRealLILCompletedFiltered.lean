@@ -37,7 +37,7 @@ theorem iidRealLIL_completed_augmented_filtered_Brownian {Ω : Type*} [mΩ : Mea
     (hB : IsSourceFilteredBrownian d P F B) :
     @IsSourceFilteredBrownian (NullMeasurableSpace Ω P) inferInstance d P.completion
       (brownianNullAugmentedFiltration P.completion (iidRealLILCompleteFiltration P F)) B := by
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   let G := iidRealLILCompleteFiltration P F
   have hh := iidRealLIL_completed_filtered_Brownian P F B hB
   refine ⟨?_, hh.continuous_ae, hh.zero_ae, hh.increment_law, ?_⟩

@@ -130,7 +130,7 @@ theorem source_cesaro_cluster_point_invariant_k3 (P : Matrix E E ℝ) (hP : P �
     (p : E → ℝ) (hp : p ∈ stdSimplex ℝ E) (q : E → ℝ)
     (hq : MapClusterPt q atTop (fun n => sourceCesaroLawK3 P p (n + 1))) :
     q ∈ stdSimplex ℝ E ∧ q ᵥ* P = q := by
-  obtain ⟨ψ, hψ, hl⟩ := TopologicalSpace.FirstCountableTopology.tendsto_subseq hq
+  obtain ⟨ψ, hψ, hl⟩ := hq.tendsto_subseq
   have hmem : q ∈ stdSimplex ℝ E :=
     (isCompact_stdSimplex ℝ E).isClosed.mem_of_tendsto hl (Eventually.of_forall fun n =>
       (source_cesaro_average_mem_simplex_k3 P hP p hp).2 _ (by omega))

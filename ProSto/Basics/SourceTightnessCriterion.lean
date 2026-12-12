@@ -323,7 +323,7 @@ private theorem potential_ge_of_notMem (K : ℕ → Set E) (n : ℕ) (x : E)
   calc (n : ℝ≥0∞) = ∑ j ∈ Finset.range n,
         (sourceTensionUnion K (j + 1))ᶜ.indicator (fun _ => (1 : ℝ≥0∞)) x := by
           rw [Finset.sum_congr rfl hterm]; simp
-    _ ≤ sourceTensionPotential K x := ENNReal.sum_le_tsum _
+    _ ≤ sourceTensionPotential K x := sum_le_tsum _
 
 omit [MeasurableSpace E] [TopologicalSpace E] in
 private theorem potential_le_of_mem (K : ℕ → Set E) (n : ℕ) (x : E)
@@ -429,7 +429,7 @@ theorem source_tension_potential_integral_bound (μ : ι → Measure E) (K : ℕ
     unfold sourceTensionPotential
     rw [lintegral_tsum fun n =>
       (measurable_const.indicator (hc (n + 1)).isClosed.isOpen_compl.measurableSet).aemeasurable]
-    refine ENNReal.tsum_le_tsum fun n => ?_
+    refine tsum_le_tsum fun n => ?_
     rw [lintegral_indicator_const (hc (n + 1)).isClosed.isOpen_compl.measurableSet, one_mul]
     exact (hle i (n + 1) (by omega)).1.trans (hle i (n + 1) (by omega)).2
   exact ⟨hbound, hbound.trans_lt ENNReal.ofReal_lt_top⟩

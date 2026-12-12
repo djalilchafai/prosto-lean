@@ -35,7 +35,7 @@ theorem sourcePoissonLiteralCount_eq (w : ℕ → ℝ) (t : ℝ) (ht : 0 ≤ t)
     by_contra hc
     push Not at hc
     have := hmono.monotone (show sourcePoissonCount w t + 1 ≤ n by omega)
-    simp only [Set.mem_setOf_eq] at hn
+    simp only [mem_ofPred_eq] at hn
     linarith
   · exact le_sSup ⟨_, hle, rfl⟩
 
@@ -79,9 +79,9 @@ theorem source_neg_log_uniform_exponential (rate : ℝ) (hr : 0 < rate) :
     (volume.restrict (Icc (0 : ℝ) 1)).map (fun u => -Real.log u / rate) = expMeasure rate := by
   have hf : Measurable (fun u : ℝ => -Real.log u / rate) :=
     (Real.measurable_log.neg).div_const rate
-  haveI : IsProbabilityMeasure (volume.restrict (Icc (0 : ℝ) 1)) :=
+  have : IsProbabilityMeasure (volume.restrict (Icc (0 : ℝ) 1)) :=
     ⟨by simp [Measure.restrict_apply MeasurableSet.univ]⟩
-  haveI : IsProbabilityMeasure ((volume.restrict (Icc (0 : ℝ) 1)).map
+  have : IsProbabilityMeasure ((volume.restrict (Icc (0 : ℝ) 1)).map
       (fun u => -Real.log u / rate)) :=
     (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).2 inferInstance
   refine ExponentialLawFromSurvival.eq_expMeasure_of_survival_tails _ ?_ rate hr ?_

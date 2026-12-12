@@ -11,6 +11,13 @@ open scoped ENNReal
 
 namespace ProSto.Markov
 
+private instance uniformOfFinset_univ_fin_probability (n : ℕ) [NeZero n] :
+    IsProbabilityMeasure (Measure.uniformOfFinset (Finset.univ : Finset (Fin n))) := by
+  constructor
+  rw [Measure.uniformOfFinset_apply]
+  simp
+  exact ENNReal.div_self (by simp [NeZero.ne n]) (by simp)
+
 /-- Add the ith coordinate unit vector in the mod-two product group. -/
 def hypercubeFlip {d : ℕ} (x : Fin d → ZMod 2) (i j : Fin d) : ZMod 2 :=
   x j + if j = i then 1 else 0
@@ -27,7 +34,7 @@ theorem hypercubeFlip_bits {d : ℕ} (x : Fin d → ZMod 2) (i : Fin d) :
 the deterministic bit flip. -/
 noncomputable def hypercubeFlipLaw (d : ℕ) [NeZero d] (x : Fin d → ZMod 2) :
     Measure (Fin d → ZMod 2) :=
-  (PMF.uniformOfFintype (Fin d)).toMeasure.map (hypercubeFlip x)
+  (Measure.uniformOfFinset (Finset.univ : Finset (Fin d))).map (hypercubeFlip x)
 
 theorem hypercubeFlipLaw_entry (d : ℕ) [NeZero d] (x y : Fin d → ZMod 2) :
     hypercubeFlipLaw d x {y} = if ∃ i, hypercubeFlip x i = y then (d : ℝ≥0∞)⁻¹ else 0 := by
@@ -43,7 +50,7 @@ theorem hypercubeFlipLaw_entry (d : ℕ) [NeZero d] (x y : Fin d → ZMod 2) :
     have he : hypercubeFlip x ⁻¹' {hypercubeFlip x i} = {i} := by
       ext j
       exact hj.eq_iff
-    rw [he, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), PMF.uniformOfFintype_apply]
+    rw [he, Measure.uniformOfFinset_apply_singleton_of_mem (Finset.mem_univ _)]
     simp
   · have he : hypercubeFlip x ⁻¹' {y} = ∅ := by
       ext j

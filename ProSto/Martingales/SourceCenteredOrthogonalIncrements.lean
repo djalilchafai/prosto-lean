@@ -50,7 +50,7 @@ theorem source_martingale_orthogonal_increments
     intro n s hs
     have hs' := F.le n s hs
     have hzero := (h n _ (measurable_const.indicator hs)
-      (memLp_indicator_const 2 hs' (1:ℝ) (Or.inr (measure_ne_top P s)))).2
+      (memLp_indicator_const 2 hs'.nullMeasurableSet (1:ℝ) (Or.inr (measure_ne_top P s)))).2
     rw [show (fun ω => s.indicator (fun _ => (1:ℝ)) ω * (X (n+1) ω - X n ω)) =
         s.indicator (X (n+1) - X n) from by
       funext ω; by_cases hω : ω ∈ s <;> simp [Set.indicator,hω],

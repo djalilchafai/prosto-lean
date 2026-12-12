@@ -60,7 +60,7 @@ theorem source_nonexpl_proof_history_conditional (C : SourceMarkovProcess Ω S)
         (∫⁻ ω, ENNReal.ofReal (Real.exp (-θ * T (n+1) ω)) ∂C.measure[|H]) =
           ∫⁻ ω', ENNReal.ofReal (Real.exp (-θ * ∑ i, U i ω')) ∂Q := by
   intro Z T H hH
-  letI := C.probability
+  let := C.probability
   have hZ (k : ℕ) : Measurable (Z k) := (measurable_pi_apply k).comp C.measurable_trajectory
   have hHe : H = {ω | sourceCtmcHistory (m := n+1) Z ω = z} := source_history_set_eq Z n z
   have hV : Measurable (sourceCtmcWaitVector (m := n+1) Z A) :=
@@ -103,7 +103,7 @@ theorem source_nonexpl_proof_history_product (C : SourceMarkovProcess Ω S)
       (∫⁻ ω in Hist ⁻¹' B, ENNReal.ofReal (Real.exp (-θ * T (n+1) ω)) ∂C.measure) =
         ∫⁻ ω in Hist ⁻¹' B, ENNReal.ofReal (∏ i, (1 + θ / rate (Hist ω i))⁻¹) ∂C.measure := by
   intro Z T Hist
-  letI := C.probability
+  let := C.probability
   have hZ (k : ℕ) : Measurable (Z k) := (measurable_pi_apply k).comp C.measurable_trajectory
   have hHist : Measurable Hist := measurable_pi_iff.mpr (fun i => hZ i)
   have hpos := sourceCtmc_waits_positive_ae C.measure Z A rate hr hlaw
@@ -191,7 +191,7 @@ theorem source_nonexpl_proof_condExp (C : SourceMarkovProcess Ω S)
     C.measure[fun ω => Real.exp (-θ * T (n+1) ω) | MeasurableSpace.comap Hist inferInstance]
       =ᵐ[C.measure] fun ω => ∏ i, (1 + θ / rate (Hist ω i))⁻¹ := by
   intro Z T Hist
-  letI := C.probability
+  let := C.probability
   have hZ (k : ℕ) : Measurable (Z k) := (measurable_pi_apply k).comp C.measurable_trajectory
   have hHist : Measurable Hist := measurable_pi_iff.mpr (fun i => hZ i)
   have hle : MeasurableSpace.comap Hist inferInstance ≤ ‹MeasurableSpace Ω› := hHist.comap_le
@@ -248,7 +248,7 @@ theorem source_nonexpl_proof_laplace_limits (C : SourceMarkovProcess Ω S)
     (∫⁻ ω, nonExplosionLaplaceWeight θ (Tinf ω) ∂C.measure) =
       ∫⁻ ω, nonExplosionRateLaplaceProduct θ (fun k => rate (Z k ω)) ∂C.measure := by
   intro Z T Tinf
-  letI := C.probability
+  let := C.probability
   have hZ (k : ℕ) : Measurable (Z k) := (measurable_pi_apply k).comp C.measurable_trajectory
   have hpos := sourceCtmc_waits_positive_ae C.measure Z A rate hr hlaw
   -- weight form of the finite times
@@ -313,7 +313,7 @@ theorem source_nonexpl_proof_infinite_transform (C : SourceMarkovProcess Ω S)
     (∫⁻ ω, nonExplosionLaplaceWeight θ
       (nonExplosionTotalTime (sourceCtmcHolding (fun k ω => C.trajectory ω k) A) ω) ∂C.measure) =
       ∫⁻ ω, nonExplosionRateLaplaceProduct θ (fun k => rate (C.trajectory ω k)) ∂C.measure := by
-  letI := C.probability
+  let := C.probability
   exact sourceCtmc_infinite_transform C.measure _
     (fun k => (measurable_pi_apply k).comp C.measurable_trajectory) A hA rate hr hlaw hiA hZA θ hθ
 
@@ -429,7 +429,7 @@ theorem source_nonexpl_proof_zero_limit_and_cases (C : SourceMarkovProcess Ω S)
       C.measure {ω | pathVisitCount (Z 0 ω) (fun n => Z n ω) = ⊤} = 1 ∧
       C.measure {ω | Srec ω = ∞} = 1) := by
   intro Z Tinf Srec
-  letI := C.probability
+  let := C.probability
   have hZ (k : ℕ) : Measurable (Z k) := (measurable_pi_apply k).comp C.measurable_trajectory
   have hTm : Measurable Tinf := source_totalTime_measurable C A hA
   have hiff (ω : Ω) : Srec ω ≠ ∞ ↔ Summable (fun k => 1 / rate (Z k ω)) :=
@@ -523,7 +523,7 @@ theorem source_nonexpl_remark_zero_one (C : SourceMarkovProcess Ω ℕ)
     C.measure {ω | Tinf ω = ∞} =
       if (∑' k, ENNReal.ofReal (1 / rate k)) = ∞ then 1 else 0 := by
   intro Z Tinf
-  letI := C.probability
+  let := C.probability
   have hZ0 : ∀ᵐ ω ∂C.measure, Z 0 ω = 0 := by
     have h1 : C.measure {ω | C.trajectory ω 0 = 0} = 1 := (C.initial_atom 0).trans h0
     have hm : MeasurableSet {ω | C.trajectory ω 0 = 0} :=
@@ -542,7 +542,7 @@ theorem source_nonexpl_remark_zero_one (C : SourceMarkovProcess Ω ℕ)
       change 0 < sourcePoissonShiftKernel (Z n ω) (Z (n+1) ω) at this
       unfold sourcePoissonShiftKernel at this
       by_contra hne
-      rw [if_neg (by rw [ih]; exact hne)] at this
+      rw [ite_eq_right (by rw [ih]; exact hne)] at this
       exact lt_irrefl _ this
   have hpos := sourceCtmc_waits_positive_ae C.measure Z A rate hr hlaw
   have hT : ∀ᵐ ω ∂C.measure, Tinf ω = ∑' n, ENNReal.ofReal (A (n, n) ω) := by
@@ -560,7 +560,7 @@ theorem source_nonexpl_remark_zero_one (C : SourceMarkovProcess Ω ℕ)
   rw [hcrit, measure_congr (show {ω | (∑' k, ENNReal.ofReal (1 / rate (Z k ω))) = ∞}
       =ᵐ[C.measure] {ω | (∑' k, ENNReal.ofReal (1 / rate k)) = ∞} by
     filter_upwards [hS] with ω hω
-    change ((∑' k, ENNReal.ofReal (1 / rate (Z k ω))) = ∞) = _
+    change ((∑' k, ENNReal.ofReal (1 / rate (Z k ω))) = ∞) ↔ _
     rw [hω])]
   split_ifs with h
   · rw [show {ω : Ω | (∑' k, ENNReal.ofReal (1 / rate k)) = ∞} = Set.univ from

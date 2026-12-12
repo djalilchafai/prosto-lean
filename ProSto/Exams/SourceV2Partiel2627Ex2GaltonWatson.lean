@@ -219,7 +219,7 @@ def partielGWLaw : Measure ℕ :=
 
 instance partielGWLaw_isProbability : IsProbabilityMeasure partielGWLaw := by
   constructor
-  simp only [partielGWLaw, Measure.add_apply, Measure.smul_apply, measure_univ, smul_eq_mul,
+  simp only [partielGWLaw, add_apply, smul_apply, measure_univ, smul_eq_mul,
     mul_one]
   exact ENNReal.inv_two_add_inv_two
 
@@ -228,13 +228,13 @@ theorem partielGWLaw_integrable : Integrable (fun y : ℕ => (y : ℝ)) partielG
     exact (integrable_dirac (by simp)).smul_measure (by simp)
 
 theorem partielGWLaw_zero : partielGWLaw.real {0} = 1 / 2 := by
-  simp [partielGWLaw, measureReal_def, Measure.add_apply]
+  simp [partielGWLaw, measureReal_def, add_apply]
 
 theorem partielGWLaw_two : partielGWLaw.real {2} = 1 / 2 := by
-  simp [partielGWLaw, measureReal_def, Measure.add_apply]
+  simp [partielGWLaw, measureReal_def, add_apply]
 
 theorem partielGWLaw_support : partielGWLaw ({0, 2} : Set ℕ)ᶜ = 0 := by
-  simp [partielGWLaw, Measure.add_apply]
+  simp [partielGWLaw, add_apply]
 
 theorem partielGWLaw_mean : galtonWatsonOffspringMean partielGWLaw = 1 := by
   rw [galtonWatsonOffspringMean, partielGWLaw, integral_add_measure, integral_smul_measure,
@@ -548,13 +548,13 @@ theorem partiel2627_gw_converges_stationary (hM : IsGaltonWatsonModel P partielG
   obtain ⟨hmart, hnn, hE⟩ := partiel2627_gw_martingale hM
   have hbdd : ∀ n, eLpNorm (gwRealPopulation V n) 1 P ≤ 1 := by
     intro n
-    rw [eLpNorm_one_eq_lintegral_enorm (hmart.integrable n).aestronglyMeasurable]
+    rw [eLpNorm_one_eq_lintegral_eNorm (hmart.integrable n).aestronglyMeasurable]
     have : ∫⁻ ω, ‖gwRealPopulation V n ω‖ₑ ∂P =
         ∫⁻ ω, ENNReal.ofReal (gwRealPopulation V n ω) ∂P :=
-      lintegral_congr fun ω => Real.enorm_eq_ofReal (hnn n ω)
+      lintegral_congr fun ω => Real.eNorm_eq_ofReal (hnn n ω)
     rw [this, ← ofReal_integral_eq_lintegral_ofReal (hmart.integrable n)
       (ae_of_all _ (hnn n)), hE n, ENNReal.ofReal_one]
-  have hconv := hmart.submartingale.ae_tendsto_limitProcess hbdd
+  have hconv := hmart.submartingale.ae_tendsto_limitProcess ((iSup_le hbdd).trans_lt ENNReal.one_lt_top)
   have h1 : ∀ᵐ ω ∂P, ∃ c : ℝ, Tendsto (fun n => gwRealPopulation V n ω) atTop (𝓝 c) := by
     filter_upwards [hconv] with ω hω
     exact ⟨_, hω⟩

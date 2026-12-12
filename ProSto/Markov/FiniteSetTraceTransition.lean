@@ -76,7 +76,7 @@ theorem finiteSetTraceTransition_row_sum (K : E → E → ℝ≥0∞)
     (hmean : ∀ x∈F,canonicalMeanPositiveSetHit K hK F x<⊤) :
     ∀ x : F,∑' y : F,finiteSetTraceTransition K hK F x y=1 := by
   intro x
-  letI := (canonicalSourceLawFrom K hK x).probability
+  let := (canonicalSourceLawFrom K hK x).probability
   rw [finiteSetTraceTransition_row_sum_eq_hit_probability]
   apply (mem_ae_iff_prob_eq_one ?_).mp
   · exact canonical_positiveSetHit_ae_of_mean_lt_top K hK F x (hmean x x.prop)

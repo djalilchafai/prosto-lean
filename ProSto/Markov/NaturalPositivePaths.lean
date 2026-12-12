@@ -23,7 +23,7 @@ theorem countableKernelPower_pos_concat {E : Type*} [DecidableEq E]
     0 < countableKernelPower K (n + m) x y := by
   rw [greenCountableKernelPower_add]
   exact lt_of_lt_of_le (ENNReal.mul_pos (ne_of_gt hleft) (ne_of_gt hright))
-    (ENNReal.le_tsum (f := fun w => countableKernelPower K n x w * countableKernelPower K m w y) z)
+    (le_tsum (f := fun w => countableKernelPower K n x w * countableKernelPower K m w y) z)
 
 private theorem natural_power_up (K : ℕ → ℕ → ℝ≥0∞)
     (hup : ∀ x, 0 < K x (x + 1)) (n : ℕ) : 0 < countableKernelPower K n 0 n := by

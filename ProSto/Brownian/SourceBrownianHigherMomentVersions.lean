@@ -48,7 +48,8 @@ theorem brownian_continuous_versions_rational_probability {Ω E : Type*} [Measur
   have hevents : {ω | ∀ t : ℝ≥0, X t ω = Y t ω} =ᵐ[P]
       {ω | ∀ q : ℚ, 0 ≤ q → X (f q) ω = Y (f q) ω} := by
     filter_upwards [hx,hy] with ω hX hY
-    refine propext ⟨fun h q _ => h (f q),fun h t => ?_⟩
+    change (∀ t : ℝ≥0, X t ω = Y t ω) ↔ (∀ q : ℚ, 0 ≤ q → X (f q) ω = Y (f q) ω)
+    refine ⟨fun h q _ => h (f q),fun h t => ?_⟩
     have hr : (fun t => X t ω) ∘ f = (fun t => Y t ω) ∘ f := by
       funext q
       by_cases hq : 0≤q
@@ -63,7 +64,7 @@ theorem brownian_continuous_versions_rational_probability {Ω E : Type*} [Measur
     (ae_all_iff.mpr (fun q : ℚ => he (f q))).mono (fun _ hw q _ => hw q)
   have hu : {ω | ∀ q : ℚ, 0≤q → X (f q) ω=Y (f q) ω} =ᵐ[P] univ := by
     filter_upwards [hrat] with ω hω
-    exact propext ⟨fun _ => trivial,fun _ => hω⟩
+    exact ⟨fun _ => trivial,fun _ => hω⟩
   exact ⟨hevents,measure_congr hevents,(measure_congr hu).trans measure_univ⟩
 
 /-- All countably many higher-moment versions may be realized and compared

@@ -23,7 +23,7 @@ theorem sourceCtmc_actual_marked_prefix_on_states (S : SourceMarkovProcess Ω E)
       (sourceCtmcKilledPrefix r ∘ sourceCtmcActualMarkedPath S A) =
       (sourceCtmcGeneratorPrefixLaw S.initialLaw (sourceCtmcGenerator rate S.transition) x r).map
         (sourceCtmcPrefixFromDurations x r) := by
-  letI := S.probability
+  let := S.probability
   let C := S.trajectory ⁻¹' sourceCtmcFiniteJumpStateEvent x r
   have hC : MeasurableSet C := sourceCtmcFiniteJumpStateEvent_measurable S x r
   have hp := sourceCtmc_waits_positive_ae S.measure (fun k ω => S.trajectory ω k) A rate hr hlaw

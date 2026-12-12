@@ -21,7 +21,7 @@ namespace ProSto.Conditioning
     (hIndep : Indep C H P) (A D : Set Ω) (hA : MeasurableSet[B] A) (hD : MeasurableSet[C] D) :
     letI : MeasurableSpace Ω := mΩ
     (∫ ω in A ∩ D, X ω ∂P)=P.real D*(∫ ω in A, X ω ∂P) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hmT : Measurable[H] (A.indicator X) := hmX.indicator (hBH A hA)
   have hiT : Integrable (A.indicator X) P := hX.indicator (hB A hA)
   have hind : Indep C (MeasurableSpace.comap (A.indicator X) inferInstance) P :=
@@ -42,9 +42,9 @@ namespace ProSto.Conditioning
     ((∫ ω in A ∩ D, X ω ∂P)=P.real D*(∫ ω in A, X ω ∂P)) ∧
       ((∫ ω in A, X ω ∂P)=(∫ ω in A, Y ω ∂P)) ∧
       ((∫ ω in A ∩ D, Y ω ∂P)=P.real D*(∫ ω in A, Y ω ∂P)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let H := MeasurableSpace.comap X inferInstance ⊔ B
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hBH : B ≤ H := le_sup_right
   have hXH : Measurable[H] X := Measurable.of_comap_le le_sup_left
   have hy := sourceSignedCandidate_properties P B hB X hX

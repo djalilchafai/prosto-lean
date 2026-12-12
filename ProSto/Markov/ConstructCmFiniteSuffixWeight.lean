@@ -65,7 +65,7 @@ theorem constructCmEFinitePathWeight_glue_suffix
         b ⟨0, by omega⟩
       have hidx : (⟨n, by omega⟩ : Fin (n + 1)) = Fin.last n := Fin.ext rfl
       rw [hidx]
-      simp only [dif_pos (le_rfl : n ≤ n)]
+      simp only [dite_eq_left (le_rfl : n ≤ n)]
       exact hEnd
     · have hjPos : 0 < j.val := Nat.pos_of_ne_zero hj
       change (if h : n + j.val ≤ n then a ⟨n + j.val, by omega⟩

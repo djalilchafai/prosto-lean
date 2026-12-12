@@ -46,7 +46,7 @@ theorem poissonBus_clipped_density_atom (rate t : ℝ) (hr : 0 < rate) (ht : 0 �
 
 theorem poissonBus_backward_law_probability (rate t : ℝ) (hr : 0 < rate) :
     IsProbabilityMeasure (poissonBusBackwardLaw rate t) := by
-  letI := isProbabilityMeasure_expMeasure hr
+  let := isProbabilityMeasure_expMeasure hr
   unfold poissonBusBackwardLaw
   infer_instance
 
@@ -59,11 +59,11 @@ theorem poissonBus_backward_law_Ici (rate t u : ℝ) :
   · have he : (fun x : ℝ => min x t) ⁻¹' Ici u=Ici u := by
       ext x
       simp [le_min_iff,hu]
-    rw [he,if_pos hu]
+    rw [he,ite_eq_left hu]
   · have he : (fun x : ℝ => min x t) ⁻¹' Ici u=∅ := by
       ext x
       simp [le_min_iff,hu]
-    rw [he,if_neg hu,measure_empty]
+    rw [he,ite_eq_right hu,measure_empty]
 
 theorem poissonBus_exp_singleton (rate u : ℝ) : expMeasure rate {u}=0 := by
   change volume.withDensity (exponentialPDF rate) {u}=0
@@ -73,7 +73,7 @@ theorem poissonBus_exp_singleton (rate u : ℝ) : expMeasure rate {u}=0 := by
 theorem poissonBus_exp_Ici (rate u : ℝ) (hr : 0 < rate) :
     expMeasure rate (Ici u)=
       if 0 ≤ u then ENNReal.ofReal (Real.exp (-rate*u)) else 1 := by
-  letI := isProbabilityMeasure_expMeasure hr
+  let := isProbabilityMeasure_expMeasure hr
   by_cases hu : 0 ≤ u
   · have he : Ici u=Ioi u ∪ {u} := by
       ext x
@@ -84,7 +84,7 @@ theorem poissonBus_exp_Ici (rate u : ℝ) (hr : 0 < rate) :
         · exact Or.inl hlt
         · exact Or.inr (by linarith)
       · rintro (h|h) <;> linarith
-    rw [if_pos hu,he,measure_union (disjoint_left.mpr (by
+    rw [ite_eq_left hu,he,measure_union (disjoint_left.mpr (by
       intro x hx hxu
       have heq : x=u := mem_singleton_iff.mp hxu
       have hlt : u < x := hx
@@ -92,7 +92,7 @@ theorem poissonBus_exp_Ici (rate u : ℝ) (hr : 0 < rate) :
       (measurableSet_singleton u),poissonBus_exp_singleton,add_zero,
       ExponentialMemorylessnessForward.expMeasure_tail hr hu]
     simp only [neg_mul]
-  · rw [if_neg hu]
+  · rw [ite_eq_right hu]
     apply le_antisymm prob_le_one
     have hz : expMeasure rate (Ioi 0)=1 := by
       simpa using ExponentialMemorylessnessForward.expMeasure_tail hr (le_refl (0:ℝ))

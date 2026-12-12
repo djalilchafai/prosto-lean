@@ -230,7 +230,7 @@ variable {φ : LinftyTest P → ℝ} {C : ℝ}
 
 theorem setFun_of_meas (φ : LinftyTest P → ℝ) {A : Set Ω} (hA : MeasurableSet A) :
     setFun φ A = φ (indTest A hA) := by
-  unfold setFun; rw [dif_pos hA]
+  unfold setFun; rw [dite_eq_left hA]
 
 theorem setFun_union (hφ : ClusterFun φ C) {A B : Set Ω} (hA : MeasurableSet A)
     (hB : MeasurableSet B) (hAB : Disjoint A B) :
@@ -246,7 +246,7 @@ theorem setFun_null (hφ : ClusterFun φ C) {A : Set Ω} (hPA : P A = 0) : setFu
     have : ∀ᵐ ω ∂P, ω ∉ A := measure_eq_zero_iff_ae_notMem.1 hPA
     filter_upwards [this] with ω hω
     simp [indTest, boundedTest, hω]
-  · unfold setFun; rw [dif_neg hA]
+  · unfold setFun; rw [dite_eq_right hA]
 
 theorem setFun_finset (hφ : ClusterFun φ C) (f : ℕ → Set Ω) (hf : ∀ i, MeasurableSet (f i))
     (hd : Pairwise (Disjoint on f)) (s : Finset ℕ) :
@@ -267,7 +267,7 @@ theorem setFun_finset (hφ : ClusterFun φ C) (f : ℕ → Set Ω) (hf : ∀ i, 
 def toSignedMeasure (hφ : ClusterFun φ C) : SignedMeasure Ω where
   measureOf' := setFun φ
   empty' := hφ.setFun_null measure_empty
-  not_measurable' A hA := by unfold setFun; rw [dif_neg hA]
+  not_measurable' A hA := by unfold setFun; rw [dite_eq_right hA]
   m_iUnion' f hf hd := by
     classical
     set U := ⋃ i, f i with hU

@@ -16,7 +16,7 @@ theorem rejectionSampler_returned_measure_sum {α : Type*} [MeasurableSpace α]
   have he : {ω | rejectionSamplerReturned A v ω∈s} =ᵐ[rejectionSamplerIidLaw μ]
       ⋃ n, rejectionSamplerFirstMarked A (A∩v ⁻¹' s) n := by
     filter_upwards [rejectionSampler_termination_ae μ A hA hpos] with ω hω
-    exact propext (rejectionSampler_returned_event_iff A v s ω hω)
+    exact rejectionSampler_returned_event_iff A v s ω hω
   have hd : Pairwise (fun m n => Disjoint
       (rejectionSamplerFirstMarked A (A∩v ⁻¹' s) m)
       (rejectionSamplerFirstMarked A (A∩v ⁻¹' s) n)) := by
@@ -44,7 +44,6 @@ theorem rejectionSampler_index_geometric_hasLaw {α : Type*} [MeasurableSpace α
   have he : (rejectionSamplerIndex A) ⁻¹' {n} =ᵐ[rejectionSamplerIidLaw μ]
       rejectionSamplerFirstEvent A n := by
     filter_upwards [rejectionSampler_termination_ae μ A hA hpos] with ω ht
-    apply propext
     change rejectionSamplerIndex A ω=n ↔ ω∈rejectionSamplerFirstEvent A n
     constructor
     · intro hi

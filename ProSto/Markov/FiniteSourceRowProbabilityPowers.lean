@@ -32,7 +32,7 @@ theorem finiteSourceRowPower_eq_law_atom (K : E → E → ℝ)
     finiteSourceRowPower K (fun y => (ν {y}).toReal) n x=
       (sourceKernelLawMeasure (realKernelENN K) ν n {x}).toReal := by
   rw [sourceKernelLawMeasure_singleton]
-  letI := hν
+  let := hν
   have hp (y : E) : countableKernelPower (realKernelENN K) n y x≠⊤ := by
     rw [← ofReal_realKernelPower_eq_countableKernelPower K hK
       (realKernelPower_bounds_and_convolution_summable K hK hrow).2]

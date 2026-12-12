@@ -109,7 +109,7 @@ theorem source_delayed_sign_stopped_ui_counterexample (P : Measure Ω) [IsProbab
   have mass (j : ℕ) : P {ω | Z j ω=1} = (2:ℝ≥0∞)⁻¹ := by
     rw [(hl j).measure_eq (p:=fun x => x=1) (measurableSet_singleton _)]
     change simpleWalkSymmetricIncrementLaw {1} = _
-    norm_num [simpleWalkSymmetricIncrementLaw,Measure.smul_apply,Measure.add_apply,Measure.dirac_apply]
+    norm_num [simpleWalkSymmetricIncrementLaw,smul_apply,add_apply,Measure.dirac_apply]
   let A := {ω | ∀ j, Z j ω = 1}
   have hA (n : ℕ) : P A ≤ ((2:ℝ≥0∞)⁻¹)^n := by
     let E := fun j => {ω | Z j ω = 1}
@@ -156,8 +156,8 @@ theorem source_delayed_sign_model :
       iIndepFun (fun n (ω : ℕ → ℝ) => ω n) P ∧
       (∀ n, HasLaw (fun ω : ℕ → ℝ => ω n) simpleWalkSymmetricIncrementLaw P) := by
   let ν := simpleWalkSymmetricIncrementLaw
-  letI : IsProbabilityMeasure ν := ⟨by
-    simp [ν,simpleWalkSymmetricIncrementLaw,Measure.add_apply,Measure.smul_apply,ENNReal.inv_two_add_inv_two]⟩
+  let : IsProbabilityMeasure ν := ⟨by
+    simp [ν,simpleWalkSymmetricIncrementLaw,add_apply,smul_apply,ENNReal.inv_two_add_inv_two]⟩
   let P := Measure.infinitePi (fun _ : ℕ => ν)
   exact ⟨P,inferInstance,iIndepFun_infinitePi (X:=fun _ : ℕ => id) (fun _ => measurable_id),
     fun n => ⟨(measurable_pi_apply n).aemeasurable,Measure.infinitePi_map_eval _ n⟩⟩

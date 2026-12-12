@@ -63,7 +63,7 @@ private theorem gaussian_increment_square_integral
     rw [hLaw.variance_eq, variance_id_gaussianReal]
     exact congrArg (fun r : ℝ≥0 => (r : ℝ)) (Real.toNNReal_of_nonneg hdt)
   have hMem : MemLp X 2 P := hLaw.hasGaussianLaw.memLp_two
-  letI : IsProbabilityMeasure P := hLaw.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hLaw.isProbabilityMeasure
   rw [variance_eq_sub hMem] at hVariance
   simp only [hMean] at hVariance
   simpa [abs_pow] using hVariance
@@ -222,7 +222,7 @@ theorem quadratic_variation_centered_second_moment_bound
     (hStepBound : ∀ i ∈ Finset.range n, dt i ≤ mesh) :
     ∫ ω, ((∑ i ∈ Finset.range n, |increment i ω| ^ 2) - (v - u)) ^ 2 ∂P ≤
       2 * mesh * (v - u) := by
-  letI := hProbability
+  let := hProbability
   let Q : Ω → ℝ := fun ω => ∑ i ∈ Finset.range n, |increment i ω| ^ 2
   have hFourth (i : ℕ) (hi : i ∈ Finset.range n) :
       Integrable (fun ω => |increment i ω| ^ 4) P := by

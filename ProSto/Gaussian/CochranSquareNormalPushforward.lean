@@ -46,7 +46,7 @@ private theorem gaussianPDFReal_eq_squareJacobian_mul_halfGamma
     {x : ℝ} (hx : 0 < x) :
     gaussianPDFReal 0 1 x = (2 * x) * (gammaPDFReal (1 / 2) (1 / 2) (x ^ 2) / 2) := by
   have hsq := squareNormalChangeOfVariablesDensity_eq_gammaPDFReal (x ^ 2) (sq_pos_of_pos hx)
-  simp only [squareNormalChangeOfVariablesDensity, if_pos (sq_pos_of_pos hx)] at hsq
+  simp only [squareNormalChangeOfVariablesDensity, ite_eq_left (sq_pos_of_pos hx)] at hsq
   rw [Real.sqrt_sq hx.le] at hsq
   have hsymm : gaussianPDFReal 0 1 (-x) = gaussianPDFReal 0 1 x := by
     simp [gaussianPDFReal_def]
@@ -105,7 +105,7 @@ theorem lintegral_gaussianPDF_square_preimage_Ioi_eq_halfGamma
     rw [ENNReal.ofReal_mul (by positivity : 0 ≤ 2 * x)] at hOfReal
     change ENNReal.ofReal (gaussianPDFReal 0 1 x) = _
     have h2x : 0 < 2 * x := by positivity
-    rw [abs_of_pos h2x, if_pos (by simpa [squareMap] using hsqpos)]
+    rw [abs_of_pos h2x, ite_eq_left (by simpa [squareMap] using hsqpos)]
     simpa [squareMap, gaussianPDF] using hOfReal
   have hSourceJac :
       ∫⁻ x in s, gaussianPDF 0 1 x =
@@ -122,7 +122,7 @@ theorem lintegral_gaussianPDF_square_preimage_Ioi_eq_halfGamma
     refine lintegral_congr_ae ?_
     filter_upwards [ae_restrict_mem (hB.inter measurableSet_Ioi)] with y hy
     have hypos : 0 < y := hy.2
-    rw [if_pos hypos]
+    rw [ite_eq_left hypos]
   calc
     ∫⁻ x in squareMap ⁻¹' B ∩ Ioi (0 : ℝ), gaussianPDF 0 1 x =
         ∫⁻ x in s, gaussianPDF 0 1 x := by rfl

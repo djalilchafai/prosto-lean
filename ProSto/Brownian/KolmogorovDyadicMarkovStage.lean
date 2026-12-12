@@ -74,7 +74,7 @@ theorem kolcon_dyadic_edges_eventually
     rw [ENNReal.tsum_mul_left]
     exact ENNReal.mul_ne_top hc (tsum_geometric_lt_top.mpr hg).ne
   have hAsum : (∑' n, P (A n)) ≠ ∞ := ne_top_of_le_ne_top hsum
-    (ENNReal.tsum_le_tsum (fun n => kolcon_dyadic_edge_markov P n (D n) p ε γ hp c (hm n) (hbound n)))
+    (tsum_le_tsum (fun n => kolcon_dyadic_edge_markov P n (D n) p ε γ hp c (hm n) (hbound n)))
   filter_upwards [ae_eventually_notMem hAsum] with ω hω
   filter_upwards [hω] with n hn
   simpa only [A, mem_ofPred_eq, not_exists, not_le] using hn

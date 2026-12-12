@@ -16,7 +16,7 @@ namespace ProSto.Conditioning
     sourcePositiveConditionalCandidate P B hB (fun ω => ENNReal.ofReal (X ω))
       (ENNReal.measurable_ofReal.comp hm) =ᵐ[P]
       fun ω => ENNReal.ofReal (sourceSignedConditionalCandidate P B hB X hX ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (sourcePositiveCandidate_congr_ae P B hB _ _
     (ENNReal.measurable_ofReal.comp hm) (sourceIntegrableOfReal_measurable P X hX)
     (sourceIntegrableOfReal_ae_eq P X hX).symm).trans
@@ -30,11 +30,11 @@ namespace ProSto.Conditioning
     (hXp : 0 ≤ᵐ[P] X) (hZp : 0 ≤ᵐ[P] Z) :
     sourceSignedConditionalCandidate P B hB (fun ω => X ω*Z ω) hXZ =ᵐ[P]
       fun ω => Z ω*sourceSignedConditionalCandidate P B hB X hX ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hmZ : Measurable[mΩ] Z := hZ.mono hB le_rfl
   have hmXZ : Measurable[mΩ] (fun ω => X ω*Z ω) := hmX.mul hmZ
   have hmZp : Measurable[B] (fun ω => ENNReal.ofReal (Z ω)) := by
-    letI : MeasurableSpace Ω := B
+    let : MeasurableSpace Ω := B
     exact ENNReal.measurable_ofReal.comp hZ
   have hprod : (fun ω => ENNReal.ofReal (X ω)*ENNReal.ofReal (Z ω)) =ᵐ[P]
       fun ω => ENNReal.ofReal (X ω*Z ω) := by

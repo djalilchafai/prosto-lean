@@ -13,7 +13,7 @@ def continuousLocal_compactInputPath {Ω : Type*} [MeasurableSpace Ω]
     (T : ℝ≥0) (ω : Ω) : C(Icc (0 : ℝ≥0) T,ℝ) := by
   classical
   exact if hω : ω ∈ continuousLocal_continuityBadSet P M hc then 0 else
-    ⟨fun t => M t ω,(continuousLocal_good_continuous P M hc ω hω).comp continuous_subtype_val⟩
+    ⟨fun t => M t ω,(continuousLocal_good_continuous P M hc ω hω).comp continuous_subtypeVal⟩
 
 lemma continuousLocal_compactInputPath_ae {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (M : ℝ≥0 → Ω → ℝ) (hc : ∀ᵐ ω ∂P, Continuous (fun t => M t ω))
@@ -24,7 +24,7 @@ lemma continuousLocal_compactInputPath_ae {Ω : Type*} [MeasurableSpace Ω]
     simpa using continuousLocal_continuityBadSet_null P M hc
   filter_upwards [hne] with ω hω
   intro t
-  simp only [continuousLocal_compactInputPath,dif_neg hω]
+  simp only [continuousLocal_compactInputPath,dite_eq_right hω]
   rfl
 
 lemma continuousLocal_compactInputPath_measurable {Ω : Type*} [MeasurableSpace Ω]

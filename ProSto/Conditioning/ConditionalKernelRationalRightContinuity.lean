@@ -63,7 +63,7 @@ private theorem jointRationalHalfLineDensity_eq_iInf_seq_ae
   have hνFinite : IsFiniteMeasure ν := by
     dsimp [ν, jointFirstMarginal]
     infer_instance
-  letI : IsFiniteMeasure ν := hνFinite
+  let : IsFiniteMeasure ν := hνFinite
   have hfMeas : ∀ n, Measurable (f n) := by
     intro n
     exact (exists_jointRationalHalfLineDensity ρ (rationalThresholdAbove r n)).1
@@ -187,7 +187,7 @@ private theorem jointRationalHalfLineDensity_eq_iInf_seq_ae
     rw [hA B hB]
     have hDensity := exists_jointRationalHalfLineDensity ρ r
     exact (jointRationalHalfLineSubmeasure_apply ρ r hB).trans (hDensity.2.2 B hB)
-  letI : SigmaFinite ν := inferInstance
+  let : SigmaFinite ν := inferInstance
   have hDensityMeas : Measurable (jointRationalHalfLineDensity ρ r) :=
     (exists_jointRationalHalfLineDensity ρ r).1
   have hEq : g =ᵐ[ν] jointRationalHalfLineDensity ρ r :=

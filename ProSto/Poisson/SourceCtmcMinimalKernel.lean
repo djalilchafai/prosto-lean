@@ -53,15 +53,16 @@ theorem ctmcMinTerm_measurable (n : ℕ) (x y : E) :
     · exact (Real.measurable_exp.comp (measurable_const.mul measurable_id).neg).ennreal_ofReal
     · exact measurable_const
   | succ n ih =>
-    have hS : MeasurableSet {q : ℝ × ℝ | 0 < q.2 ∧ q.2 ≤ q.1} :=
-      (measurableSet_lt measurable_const measurable_snd).inter
+    have hS : MeasurableSet {q : ℝ × ℝ | 0 < q.2 ∧ q.2 ≤ q.1} := by
+      rw [Set.ofPred_and]
+      exact (measurableSet_lt measurable_const measurable_snd).inter
         (measurableSet_le measurable_snd measurable_fst)
     have hG : Measurable (fun q : ℝ × ℝ => {q : ℝ × ℝ | 0 < q.2 ∧ q.2 ≤ q.1}.indicator
         (fun q => exponentialPDF (lam x) q.2 *
           ∑' z, K x z * ctmcMinTerm lam K n (q.1 - q.2) z y) q) := by
       refine Measurable.indicator ?_ hS
       refine ((measurable_exponentialPDF' _).comp measurable_snd).mul ?_
-      exact Measurable.ennreal_tsum fun z => measurable_const.mul
+      exact Measurable.tsum fun z => measurable_const.mul
         ((ih z y).comp (measurable_fst.sub measurable_snd))
     have := hG.lintegral_prod_right' (ν := volume)
     convert this using 1
@@ -73,11 +74,11 @@ theorem ctmcMinTerm_measurable (n : ℕ) (x y : E) :
 theorem ctmcMinTerm_integrand_measurable (n : ℕ) (x y : E) (c : ℝ) :
     Measurable (fun s => exponentialPDF (lam x) s *
       ∑' z, K x z * ctmcMinTerm lam K n (c - s) z y) :=
-  (measurable_exponentialPDF' _).mul (Measurable.ennreal_tsum fun z => measurable_const.mul
+  (measurable_exponentialPDF' _).mul (Measurable.tsum fun z => measurable_const.mul
     ((ctmcMinTerm_measurable lam K n z y).comp (measurable_const.sub measurable_id)))
 
 theorem ctmcMinKernel_measurable (x y : E) : Measurable (fun t => ctmcMinKernel lam K t x y) :=
-  Measurable.ennreal_tsum fun n => ctmcMinTerm_measurable lam K n x y
+  Measurable.tsum fun n => ctmcMinTerm_measurable lam K n x y
 
 /-- The exponential density on `(0,∞)`. -/
 theorem exponentialPDF_of_pos' {r s : ℝ} (hs : 0 < s) :
@@ -163,7 +164,7 @@ theorem ctmcMinTerm_add (hlam : ∀ x, 0 < lam x) (n : ℕ) :
       have hmeas : ∀ k w, Measurable (fun u => (exponentialPDF (lam x) u *
           ∑' z, K x z * ctmcMinTerm lam K k (s - u) z w) * ctmcMinTerm lam K (n - k) t w y) :=
         fun k w => (ctmcMinTerm_integrand_measurable lam K k x w s).mul_const _
-      rw [lintegral_finsetSum _ (fun k _ => Measurable.ennreal_tsum fun w => hmeas k w)]
+      rw [lintegral_finsetSum _ (fun k _ => Measurable.tsum fun w => hmeas k w)]
       refine Finset.sum_congr rfl fun k _ => ?_
       rw [lintegral_tsum (fun w => (hmeas k w).aemeasurable)]
       refine tsum_congr fun w => ?_

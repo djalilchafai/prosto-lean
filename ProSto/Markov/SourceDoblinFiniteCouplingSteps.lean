@@ -82,13 +82,13 @@ theorem doblin_filtered_eq_killed (C : Ξ → Ξ → ℝ≥0∞) (zs : Ξ) (ν :
   intro a _
   unfold doblinKilledPathWeight
   by_cases h : ∀ i : Fin k, a i.succ ≠ zs
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     congr 1
     apply Finset.prod_congr rfl
     intro i _
     simp [doblinKilledKernel, h i]
-  · rw [if_neg h]
-    push_neg at h
+  · rw [ite_eq_right h]
+    push Not at h
     obtain ⟨i, hi⟩ := h
     rw [Finset.prod_eq_zero (Finset.mem_univ i) (by simp [doblinKilledKernel, hi]), mul_zero]
 
@@ -159,8 +159,8 @@ theorem source_doblin_coupling_tail_path_sum (K : E → E → ℝ) (hK : ∀ x y
         μ {y} * ∏ i : Fin k, Z.transition (a i.castSucc) (a i.succ) ∧
     Z.measure {ω | ∀ i : Fin k, Z.trajectory ω (i.val + 1) ≠ zs} ≤ ENNReal.ofReal ((1 - ε ^ 2) ^ k) := by
   intro Z zs
-  letI := S.probability
-  letI := R.probability
+  let := S.probability
+  let := R.probability
   have hε1 : ε ≤ 1 := (hmin x x).trans ((realKernelPower_bounds_and_convolution_summable K hK hrow).1 r x x).2
   -- inclusion
   have hincl : (S.measure.prod R.measure) {ω | (k : WithTop ℕ) < independentMeetingTime S R ω} ≤
@@ -180,7 +180,7 @@ theorem source_doblin_coupling_tail_path_sum (K : E → E → ℝ) (hK : ∀ x y
   have hset : {ω | ∀ i : Fin k, Z.trajectory ω (i.val + 1) ≠ zs} =
       ⋃ a ∈ F, {ω | ∀ i : Fin (k + 1), Z.trajectory ω i.val = a i} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, F, Finset.mem_filter, Finset.mem_univ, true_and,
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, F, Finset.mem_filter, Finset.mem_univ, true_and,
       exists_prop]
     constructor
     · intro h

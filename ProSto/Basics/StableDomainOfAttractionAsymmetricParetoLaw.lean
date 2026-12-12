@@ -14,9 +14,9 @@ def stableDomainAsymmetricParetoLaw (α : ℝ) (p q : ℝ≥0) : Measure ℝ :=
 
 theorem stableDomainAsymmetricParetoLaw_probability (α : ℝ) (hα : 0 < α)
     (p q : ℝ≥0) (hpq : p+q=1) : IsProbabilityMeasure (stableDomainAsymmetricParetoLaw α p q) := by
-  letI : IsProbabilityMeasure (paretoMeasure 1 α) := isProbabilityMeasure_paretoMeasure (by norm_num) hα
+  let : IsProbabilityMeasure (paretoMeasure 1 α) := isProbabilityMeasure_paretoMeasure (by norm_num) hα
   constructor
-  simp only [stableDomainAsymmetricParetoLaw,Measure.add_apply,Measure.smul_apply,
+  simp only [stableDomainAsymmetricParetoLaw,add_apply,smul_apply,
     measure_univ,smul_eq_mul,mul_one]
   change (p : ℝ≥0∞)*1+(q : ℝ≥0∞)*1=1
   simpa only [mul_one,ENNReal.coe_add,ENNReal.coe_one] using congrArg (fun x : ℝ≥0 => (x : ℝ≥0∞)) hpq
@@ -24,7 +24,7 @@ theorem stableDomainAsymmetricParetoLaw_probability (α : ℝ) (hα : 0 < α)
 theorem stableDomain_asymmetric_pareto_positive_tail (α : ℝ) (hα : 0 < α)
     (p q : ℝ≥0) (x : ℝ) (hx : 1 ≤ x) :
     stableDomainPositiveTail (stableDomainAsymmetricParetoLaw α p q) x = (p : ℝ)*x^(-α) := by
-  letI : IsProbabilityMeasure (paretoMeasure 1 α) := isProbabilityMeasure_paretoMeasure (by norm_num) hα
+  let : IsProbabilityMeasure (paretoMeasure 1 α) := isProbabilityMeasure_paretoMeasure (by norm_num) hα
   unfold stableDomainPositiveTail stableDomainAsymmetricParetoLaw
   rw [measureReal_add_apply,measureReal_nnreal_smul_apply,measureReal_nnreal_smul_apply]
   change (p : ℝ)*stableDomainPositiveTail (paretoMeasure 1 α) x+
@@ -35,7 +35,7 @@ theorem stableDomain_asymmetric_pareto_positive_tail (α : ℝ) (hα : 0 < α)
 theorem stableDomain_asymmetric_pareto_negative_tail (α : ℝ) (hα : 0 < α)
     (p q : ℝ≥0) (x : ℝ) (hx : 1 ≤ x) :
     stableDomainNegativeTail (stableDomainAsymmetricParetoLaw α p q) x = (q : ℝ)*x^(-α) := by
-  letI : IsProbabilityMeasure (paretoMeasure 1 α) := isProbabilityMeasure_paretoMeasure (by norm_num) hα
+  let : IsProbabilityMeasure (paretoMeasure 1 α) := isProbabilityMeasure_paretoMeasure (by norm_num) hα
   unfold stableDomainNegativeTail stableDomainAsymmetricParetoLaw
   rw [measureReal_add_apply,measureReal_nnreal_smul_apply,measureReal_nnreal_smul_apply]
   change (p : ℝ)*stableDomainNegativeTail (paretoMeasure 1 α) x+
@@ -46,7 +46,7 @@ theorem stableDomain_asymmetric_pareto_negative_tail (α : ℝ) (hα : 0 < α)
 theorem stableDomain_asymmetric_pareto_absolute_tail (α : ℝ) (hα : 0 < α)
     (p q : ℝ≥0) (hpq : p+q=1) (x : ℝ) (hx : 1 ≤ x) :
     stableDomainAbsoluteTail (stableDomainAsymmetricParetoLaw α p q) x = x^(-α) := by
-  letI := stableDomainAsymmetricParetoLaw_probability α hα p q hpq
+  let := stableDomainAsymmetricParetoLaw_probability α hα p q hpq
   rw [stableDomain_absolute_tail_split _ x (by linarith),
     stableDomain_asymmetric_pareto_positive_tail α hα p q x hx,
     stableDomain_asymmetric_pareto_negative_tail α hα p q x hx,← add_mul]

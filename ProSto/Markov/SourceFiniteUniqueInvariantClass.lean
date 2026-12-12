@@ -15,8 +15,8 @@ private theorem finiteClassMeasure_atom (K : E → E → ℝ≥0∞) (hr : ∀ x
     sourceRecurrentClassMeasure K hr q {x} = sourceRecurrentClassLaw K hr q x := by
   rw [sourceRecurrentClassMeasure,Measure.sum_apply _ (measurableSet_singleton x)]
   rw [tsum_eq_single x]
-  · simp [Measure.smul_apply]
-  · intro y hy;simp [Measure.smul_apply,Measure.dirac_apply,hy]
+  · simp [smul_apply]
+  · intro y hy;simp [smul_apply,Measure.dirac_apply,hy]
 
 theorem finite_unique_invariant_probability_iff_one_class (S : SourceMarkovProcess Ω E) :
     let K := S.transition
@@ -28,7 +28,7 @@ theorem finite_unique_invariant_probability_iff_one_class (S : SourceMarkovProce
   let C := sourceRecurrentClassIndex K hr
   have law (q : C) : IsProbabilityMeasure (sourceRecurrentClassMeasure K hr q) ∧
       chapterInvariantMeasure K (sourceRecurrentClassMeasure K hr q) := by
-    letI := sourceRecurrentClassMeasure_probability K hr q
+    let := sourceRecurrentClassMeasure_probability K hr q
     refine ⟨inferInstance,NeZero.ne _,fun _ => measure_ne_top _ _,?_⟩
     simpa only [finiteClassMeasure_atom] using (sourceRecurrentClassLaw_properties K hr q).1
   obtain ⟨x,hx⟩ := finite_source_recurrent_nonempty S

@@ -21,19 +21,19 @@ theorem stableLevyCompoundPath_conditional_fourier (μ : Measure ℝ) [IsProbabi
       MeasurableSpace.comap (fun ω : StableLevyCompoundPathSample => fun i : Fin (k+1) => sourcePoissonCount ω.1.val (u i)) inferInstance] =ᵐ[stableLevyCompoundPathInput μ rate]
       (fun ω => ∏ j : Fin k, charFun μ (θ j)^
         (sourcePoissonCount ω.1.val (u j.succ)-sourcePoissonCount ω.1.val (u j.castSucc))) := by
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   let Q := stableLevyCompoundPathInput μ rate
   let C : StableLevyCompoundPathSample → (Fin (k+1) → ℕ) := fun ω i => sourcePoissonCount ω.1.val (u i)
   let G : (Fin (k+1) → ℕ) → (ℕ → ℝ) → ℂ := fun c z => ∏ j : Fin k,
     Complex.exp (((((∑ i ∈ Finset.range (c j.succ),z i)-(∑ i ∈ Finset.range (c j.castSucc),z i))*θ j : ℝ) : ℂ)*Complex.I)
   have hC : Measurable C := measurable_pi_iff.mpr (fun i => (measurable_sourcePoissonCount _).comp
-    (measurable_subtype_coe.comp measurable_fst))
+    (measurable_subtypeVal.comp measurable_fst))
   have hG (c : Fin (k+1) → ℕ) : Measurable (G c) := by dsimp only [G];fun_prop
   have hGN (c : Fin (k+1) → ℕ) (z : ℕ → ℝ) : ‖G c z‖ ≤ 1 := by
     simp [G,Complex.norm_prod,Complex.norm_exp]
   have hCX : IndepFun C Prod.snd Q := indepFun_prod
-    (measurable_pi_iff.mpr (fun i => (measurable_sourcePoissonCount _).comp measurable_subtype_coe)) measurable_id
+    (measurable_pi_iff.mpr (fun i => (measurable_sourcePoissonCount _).comp measurable_subtypeVal)) measurable_id
   have hh := stableLevy_countable_independent_selection_condExp Q C hC Prod.snd measurable_snd hCX G hG 1 hGN
   have hM : Q.map Prod.snd = stableLevyOriginalIidLaw μ :=
     (measurePreserving_snd : MeasurePreserving Prod.snd Q (stableLevyOriginalIidLaw μ)).map_eq

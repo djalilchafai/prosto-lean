@@ -44,7 +44,7 @@ theorem stableLevyTruncatedJumpMeasure_cdf (α p ε x : ℝ)
     (stableLevyTruncatedJumpMeasure α p ε).real (Iic x) =
       stableDomainRestrictedLimitCdf α p ε x := by
   let Q := stableLevyTruncatedJumpMeasure α p ε
-  letI := stableLevyTruncatedJumpMeasure_finite α p ε hα hp0 hp1 hε
+  let := stableLevyTruncatedJumpMeasure_finite α p ε hα hp0 hp1 hε
   have hQ : Q.restrict {y : ℝ | ε < |y|} = Q := by
     change ((stableLevyJumpMeasure α p).restrict {y : ℝ | ε < |y|}).restrict _ = _
     rw [Measure.restrict_restrict (by measurability),inter_self]

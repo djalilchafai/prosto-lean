@@ -58,9 +58,12 @@ theorem poisson_arrival_snoc_cone (n : ℕ) (t : ℝ) (w : Fin n → ℝ) :
 theorem poissonArrivalOrderedDensity_measurable (rate : ℝ) (n : ℕ) :
     Measurable (poissonArrivalOrderedDensity rate n) := by
   classical
+  have hS : MeasurableSet {t : Fin (n+1) → ℝ | 0 < t 0 ∧ StrictMono t} := by
+    rw [Set.ofPred_and]
+    exact (measurableSet_lt measurable_const (measurable_pi_apply 0)).inter
+      (poisson_strict_order_measurable (n+1))
   exact (ENNReal.measurable_ofReal.comp (measurable_const.mul
     (Real.measurable_exp.comp (measurable_const.mul (measurable_pi_apply (Fin.last n))).neg))).ite
-      ((measurableSet_lt measurable_const (measurable_pi_apply 0)).inter
-        (poisson_strict_order_measurable (n+1))) measurable_const
+      hS measurable_const
 
 end ProSto.Poisson

@@ -23,7 +23,6 @@ theorem poissonBus_count_dependent_on_waits
   have he : ((fun ω => sourcePoissonCount (fun i => E i ω) t) ⁻¹' {0} ∩ E 0 ⁻¹' Ioi t)
       =ᵐ[P] {ω | sourcePoissonCount (fun i => E i ω) t=0} := by
     filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind] with ω hw
-    apply propext
     change ((sourcePoissonCount (fun i => E i ω) t=0 ∧ t < E 0 ω) ↔
       sourcePoissonCount (fun i => E i ω) t=0)
     constructor

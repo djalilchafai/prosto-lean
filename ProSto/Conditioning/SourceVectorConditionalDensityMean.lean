@@ -57,7 +57,7 @@ theorem source_vector_conditionalDensity_mean
       _ = (P.map Y) ⊗ₘ K := by rw [hMarginal]
   have hK : IsMarkovKernel K :=
     sourceDominatedReferenceGenericMarkovKernel_isMarkovKernel μ f hf x₀
-  letI : IsMarkovKernel K := hK
+  let : IsMarkovKernel K := hK
   exact (conditionalKernel_original_integrable_mean P X Y hX hY K hJoint
     (fun x => x) stronglyMeasurable_id hXInt).2
 

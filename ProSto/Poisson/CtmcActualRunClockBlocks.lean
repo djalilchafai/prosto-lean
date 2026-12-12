@@ -12,7 +12,7 @@ namespace ProSto.Poisson
 theorem sourceCtmc_finite_exp_sum_law (rate : ℝ) (hr : 0 < rate) (m : ℕ) :
     HasLaw (fun w : Fin (m+1) → ℝ => ∑ i, w i)
       (gammaMeasure ((m : ℝ)+1) rate) (Measure.pi (fun _ : Fin (m+1) => expMeasure rate)) := by
-  letI := isProbabilityMeasure_expMeasure hr
+  let := isProbabilityMeasure_expMeasure hr
   let W := sourcePoissonWaitLaw rate
   have hv : HasLaw (fun w : ℕ → ℝ => fun i : Fin (m+1) => w i.val)
       (Measure.pi (fun _ : Fin (m+1) => expMeasure rate)) W := by
@@ -20,7 +20,7 @@ theorem sourceCtmc_finite_exp_sum_law (rate : ℝ) (hr : 0 < rate) (m : ℕ) :
     exact (Measure.map_infinitePi_infinitePi_of_inj
       (P := fun _ : ℕ => expMeasure rate) (f := fun i : Fin (m+1) => i.val)
       (by intro i j h; exact Fin.ext h)).trans (Measure.infinitePi_eq_pi _)
-  letI := sourcePoissonWaitLaw_isProbability rate hr
+  let := sourcePoissonWaitLaw_isProbability rate hr
   have hs := hasLaw_partialSum_exp_iid W (fun i w => w i) rate hr
     (sourcePoissonWaitLaw_independent rate hr) (sourcePoissonWaitLaw_coordinate_law rate hr) m
   have hm : Measurable (fun w : Fin (m+1) → ℝ => ∑ i, w i) := by fun_prop
@@ -88,12 +88,12 @@ theorem sourceCtmcFixedRunSums_law (P : Measure Ω) [IsProbabilityMeasure P]
     (x : ℕ → E) (m : ℕ → ℕ) (r : ℕ) :
     HasLaw (sourceCtmcFixedRunSums A x m r)
       (Measure.pi (fun j : Fin r => gammaMeasure ((m j.val : ℝ)+1) (rate (x j.val)))) P := by
-  letI : ∀ q : E × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) := fun q => isProbabilityMeasure_expMeasure (hr q.1)
-  letI : ∀ j : Fin r, ∀ _ : Fin (m j.val+1), IsProbabilityMeasure (expMeasure (rate (x j.val))) :=
+  let : ∀ q : E × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) := fun q => isProbabilityMeasure_expMeasure (hr q.1)
+  let : ∀ j : Fin r, ∀ _ : Fin (m j.val+1), IsProbabilityMeasure (expMeasure (rate (x j.val))) :=
     fun j _ => isProbabilityMeasure_expMeasure (hr (x j.val))
   let X : (j : Fin r) → Fin (m j.val+1) → Type := fun _ _ => ℝ
   let μ : (j : Fin r) → Fin (m j.val+1) → Measure ℝ := fun j _ => expMeasure (rate (x j.val))
-  letI : ∀ (j : Fin r) (i : Fin (m j.val+1)), IsProbabilityMeasure (μ j i) :=
+  let : ∀ (j : Fin r) (i : Fin (m j.val+1)), IsProbabilityMeasure (μ j i) :=
     fun j _ => isProbabilityMeasure_expMeasure (hr (x j.val))
   have hraw := (hi.precomp (sourceCtmcRunCoordinate_injective x m r)).hasLaw_infinitePi
     (fun q => hlaw (sourceCtmcRunCoordinate x m r q))
@@ -107,9 +107,9 @@ theorem sourceCtmcFixedRunSums_law (P : Measure Ω) [IsProbabilityMeasure P]
     (Measure.infinitePi (fun j : Fin r => Measure.infinitePi (μ j))) P at hv
   have hinner (j : Fin r) : Measure.infinitePi (μ j) = Measure.pi (μ j) :=
     Measure.infinitePi_eq_pi (μ j) (hμ := fun _ => isProbabilityMeasure_expMeasure (hr (x j.val)))
-  letI : ∀ j : Fin r, IsProbabilityMeasure (Measure.infinitePi (μ j)) := fun j => by
+  let : ∀ j : Fin r, IsProbabilityMeasure (Measure.infinitePi (μ j)) := fun j => by
     change IsProbabilityMeasure (Measure.infinitePi (fun _ : Fin (m j.val+1) => expMeasure (rate (x j.val))))
-    letI := isProbabilityMeasure_expMeasure (hr (x j.val))
+    let := isProbabilityMeasure_expMeasure (hr (x j.val))
     infer_instance
   rw [Measure.infinitePi_eq_pi] at hv
   simp_rw [hinner] at hv
@@ -119,7 +119,7 @@ theorem sourceCtmcFixedRunSums_law (P : Measure Ω) [IsProbabilityMeasure P]
       (Measure.pi (fun j : Fin r => Measure.pi (μ j))) := by
     refine ⟨hsummeas.aemeasurable,?_⟩
     have hs (j : Fin r) := sourceCtmc_finite_exp_sum_law (rate (x j.val)) (hr (x j.val)) (m j.val)
-    letI (j : Fin r) : IsFiniteMeasure ((Measure.pi (μ j)).map (fun v => ∑ i, v i)) := by
+    let (j : Fin r) : IsFiniteMeasure ((Measure.pi (μ j)).map (fun v => ∑ i, v i)) := by
       rw [(hs j).map_eq]
       exact (hs j).isFiniteMeasure_iff.mp inferInstance
     rw [Measure.pi_map_pi (fun j => (show Measurable (fun v : Fin (m j.val+1) → ℝ => ∑ i, v i) by fun_prop).aemeasurable)]

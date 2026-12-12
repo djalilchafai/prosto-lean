@@ -28,7 +28,7 @@ theorem brownian_partition_moment_display {Ω : Type*} [MeasurableSpace Ω]
   let dt := fun i => δ.point (i+1)-δ.point i
   let Q := brownianPartitionQuadraticVariation (fun t => B t.toNNReal) δ
   let n := δ.numSteps
-  haveI : IsProbabilityMeasure P := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
   have law (i) : HasLaw (X i) (gaussianReal 0 (dt i).toNNReal) P :=
     bmvar_partition_increment_law hB δ hu i
   have hn (i) : 0 ≤ dt i := sub_nonneg.mpr (δ.point_monotone (Nat.le_succ _))

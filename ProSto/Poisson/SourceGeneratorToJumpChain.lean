@@ -90,15 +90,15 @@ theorem generator_construct_chain_and_waits
   let K := fun x y => ENNReal.ofReal (generatorEmbeddedEntry Q x y)
   have ne : Nonempty E := by
     by_contra he
-    letI : IsEmpty E := not_nonempty_iff.mp he
+    let : IsEmpty E := not_nonempty_iff.mp he
     simpa using hν
   let L := canonicalSourceLaw ν hν K hK (Classical.choice ne)
   let M := Measure.infinitePi (fun q : E × ℕ => expMeasure (r q.1))
-  haveI (q : E × ℕ) : IsProbabilityMeasure (expMeasure (r q.1)) := isProbabilityMeasure_expMeasure (hr q.1)
-  haveI : IsProbabilityMeasure M := by dsimp [M]; infer_instance
+  have (q : E × ℕ) : IsProbabilityMeasure (expMeasure (r q.1)) := isProbabilityMeasure_expMeasure (hr q.1)
+  have : IsProbabilityMeasure M := by dsimp [M]; infer_instance
   let P := L.measure.prod M
-  haveI : IsProbabilityMeasure L.measure := L.probability
-  haveI : IsProbabilityMeasure P := by dsimp [P]; infer_instance
+  have : IsProbabilityMeasure L.measure := L.probability
+  have : IsProbabilityMeasure P := by dsimp [P]; infer_instance
   let S := sourceMarkovProcess_of_trajectory_law P inferInstance Prod.fst measurable_fst L
     (show P.map Prod.fst=L.measure from measurePreserving_fst.map_eq)
   let A := fun (q : E × ℕ) (ω : Ω) => ω.2 q
@@ -184,11 +184,11 @@ theorem source_generator_ctmc_existence
   intro Ω
   obtain ⟨S,A,r,hν',hQ,hr,hA,hl,hi,hI,hmove,habs,hrEq,hKEq⟩ := generator_construct_chain_and_waits Q hoff hrow ν hν
   refine ⟨S,A,r,hν',hQ,hrEq,hKEq,hl,hi,hI,?_,habs,?_,?_⟩
-  · letI := S.probability
+  · let := S.probability
     filter_upwards [sourceCtmc_waits_positive_ae S.measure (fun k ω => S.trajectory ω k) A r hr hl] with ω hp
     exact generator_path_before_lifetime S A ω hp
   · intro x hx
-    letI := S.probability
+    let := S.probability
     filter_upwards [sourceCtmc_waits_positive_ae S.measure (fun k ω => S.trajectory ω k) A r hr hl,
       habs x hx] with ω hp hz
     intro t t' hle ht' hstate

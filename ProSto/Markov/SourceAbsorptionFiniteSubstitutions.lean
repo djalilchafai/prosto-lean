@@ -38,7 +38,7 @@ theorem absorption_residual_as_word_sum (K : E → E → ℝ≥0∞) (F : Set E)
   | zero => simp [finiteHittingResidual,hx,avoidanceWordPayoff,Fin.last_zero]
   | succ n ih =>
     rw [← (Fin.consEquiv (fun _ : Fin (n+1) => ↥(Fᶜ : Set E))).tsum_eq,
-      ENNReal.tsum_prod']
+      tsum_prod']
     change _ = ∑' y : ↥(Fᶜ : Set E), ∑' w : Fin n → ↥(Fᶜ : Set E),
       avoidanceWordPayoff K F a x (Fin.cons y w)
     simp_rw [avoidanceWordPayoff_cons,ENNReal.tsum_mul_left]
@@ -62,7 +62,7 @@ theorem absorption_solution_split (x : E) (hx : x ∉ F) :
     a x = (∑' y : F, K x y) + ∑' y : ↥(Fᶜ : Set E), K x y * a y := by
   classical
   rw [hstep x hx,tsum_subtype F (fun y => K x y),
-    tsum_subtype (Fᶜ : Set E) (fun y => K x y * a y),← ENNReal.tsum_add]
+    tsum_subtype (Fᶜ : Set E) (fun y => K x y * a y),← tsum_add]
   apply tsum_congr
   intro y
   by_cases hy : y ∈ F <;> simp [Set.indicator,hy,ha]
@@ -117,7 +117,6 @@ theorem absorption_finite_substitution_and_limit [DecidableEq E] (x : E) (hx : x
     rw [← measure_biUnion_finset hd (fun t _ => firstHit_fiber_measurable F t)]
     apply measure_congr
     filter_upwards [h0] with w hw
-    apply propext
     simp only [Set.mem_iUnion,Finset.mem_Icc,Set.mem_ofPred_eq,H]
     cases ht : T w with
     | top => simp

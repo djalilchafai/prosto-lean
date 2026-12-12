@@ -45,7 +45,7 @@ theorem sourcePoisson_dyadic_shift_factorization
   have hmass : P (A ∩ {ω | T ω < ∞}) = ∑' k : ℕ, P (A ∩ C k) := by
     rw [hApart, measure_iUnion hAdis hAC]
   ext D hD
-  rw [Measure.map_apply hf hD, Measure.restrict_apply (hD.preimage hf), Measure.smul_apply]
+  rw [Measure.map_apply hf hD, Measure.restrict_apply (hD.preimage hf), smul_apply]
   let R := fun k : ℕ => (sourcePoissonIidShift E (s k) ⁻¹' D) ∩ (A ∩ C k)
   have hR (k : ℕ) : MeasurableSet (R k) :=
     (hD.preimage ((measurable_sourcePoissonShiftedPath (s k)).comp (Measurable.of_eval hE))).inter (hAC k)
@@ -71,7 +71,7 @@ theorem sourcePoisson_dyadic_shift_factorization
     have he := congrArg (fun μ : Measure (ℝ≥0 → ℕ) => μ D)
       (sourcePoisson_weak_restricted_shift P E hE rate hr hlaw hind (s k) (A ∩ C k) (hACpast k))
     rw [Measure.map_apply (hdet k) hD,
-      Measure.restrict_apply (hD.preimage (hdet k)), Measure.smul_apply] at he
+      Measure.restrict_apply (hD.preimage (hdet k)), smul_apply] at he
     exact he
   simp_rw [hfactor]
   rw [ENNReal.tsum_mul_right, ← hmass]

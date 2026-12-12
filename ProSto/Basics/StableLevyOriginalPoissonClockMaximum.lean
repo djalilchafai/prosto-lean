@@ -24,7 +24,7 @@ theorem stableLevyPoissonClockMaximum_memLp (r : ℝ) (hr : 0 < r) (N : ℕ) :
 
 theorem stableLevyPoissonClockMaximum_second (r : ℝ) (hr : 0 < r) (N : ℕ) :
     (∫ w,(stableLevyPoissonClockMaximum r N w)^2 ∂sourcePoissonGoodClockLaw r) ≤ 4*((N : ℝ)+1)/r^2 := by
-  haveI := sourcePoissonGoodClockLaw_probability r hr
+  have := sourcePoissonGoodClockLaw_probability r hr
   have hh := donskerDiscreteMaximum_second_moment (sourcePoissonGoodClockLaw r)
     (stableLevyPoissonClockCenteredIncrement r) (stableLevyPoissonClockCenteredIncrement_measurable r)
     (stableLevyPoissonClockCenteredIncrement_independent r hr)

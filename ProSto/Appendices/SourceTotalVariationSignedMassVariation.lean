@@ -28,8 +28,8 @@ theorem sourceTotalVariation_eq_signedMassVariation
         countableSetMass (sourceProbabilityMass ν) A| := by
     unfold countableSetMass
     exact congrArg abs (Summable.tsum_sub
-      ((sourceProbabilityMass_hasSum μ).summable.subtype A)
-      ((sourceProbabilityMass_hasSum ν).summable.subtype A))
+      ((sourceProbabilityMass_hasSum μ).summable.subtype (· ∈ A))
+      ((sourceProbabilityMass_hasSum ν).summable.subtype (· ∈ A)))
   apply congrArg sSup
   ext r
   constructor

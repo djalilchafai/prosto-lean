@@ -54,7 +54,7 @@ def cellIndex (π : SourceItoDeterministicPartition T) (t : ℝ≥0) : ℕ :=
 
 lemma cellIndex_spec (π : SourceItoDeterministicPartition T) (t : ℝ≥0) (ht : t < T) :
     π.cellIndex t < π.intervals ∧ π.time (π.cellIndex t) ≤ t ∧ t < π.time (π.cellIndex t+1) := by
-  simp only [cellIndex,dif_pos ht]
+  simp only [cellIndex,dite_eq_left ht]
   exact (π.exists_cell t ht).choose_spec
 
 lemma cell_unique (π : SourceItoDeterministicPartition T) {i j : ℕ} {t : ℝ≥0}

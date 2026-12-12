@@ -88,7 +88,7 @@ theorem source_peripheral_left_eigenvector (K : E → E → ℝ) (θ : ℝ)
   refine ⟨by rwa [Matrix.spectrum_transpose],?_⟩
   obtain ⟨v,hne,hv⟩ := finiteSourceSpectrum_left_eigenvector K _ hθ
   refine ⟨v,hne,hv,fun n x => ?_⟩
-  rw [finiteSource_left_eigenvector_power K v _ hv n x,Complex.exp_nat_mul]
+  rw [finiteSource_left_eigenvector_power K v _ hv n x,Complex.exp_natCast_mul]
 
 /-- ch-markov.tex:3747–3749. Perron–Frobenius argument: for a left
 eigenvector of a modulus-one eigenvalue, `|v|Pⁿ=|v|` and, for every `x`,

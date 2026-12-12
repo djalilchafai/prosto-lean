@@ -38,7 +38,7 @@ def continuousLocal_compactLeftLift {Ω : Type*} [MeasurableSpace Ω]
   exact if hω : ω ∈ continuousLocal_continuityBadSet P M hc then 0 else
     ⟨fun t => continuousLocal_physicalLeftProcess M T n t ω,
       (continuousLocal_simpleLeftSum_continuous M (continuousLocal_physicalDyadicTime n)
-        (T*(2 : ℕ)^n) ω (continuousLocal_good_continuous P M hc ω hω)).comp continuous_subtype_val⟩
+        (T*(2 : ℕ)^n) ω (continuousLocal_good_continuous P M hc ω hω)).comp continuous_subtypeVal⟩
 
 lemma continuousLocal_compactLeftLift_ae {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (M : ℝ≥0 → Ω → ℝ) (hc : ∀ᵐ ω ∂P, Continuous (fun t => M t ω))

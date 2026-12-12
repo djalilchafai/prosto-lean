@@ -31,7 +31,7 @@ theorem insuranceRuinLadderStoppedTail_atom {Ω : Type*} [MeasurableSpace Ω]
   have hs : {ω | τ ω = n} ∩ insuranceRuinLadderStoppedTail Z τ ⁻¹' A =
       {ω | τ ω = n} ∩ insuranceRuinLadderTail Z n ⁻¹' A := by
     ext ω
-    simp only [mem_inter_iff, mem_setOf_eq, mem_preimage]
+    simp only [mem_inter_iff, mem_ofPred_eq, mem_preimage]
     constructor <;> rintro ⟨h,h'⟩ <;> refine ⟨h,?_⟩ <;>
       simpa [insuranceRuinLadderStoppedTail,h,hu] using h'
   rw [hs]
@@ -50,7 +50,6 @@ theorem insuranceRuinLadder_measure_partition {Ω : Type*} [MeasurableSpace Ω]
     filter_upwards [hfin] with ω hω
     obtain ⟨n,hn⟩ := WithTop.ne_top_iff_exists.mp hω
     simp only [mem_iUnion,mem_inter_iff,mem_ofPred_eq]
-    apply propext
     exact ⟨fun hb => ⟨n,hb,hn.symm⟩,fun ⟨_,hb,_⟩ => hb⟩
   rw [measure_congr he]
   apply measure_iUnion

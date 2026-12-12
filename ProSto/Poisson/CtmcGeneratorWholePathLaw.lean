@@ -14,7 +14,7 @@ variable {Ω Ω' E : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [Countabl
 /-- The original initial distribution makes the state space nonempty. -/
 theorem sourceCtmcOriginalConstruction_state_nonempty (C : SourceCtmcOriginalConstruction Ω E) : Nonempty E := by
   by_contra h
-  letI : IsEmpty E := not_nonempty_iff.mp h
+  let : IsEmpty E := not_nonempty_iff.mp h
   have hs := C.chain.initialLaw_sum
   simpa using hs
 

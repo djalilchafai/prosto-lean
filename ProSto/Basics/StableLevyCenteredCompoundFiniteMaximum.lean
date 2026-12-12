@@ -19,7 +19,7 @@ theorem stableLevyCenteredCompound_finite_maximum_lintegral (μ : Measure ℝ) [
     (T : ℝ≥0) (u : ℕ → ℝ≥0) (I : Finset ℕ) (hT : ∀ i ∈ I,u i ≤ T) :
     (∫⁻ ω,stableLevyCenteredCompoundFiniteMaximum μ rate u I ω ∂stableLevyCompoundPathInput μ rate) ≤
       ENNReal.ofReal (4*rate*(T : ℝ)*(∫ x : ℝ,x^2 ∂μ)) := by
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   let Q := stableLevyCompoundPathInput μ rate
   let k := stableLevyObservationCount I u
   let v := stableLevyObservationSchedule I u

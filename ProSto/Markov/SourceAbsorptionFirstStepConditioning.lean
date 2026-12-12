@@ -55,9 +55,8 @@ theorem absorption_first_step_conditional_probabilities (x : E) (hx : x ∉ F) :
     rw [canonicalSourceLawFrom_marginal,countableKernelPower_one]
   have hshifted : H =ᵐ[P] shift ⁻¹' H := by
     filter_upwards [h0] with w hw
-    change (w ∈ H) = (shift w ∈ H)
+    change (w ∈ H) ↔ (shift w ∈ H)
     rw [show H = everHitSet F from (everHitSet_eq_firstHit_finite F).symm]
-    apply propext
     change (∃ n, w n ∈ F) ↔ ∃ n, w (1+n) ∈ F
     constructor
     · rintro ⟨n,hn⟩
@@ -70,9 +69,9 @@ theorem absorption_first_step_conditional_probabilities (x : E) (hx : x ∉ F) :
     have h := congrArg (fun Q : Measure (ℕ → E) => Q H) (sourceDirichlet_firstStep_restricted_shift S y)
     change (P.restrict (A y)).map shift H =
       (P (A y) • homogeneousMarkovPathMeasure K hK y) H at h
-    rw [Measure.map_apply hshift hH,Measure.restrict_apply (hshift hH),Measure.smul_apply,
+    rw [Measure.map_apply hshift hH,Measure.restrict_apply (hshift hH),smul_apply,
       smul_eq_mul,hmass] at h
-    rw [inter_comm,measure_congr (hshifted.inter (Filter.Eventually.of_forall fun _ => rfl))]
+    rw [inter_comm,measure_congr (hshifted.inter Filter.EventuallyEqSet.rfl)]
     exact h
   have hcond (y : E) (hp : K x y ≠ 0) : P[H | A y] = sourceFirstHitProbability K hK F y := by
     have htop : K x y ≠ ⊤ := by rw [← hmass]; exact measure_ne_top _ _

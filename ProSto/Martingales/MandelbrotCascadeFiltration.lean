@@ -73,10 +73,11 @@ theorem mandelbrotCascadeVertexEnergy_measurable_past
     {Ω : Type*} [MeasurableSpace Ω] (W : List Bool → Ω → ℝ)
     (hm : ∀ v, Measurable (W v)) (root : ℝ) (k : ℕ) (a : mandelbrotCascadeLevel k) :
     Measurable[mandelbrotCascadeFiltration W hm k] (mandelbrotCascadeVertexEnergy W root a) := by
-  unfold mandelbrotCascadeVertexEnergy
-  apply measurable_const.mul
-  apply Finset.measurable_prod
-  intro j hj
+  change Measurable[mandelbrotCascadeFiltration W hm k]
+    (fun ω => root / (2:ℝ)^k * ∏ j : Fin k, W (mandelbrotCascadePrefix a j) ω)
+  suffices hp : Measurable[mandelbrotCascadeFiltration W hm k]
+      (fun ω => ∏ j : Fin k, W (mandelbrotCascadePrefix a j) ω) from hp.const_mul _
+  refine Finset.measurable_prod _ fun j hj => ?_
   apply mandelbrotCascade_weight_measurable_past W hm k
   constructor
   · intro he

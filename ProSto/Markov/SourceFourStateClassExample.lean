@@ -156,7 +156,6 @@ private theorem two_state_hit_tail (u v : Fin 4) (huv : u ≠ v)
   have eqs : {w | (n : WithTop ℕ) < actualPositiveHitTime v w} =ᵐ[L.measure]
       pathHistoryCylinder n (fun _ => u) := by
     filter_upwards [init, stay] with w h0 hw
-    apply propext
     change (n : WithTop ℕ) < actualPositiveHitTime v w ↔ ∀ i : Fin (n+1), w i.val = u
     rw [lt_iff_not_ge, actualPositiveHitTime_le_iff]
     constructor

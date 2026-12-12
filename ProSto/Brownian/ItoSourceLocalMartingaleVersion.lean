@@ -43,7 +43,7 @@ theorem sourceIto_local_martingale_version_exists
   have hC : MeasurableSet C := hN.compl
   have hCAE : ∀ᵐ ω ∂P, ω ∈ C := by
     apply ae_iff.mpr
-    have he : {ω : Ω | ¬ ω ∈ C}=N := by ext ω; simp only [C,mem_compl_iff,not_not,mem_setOf_eq]
+    have he : {ω : Ω | ¬ ω ∈ C}=N := by ext ω; simp only [C,mem_compl_iff,not_not,mem_ofPred_eq]
     rw [he]
     exact hnull
   have hgood (ω : Ω) (hω : ω ∈ C) :

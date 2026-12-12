@@ -2,6 +2,7 @@ import ProSto.Markov.SourceGraphNeighborWalk
 import ProSto.Markov.SourceSemigroupIncrementWalk
 import ProSto.Markov.SourceRandomRecursionMarkov
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import ProSto.Basics.UniformPMF
 
 /-! Census exhaustiveness item `cx-markov-a:L0464-L0467`, source
 `ch-markov.tex` lines 466–467 (v2): "Les deux concepts peuvent se rejoindre
@@ -150,7 +151,7 @@ theorem census_group_walk_is_cayley_graph_walk (S : Finset G) (hS : S.Nonempty)
     (hε : ∀ n, Measurable (ε (n + 1)))
     (hrec : ∀ n ω, X (n + 1) ω = X n ω * ε (n + 1) ω)
     (hiid : iIndepFun (fun n => ε (n + 1)) P)
-    (hlaw : ∀ n, HasLaw (ε (n + 1)) (PMF.uniformOfFinset S hS).toMeasure P)
+    (hlaw : ∀ n, HasLaw (ε (n + 1)) (uniformPMF S hS).toMeasure P)
     (h0 : IndepFun (X 0) (fun ω n => ε (n + 1) ω) P) :
     ∃ M : SourceMarkovProcess Ω G, M.measure = P ∧ (∀ ω n, M.trajectory ω n = X n ω) ∧
       M.initialLaw = (fun z => P {ω | X 0 ω = z}) ∧
@@ -169,8 +170,7 @@ theorem census_group_walk_is_cayley_graph_walk (S : Finset G) (hS : S.Nonempty)
       · rintro rfl; group
       · rintro h; rw [h]; group
     rw [hset, ← Measure.map_apply (hε 0) (measurableSet_singleton _), (hlaw 0).map_eq,
-      PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-    by_cases h : x⁻¹ * y ∈ S <;> simp [h]
+      PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), uniformPMF_apply]
   have hgraph (x y : G) : graphNeighborWalkRow (censusCayleyGraph S)
       (censusCayleyGraph_not_isolated S hS hsymm h1) x y =
       if x⁻¹ * y ∈ S then (S.card : ℝ≥0∞)⁻¹ else 0 := by
@@ -188,7 +188,7 @@ Cayley graph, which is connected when `S` generates `G`. -/
 theorem census_canonical_group_walk_cayley (S : Finset G) (hS : S.Nonempty)
     (hsymm : ∀ s ∈ S, s⁻¹ ∈ S) (h1 : (1 : G) ∉ S) (hgen : Subgroup.closure (S : Set G) = ⊤)
     (ν : Measure G) [IsProbabilityMeasure ν] :
-    let U := (PMF.uniformOfFinset S hS).toMeasure
+    let U := (uniformPMF S hS).toMeasure
     let P := ν.prod (Measure.infinitePi fun _ : ℕ => U)
     IsSemigroupIncrementWalk ν U ∧ (censusCayleyGraph S).Connected ∧
     ∃ M : SourceMarkovProcess (G × (ℕ → G)) G, M.measure = P ∧

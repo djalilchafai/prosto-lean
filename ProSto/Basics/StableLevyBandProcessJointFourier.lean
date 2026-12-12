@@ -17,7 +17,7 @@ theorem stableLevyBandProcess_joint_fourier (α p ε R : ℝ)
       ∂stableLevyCompoundPathInput (stableLevyBandJumpLaw α p ε R) (stableLevyBandJumpRate α p ε R)) =
       ∏ j : Fin k,Complex.exp ((((u j.succ : ℝ)-(u j.castSucc : ℝ) : ℝ) : ℂ)*
         stableLevyBandCharacteristicExponent α p ε R (θ j)) := by
-  haveI := stableLevyBandJumpLaw_probability α p ε R hα hp0 hp1 hε hεR
+  have := stableLevyBandJumpLaw_probability α p ε R hα hp0 hp1 hε hεR
   rw [stableLevyCenteredCompoundPath_joint_fourier (stableLevyBandJumpLaw α p ε R) (stableLevyBandJumpRate α p ε R) (stableLevyBandJumpMeasure_mass_positive α p ε R hα hp0 hp1 hε hεR) u hu θ]
   apply Finset.prod_congr rfl
   intro j hj

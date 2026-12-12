@@ -19,7 +19,7 @@ theorem stableLevyBandRawPartialSum_joint_fourier (α p : ℝ)
       stableLevyBandRawPartialSum α p N z (u j.castSucc))*θ j : ℝ) : ℂ)*Complex.I) ∂stableLevyBandSeriesInput α p) =
       ∏ j : Fin k,Complex.exp ((((u j.succ : ℝ)-(u j.castSucc : ℝ) : ℝ) : ℂ)*
         stableLevyBandCharacteristicExponent α p (stableLevyDyadicRadius N) (1/2) (θ j)) := by
-  letI (l : ℕ) := stableLevyDyadicBandInput_probability α p hα hp0 hp1 l
+  let (l : ℕ) := stableLevyDyadicBandInput_probability α p hα hp0 hp1 l
   let G : ℕ → StableLevyCompoundPathSample → ℂ := fun l ω => ∏ j : Fin k,Complex.exp ((((stableLevyCenteredCompoundPath
     (stableLevyDyadicBandLaw α p l) (stableLevyDyadicBandRate α p l) ω (u j.succ)-
     stableLevyCenteredCompoundPath (stableLevyDyadicBandLaw α p l) (stableLevyDyadicBandRate α p l) ω (u j.castSucc))*θ j : ℝ) : ℂ)*Complex.I)

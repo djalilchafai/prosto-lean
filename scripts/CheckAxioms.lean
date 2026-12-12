@@ -19,14 +19,14 @@ run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let mut checked : Nat := 0
   let mut bad : Array (Name × Array Name) := #[]
-  for (n, _) in env.constants.map₁.toList do
-    let some idx := env.getModuleIdxFor? n | continue
-    let some mod := env.header.moduleNames[idx.toNat]? | continue
+  -- Lean ≥ v4.37: iterate over the constants of each imported module.
+  for mod in env.header.moduleNames, data in env.header.moduleData do
     unless mod.getRoot == `ProSto do continue
-    checked := checked + 1
-    let axs ← collectAxioms n
-    let extra := axs.filter (fun a => !allowed.contains a)
-    unless extra.isEmpty do bad := bad.push (n, extra)
+    for n in data.constNames do
+      checked := checked + 1
+      let axs ← collectAxioms n
+      let extra := axs.filter (fun a => !allowed.contains a)
+      unless extra.isEmpty do bad := bad.push (n, extra)
   if bad.isEmpty then
     logInfo m!"OK: {checked} declarations of ProSto checked; only standard axioms used."
   else

@@ -164,10 +164,9 @@ theorem measurable_firstHitFiber_piLE {E : Type*} [MeasurableSpace E]
     rw [hBeforeSet]
     apply Finset.measurableSet_biInter
     intro k hk
-    apply MeasurableSet.compl
-    apply measurableSet_piLE_coordinate k n (by
+    exact (measurableSet_piLE_coordinate k n (by
       rcases Finset.mem_Ico.mp hk with ⟨_, hkt⟩
-      omega) y
+      omega) y).compl
   have hHit : MeasurableSet[Filtration.piLE (X := fun _ : ℕ => E) n]
       {ω : ℕ → E | ω t = y} := measurableSet_piLE_coordinate t n htn y
   by_cases ht : 0 < t
@@ -465,7 +464,7 @@ theorem kernelLaplaceGreenPotential_diag_eq_one_add_star
   let g : ℕ → ℝ≥0∞ := fun n => laplaceWeight lam n * countableKernelPower K n y y
   change (∑' n : ℕ, g n) = 1 + ∑' n : ℕ,
     laplaceWeight lam (n + 1) * countableKernelPower K (n + 1) y y
-  have hsplit := ENNReal.tsum_eq_add_tsum_ite (f := g) 0
+  have hsplit := tsum_eq_add_tsum_ite (f := g) 0
   have hg0 : g 0 = 1 := by simp [g, laplaceWeight, countableKernelPower]
   calc
     (∑' n : ℕ, g n) = g 0 + ∑' n : ℕ, if n = 0 then 0 else g n := by
@@ -511,7 +510,7 @@ private theorem countableKernelPower_row_sum
         rw [ENNReal.tsum_mul_left, hKrow z, mul_one]
       calc
         (∑' y, ∑' z, countableKernelPower K n x z * K z y) =
-            ∑' z, ∑' y, countableKernelPower K n x z * K z y := ENNReal.tsum_comm
+            ∑' z, ∑' y, countableKernelPower K n x z * K z y := tsum_comm
         _ = ∑' z, countableKernelPower K n x z := by
             apply tsum_congr
             exact hinner
@@ -538,7 +537,7 @@ private theorem countableKernelPower_le_one_of_stochastic
       calc
         (∑' z, countableKernelPower K n x z * K z y) ≤
             ∑' z, countableKernelPower K n x z := by
-              apply ENNReal.tsum_le_tsum
+              apply tsum_le_tsum
               intro z
               calc
                 countableKernelPower K n x z * K z y ≤
@@ -620,7 +619,7 @@ theorem laplaceVisitCount_afterZero_eq_postFirstHitVisits
         simpa only [IsFirstHitTime, hT] using hFirst ω
       have hzero : (∑' n : ℕ,
           laplaceWeight lam (n + 1) * if ω (n + 1) = y then 1 else 0) = 0 := by
-        apply ENNReal.tsum_eq_zero.mpr
+        apply tsum_eq_zero_iff.mpr
         intro n
         simp [hFirstNone (n + 1) (by omega)]
       rw [hzero]

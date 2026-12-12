@@ -22,7 +22,7 @@ private theorem return_power_step (n : ℕ) (y : ℤ) :
     split_ifs <;> first | omega | simp_all
   change (∑' z, countableKernelPower symmetricIntegerWalkKernel n 0 z * symmetricIntegerWalkKernel z y) = _
   simp_rw [entries, mul_add, mul_ite, mul_zero]
-  rw [ENNReal.tsum_add]
+  rw [tsum_add]
   simp [add_mul]
 
 /-- A reachable endpoint after n steps is of the form 2j−n, where j counts right steps. -/

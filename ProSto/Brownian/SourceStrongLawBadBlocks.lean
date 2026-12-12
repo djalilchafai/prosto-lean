@@ -76,7 +76,7 @@ theorem IsFrenchSourceBrownian.strongLaw_bad_block_sum
   have hsum : (∑' n, P {ω | ENNReal.ofReal ε < dyadicAbsSup Y n ω}) ≤
       ENNReal.ofReal (8/ε^2) * 2 := by
     rw [← ENNReal.tsum_geometric_two, ← ENNReal.tsum_mul_left]
-    exact ENNReal.tsum_le_tsum fun n => ((hb n).1.trans (hb n).2).trans_eq (hg n)
+    exact tsum_le_tsum fun n => ((hb n).1.trans (hb n).2).trans_eq (hg n)
   exact hsum.trans_lt (by finiteness)
 
 private theorem eventual_real_time_of_block_bound {Ω : Type*} (Y : ℝ≥0 → Ω → ℝ)

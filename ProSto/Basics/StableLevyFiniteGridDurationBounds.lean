@@ -49,7 +49,7 @@ theorem stableLevyFiniteGridDuration_prefix_le {k : ℕ} (u : Fin (k+1) → ℝ�
         apply Finset.sum_subset (Finset.range_mono hkN)
         intro j hj hjk
         have hj' : ¬j < k := by simpa only [Finset.mem_range] using hjk
-        simp only [stableLevyFiniteGridDuration,dif_neg hj']
+        simp only [stableLevyFiniteGridDuration,dite_eq_right hj']
       exact he.ge
   rw [stableLevyFiniteGridDuration_total u hu] at hle
   exact hle.trans tsub_le_self

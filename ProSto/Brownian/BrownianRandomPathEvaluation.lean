@@ -35,9 +35,8 @@ lemma brownian_map_eq_of_ae_limits {Ω : Type*} [MeasurableSpace Ω]
   have hcy := tendstoInDistribution_of_ae_tendsto hY hym hy
   have hcxy : TendstoInDistribution X atTop y (fun _ => P) P := by
     refine ⟨hX, hym, ?_⟩
-    have he (n : ℕ) : (⟨P.map (X n), inferInstance⟩ : ProbabilityMeasure (ℝ≥0∞ × ℝ)) =
-        ⟨P.map (Y n), inferInstance⟩ := Subtype.ext (hmap n)
-    simpa only [he] using hcy.tendsto
+    convert hcy.tendsto using 2 with n
+    exact Subtype.ext (by simp [hmap n])
   exact tendstoInDistribution_unique X hcx hcxy
 
 /-- Actual random evaluation is AE measurable, derived from countable dyadic

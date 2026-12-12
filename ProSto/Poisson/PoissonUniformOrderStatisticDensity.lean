@@ -27,7 +27,7 @@ theorem poisson_uniform_order_statistic_density (n : ℕ) (t : ℝ) (ht : 0 < t)
   change (n.factorial : ℕ) • ((ENNReal.ofReal t)⁻¹ ^ n • volume.restrict (poissonUniformSimplex n t)) = _
   rw [smul_comm]
   ext A hA
-  simp only [Measure.smul_apply, nsmul_eq_mul, smul_eq_mul]
+  simp only [smul_apply, nsmul_eq_mul, smul_eq_mul]
   ring
 
 instance poissonUniformOrderStatisticLaw_probability (n : ℕ) (t : ℝ) [Fact (0 < t)] :

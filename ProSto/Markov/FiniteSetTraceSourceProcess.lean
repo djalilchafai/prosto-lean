@@ -13,7 +13,7 @@ variable {E : Type*} [Countable E] [MeasurableSpace E] [MeasurableSingletonClass
 theorem actualFiniteSetTraceInF_initial_ae (K : E → E → ℝ≥0∞)
     (hK : ∀ z,∑' y,K z y=1) (F : Set E) (root : F) :
     ∀ᵐ ω ∂(canonicalSourceLawFrom K hK root).measure,actualFiniteSetTraceInF F root ω 0=root := by
-  letI := (canonicalSourceLawFrom K hK root).probability
+  let := (canonicalSourceLawFrom K hK root).probability
   have hzero : ∀ᵐ ω ∂(canonicalSourceLawFrom K hK root).measure,ω 0=root.val := by
     apply (mem_ae_iff_prob_eq_one
       ((measurableSet_singleton root.val).preimage (measurable_pi_apply 0))).mpr

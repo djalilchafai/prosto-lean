@@ -26,7 +26,7 @@ lemma itoSourceExpectedEnergy_finite_mono (H : ℝ≥0 → Ω → ℝ)
   apply (sourceItoHorizonIntegrand_memLp_iff H S).mp
   rw [sourceItoHorizonIntegrand_nested H hST]
   exact (sourceItoHorizonIntegrand_memLp H hH hc T hE).indicator
-    (measurableSet_Ioc.prod MeasurableSet.univ)
+    (measurableSet_Ioc.prod MeasurableSet.univ).nullMeasurableSet
 
 namespace ItoSourceIntervalFamily
 variable {F : Filtration ℝ≥0 mΩ} {ι : Type*} [Fintype ι]
@@ -108,7 +108,7 @@ lemma stopped_globalTimeLp_edist_le (a : ItoSourceDyadicElement P F T)
       by_cases hs : p ∈ Ioc (0 : ℝ) (S : ℝ) ×ˢ (univ : Set Ω)
       · simp only [Set.indicator_of_mem hs,hp]
       · simp only [Set.indicator_of_notMem hs,sub_self]
-    _ ≤ _ := eLpNorm_indicator_le _ (measurableSet_Ioc.prod MeasurableSet.univ)
+    _ ≤ _ := eLpNorm_indicator_le _ (measurableSet_Ioc.prod MeasurableSet.univ).nullMeasurableSet
 
 lemma stopped_globalTimeLp_tendsto (a : ℕ → ItoSourceDyadicElement P F T)
     (H : ℝ≥0 → Ω → ℝ) (hH : ∀ t, Measurable (H t))

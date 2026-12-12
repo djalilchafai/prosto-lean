@@ -19,8 +19,8 @@ theorem stableLevyOriginal_thinned_compound_J1_law (μ : Measure ℝ) [IsProbabi
       (stableLevyCompoundJ1Trajectory T) =
     (stableLevyCompoundPathInput (stableLevyLargeJumpMarkProbability μ a ε n)
       (r*(stableLevyRareJumpProbability μ a ε n : ℝ))).map (stableLevyCompoundJ1Trajectory T) := by
-  haveI := stableLevyCompoundPathInput_probability (stableLevyOriginalLargeTransformLaw μ a ε n) r hr
-  haveI := stableLevyCompoundPathInput_probability (stableLevyLargeJumpMarkProbability μ a ε n)
+  have := stableLevyCompoundPathInput_probability (stableLevyOriginalLargeTransformLaw μ a ε n) r hr
+  have := stableLevyCompoundPathInput_probability (stableLevyLargeJumpMarkProbability μ a ε n)
     (r*(stableLevyRareJumpProbability μ a ε n : ℝ)) (mul_pos hr hp)
   apply stableLevyJ1_process_law_eq_of_joint_fourier _ _ (fun t ω => stableLevyCompoundPath ω t)
     (fun t ω => stableLevyCompoundPath ω t) stableLevyCompoundPath_measurable stableLevyCompoundPath_measurable

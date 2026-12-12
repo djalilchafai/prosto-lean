@@ -529,7 +529,7 @@ noncomputable def partiel2425Coin : Measure Bool :=
 
 instance partiel2425Coin_isProbability : IsProbabilityMeasure partiel2425Coin := by
   constructor
-  simp only [partiel2425Coin, Measure.add_apply, Measure.smul_apply, measure_univ, smul_eq_mul,
+  simp only [partiel2425Coin, add_apply, smul_apply, measure_univ, smul_eq_mul,
     mul_one]
   rw [← ENNReal.add_div]
   norm_num
@@ -673,7 +673,7 @@ theorem source_partiel2425_solution2_printed_counterexample :
     rw [show ((1 : WithTop ℕ)).untopA = 1 from rfl]
     norm_num [M, partiel2425CexM]
   have hpos : 0 < μ {true} := by
-    simp only [μ, partiel2425Coin, Measure.add_apply, Measure.smul_apply, smul_eq_mul,
+    simp only [μ, partiel2425Coin, add_apply, smul_apply, smul_eq_mul,
       Measure.dirac_apply_of_mem (Set.mem_singleton true)]
     simp
   refine ⟨partiel2425_cex_martingale, fun n => ?_, hCtop, hC9, hT, hF,

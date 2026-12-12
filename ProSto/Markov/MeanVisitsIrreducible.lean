@@ -65,7 +65,7 @@ theorem subinvariantWeight_mul_kernelPower_le [DecidableEq E]
       calc
         (∑' z, μ u * (countableKernelPower K n u z * K z v)) ≤
             ∑' z, K z v * μ z := by
-          apply ENNReal.tsum_le_tsum
+          apply tsum_le_tsum
           intro z
           calc
             μ u * (countableKernelPower K n u z * K z v) =

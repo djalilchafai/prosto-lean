@@ -35,7 +35,7 @@ theorem stableLevy_right_oscillation_crossing_witness (u : ℕ → ℝ≥0) (v :
     have hcle (j : ℕ) (hj : j < m) : c ≤ u (l j) := by
       have hm : m ≠ 0 := by omega
       dsimp only [c]
-      rw [dif_neg hm]
+      rw [dite_eq_right hm]
       by_cases hj0 : j = 0
       · subst j
         exact le_rfl

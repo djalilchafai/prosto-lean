@@ -99,7 +99,5 @@ theorem insurancePoissonPower_expectation
       rw [(NormedSpace.expSeries_div_hasSum_exp ((r : ℂ)*c)).tsum_eq,
         ← exp_eq_exp_ℂ,ofReal_exp,← Complex.exp_add]
       congr 1
-      push_cast
-      ring
 
 end ProSto.Poisson

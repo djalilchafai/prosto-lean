@@ -63,13 +63,13 @@ theorem excursionReward_eq_shift (z : E) (φ : E → ℝ) (ω : ℕ → E) :
     nonnegativeFirstExcursionReward z φ ω =
       ENNReal.ofReal (φ (ω 0)) + entranceReward z φ (fun i => ω (i+1)) := by
   unfold nonnegativeFirstExcursionReward entranceReward
-  rw [tsum_eq_zero_add' ENNReal.summable, if_pos (beforeReturn_zero z ω)]
+  rw [tsum_eq_zero_add' CompleteLattice.summable, ite_eq_left (beforeReturn_zero z ω)]
   congr 1
   apply tsum_congr
   intro n
   by_cases hb : beforeReturnTime (actualFirstReturn z) (n+1) ω
-  · rw [if_pos hb, if_pos ((beforeReturn_succ_iff z ω n).mp hb)]
-  · rw [if_neg hb, if_neg (fun h => hb ((beforeReturn_succ_iff z ω n).mpr h))]
+  · rw [ite_eq_left hb, ite_eq_left ((beforeReturn_succ_iff z ω n).mp hb)]
+  · rw [ite_eq_right hb, ite_eq_right (fun h => hb ((beforeReturn_succ_iff z ω n).mpr h))]
 
 theorem entranceReward_eq_of_ne (z : E) (φ : E → ℝ) (ω : ℕ → E) (h0 : ω 0 ≠ z) :
     entranceReward z φ ω = nonnegativeFirstExcursionReward z φ ω := by
@@ -90,19 +90,19 @@ theorem entranceReward_eq_of_ne (z : E) (φ : E → ℝ) (ω : ℕ → E) (h0 : 
         · exact h0
         · exact h j (by omega)
   by_cases hb : beforeReturnTime (actualFirstReturn z) n ω
-  · rw [if_pos hb, if_pos (hiff.mpr hb)]
-  · rw [if_neg hb, if_neg (fun h => hb (hiff.mp h))]
+  · rw [ite_eq_left hb, ite_eq_left (hiff.mpr hb)]
+  · rw [ite_eq_right hb, ite_eq_right (fun h => hb (hiff.mp h))]
 
 theorem entranceReward_eq_zero (z : E) (φ : E → ℝ) (ω : ℕ → E) (h0 : ω 0 = z) :
     entranceReward z φ ω = 0 :=
-  ENNReal.tsum_eq_zero.mpr fun _ => if_neg (fun h => h 0 (Nat.zero_le _) h0)
+  tsum_eq_zero_iff.mpr fun _ => ite_eq_right (fun h => h 0 (Nat.zero_le _) h0)
 
 theorem measurable_entranceReward (z : E) (φ : E → ℝ) : Measurable (entranceReward z φ) := by
   apply Measurable.tsum
   intro n
   refine Measurable.ite ?_ ((ENNReal.measurable_ofReal.comp (measurable_of_countable φ)).comp
     (measurable_pi_apply n)) measurable_const
-  simp only [Set.setOf_forall]
+  simp only [Set.ofPred_forall]
   refine MeasurableSet.iInter fun j => MeasurableSet.iInter fun _ => ?_
   change MeasurableSet ((fun ω : ℕ → E => ω j) ⁻¹' ({z}ᶜ : Set E))
   exact (measurableSet_singleton z).compl.preimage (measurable_pi_apply j)
@@ -182,12 +182,12 @@ theorem finite_of_firstStep_system (K : E → E → ℝ≥0∞)
       simp only [countableKernelPower, countableKernelComp] at hx
       obtain ⟨w, hw⟩ : ∃ w, 0 < countableKernelPower K n z w * K w x := by
         by_contra! hc
-        exact (ne_of_gt hx) (ENNReal.tsum_eq_zero.mpr fun w => le_antisymm (hc w) bot_le)
+        exact (ne_of_gt hx) (tsum_eq_zero_iff.mpr fun w => le_antisymm (hc w) bot_le)
       have hpw := (CanonicallyOrderedAdd.mul_pos.mp hw)
       have hAw := hA w (ih w hpw.1)
       have hle : K w x * B x ≤ A w := by
         rw [heq w]
-        exact le_add_left (ENNReal.le_tsum (f := fun y => K w y * B y) x)
+        exact le_add_left (le_tsum (f := fun y => K w y * B y) x)
       have hlt : K w x * B x < ⊤ := lt_of_le_of_lt hle hAw
       rcases ENNReal.mul_lt_top_iff.mp hlt with h | h | h
       · exact h.2
@@ -230,7 +230,7 @@ theorem source_poisson_kakutani_representation (K : E → E → ℝ≥0∞) (hK 
   have hsum := probabilityMeasure_atom_sum μ inferInstance
   have hnz : ∃ y, 0 < μ {y} := by
     by_contra! h
-    have : (∑' y, μ {y}) = 0 := ENNReal.tsum_eq_zero.mpr fun y => le_antisymm (h y) bot_le
+    have : (∑' y, μ {y}) = 0 := tsum_eq_zero_iff.mpr fun y => le_antisymm (h y) bot_le
     rw [hsum] at this; exact one_ne_zero this
   have hpos (y : E) : 0 < μ {y} := invariantENNWeight_pos_of_irreducible K _ hμ hnz hirr y
   have hrec := (irreducible_invariantProbability_positiveRecurrent K hK _ hμ hsum hirr).1

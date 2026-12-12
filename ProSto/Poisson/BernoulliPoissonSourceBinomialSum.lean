@@ -20,7 +20,7 @@ theorem sourceBinomial_charFun (n : ℕ) (p : unitInterval) (ξ : ℝ) :
   simp only [Complex.real_smul, mul_pow]
   push_cast
   have he : Complex.exp ((ξ : ℂ)*(k : ℂ)*I) = (Complex.exp ((ξ : ℂ)*I))^k := by
-    rw [← Complex.exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     ring
   rw [he]

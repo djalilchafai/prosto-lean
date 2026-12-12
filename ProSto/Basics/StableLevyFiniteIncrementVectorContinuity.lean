@@ -14,7 +14,7 @@ theorem stableLevyFiniteIncrementLaw_characteristic_tendsto {ι : Type*} [Fintyp
     Tendsto (fun n => charFun ((stableLevyFiniteIncrementLaw α p hα hα2 hp0 hp1 (r n)).map (toLp 2)) θ)
       atTop (𝓝 (charFun ((stableLevyFiniteIncrementLaw α p hα hα2 hp0 hp1 s).map (toLp 2)) θ)) := by
   simp_rw [stableLevyFiniteIncrementLaw_euclidean_characteristic]
-  apply tendsto_finset_prod
+  apply tendsto_finsetProd
   intro i hi
   have hc := Complex.continuous_ofReal.continuousAt.tendsto.comp
     (NNReal.continuous_coe.continuousAt.tendsto.comp (hr i))

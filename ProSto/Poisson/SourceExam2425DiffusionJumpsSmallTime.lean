@@ -316,7 +316,7 @@ theorem count_smallTime (h : Exam2425DiffusionJumpModel P E Z B rate μ) :
     simpa using this.symm
   · apply tendsto_nhds_of_eventually_eq
     have hnhds : {t : ℝ≥0 | (t : ℝ) < sourcePoissonArrival (fun i => E i ω) 1} ∈ 𝓝 (0 : ℝ≥0) :=
-      (NNReal.continuous_coe.isOpen_preimage _ isOpen_Iio).mem_nhds (by simpa using hpos)
+      (NNReal.continuous_coe.isOpen_preimage _ isOpen_Iio).mem_nhds (by simp only [Set.mem_ofPred_eq, NNReal.coe_zero]; exact hpos)
     filter_upwards [hnhds] with t ht
     exact hzero t ht
 

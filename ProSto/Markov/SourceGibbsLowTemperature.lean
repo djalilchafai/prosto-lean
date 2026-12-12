@@ -81,7 +81,7 @@ theorem gibbs_low_temperature_uniform_limit (V : E → ℝ) (b : ℝ) (hb : 0 < 
     by_cases h : x ∈ M
     · simp [w,indicator,h,(mem x).mp h]
     · have lt : V z < V x := lt_of_le_of_ne (least x) (Ne.symm (mt (mem x).mpr h))
-      simp only [indicator,if_neg h]
+      simp only [indicator,ite_eq_right h]
       exact Real.tendsto_exp_atBot.comp (tendsto_id.atTop_mul_const_of_neg (sub_neg.mpr lt))
   have card (A : Set E) : (∑' x : A, indicator x.val) = ((A ∩ (M : Set E)).ncard : ℝ) := by
     let F := M.filter (· ∈ A)

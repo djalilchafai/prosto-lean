@@ -38,8 +38,8 @@ theorem sourceTotalVariation_complete
       sourceTotalVariation (μn m) (μn n) < ε) :
     ∃ μ : Measure E, IsProbabilityMeasure μ ∧
       ∀ ε > 0, ∃ N, ∀ n ≥ N, sourceTotalVariation (μn n) μ < ε := by
-  letI (n : ℕ) : IsProbabilityMeasure (μn n) := hμn n
-  letI := sourceCountableProbabilityMassSet_completeSpace E
+  let (n : ℕ) : IsProbabilityMeasure (μn n) := hμn n
+  let := sourceCountableProbabilityMassSet_completeSpace E
   let u : ℕ → {f : ℓ¹(E, ℝ) // f ∈ sourceCountableProbabilityMassSet E} :=
     fun n => ⟨sourceProbabilityMeasureToMassL1 (μn n),
       sourceProbabilityMeasureToMassL1_mem (μn n)⟩

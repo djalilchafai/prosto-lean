@@ -45,7 +45,7 @@ theorem latticeWalk_history_probability (P : Measure Ω) [IsProbabilityMeasure P
     filter_upwards [ae_all_iff.mpr step] with ω hω
     simpa only [sequenceHistoryEvent, A, C, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage,
       Set.mem_iInter, Finset.mem_range, Set.mem_singleton_iff] using
-        propext (history_from_steps (fun k => X k ω) (fun k => D k ω) a hω n)
+        history_from_steps (fun k => X k ω) (fun k => D k ω) a hω n
   have heC : (fun ω k => D k ω) ⁻¹' C = ⋂ j ∈ Finset.range n, D j ⁻¹' A j := by
     ext ω
     simp [C]

@@ -49,7 +49,7 @@ are dual under their actual countable pairing, including infinite values. -/
 theorem transition_positive_function_duality (K : E → E → ℝ≥0∞) (μ f : E → ℝ≥0∞) :
     (∑' y, (∑' x, μ x * K x y) * f y) = ∑' x, μ x * ∑' y, K x y * f y := by
   simp_rw [←ENNReal.tsum_mul_right,←ENNReal.tsum_mul_left,mul_assoc]
-  exact ENNReal.tsum_comm
+  exact tsum_comm
 
 /-- Positive vector in the chapter's sense means a nonzero vector with
 nonnegative coordinates; coordinates at uncharged states can vanish. -/
@@ -68,7 +68,7 @@ theorem finite_invariant_transpose_eigenvector [Fintype E] (K : E → E → ℝ�
     exact (ENNReal.toReal_eq_zero_iff _).mp hh |>.resolve_right (hf x)
   rw [invariant_real_columns K hr μ hne hf]
   simp only [Module.End.hasEigenvector_iff,Module.End.mem_eigenspace_iff,one_smul,
-    Matrix.toLin'_apply]
+    Matrix.mulVecLin_apply]
   constructor
   · intro h
     refine ⟨fun _ => ENNReal.toReal_nonneg,(funext fun y => ?_),hv⟩

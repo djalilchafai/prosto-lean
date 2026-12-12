@@ -112,7 +112,7 @@ theorem kolmogorov_source_dyadic_extension {Ω E : Type*} [MeasurableSpace Ω]
     simpa only [Function.comp_def,hfn] using ((hc ω).tendsto t).comp ht
   refine ⟨G,Y,hA,hP,fun ω hω => ⟨hu ω hω,heq ω hω,fun g hg he => ?_⟩,
     fun ω hω t => by simp [Y,hω],hc,fun ω hω γ hγ hg => ?_,fun t => ?_,hlim⟩
-  · exact d.denseRange_val.equalizer hg (hc ω) (funext fun t => (he t).trans (heq ω hω t).symm)
+  · exact d.denseRange_subtypeVal.equalizer hg (hc ω) (funext fun t => (he t).trans (heq ω hω t).symm)
   · obtain ⟨K,hK⟩ := hH ω hω γ hγ hg
     refine ⟨K,hK,?_⟩
     simpa only [Y,ite_eq_left hω] using

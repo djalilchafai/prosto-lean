@@ -17,7 +17,7 @@ theorem uniformBinaryTransform_Iic (ν : Measure ℝ) (x : ℝ) :
     uniformBinaryTransform ν (Iic x) =
       (1/2:ℝ≥0∞)*ν (Iic (2*x))+(1/2:ℝ≥0∞)*ν (Iic (2*x-1)) := by
   unfold uniformBinaryTransform
-  rw [Measure.add_apply,Measure.smul_apply,Measure.smul_apply,
+  rw [add_apply,smul_apply,smul_apply,
     Measure.map_apply (by fun_prop) measurableSet_Iic,
     Measure.map_apply (by fun_prop) measurableSet_Iic]
   congr 2

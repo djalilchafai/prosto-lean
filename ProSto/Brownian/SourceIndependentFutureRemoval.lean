@@ -19,11 +19,11 @@ theorem remove_independent_future {Ω E U : Type*} [mΩ : MeasurableSpace Ω]
     (hpair : MeasurableSet[MeasurableSpace.comap (fun ω => (X ω,Y ω)) inferInstance] A) :
     ∃ D : Set E, MeasurableSet D ∧ A =ᵐ[P] X ⁻¹' D := by
   classical
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨S,hS,he⟩ := hpair
   let Z := fun ω => (X ω, ω ∈ A)
   have hmZ : Measurable[G] Z := by
-    letI : MeasurableSpace Ω := G
+    let : MeasurableSpace Ω := G
     exact hX.prodMk (measurableSet_setOfPred.mp hA)
   have hmZa := hmZ.mono hG le_rfl
   let μ := P.map Z
@@ -45,6 +45,6 @@ theorem remove_independent_future {Ω E U : Type*} [mΩ : MeasurableSpace Ω]
   obtain ⟨y,hy⟩ := hs.exists
   refine ⟨(fun x => (x,y)) ⁻¹' S,hS.preimage (measurable_id.prodMk measurable_const),?_⟩
   have hmy : Measurable (fun z : E × Prop => p z y) := hm.comp (measurable_id.prodMk measurable_const)
-  exact ((hZlaw.ae_iff hmy).mpr hy).mono fun _ h => propext h
+  exact ((hZlaw.ae_iff hmy).mpr hy).mono fun _ h => h
 
 end ProSto.Brownian

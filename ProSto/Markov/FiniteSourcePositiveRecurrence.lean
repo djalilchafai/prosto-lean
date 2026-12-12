@@ -19,7 +19,7 @@ theorem sourceRecurrent_occupation_zero_outside (K : E → E → ℝ≥0∞)
       =ᵐ[(canonicalSourceLawFrom K hK x).measure] fun _ => (0 : ℝ≥0∞) := by
     filter_upwards [sourceRecurrentClass_stays_ae K hK x hx x (sourceCommunicationClass_self K x)] with ω hω
     unfold visitsBeforeReturn
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro n
     have hne : ω n≠y := fun hn => hy (hn ▸ hω n)
     simp [hne]

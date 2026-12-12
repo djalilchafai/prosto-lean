@@ -22,7 +22,7 @@ lemma sourceItoQuadraticStop_isStoppingTime
     (ε b : ℝ) (R : ℝ≥0) : IsStoppingTime F (sourceItoQuadraticStop M A ε b R) := by
   have hAbs : Adapted F (fun t ω => |M t ω|) := by
     intro t
-    letI : MeasurableSpace Ω := F t
+    let : MeasurableSpace Ω := F t
     exact (hM t).measurable.abs
   exact (itoSource_levelHit_isStoppingTime_of_continuous F (fun t ω => |M t ω|)
     hAbs (fun ω => (hMC ω).abs) ε).min

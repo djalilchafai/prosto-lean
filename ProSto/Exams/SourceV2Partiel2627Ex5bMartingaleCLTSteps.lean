@@ -581,13 +581,14 @@ theorem sol_q8_joint (h : Setting P ℱ M a V) (t s : ℝ) :
         (Complex.norm_exp_ofReal_mul_I _))
     rw [← integral_sub i1 i2]
     refine (norm_integral_le_integral_norm _).trans (le_of_eq ?_)
-    congr 1; funext ω
+    refine integral_congr_ae (ae_of_all _ fun ω => ?_)
     have e : cexp (((t * (M n ω / a n) + s * normBracket P ℱ M a n ω : ℝ)) * I) -
         cexp (((t * (M n ω / a n) + s * V ω : ℝ)) * I) =
         (cexp ((s * normBracket P ℱ M a n ω : ℝ) * I) - cexp ((s * V ω : ℝ) * I)) *
           cexp ((t * (M n ω / a n) : ℝ) * I) := by
       rw [sub_mul, ← Complex.exp_add, ← Complex.exp_add]
       push_cast; ring_nf
+    dsimp only
     rw [e, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
   · set Y : Ω → ℂ := fun ω => cexp ((s * V ω : ℝ) * I)
     have hYm : StronglyMeasurable[ℱ 0] Y :=
@@ -597,12 +598,12 @@ theorem sol_q8_joint (h : Setting P ℱ M a V) (t s : ℝ) :
       (Complex.norm_exp_ofReal_mul_I _))
     have e1 : (fun n => ∫ ω, cexp (((t * (M n ω / a n) + s * V ω : ℝ)) * I) ∂P) =
         fun n => ∫ ω, Y ω * cexp ((t * M n ω / a n : ℝ) * I) ∂P := by
-      funext n; congr 1; funext ω
+      funext n; refine integral_congr_ae (ae_of_all _ fun ω => ?_)
       simp only [Y]; rw [← Complex.exp_add]; push_cast; ring_nf
     have e2 : (∫ ω, cexp ((s * V ω : ℝ) * I - (t ^ 2 * V ω / 2 : ℝ)) ∂P) =
         ∫ ω, Y ω * (Real.exp (-(t ^ 2 * V ω / 2)) : ℂ) ∂P := by
-      congr 1; funext ω
-      simp only [Y]; rw [Complex.ofReal_exp, ← Complex.exp_add]; congr 1; push_cast; ring
+      refine integral_congr_ae (ae_of_all _ fun ω => ?_)
+      simp only [Y]; rw [Complex.ofReal_exp, ← Complex.exp_add]; congr 1
     rw [e1, e2]; exact h7
 
 /-! ## Solution of question 9 (lines 938–948) -/

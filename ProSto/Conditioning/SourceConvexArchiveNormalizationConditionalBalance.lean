@@ -23,7 +23,7 @@ theorem sourceConvexNormalization_conditional_balance
         (ENNReal.measurable_ofReal.comp_aemeasurable hu) ω+ENNReal.ofReal (cn ω)=
       sourcePositiveConditionalAECandidate P B hB (fun ω => ENNReal.ofReal (v ω))
         (ENNReal.measurable_ofReal.comp_aemeasurable hv) ω+ENNReal.ofReal (cp ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   dsimp only
   let dp := fun ω => max (u ω-v ω) 0
   let dn := fun ω => max (-(u ω-v ω)) 0

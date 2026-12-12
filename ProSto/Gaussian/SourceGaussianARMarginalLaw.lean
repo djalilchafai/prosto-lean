@@ -92,7 +92,7 @@ private theorem sourceGaussianARProcess_law_induction (d : ℕ) (θ : ℝ)
       sourceGaussianARAffineLaw ((θ ^ n) • y₀)
         (sourceGaussianARVarianceRec θ n) := by
   let P := sourceGaussianARLaw d
-  haveI : IsProbabilityMeasure P := sourceGaussianARLaw_isProbability d
+  have : IsProbabilityMeasure P := sourceGaussianARLaw_isProbability d
   intro n
   induction n with
   | zero =>

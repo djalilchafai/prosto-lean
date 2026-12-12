@@ -30,12 +30,12 @@ theorem bmpropTime_antitone : Antitone bmpropTime := by
   exact_mod_cast (Nat.add_le_add_right hnm 1)
 
 /-- Rational positive-supremum events at the source times `1/(n+1)`. -/
-def bmpropRationalEvent
+noncomputable def bmpropRationalEvent
     {Ω : Type*} {B : ℝ≥0 → Ω → ℝ} (n : ℕ) : Set Ω :=
   rationalPositiveTimeEvent (B := B) (bmpropTime n)
 
 /-- The source event defined with the ordinary continuous path supremum. -/
-def bmpropRawSupremumEvent
+noncomputable def bmpropRawSupremumEvent
     {Ω : Type*} {B : ℝ≥0 → Ω → ℝ} (n : ℕ) : Set Ω :=
   positivePathSupremumEvent (B := B) (bmpropTime n)
 
@@ -238,7 +238,6 @@ theorem ae_bmpropRawIntersection_eq_rationalIntersection
     (⋂ n, bmpropRawSupremumEvent (B := B) n) =ᵐ[P]
       (⋂ n, bmpropRationalEvent (B := B) n) := by
   filter_upwards [brownian.cont] with ω hcont
-  apply propext
   simp only [Set.mem_iInter]
   constructor
   · intro h n

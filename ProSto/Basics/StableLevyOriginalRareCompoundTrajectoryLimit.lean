@@ -52,11 +52,11 @@ theorem stableLevy_original_rare_compound_J1_distribution (μ : Measure ℝ) [Is
       atTop (stableLevyLargeJumpJ1Trajectory α p ε T)
       (fun n : ℕ => stableLevyCompoundPathInput (stableLevyLargeJumpMarkProbability μ a ε n)
         (stableLevyOriginalRareCompoundRate μ a ε n)) (stableLevyLargeJumpInput α p ε) := by
-  haveI (n : ℕ) := stableLevyCompoundPathInput_probability
+  have (n : ℕ) := stableLevyCompoundPathInput_probability
     (stableLevyLargeJumpMarkProbability μ a ε n) (stableLevyOriginalRareCompoundRate μ a ε n)
     (stableLevyOriginalRareCompoundRate_positive μ a ε n)
-  haveI := stableLevyLargeJumpInput_probability α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε
-  haveI := stableLevyCompoundPathInput_probability
+  have := stableLevyLargeJumpInput_probability α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε
+  have := stableLevyCompoundPathInput_probability
     (stableLevyTruncatedJumpProbabilityMeasure α p ε h.alpha_pos h.balance_nonneg h.balance_le_one hε)
     (stableLevyLargeJumpRate α ε) (rpow_pos_of_pos hε _)
   have hh := stableLevyCompound_drifted_J1_distribution T hT (stableLevyLargeJumpMarkProbability μ a ε)

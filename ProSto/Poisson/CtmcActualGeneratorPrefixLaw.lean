@@ -32,7 +32,7 @@ theorem sourceCtmc_transition_offdiag_zero_of_diag_one (K : E → E → ℝ≥0�
   apply le_antisymm _ bot_le
   calc
     K x y ≤ ∑' z, if z = x then 0 else K x z := by
-      simpa only [ite_eq_right hy] using (ENNReal.le_tsum (f := fun z => if z = x then 0 else K x z) y :
+      simpa only [ite_eq_right hy] using (le_tsum (f := fun z => if z = x then 0 else K x z) y :
         (if y = x then 0 else K x y) ≤ ∑' z, if z = x then 0 else K x z)
     _ = 0 := by rw [sourceCtmc_off_diagonal_sum K hK x,hx,tsub_self]
 
@@ -86,7 +86,7 @@ theorem sourceCtmc_actual_generator_prefix_law (S : SourceMarkovProcess Ω E)
         rw [hp,mul_zero]
       simp_rw [hzero,zero_smul] at hraw
       simpa [sourceCtmcGeneratorPrefixLaw,hxy,hprod] using hraw
-  · push_neg at hxy
+  · push Not at hxy
     obtain ⟨j,hjr,he⟩ := hxy
     have hfalse : ¬ ∀ j,j < r → x (j+1) ≠ x j := by
       intro h

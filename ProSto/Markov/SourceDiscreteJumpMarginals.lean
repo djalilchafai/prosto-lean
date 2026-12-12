@@ -46,7 +46,7 @@ private theorem restart_at_jump (S : SourceMarkovProcess Ω E) (n : ℕ) (x : E)
 private theorem prob_one_of_ae {μ : Measure Ω} [IsProbabilityMeasure μ] {p : Ω → Prop}
     (h : ∀ᵐ ω ∂μ, p ω) : μ {ω | p ω} = 1 := by
   calc
-    _ = μ univ := measure_congr (h.mono fun ω hw => propext (iff_of_true hw (mem_univ ω)))
+    _ = μ univ := measure_congr (h.mono fun ω hw => iff_of_true hw (mem_univ ω))
     _ = 1 := measure_univ
 
 /-- A diagonal-one state is absorbing and the actual next jump is infinite with

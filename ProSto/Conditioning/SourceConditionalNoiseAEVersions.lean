@@ -52,7 +52,7 @@ noncomputable def SourceNoiseOriginalPMeasurable.mk {Ω F : Type*} [mΩ : Measur
  theorem sourceNoiseAE_class_real_iff {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (B : MeasurableSpace Ω) (Y : Ω → ℝ) :
     SourceNoiseOriginalPMeasurable (mΩ:=mΩ) P B Y ↔ AEStronglyMeasurable[B] Y P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   constructor
   · rintro ⟨Y0,hY0,he⟩
     exact hY0.stronglyMeasurable.aestronglyMeasurable.congr he.symm
@@ -62,7 +62,7 @@ noncomputable def SourceNoiseOriginalPMeasurable.mk {Ω F : Type*} [mΩ : Measur
  theorem sourceNoiseAE_class_ennreal_iff {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (B : MeasurableSpace Ω) (Y : Ω → ℝ≥0∞) :
     SourceNoiseOriginalPMeasurable (mΩ:=mΩ) P B Y ↔ AEStronglyMeasurable[B] Y P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   constructor
   · rintro ⟨Y0,hY0,he⟩
     exact hY0.stronglyMeasurable.aestronglyMeasurable.congr he.symm

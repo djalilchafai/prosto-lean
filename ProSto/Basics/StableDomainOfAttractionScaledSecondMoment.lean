@@ -33,7 +33,7 @@ theorem stableDomain_scaled_second_moment (μ : Measure ℝ) [IsProbabilityMeasu
       stableDomainScaledSmallSecondMoment μ a ε n := by
   have hscalar : n • μ.map (fun x => x/a n) = (n : ℝ≥0∞) • μ.map (fun x => x/a n) := by
     ext s hs
-    simp only [Measure.smul_apply,nsmul_eq_mul,smul_eq_mul]
+    simp only [smul_apply,nsmul_eq_mul,smul_eq_mul]
   rw [stableDomainTruncatedSecondMoment,stableDomainScaledJumpMeasure,hscalar,
     integral_smul_measure,ENNReal.toReal_natCast,smul_eq_mul,
     integral_map (f := fun x : ℝ => (stableDomainTruncate ε x)^2)

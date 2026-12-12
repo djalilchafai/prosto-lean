@@ -43,7 +43,7 @@ include hr
 
 theorem ctmcBoxProb_measurable (n : ℕ) (a : Fin (n + 1) → E) :
     Measurable (fun t => ctmcBoxProb rate n a t) := by
-  haveI : ∀ i, IsProbabilityMeasure (expMeasure (rate (a i))) :=
+  have : ∀ i, IsProbabilityMeasure (expMeasure (rate (a i))) :=
     fun i => isProbabilityMeasure_expMeasure (hr _)
   have h1 : Measurable (fun p : ℝ × (Fin (n + 1) → ℝ) => ∑ i : Fin n, p.2 (Fin.castSucc i)) :=
     Finset.measurable_sum _ fun i _ => (measurable_pi_apply _).comp measurable_snd
@@ -56,7 +56,7 @@ theorem ctmcBoxProb_measurable (n : ℕ) (a : Fin (n + 1) → E) :
 
 theorem ctmcBoxProb_neg (n : ℕ) (a : Fin (n + 1) → E) {t : ℝ} (ht : t < 0) :
     ctmcBoxProb rate n a t = 0 := by
-  haveI : ∀ i, IsProbabilityMeasure (expMeasure (rate (a i))) :=
+  have : ∀ i, IsProbabilityMeasure (expMeasure (rate (a i))) :=
     fun i => isProbabilityMeasure_expMeasure (hr _)
   refine measure_mono_null (t := ⋃ i, Function.eval i ⁻¹' Iio 0) ?_
     (measure_iUnion_null fun i => Measure.pi_eval_preimage_null _ (expMeasure_Iio_zero _))
@@ -68,7 +68,7 @@ theorem ctmcBoxProb_neg (n : ℕ) (a : Fin (n + 1) → E) {t : ℝ} (ht : t < 0)
 
 theorem ctmcBoxProb_zero (a : Fin 1 → E) {t : ℝ} (ht : 0 ≤ t) :
     ctmcBoxProb rate 0 a t = ENNReal.ofReal (Real.exp (-(rate (a 0) * t))) := by
-  haveI : ∀ i, IsProbabilityMeasure (expMeasure (rate (a i))) :=
+  have : ∀ i, IsProbabilityMeasure (expMeasure (rate (a i))) :=
     fun i => isProbabilityMeasure_expMeasure (hr _)
   have hset : ctmcWaitBox 0 t = Set.pi univ (fun _ => Ioi t) := by
     ext w
@@ -80,7 +80,7 @@ theorem ctmcBoxProb_zero (a : Fin 1 → E) {t : ℝ} (ht : 0 ≤ t) :
 theorem ctmcBoxProb_succ (n : ℕ) (a : Fin (n + 2) → E) (t : ℝ) :
     ctmcBoxProb rate (n + 1) a t = ∫⁻ s in Ioc 0 t,
       exponentialPDF (rate (a 0)) s * ctmcBoxProb rate n (Fin.tail a) (t - s) := by
-  haveI : ∀ i, IsProbabilityMeasure (expMeasure (rate (a i))) :=
+  have : ∀ i, IsProbabilityMeasure (expMeasure (rate (a i))) :=
     fun i => isProbabilityMeasure_expMeasure (hr _)
   have hmp := measurePreserving_piFinSuccAbove (fun i => expMeasure (rate (a i))) 0
   set S : Set (ℝ × (Fin (n + 1) → ℝ)) := {p | p.2 ∈ ctmcWaitBox n (t - p.1)} with hSdef
@@ -232,7 +232,7 @@ theorem ctmc_bracket_prob (C : SourceCtmcOriginalConstruction Ω E) (n : ℕ) {t
     C.chain.measure {ω | C.chain.trajectory ω 0 = x ∧ C.chain.trajectory ω n = y ∧
       sourcePoissonArrival (ctmcW C ω) n ≤ t ∧ t < sourcePoissonArrival (ctmcW C ω) (n + 1)} =
       C.chain.initialLaw x * ctmcMinTerm C.rate C.chain.transition n t x y := by
-  letI := C.chain.probability
+  let := C.chain.probability
   set μ := C.chain.measure
   set Z : ℕ → Ω → E := fun k ω => C.chain.trajectory ω k with hZdef
   have hZ : ∀ k, Measurable (Z k) := ProSto.Markov.sourceMarkovProcess_coordinate_measurable C.chain
@@ -306,7 +306,7 @@ charged by the initial law, `P_t(x,y) = ℙ(X_t = y | X_0 = x) = P̄_t(x,y)`. -/
 theorem ctmc_transitionKernel_eq_minKernel (C : SourceCtmcOriginalConstruction Ω E) (t : ℝ≥0)
     (x y : E) (hx : C.chain.initialLaw x ≠ 0) :
     C.transitionKernel t x y = ctmcMinKernel C.rate C.chain.transition t x y := by
-  letI := C.chain.probability
+  let := C.chain.probability
   set μ := C.chain.measure
   have hgood : ∀ᵐ ω ∂μ, (∀ k, 0 < ctmcW C ω k) ∧
       nonExplosionTotalTime (sourceCtmcHolding (fun k ω => C.chain.trajectory ω k) C.waits) ω = ∞ :=

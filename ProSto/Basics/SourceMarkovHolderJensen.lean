@@ -121,7 +121,7 @@ theorem source_tail_integral_formula_real (P : Measure Ω) [IsProbabilityMeasure
   have hnn : 0 ≤ᵐ[P] fun ω => U (X ω) - U 0 :=
     Eventually.of_forall fun ω => sub_nonneg.mpr (hU (mem_Ici.mpr le_rfl) (mem_Ici.mpr (hX ω)) (hX ω))
   refine ⟨?_, ?_⟩
-  · exact (lintegral_ofReal_le_lintegral_enorm _).trans_lt hi'.2
+  · exact (lintegral_ofReal_le_lintegral_eNorm _).trans_lt hi'.2
   · rw [← integral_eq_lintegral_of_nonneg_ae hnn hi'.1, integral_sub hi (integrable_const _)]
     simp
 
@@ -209,8 +209,8 @@ theorem source_cauchy_schwarz_ennreal (P : Measure Ω) (X Y : Ω → ℝ)
       (∫⁻ ω, ‖X ω‖ₑ ^ (2 : ℝ) ∂P) ^ (1 / (2 : ℝ)) *
         (∫⁻ ω, ‖Y ω‖ₑ ^ (2 : ℝ) ∂P) ^ (1 / (2 : ℝ)) := by
   have := ENNReal.lintegral_mul_le_Lp_mul_Lq P Real.HolderConjugate.two_two
-    hX.enorm hY.enorm
-  simpa only [Pi.mul_apply, enorm_mul] using this
+    hX.eNorm hY.eNorm
+  simpa only [Pi.mul_apply, eNorm_mul] using this
 
 /-- Expansion `E((Y - tX)^2) = E(Y^2) - 2t E(XY) + t^2 E(X^2)` for `X, Y ∈ L²`. -/
 theorem source_cs_quadratic (P : Measure Ω) (X Y : Ω → ℝ) (hX : MemLp X 2 P)
@@ -345,9 +345,9 @@ theorem source_holder_eLpNorm (P : Measure Ω) (X Y : Ω → ℝ)
     (hpqr : 1 / r = 1 / p + 1 / q) :
     eLpNorm (fun ω => X ω * Y ω) r P ≤ eLpNorm X p P * eLpNorm Y q P := by
   have : ENNReal.HolderTriple p q r := ⟨by simpa only [one_div] using hpqr.symm⟩
-  have := eLpNorm_le_eLpNorm_mul_eLpNorm_of_nnnorm (p := p) (q := q) (r := r)
+  have := eLpNorm_le_eLpNorm_mul_eLpNorm (p := p) (q := q) (r := r)
     (fun x y : ℝ => x * y) 1 continuous_mul hX hY
-    (Eventually.of_forall fun ω => by simp [nnnorm_mul])
+    (Eventually.of_forall fun ω => by simp [nnNorm_mul])
   simpa using this
 
 /-- Moment form of Hölder for finite exponents `p, q > 0` (in particular
@@ -364,8 +364,10 @@ theorem source_holder_moments (P : Measure Ω) (X Y : Ω → ℝ)
   have hrp : r < p := by
     have : 1 / p < 1 / r := by rw [hpqr]; linarith [one_div_pos.mpr hq]
     exact (one_div_lt_one_div hp hr).mp this
-  have := ENNReal.lintegral_Lp_mul_le_Lq_mul_Lr hr hrp hpqr P hX.enorm hY.enorm
-  simpa only [Pi.mul_apply, enorm_mul] using this
+  have hpqr' : Real.HolderTriple p q r :=
+    ⟨by simpa only [one_div] using hpqr.symm, hp, hq⟩
+  have := ENNReal.lintegral_Lp_mul_le_Lq_mul_Lr hpqr' P hX.eNorm hY.eNorm
+  simpa only [Pi.mul_apply, eNorm_mul] using this
 
 /-- Product integrability from Hölder: `X ∈ L^p`, `Y ∈ L^q`,
 `1/r = 1/p + 1/q` give `XY ∈ L^r` (infinite exponents allowed). -/

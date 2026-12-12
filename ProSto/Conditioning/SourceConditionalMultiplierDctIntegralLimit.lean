@@ -17,7 +17,7 @@ namespace ProSto.Conditioning
       (∀ n, Integrable (fun ω => X ω*sourceBoundedMultiplierSimple B Z hZ C n ω) P) ∧
       Tendsto (fun n => ∫ ω, X ω*sourceBoundedMultiplierSimple B Z hZ C n ω ∂P)
         atTop (𝓝 (∫ ω, X ω*Z ω ∂P)) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hz : MemLp Z ∞ P := memLp_top_of_bound (hZ.mono hB le_rfl).aestronglyMeasurable C
     (Eventually.of_forall hbound)
   have hi : Integrable (fun ω => X ω*Z ω) P := hX.mul_of_top_left hz
@@ -25,7 +25,7 @@ namespace ProSto.Conditioning
   apply tendsto_integral_of_dominated_convergence (fun ω => ‖X ω‖*max C 0)
   · intro n
     have hm : Measurable[B] (fun ω => sourceBoundedMultiplierSimple B Z hZ C n ω) := by
-      letI : MeasurableSpace Ω := B
+      let : MeasurableSpace Ω := B
       exact (sourceBoundedMultiplierSimple B Z hZ C n).measurable
     exact hX.aestronglyMeasurable.mul (hm.mono hB le_rfl).aestronglyMeasurable
   · exact hX.norm.mul_const _

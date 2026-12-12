@@ -28,7 +28,7 @@ theorem continuousLocal_completed_bounded_localization {Ω : Type*}
         (∀ n, Martingale (stoppedProcess X (L.time n))
           (continuousLocalCompletedAugmentedFiltration P F) P.completion) ∧
         (∀ n t ω, |stoppedProcess X (L.time n) t ω| ≤ (n : ℝ)+1) := by
-  letI : IsProbabilityMeasure P.completion := ProSto.Brownian.brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := ProSto.Brownian.brownian_completion_isProbability P
   obtain ⟨N,hn,hnc,hnl,he⟩ := continuousLocal_completed_raw_continuous_version P F M hM
   let X : ℝ≥0 → NullMeasurableSpace Ω P → ℝ := fun t ω => N t ω-N 0 ω
   have hx : IsSourceContinuousLocalMartingale

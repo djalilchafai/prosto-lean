@@ -42,7 +42,7 @@ theorem stableDomainContinuousNormalizedSum_characteristic {Ω : Type*} [Measura
     dsimp [stableDomainContinuousNormalizedSum,S,b]
     ring
   rw [hmap,charFun_map_add_const,charFun_map_mul,
-    stableDomain_original_iid_sum_characteristic P X μ hi hl,mul_pow,← Complex.exp_nat_mul]
+    stableDomain_original_iid_sum_characteristic P X μ hi hl,mul_pow,← Complex.exp_natCast_mul]
   have he : (a n)⁻¹*t = t/a n := by ring
   rw [he,mul_comm]
   congr 1

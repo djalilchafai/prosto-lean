@@ -51,7 +51,7 @@ theorem iidRealLIL_array_step_reconstruction {Ω : Type*} [MeasurableSpace Ω]
   let T := iidRealLILArrayTimes Q G B n
   let BP : ℝ≥0 → S → ℝ := fun t z => B t z.1
   let D := iidRealLILShiftedAfterStop BP T
-  letI := brownian_completion_isProbability P
+  let := brownian_completion_isProbability P
   have hFB := iidRealLILPrefixCompleted_filtered_Brownian Q G B hB hm (n+1)
   have hBc := iidRealLILPrefixCompleted_isBrownian Q G B hB
   have hmBc (t : ℝ≥0) : Measurable (BP t) :=

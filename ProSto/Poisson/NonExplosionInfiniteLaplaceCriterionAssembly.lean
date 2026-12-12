@@ -234,10 +234,10 @@ theorem nonExplosion_infiniteClockModel_criterion
     (nonExplosionInfiniteClockMeasure pathLaw rate)
       {ω | Summable (fun k => 1 / rate (ω.1 k))} := by
   classical
-  letI : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
+  let : ∀ q : S × ℕ, IsProbabilityMeasure (expMeasure (rate q.1)) :=
     fun q => isProbabilityMeasure_expMeasure (hRate q.1)
   let clockLaw := nonExplosionClockProductMeasure rate
-  haveI : IsProbabilityMeasure clockLaw := by
+  have : IsProbabilityMeasure clockLaw := by
     refine ⟨?_⟩
     simp [clockLaw, nonExplosionClockProductMeasure, Measure.infinitePi_eq_pi]
   let μ := nonExplosionInfiniteClockMeasure pathLaw rate
@@ -245,7 +245,7 @@ theorem nonExplosion_infiniteClockModel_criterion
     rw [show μ = pathLaw.prod clockLaw by rfl,
       ← Set.univ_prod_univ, Measure.prod_prod]
     simp
-  haveI : IsProbabilityMeasure μ := ⟨hμprob⟩
+  have : IsProbabilityMeasure μ := ⟨hμprob⟩
   have hZMeas (k : ℕ) :
       Measurable (fun ω : nonExplosionInfiniteClockSpace S => ω.1 k) :=
     (measurable_pi_apply k).comp measurable_fst

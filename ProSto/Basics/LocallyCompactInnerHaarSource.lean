@@ -15,12 +15,12 @@ theorem rappels_innerHaar_exists (G : Type*) [Group G] [TopologicalSpace G]
     [MeasurableSpace G] [BorelSpace G] :
     ∃ μ : Measure G, IsHaarMeasure μ ∧ μ.InnerRegular ∧ μ ≠ 0 := by
   obtain ⟨μ,hH,hR,hN⟩ := rappels_haar_exists G
-  letI := hH
-  letI := hR
-  letI : NeZero μ := ⟨hN⟩
+  let := hH
+  let := hR
+  let : NeZero μ := ⟨hN⟩
   let ν := innerHaarRegularization μ
-  letI : IsMulLeftInvariant ν := innerHaarRegularization_mulLeftInvariant μ
-  letI : NeZero ν := ⟨innerHaarRegularization_ne_zero μ⟩
+  let : IsMulLeftInvariant ν := innerHaarRegularization_mulLeftInvariant μ
+  let : NeZero ν := ⟨innerHaarRegularization_ne_zero μ⟩
   refine ⟨ν,?_,inferInstance,NeZero.ne ν⟩
   exact { toIsFiniteMeasureOnCompacts := inferInstance
           toIsMulLeftInvariant := inferInstance
@@ -34,11 +34,11 @@ theorem rappels_innerHaar_unique {G : Type*} [Group G] [TopologicalSpace G]
     [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν]
     [IsMulLeftInvariant μ] [IsMulLeftInvariant ν] [NeZero μ] [NeZero ν] :
     ∃ c : NNReal, 0 < c ∧ ν = c • μ := by
-  letI : IsHaarMeasure μ :=
+  let : IsHaarMeasure μ :=
     { toIsFiniteMeasureOnCompacts := inferInstance
       toIsMulLeftInvariant := inferInstance
       toIsOpenPosMeasure := inferInstance }
-  letI : IsHaarMeasure ν :=
+  let : IsHaarMeasure ν :=
     { toIsFiniteMeasureOnCompacts := inferInstance
       toIsMulLeftInvariant := inferInstance
       toIsOpenPosMeasure := inferInstance }

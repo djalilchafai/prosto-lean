@@ -21,7 +21,7 @@ namespace ProSto.Conditioning
       Integrable (fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω)*Z ω) P ∧
       (∫ ω, f (X ω,Y ω)*Z ω ∂P) =
         ∫ ω, sourceConditionalNoiseSignedAverage P X f (Y ω)*Z ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hz : MemLp Z ∞ P := MemLp.of_bound (hZ.mono hB le_rfl).aestronglyMeasurable C hb
   have hiW := hi.mul_of_top_left hz
   have hiG := (sourceConditionalNoise_signed_average_integrable P B hB X Y hX hY hIndep f hf hi).mul_of_top_left hz

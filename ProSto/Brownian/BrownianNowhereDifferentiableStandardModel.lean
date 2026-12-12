@@ -19,6 +19,6 @@ namespace ProSto.Brownian
   convert hh using 1
   apply congrArg (gaussianReal 0)
   apply NNReal.eq
-  simp [Real.nndist_eq,abs_of_nonneg (sub_nonneg.mpr (show (s : ℝ)≤t from hst)),NNReal.coe_sub hst]
+  simp [Real.nnDist_eq,abs_of_nonneg (sub_nonneg.mpr (show (s : ℝ)≤t from hst)),NNReal.coe_sub hst]
 
 end ProSto.Brownian

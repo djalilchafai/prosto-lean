@@ -31,7 +31,7 @@ theorem stableLevyBandCharacteristicExponent_compensated (α p ε R θ : ℝ)
       (charFun (stableLevyBandJumpLaw α p ε R) θ-1-
         (((θ*(∫ x : ℝ,x ∂stableLevyBandJumpLaw α p ε R) : ℝ) : ℂ)*Complex.I)) =
       stableLevyBandCharacteristicExponent α p ε R θ := by
-  haveI := stableLevyBandJumpLaw_probability α p ε R hα hp0 hp1 hε hεR
+  have := stableLevyBandJumpLaw_probability α p ε R hα hp0 hp1 hε hεR
   have hc : (∫ x,stableLevyContinuousTruncation x ∂stableLevyBandJumpLaw α p ε R) =
       ∫ x : ℝ,x ∂stableLevyBandJumpLaw α p ε R := by
     apply integral_congr_ae

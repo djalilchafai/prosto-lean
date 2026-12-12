@@ -57,8 +57,8 @@ theorem brownian_standardized_increment_even_moments {Ω : Type*} [MeasurableSpa
         (∫ z : ℝ, z^(2*n) ∂gaussianReal 0 1)*((t:ℝ)-s)^n ∧
       (∫ z : ℝ, z^(2*n) ∂gaussianReal 0 1) = (Nat.factorial (2*n):ℝ) / (2^n * (n.factorial:ℝ)) := by
   have hv : (0:ℝ) < (t:ℝ)-s := sub_pos.mpr hst
-  have hv' : (nndist (t:ℝ) (s:ℝ):ℝ) = (t:ℝ)-s := by
-    rw [coe_nndist,Real.dist_eq,abs_of_nonneg hv.le]
+  have hv' : (nnDist (t:ℝ) (s:ℝ):ℝ) = (t:ℝ)-s := by
+    rw [coe_nnDist,Real.dist_eq,abs_of_nonneg hv.le]
   have hl := hB.hasLaw_sub t s
   constructor
   · have he := gaussianReal_div_const hl (Real.sqrt ((t:ℝ)-s))
@@ -66,13 +66,13 @@ theorem brownian_standardized_increment_even_moments {Ω : Type*} [MeasurableSpa
     · congr 1
       · simp
       · apply NNReal.eq
-        change (1:ℝ) = (nndist (t:ℝ) (s:ℝ):ℝ) / (Real.sqrt ((t:ℝ)-s))^2
+        change (1:ℝ) = (nnDist (t:ℝ) (s:ℝ):ℝ) / (Real.sqrt ((t:ℝ)-s))^2
         rw [hv',Real.sq_sqrt hv.le,div_self hv.ne']
   · intro n
-    have hι := ProSto.Gaussian.gaussianExerciseMoments_integrable 0 (nndist (t:ℝ) (s:ℝ)) (2*n)
+    have hι := ProSto.Gaussian.gaussianExerciseMoments_integrable 0 (nnDist (t:ℝ) (s:ℝ)) (2*n)
     refine ⟨hl.integrable_comp hι,?_,brownian_standard_even_moment_factorial n⟩
     · have hE := hl.integral_comp hι.aestronglyMeasurable
-      change (∫ ω, (B t ω-B s ω)^(2*n) ∂P) = ∫ x : ℝ, x^(2*n) ∂gaussianReal 0 (nndist (t:ℝ) (s:ℝ)) at hE
+      change (∫ ω, (B t ω-B s ω)^(2*n) ∂P) = ∫ x : ℝ, x^(2*n) ∂gaussianReal 0 (nnDist (t:ℝ) (s:ℝ)) at hE
       rw [hE]
       rw [ProSto.Gaussian.wick_gaussianReal_even_moment,ProSto.Gaussian.wick_gaussianReal_even_moment,hv']
       simp

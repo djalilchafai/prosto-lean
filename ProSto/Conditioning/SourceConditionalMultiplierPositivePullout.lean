@@ -15,18 +15,18 @@ namespace ProSto.Conditioning
     sourcePositiveConditionalCandidate P B hB (fun ω => X ω*Z ω)
       (hX.mul (hZ.mono hB le_rfl)) =ᵐ[P]
       fun ω => Z ω*sourcePositiveConditionalCandidate P B hB X hX ω := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let Y := sourcePositiveConditionalCandidate P B hB X hX
   have hYB : Measurable[B] Y := sourcePositiveCandidate_measurable P B hB X hX
   have hZY : Measurable[B] (fun ω => Z ω*Y ω) := by
-    letI : MeasurableSpace Ω := B
+    let : MeasurableSpace Ω := B
     exact hZ.mul hYB
   apply sourcePositiveConditional_unique P B hB (fun ω => X ω*Z ω)
     _ _ (sourcePositiveCandidate_measurable P B hB _ _) hZY
     (sourcePositiveCandidate_setLIntegral_eq P B hB _ _)
   intro A hA
   have hw := sourcePositiveCandidate_multiplier_approximation P B hB X hX
-    (A.indicator Z) (by letI : MeasurableSpace Ω := B; exact hZ.indicator hA)
+    (A.indicator Z) (by let : MeasurableSpace Ω := B; exact hZ.indicator hA)
   simp_rw [← Set.indicator_mul_right] at hw
   rw [lintegral_indicator (hB A hA),lintegral_indicator (hB A hA)] at hw
   calc

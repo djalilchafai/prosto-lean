@@ -25,7 +25,7 @@ noncomputable section
   intro T
   let E (n : ℕ) : Set Ω := {ω | (T : WithTop ℝ≥0) ≤ L.time n ω}
   have hE : Tendsto (fun n => P (E n)ᶜ) atTop (𝓝 0) := by
-    simpa only [E,Set.compl_setOf,not_le] using continuousLocal_localizer_bad_event_probability L T
+    simpa only [E,compl_ofPred,not_le] using continuousLocal_localizer_bad_event_probability L T
   apply continuousLocal_tendstoInMeasure_of_localized P
     (fun δ : IntervalPartition 0 (T : ℝ) => brownianPartitionQuadraticVariation (fun r => X r.toNNReal) δ)
     (continuousLocal_localizedClockLimit C T)

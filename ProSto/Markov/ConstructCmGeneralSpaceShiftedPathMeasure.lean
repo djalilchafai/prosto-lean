@@ -60,7 +60,7 @@ theorem generalPathStoppedShift_map_finiteCoordinates
     have hAtom : constructCmPrefixAtom n b =
         (ProSto.Poisson.nonExplosionPathPrefixE (E := E) n) ⁻¹' {b} := by
       ext ω
-      simp only [constructCmPrefixAtom, Set.mem_setOf_eq, Set.mem_preimage,
+      simp only [constructCmPrefixAtom, Set.mem_ofPred_eq, Set.mem_preimage,
         Set.mem_singleton_iff]
       constructor
       · intro h
@@ -86,7 +86,7 @@ theorem generalPathStoppedShift_map_finiteCoordinates
     have hImage := generalPathStoppedShift_prefixAtom X hXcoord hX μ μpath
       ν hν K hK default x hLaw hPathLaw T hT A hA n b
     rw [hSourcePrefix]
-    simpa [H, shifted, source, Measure.smul_apply] using hImage
+    simpa [H, shifted, source, smul_apply] using hImage
   have hFinite := map_finiteCoordinates_eq_of_prefixAtom_eq
     shifted (μ H • source) s hPrefix
   have hMapSmul (s : Finset ℕ) :

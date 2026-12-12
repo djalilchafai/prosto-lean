@@ -35,8 +35,8 @@ theorem sourceWiener_measure_ext_strict_rectangles {d : ℕ}
     have hordered : P.map (fun w i => w (u i))=Q.map (fun w i => w (u i)) := by
       have hm : Measurable (fun w : SourceWienerPath d => fun i => w (u i)) :=
         Measurable.of_eval (fun i => sourceWienerEvaluation_measurable d (u i))
-      haveI : IsProbabilityMeasure (P.map (fun w i => w (u i))) := (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
-      haveI : IsProbabilityMeasure (Q.map (fun w i => w (u i))) := (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
+      have : IsProbabilityMeasure (P.map (fun w i => w (u i))) := (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
+      have : IsProbabilityMeasure (Q.map (fun w i => w (u i))) := (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
       apply sourceWiener_finite_box_ext
       intro D hD
       rw [Measure.map_apply hm (MeasurableSet.univ_pi hD),Measure.map_apply hm (MeasurableSet.univ_pi hD)]
@@ -55,7 +55,7 @@ theorem sourceWiener_measure_ext_strict_rectangles {d : ℕ}
       funext w i
       simp only [R,Function.comp_def,u,e.apply_symm_apply,sourceWienerEvaluation]
     simpa only [hcomp] using he
-  · haveI : IsEmpty I := ⟨fun i => hI ⟨i.val,i.property⟩⟩
+  · have : IsEmpty I := ⟨fun i => hI ⟨i.val,i.property⟩⟩
     have he : (fun w : SourceWienerPath d => fun i : I => sourceWienerEvaluation d i.val.val w)=
         (fun _ => (0 : I → Fin d → ℝ)) := by funext w i; exact isEmptyElim i
     simp only [he,Measure.map_const,measure_univ,one_smul]

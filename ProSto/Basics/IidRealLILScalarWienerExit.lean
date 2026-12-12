@@ -22,7 +22,7 @@ theorem iidRealLILScalarWiener_exit_hasLaw (a b : ℝ≥0) :
   have hm (t : ℝ≥0) : Measurable (B t) := ContinuousMap.measurable_eval t
   have hmX : Measurable (fun w : C(ℝ≥0, ℝ) => iidRealLILPathExitValue (w, (a, b))) :=
     iidRealLILPathExitValue_measurable.comp (measurable_id.prodMk measurable_const)
-  letI := brownian_completion_isProbability Q
+  let := brownian_completion_isProbability Q
   have hh := iidRealLILIntervalExit_hasLaw (brownian_completion_isBrownian Q iidRealLILScalarWiener_isBrownian)
     (brownian_completion_eval_measurable Q B hm) a b
   refine ⟨hmX.aemeasurable, ?_⟩
@@ -40,7 +40,7 @@ theorem iidRealLILScalarWiener_exit_duration (a b : ℝ≥0) :
   have hmT : Measurable (fun w : C(ℝ≥0, ℝ) => ((iidRealLILPathExit (w, (a, b))).toNNReal : ℝ)) :=
     (ENNReal.measurable_toNNReal.comp
       (iidRealLILPathExit_measurable.comp (measurable_id.prodMk measurable_const))).coe_nnreal_real
-  letI := brownian_completion_isProbability Q
+  let := brownian_completion_isProbability Q
   have hh := iidRealLILIntervalExit_duration (brownian_completion_isBrownian Q iidRealLILScalarWiener_isBrownian)
     (brownian_completion_eval_measurable Q B hm) a b
   refine ⟨(iidRealLIL_completion_integrable Q _ hmT).mp hh.1, ?_⟩

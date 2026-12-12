@@ -45,7 +45,7 @@ def sourceEnlargementRectangles {Ω : Type*} (B C : MeasurableSpace Ω) : Set (S
     (hbasic : ∀ A ∈ sourceEnlargementRectangles B C,
       (∫ ω in A, X ω ∂P)=(∫ ω in A, Y ω ∂P)) :
     ∀ A, MeasurableSet[B ⊔ C] A → (∫ ω in A, X ω ∂P)=(∫ ω in A, Y ω ∂P) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hG : B ⊔ C ≤ mΩ := sup_le hB hC
   have hu : (∫ ω, X ω ∂P)=(∫ ω, Y ω ∂P) := by
     simpa using hbasic Set.univ (sourceEnlargementRectangles_univ B C)

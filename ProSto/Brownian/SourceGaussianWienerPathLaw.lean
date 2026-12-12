@@ -128,6 +128,6 @@ theorem donskerWienerMeasure_unit_increments (n : ℕ) :
       (fun i j hij => Nat.cast_le.mpr (Fin.le_iff_val_le_val.mp hij))
   · intro i
     have hh := donskerWiener_isBrownian.hasLaw_sub ((i.val : ℝ≥0) + 1) i.val
-    simpa [nndist_eq_nnnorm, Real.nnnorm_of_nonneg, Pi.sub_def] using hh
+    simpa [nnDist_eq_nnNorm, Real.nnNorm_of_nonneg, Pi.sub_def] using hh
 
 end ProSto.Brownian

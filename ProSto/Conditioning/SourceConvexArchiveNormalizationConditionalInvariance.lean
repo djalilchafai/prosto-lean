@@ -16,7 +16,7 @@ theorem sourceConvexArchive_affine_conditional_gap_invariant
     letI : MeasurableSpace Ω := mΩ
     sourceConvexArchiveAffineConditionalGap P B hB X hi φ hφ a b =ᵐ[P]
       sourceConvexArchiveAffineConditionalGap P B hB X hi φ hφ c d := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let u := fun ω => sourceConvexArchiveAffineRemainder φ a b (X ω)
   let v := fun ω => sourceConvexArchiveAffineRemainder φ c d (X ω)
   have hu : AEMeasurable u P :=

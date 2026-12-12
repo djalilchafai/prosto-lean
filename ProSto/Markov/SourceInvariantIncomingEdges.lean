@@ -44,7 +44,7 @@ theorem state_without_incoming_edges (K : E → E → ℝ≥0∞) (hr : ∀ x, �
       exact Or.inl (show x=y from h).symm
   have hgreen : kernelGreenPotential K y y = 1 := by
     change (∑' n, countableKernelPower K n y y) = 1
-    rw [tsum_eq_zero_add' ENNReal.summable]
+    rw [tsum_eq_zero_add' CompleteLattice.summable]
     simp only [hp,tsum_zero,add_zero]
     simp [countableKernelPower]
   refine ⟨fun μ hi => ?_,hp,hclass,⟨⟨y,hclass⟩,?_⟩⟩

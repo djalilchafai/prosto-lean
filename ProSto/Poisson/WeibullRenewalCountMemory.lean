@@ -45,7 +45,6 @@ theorem weibull_count_not_markov {Ω : Type*} [MeasurableSpace Ω] (P : Measure 
   have hevent (u v T : ℝ) (hu : 0≤u) (huv : u<v) (hv : v≤T) :
       H u v T =ᵐ[P] A u v ∩ {ω | T < W 0 ω + W 1 ω} := by
     filter_upwards [good] with ω hω
-    apply propext
     change (_ ∧ _ ∧ _) ↔ (u<W 0 ω ∧ W 0 ω≤v) ∧ T<W 0 ω+W 1 ω
     rw [sourcePoissonCount_eq_iff_bracket _ u hu hω.1 hω.2,
       sourcePoissonCount_eq_iff_bracket _ v (hu.trans huv.le) hω.1 hω.2,
@@ -69,9 +68,6 @@ theorem weibull_count_not_markov {Ω : Type*} [MeasurableSpace Ω] (P : Measure 
     rw [← markov u v hu huv hv]
     apply measureReal_congr
     filter_upwards [hevent u v 3 hu huv hv,hevent u v 4 hu huv (by linarith),good] with ω h3 h4 hω
-    apply propext
-    replace h3 := Iff.of_eq h3
-    replace h4 := Iff.of_eq h4
     change (_ ∧ _ ∧ _) ↔ _ at h3 h4
     change (_ ∧ _ ∧ _) ↔ (_ ∧ _ ∧ _) ∧ _
     constructor

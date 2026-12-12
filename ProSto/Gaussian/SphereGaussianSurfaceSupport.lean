@@ -14,7 +14,7 @@ theorem sphereGaussian_unit_surface_norm_ae
     ∀ᵐ x ∂sphereGaussianUnitSurfaceLaw E, ‖x‖ = 1 := by
   unfold sphereGaussianUnitSurfaceLaw
   apply Measure.ae_smul_measure
-  apply (ae_map_iff measurable_subtype_coe.aemeasurable
+  apply (ae_map_iff measurable_subtypeVal.aemeasurable
     (measurableSet_eq_fun measurable_norm measurable_const)).2
   exact Filter.Eventually.of_forall (fun θ => by simpa using θ.property)
 
@@ -23,7 +23,7 @@ theorem sphereGaussian_surface_norm_ae (n : ℕ) :
   by_cases hn : n = 0
   · subst n
     simp [sphereGaussianSurfaceLaw]
-  · rw [sphereGaussianSurfaceLaw, if_neg hn]
+  · rw [sphereGaussianSurfaceLaw, ite_eq_right hn]
     apply (ae_map_iff (show AEMeasurable
       (fun x : EuclideanSpace ℝ (Fin n) => Real.sqrt (n : ℝ) • x)
         (sphereGaussianUnitSurfaceLaw (EuclideanSpace ℝ (Fin n))) by fun_prop)

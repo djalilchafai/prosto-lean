@@ -88,7 +88,7 @@ theorem levy_haar_limit_brownian_characterization :
     exact heq.trans ((preBrownianHilbertVariable_covariance P X hX _ hi _ _).trans
       (levyHaarTimeCoordinates_inner s t))
   · filter_upwards [levy_dyadic_series_uniform P X hX] with ω hω
-    exact hω.2.comp continuous_subtype_val
+    exact hω.2.comp continuous_subtypeVal
   · intro ω
     have hz (j k : ℕ) : levyDyadicTent j k 0 = 0 := by
       simpa [levyDyadicPoint] using levyDyadicTent_grid_zero j k 0 0 (Nat.zero_le _)

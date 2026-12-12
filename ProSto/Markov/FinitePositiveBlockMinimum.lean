@@ -12,7 +12,7 @@ theorem finiteSource_positive_block_minimum (K : E → E → ℝ)
     ∃ r : ℕ,0<r ∧ ∃ ε : ℝ,0<ε ∧ ε≤1 ∧
       (∀ x y,ε≤realKernelPower K r x y) ∧
       (∃ x y,ε=realKernelPower K r x y) := by
-  letI : Nonempty E := ⟨z⟩
+  let : Nonempty E := ⟨z⟩
   obtain ⟨t,ht⟩ := finiteSource_aperiodic_uniform_eventual K hK hrow hirr z haper
   let r := max t 1
   have hr : ∀ x y,0<realKernelPower K r x y := ht r (le_max_left _ _)

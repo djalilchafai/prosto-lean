@@ -31,7 +31,7 @@ theorem poissonArrivalTriangularEquiv_apply (m : ℕ) (w : Fin m → ℝ) (i : F
   change (Matrix.toLin (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin m))
     (poissonArrivalTriangularMatrix m) w) i = _
   rw [Matrix.toLin_eq_toLin']
-  simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, poissonArrivalTriangularMatrix, ite_mul]
+  simp [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, poissonArrivalTriangularMatrix, ite_mul]
 
 /-- The determinant-one triangular source substitution preserves Lebesgue measure. -/
 theorem poissonArrivalTriangularEquiv_preserves_volume (m : ℕ) :
@@ -42,7 +42,7 @@ theorem poissonArrivalTriangularEquiv_preserves_volume (m : ℕ) :
   rw [poissonArrivalTriangularMatrix_det] at hm
   change Measure.map (Matrix.toLin (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin m))
     (poissonArrivalTriangularMatrix m)) volume = volume
-  rw [Matrix.toLin_eq_toLin']
+  rw [Matrix.toLin_eq_toLin', Matrix.toLin'_apply']
   simpa only [abs_one, inv_one, ENNReal.ofReal_one, one_smul] using hm
 
 end ProSto.Poisson

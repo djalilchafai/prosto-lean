@@ -44,7 +44,6 @@ theorem sourcePoisson_count_residual_prefix_factorization
           (s - ppsFixedPrefixTime (fun i : Fin m => w i.val))
           (fun j : Fin (n+1) => w (m+j.val)) ∈ D} := by
     filter_upwards [sourcePoissonWaitLaw_good_ae rate hr] with w hw
-    apply propext
     constructor
     · rintro ⟨hm, hb, hd⟩
       have hsurv := (sourcePoisson_count_prefix_survival s w hw.1 hw.2 m).mp hm
@@ -63,7 +62,6 @@ theorem sourcePoisson_count_residual_prefix_factorization
         ppsFixedPrefixTime (fun i : Fin m => w i.val) ≤ s ∧
         w m ∈ Ioi (s - ppsFixedPrefixTime (fun i : Fin m => w i.val))} := by
     filter_upwards [sourcePoissonWaitLaw_good_ae rate hr] with w hw
-    apply propext
     constructor
     · rintro ⟨hm, hb⟩
       have ht := (sourcePoisson_count_prefix_survival s w hw.1 hw.2 m).mp hm

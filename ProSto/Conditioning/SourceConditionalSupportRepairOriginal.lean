@@ -21,7 +21,7 @@ theorem source_original_conditional_support_repair_and_transport
     let ρ := P.map (fun ω => (Y ω,Z ω))
     let _ : IsProbabilityMeasure ρ :=
       (Measure.isProbabilityMeasure_map_iff
-        (hY.prodMk (measurable_subtype_coe.comp (h.measurable.comp hX))).aemeasurable).mpr inferInstance
+        (hY.prodMk (measurable_subtypeVal.comp (h.measurable.comp hX))).aemeasurable).mpr inferInstance
     let ν := P.map Y
     let Q := conditionalProbabilityKernel ρ z₀
     let N := {y | Q y D < 1}
@@ -38,7 +38,7 @@ theorem source_original_conditional_support_repair_and_transport
       P {ω | X ω ∈ A ∧ Y ω ∈ B} = ∫⁻ y in B, K y A ∂ν := by
   intro Z ρ hρ ν Q N QD K
   let _ : IsProbabilityMeasure ρ := hρ
-  have hZ : Measurable Z := measurable_subtype_coe.comp (h.measurable.comp hX)
+  have hZ : Measurable Z := measurable_subtypeVal.comp (h.measurable.comp hX)
   have hp := hY.prodMk hZ
   have hν : jointFirstMarginal ρ = ν := by
     change (P.map (fun ω => (Y ω,Z ω))).map Prod.fst = P.map Y

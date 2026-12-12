@@ -207,7 +207,6 @@ theorem mandelbrotCascadeLimit_strictly_positive
   have hfp := mandelbrotCascadeLimit_fixed_point P W hm hi heq hmean hsecond root
   have hSets : S =ᵐ[P] SA ∩ SB := by
     filter_upwards [hfp,hnA,hnB,hpos [false],hpos [true]] with ω hω hA hB hF hG
-    apply propext
     change L ω=0 ↔ A ω=0 ∧ B ω=0
     change L ω = W [false] ω/2*A ω + W [true] ω/2*B ω at hω
     constructor

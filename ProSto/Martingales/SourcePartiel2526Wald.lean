@@ -95,21 +95,21 @@ theorem source_partiel2526_wald_stopped_square_decomposition
       ∑ k ∈ Finset.range (n + 1), M k ω ^ 2 + M n ω ^ 2 := by
   constructor
   · by_cases h : (n : WithTop ℕ) < T ω
-    · rw [if_pos h, stoppedProcess_eq_of_le (u := M) (i := n) h.le, Finset.sum_eq_zero, zero_add]
+    · rw [ite_eq_left h, stoppedProcess_eq_of_le (u := M) (i := n) h.le, Finset.sum_eq_zero, zero_add]
       intro k hk
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hTk
       rw [hTk] at h
       have h' : n < k := by exact_mod_cast h
       have := Finset.mem_range.mp hk
       omega
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       have hle : T ω ≤ (n : WithTop ℕ) := le_of_not_gt h
       obtain ⟨m, hmn, hm⟩ := partiel2526_exists_nat_of_le hle
       rw [stoppedProcess_eq_of_ge (u := M) (i := n) hle, add_zero, Finset.sum_eq_single m,
-        partiel2526_untopA_of_eq hm, if_pos hm]
+        partiel2526_untopA_of_eq hm, ite_eq_left hm]
       · intro k _ hkm
-        rw [if_neg]
+        rw [ite_eq_right]
         intro hTk
         rw [hm] at hTk
         exact hkm (by exact_mod_cast hTk.symm)
@@ -518,10 +518,10 @@ theorem partiel2526_sq_L1_of_L2 (X : ℕ → Ω → ℝ) (Y : Ω → ℝ) (hX : 
 
 theorem partiel2526_eLpNorm_one_of_nonneg {f : Ω → ℝ} (hf : Integrable f μ)
     (hnn : 0 ≤ᵐ[μ] f) : eLpNorm f 1 μ = ENNReal.ofReal (∫ ω, f ω ∂μ) := by
-  rw [eLpNorm_one_eq_lintegral_enorm, ofReal_integral_eq_lintegral_ofReal hf hnn]
+  rw [eLpNorm_one_eq_lintegral_eNorm, ofReal_integral_eq_lintegral_ofReal hf hnn]
   · refine lintegral_congr_ae ?_
     filter_upwards [hnn] with ω hω
-    exact Real.enorm_of_nonneg hω
+    exact Real.eNorm_of_nonneg hω
   all_goals exact hf.aestronglyMeasurable
 
 /-- Solution lines 577–587, corrected reading (the printed text calls

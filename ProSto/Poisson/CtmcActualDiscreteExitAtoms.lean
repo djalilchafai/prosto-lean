@@ -59,7 +59,7 @@ theorem sourceCtmcFirstExitAtom_eq_cylinder {E : Type*} (x y : E) (hxy : y ≠ x
     have hc : ∀ j, j ≤ m → z j = z 0 := by
       intro j hj
       have hi := h ⟨j, by omega⟩
-      simp only [sourceCtmcExitHistory, if_pos hj] at hi
+      simp only [sourceCtmcExitHistory, ite_eq_left hj] at hi
       exact hi.trans h0.symm
     have hlast : z (m+1) = y := by
       simpa [sourceCtmcExitHistory] using h (Fin.last (m+1))

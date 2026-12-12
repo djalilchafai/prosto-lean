@@ -93,9 +93,9 @@ lemma lli_geometric_lower_event_probability {Ω : Type*} [MeasurableSpace Ω]
   let r := lliGaussianLogRadius (Real.log (1/(θ : ℝ))) (lliGeometricLowerExponent θ) n
   have hv : 0 < v := lli_geometric_variance_pos θ hθ hθ1 n
   have hle : θ^(n+1) ≤ θ^n := (tsub_pos_iff_lt.mp hv).le
-  have hdist : nndist (((θ^n : ℝ≥0) : ℝ)) (((θ^(n+1) : ℝ≥0) : ℝ)) = v := by
+  have hdist : nnDist (((θ^n : ℝ≥0) : ℝ)) (((θ^(n+1) : ℝ≥0) : ℝ)) = v := by
     apply NNReal.eq
-    simp only [coe_nndist, Real.dist_eq]
+    simp only [coe_nnDist, Real.dist_eq]
     rw [abs_of_nonneg (sub_nonneg.mpr (by exact_mod_cast hle)), NNReal.coe_sub hle]
   have hL : HasLaw (fun ω => B (θ^n) ω-B (θ^(n+1)) ω) (gaussianReal 0 v) P := by
     have hh := hB.toIsPreBrownianReal.hasLaw_sub (θ^n) (θ^(n+1))

@@ -36,7 +36,7 @@ theorem stableLevyM1LeftValue_dist_bound (x y : StableLevyJ1Path) (ε : ℝ)
     rw [stableLevyM1LeftValue_zero,stableLevyM1LeftValue_zero]
     exact hb 0
   · have hp : 0 < t := lt_of_le_of_ne bot_le (Ne.symm ht)
-    haveI : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,hp⟩
+    have : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0,hp⟩
     exact le_of_tendsto ((x.cadlag.tendsto_nhdsLT_leftLim t).dist
       (y.cadlag.tendsto_nhdsLT_leftLim t)) (Eventually.of_forall hb)
 

@@ -108,7 +108,7 @@ theorem integer_walk_all_invariant_measures (p : ℝ) (hp : 0<p) (h1 : p<1) (μ 
     rw [hs]; split_ifs <;> first | omega | simp_all
   have col (i : ℤ) : (∑' x, K x i*μ {x}) = ENNReal.ofReal q*μ {i+1}+ENNReal.ofReal p*μ {i-1} := by
     simp_rw [diag,add_mul,ite_mul,zero_mul]
-    rw [ENNReal.tsum_add]; simp [add_comm]
+    rw [tsum_add]; simp [add_comm]
   have bal : chapterInvariantMeasure K μ ↔ ∀ i, v i=q*v (i+1)+p*v (i-1) := by
     have eqr (i : ℤ) : (∑' x, K x i*μ {x}) = μ {i} ↔ v i=q*v (i+1)+p*v (i-1) := by
       rw [col,eq_comm,← ENNReal.toReal_eq_toReal_iff' (hf _) (ENNReal.add_ne_top.mpr
@@ -149,7 +149,7 @@ theorem integer_walk_biased_cone_dimension (p : ℝ) (hp : 0<p) (h1 : p<1) (hb :
     let μ := Measure.sum fun i : ℤ => ENNReal.ofReal (v i) • Measure.dirac i
     have atom (i : ℤ) : μ {i} = ENNReal.ofReal (v i) := by
       rw [show μ {i} = _ from Measure.sum_apply _ (measurableSet_singleton i)]
-      simp [Measure.smul_apply,Measure.dirac_apply,Set.indicator_apply]
+      simp [smul_apply,Measure.dirac_apply,Set.indicator_apply]
     have ha (i : ℤ) : (μ {i}).toReal = v i := by rw [atom,ENNReal.toReal_ofReal (hv i)]
     have hn : μ ≠ 0 := by
       intro hz; have h := atom 0; rw [hz,h0] at h; simpa using h

@@ -15,7 +15,7 @@ namespace ProSto.Conditioning
     (Z : Ω → ℝ≥0∞) (hZ : Measurable[B] Z) :
     (∫⁻ ω, X ω*Z ω ∂P) =
       ∫⁻ ω, sourcePositiveConditionalCandidate P B hB X hX ω*Z ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let Y := sourcePositiveConditionalCandidate P B hB X hX
   have hY : Measurable[mΩ] Y := (sourcePositiveCandidate_measurable P B hB X hX).mono hB le_rfl
   refine @Measurable.ennreal_induction Ω B

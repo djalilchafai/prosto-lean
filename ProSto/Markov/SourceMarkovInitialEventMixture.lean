@@ -30,6 +30,6 @@ theorem sourceMarkov_initial_event_mixture (S : SourceMarkovProcess Ω E) (defau
   intro x
   have hh := congrArg (fun μ : Measure (ℕ → E) => μ C)
     (canonicalSourceLaw_restrict_initial S.initialLaw S.initialLaw_sum S.transition S.transition_row_sum default x)
-  simpa only [Measure.restrict_apply hC,Measure.smul_apply,smul_eq_mul] using hh
+  simpa only [Measure.restrict_apply hC,smul_apply,smul_eq_mul] using hh
 
 end ProSto.Markov

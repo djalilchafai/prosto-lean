@@ -71,7 +71,8 @@ theorem pps_fixedPrefixResidualKernel_mixture_eq_prod
       Measure.bind_congr_right (Filter.Eventually.of_forall hkernel)
     _ = μpre.prod (Measure.pi
         (fun _ : Fin (n + 1) => ProbabilityTheory.expMeasure rate)) := by
-      rw [Measure.prod]
+      have := ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
+      rw [Measure.prod_eq_of_sfinite]
 
 /-- The mixed law factors on every measurable rectangle, the defining
 independence statement for the finite prefix and future wait vector. -/
@@ -84,9 +85,9 @@ theorem pps_fixedPrefixResidualKernel_mixture_independent
       (A ×ˢ D) =
         μpre A *
           (Measure.pi (fun _ : Fin (n + 1) => ProbabilityTheory.expMeasure rate)) D := by
-  letI : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
+  let : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure
       (Measure.pi (fun _ : Fin (n + 1) => ProbabilityTheory.expMeasure rate)) := inferInstance
   rw [pps_fixedPrefixResidualKernel_mixture_eq_prod rate s hrate μpre]
   exact Measure.prod_prod A D

@@ -31,7 +31,7 @@ theorem sourceCtmc_laplace_finite_sum {I : Type*} [Fintype I] (θ : ℝ) (x : I 
 theorem sourceCtmc_one_laplace (rate θ : ℝ) (hr : 0 < rate) (hθ : 0 < θ) :
     (∫⁻ x : ℝ, nonExplosionLaplaceWeight θ (ENNReal.ofReal x) ∂expMeasure rate) =
       ENNReal.ofReal ((1+θ/rate)⁻¹) := by
-  haveI : IsProbabilityMeasure (expMeasure rate) := isProbabilityMeasure_expMeasure hr
+  have : IsProbabilityMeasure (expMeasure rate) := isProbabilityMeasure_expMeasure hr
   have hpos : 0 ≤ᵐ[expMeasure rate] (fun x : ℝ => x) :=
     exponential_law_nonnegative_ae (expMeasure rate) id rate ⟨aemeasurable_id, Measure.map_id⟩
   have heq : (fun x : ℝ => nonExplosionLaplaceWeight θ (ENNReal.ofReal x)) =ᵐ[expMeasure rate]

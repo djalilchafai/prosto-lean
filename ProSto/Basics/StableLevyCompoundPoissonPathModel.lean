@@ -19,7 +19,7 @@ def stableLevyCompoundPathInput (μ : Measure ℝ) (rate : ℝ) : Measure Stable
 
 theorem stableLevyCompoundPathInput_probability (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (rate : ℝ) (hr : 0 < rate) : IsProbabilityMeasure (stableLevyCompoundPathInput μ rate) := by
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
   unfold stableLevyCompoundPathInput
   infer_instance
 
@@ -29,7 +29,7 @@ def stableLevyCompoundPath (ω : StableLevyCompoundPathSample) (t : ℝ≥0) : �
 theorem stableLevyCompoundPath_measurable (t : ℝ≥0) :
     Measurable (fun ω : StableLevyCompoundPathSample => stableLevyCompoundPath ω t) := by
   exact insuranceCompoundRandomSum_measurable.comp
-    (((measurable_sourcePoissonCount t).comp (measurable_subtype_coe.comp measurable_fst)).prodMk measurable_snd)
+    (((measurable_sourcePoissonCount t).comp (measurable_subtypeVal.comp measurable_fst)).prodMk measurable_snd)
 
 theorem stableLevyCompoundPath_isCadlag (ω : StableLevyCompoundPathSample) :
     IsCadlag (stableLevyCompoundPath ω) := by
@@ -45,9 +45,9 @@ theorem stableLevyCompoundPath_count_law (μ : Measure ℝ) [IsProbabilityMeasur
     HasLaw (fun ω : StableLevyCompoundPathSample => sourcePoissonCount ω.1.val t)
       (poissonMeasure ⟨rate*(t : ℝ),mul_nonneg hr.le t.prop⟩)
       (stableLevyCompoundPathInput μ rate) := by
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
   have hc := sourcePoisson_count_has_poisson_law (sourcePoissonGoodClockLaw rate)
-    (fun j w => w.val j) (fun j => (measurable_pi_apply j).comp measurable_subtype_coe)
+    (fun j w => w.val j) (fun j => (measurable_pi_apply j).comp measurable_subtypeVal)
     rate hr (sourcePoissonGoodClockLaw_coordinate_law rate hr)
     (sourcePoissonGoodClockLaw_independent rate hr) t t.prop
   exact hc.fun_comp (measurePreserving_fst : MeasurePreserving Prod.fst
@@ -57,8 +57,8 @@ theorem stableLevyCompoundPath_characteristic (μ : Measure ℝ) [IsProbabilityM
     (rate : ℝ) (hr : 0 < rate) (t : ℝ≥0) (θ : ℝ) :
     charFun ((stableLevyCompoundPathInput μ rate).map (fun ω => stableLevyCompoundPath ω t)) θ =
       Complex.exp ((((rate*(t : ℝ) : ℝ) : ℂ))*(charFun μ θ-1)) := by
-  haveI := sourcePoissonGoodClockLaw_probability rate hr
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := sourcePoissonGoodClockLaw_probability rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   let Q := stableLevyCompoundPathInput μ rate
   let X : ℕ → StableLevyCompoundPathSample → ℝ := fun j ω => ω.2 j
   have hm (j : ℕ) : Measurable (X j) := (measurable_pi_apply j).comp measurable_snd
@@ -77,9 +77,9 @@ theorem stableLevyCompoundPath_characteristic (μ : Measure ℝ) [IsProbabilityM
     ⟨(hl j).aemeasurable,(hl 0).aemeasurable,(hl j).map_eq.trans (hl 0).map_eq.symm⟩
   let N : StableLevyCompoundPathSample → ℕ := fun ω => sourcePoissonCount ω.1.val t
   have hN : Measurable N := (measurable_sourcePoissonCount t).comp
-    (measurable_subtype_coe.comp measurable_fst)
+    (measurable_subtypeVal.comp measurable_fst)
   have hNX : IndepFun N (fun ω j => X j ω) Q :=
-    indepFun_prod ((measurable_sourcePoissonCount t).comp measurable_subtype_coe) measurable_id
+    indepFun_prod ((measurable_sourcePoissonCount t).comp measurable_subtypeVal) measurable_id
   have hh := insuranceCompoundPoisson_charFun Q N hN
     ⟨rate*(t : ℝ),mul_nonneg hr.le t.prop⟩ (stableLevyCompoundPath_count_law μ rate hr t)
     X hm hi hid hNX θ

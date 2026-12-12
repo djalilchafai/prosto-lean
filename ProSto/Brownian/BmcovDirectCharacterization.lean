@@ -29,7 +29,7 @@ theorem gaussian_centered_min_second_moment_of_isBrownianReal
     (∀ t, ∫ ω, B t ω ∂P = 0) ∧
     (∀ s t, ∫ ω, B s ω * B t ω ∂P = min (s : ℝ) (t : ℝ)) := by
   let hPre := hB.toIsPreBrownianReal
-  letI : IsProbabilityMeasure P := hPre.isGaussianProcess.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hPre.isGaussianProcess.isProbabilityMeasure
   have hGaussian : IsGaussianProcess B P := hPre.isGaussianProcess
   have hCentered (t : ℝ≥0) : ∫ ω, B t ω ∂P = 0 := hPre.integral_eval t
   have hSecondMoment (s t : ℝ≥0) (hst : s ≤ t) :

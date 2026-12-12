@@ -23,7 +23,7 @@ theorem stableLevy_countable_regular_good_set_exists (α p : ℝ)
   obtain ⟨N,hNsub,hNm,hNzero⟩ := exists_measurable_superset_of_null (ae_iff.mp hAE)
   refine ⟨Nᶜ,hNm.compl,?_,?_⟩
   · rw [ae_iff]
-    simpa only [Set.mem_compl_iff,not_not,Set.setOf_mem_eq] using hNzero
+    simpa only [Set.mem_compl_iff,not_not,ofPred_mem_eq] using hNzero
   · intro z hz
     by_contra hn
     exact hz (hNsub hn)

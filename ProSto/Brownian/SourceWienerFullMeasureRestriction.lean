@@ -68,10 +68,10 @@ theorem source_wiener_original_full_measure_restriction
     by_contra h
     exact hω (hbad h)
   have hι : MeasurePreserving (Subtype.val : ↥(Nᶜ : Set Ω) → Ω) (P.comap Subtype.val) P :=
-    ⟨measurable_subtype_coe, (map_comap_subtype_coe hN.compl P).trans
+    ⟨measurable_subtypeVal, (map_comap_subtypeVal hN.compl P).trans
       (Measure.restrict_eq_self_of_ae_mem hgood)⟩
   refine ⟨Nᶜ, hN.compl, (mem_ae_iff_prob_eq_one hN.compl).1 hgood, ?_,
-    hι.hasLaw.isProbabilityMeasure, hι, X ∘ Subtype.val, hmX.comp measurable_subtype_coe,
+    hι.hasLaw.isProbabilityMeasure, hι, X ∘ Subtype.val, hmX.comp measurable_subtypeVal,
     fun ω => he ω.val ω.property, hX.comp hι.hasLaw⟩
   intro ω hω
   exact (X ω).continuous.congr (he ω hω)

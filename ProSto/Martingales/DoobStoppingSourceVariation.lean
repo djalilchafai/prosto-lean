@@ -159,7 +159,7 @@ theorem sourceStoppingVariation_lintegral_bound
   rw [lintegral_add_left' (hm 0).abs.ennreal_ofReal.aemeasurable,
     lintegral_tsum (fun k => (hterm k).aemeasurable),
     (source_stoppingTime_lintegral_survival μ ℱ T hT).2, ← ENNReal.tsum_mul_left]
-  exact add_le_add_right (ENNReal.tsum_le_tsum
+  exact add_le_add_right (tsum_le_tsum
     (fun k => source_survival_increment_lintegral_bound μ ℱ X hi T hT C hC hosc k)) _
 
 /-- Pointwise finite-time identification; no finite-time map is asserted stopping. -/

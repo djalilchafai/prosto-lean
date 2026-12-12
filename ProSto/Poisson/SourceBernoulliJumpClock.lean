@@ -167,8 +167,8 @@ theorem sourcePath_eq_tsum_indicator {b : ℕ → ℕ} (hb : SourceUnitStepPath 
     intro m
     have := sourceJumpTime_le_iff hb (m + 1) n
     by_cases hm : m < b n
-    · rw [if_pos (this.2 (by omega)), if_pos hm]
-    · rw [if_neg (fun h => hm (by have := this.1 h; omega)), if_neg hm]
+    · rw [ite_eq_left (this.2 (by omega)), ite_eq_left hm]
+    · rw [ite_eq_right (fun h => hm (by have := this.1 h; omega)), ite_eq_right hm]
   simp_rw [h]
   rw [tsum_eq_sum (s := Finset.range (b n))]
   · rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul, mul_one,
@@ -588,7 +588,7 @@ def sourceBernoulliLaw (p : ℝ) : Measure ℕ :=
 theorem sourceBernoulliLaw_singleton (p : ℝ) (v : ℕ) :
     sourceBernoulliLaw p {v} =
       if v = 1 then ENNReal.ofReal p else if v = 0 then ENNReal.ofReal (1 - p) else 0 := by
-  simp only [sourceBernoulliLaw, Measure.add_apply, Measure.smul_apply, smul_eq_mul,
+  simp only [sourceBernoulliLaw, add_apply, smul_apply, smul_eq_mul,
     Measure.dirac_apply' _ (measurableSet_singleton v)]
   rcases Nat.lt_trichotomy v 1 with h | h | h
   · have : v = 0 := by omega
@@ -596,8 +596,8 @@ theorem sourceBernoulliLaw_singleton (p : ℝ) (v : ℕ) :
   · subst h; simp
   · have h1 : (1 : ℕ) ∉ ({v} : Set ℕ) := by simp; omega
     have h0 : (0 : ℕ) ∉ ({v} : Set ℕ) := by simp; omega
-    rw [Set.indicator_of_notMem h1, Set.indicator_of_notMem h0, if_neg (by omega),
-      if_neg (by omega)]
+    rw [Set.indicator_of_notMem h1, Set.indicator_of_notMem h0, ite_eq_right (by omega),
+      ite_eq_right (by omega)]
     simp
 
 
@@ -609,14 +609,14 @@ def sourceGeometricLaw (p : ℝ) : Measure ℕ :=
 theorem sourceGeometricLaw_singleton (p : ℝ) (g : ℕ) :
     sourceGeometricLaw p {g} = if 1 ≤ g then ENNReal.ofReal (p * (1 - p) ^ (g - 1)) else 0 := by
   rw [sourceGeometricLaw, Measure.sum_apply _ (measurableSet_singleton g), tsum_eq_single g]
-  · rw [Measure.smul_apply, Measure.dirac_apply_of_mem (Set.mem_singleton g), smul_eq_mul, mul_one]
+  · rw [smul_apply, Measure.dirac_apply_of_mem (Set.mem_singleton g), smul_eq_mul, mul_one]
   · intro n hn
-    rw [Measure.smul_apply, Measure.dirac_apply' _ (measurableSet_singleton g),
+    rw [smul_apply, Measure.dirac_apply' _ (measurableSet_singleton g),
       Set.indicator_of_notMem (by simpa using hn), smul_eq_mul, mul_zero]
 
 theorem sourceGeometric_series (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) :
     ∑' n : ℕ, (if 1 ≤ n then ENNReal.ofReal (p * (1 - p) ^ (n - 1)) else 0) = 1 := by
-  rw [tsum_eq_zero_add' (ENNReal.summable)]
+  rw [tsum_eq_zero_add' (CompleteLattice.summable)]
   simp only [Nat.le_zero, one_ne_zero, ite_false, zero_add, le_add_iff_nonneg_left, zero_le,
     ite_true, Nat.add_sub_cancel]
   have h1 : 0 ≤ 1 - p := by linarith
@@ -631,7 +631,7 @@ theorem sourceGeometricLaw_isProbability (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) 
     IsProbabilityMeasure (sourceGeometricLaw p) := by
   constructor
   rw [sourceGeometricLaw, Measure.sum_apply _ MeasurableSet.univ]
-  simp only [Measure.smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
+  simp only [smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
   exact sourceGeometric_series p hp hp1
 
 /-- The mean of `Geo_{ℕ*}(p)` is `1/p`. -/
@@ -644,7 +644,7 @@ theorem sourceGeometricLaw_mean (p : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) :
     intro n
     rcases Nat.eq_zero_or_pos n with h0 | h0
     · subst h0; simp
-    · rw [if_pos (show 1 ≤ n from h0), mul_assoc, ENNReal.ofReal_mul (Nat.cast_nonneg n), ENNReal.ofReal_natCast]
+    · rw [ite_eq_left (show 1 ≤ n from h0), mul_assoc, ENNReal.ofReal_mul (Nat.cast_nonneg n), ENNReal.ofReal_natCast]
   simp_rw [hterm]
   have h1 : 0 ≤ 1 - p := by linarith
   have hr : ‖(1 - p : ℝ)‖ < 1 := by rw [Real.norm_eq_abs, abs_of_nonneg h1]; linarith
@@ -717,7 +717,7 @@ theorem ae_Y_le_one : ∀ᵐ ω ∂P, ∀ j, 1 ≤ j → M.Y j ω ≤ 1 := by
       ext ω; simp [hj]
     rw [hset, ← Measure.map_apply (M.measurable_Y j hj) (DiscreteMeasurableSpace.forall_measurableSet _),
       M.law_Y j hj]
-    simp only [sourceBernoulliLaw, Measure.add_apply, Measure.smul_apply, smul_eq_mul,
+    simp only [sourceBernoulliLaw, add_apply, smul_apply, smul_eq_mul,
       Measure.dirac_apply' _ (DiscreteMeasurableSpace.forall_measurableSet _)]
     simp [Set.indicator]
   · exact Filter.Eventually.of_forall (fun ω h => absurd h hj)
@@ -788,7 +788,7 @@ theorem prob_jumpTimes_cylinder {t : ℕ → ℕ} (ht : StrictMono t) (ht0 : t 0
       {ω | ∀ j < N, M.Y (j + 1) ω =
         sourceJumpProfile t n (j + 1) - sourceJumpProfile t n j} := by
     filter_upwards [M.ae_unitStep] with ω hω
-    exact propext ((sourceJumpTimes_eq_iff_profile hω ht ht0 n N hN).trans
+    exact ((sourceJumpTimes_eq_iff_profile hω ht ht0 n N hN).trans
       (sourceBernoulliPath_eq_profile_iff _ hc N))
   rw [measure_congr hae, M.prob_pattern (fun j => sourceJumpProfile t n (j + 1) - sourceJumpProfile t n j) N,
     sourceUnitStep_prod_weights hc (fun v => sourceBernoulliLaw p {v}), hcN,
@@ -879,7 +879,6 @@ theorem prob_gaps_eq (hp : 0 < p) (hp1 : p ≤ 1) (h : ℕ → ℕ) (hh : ∀ l,
   have hae : {ω | ∀ i < n, M.E (i + 1) ω = h i} =ᵐ[P]
       {ω | (∀ i ≤ n, M.T i ω = t i) ∧ ¬ M.T (n + 1) ω ≤ (t n : ℕ)} := by
     filter_upwards [M.ae_unitStep] with ω hb
-    apply propext
     constructor
     · intro hE
       have hT : ∀ i ≤ n, M.T i ω = t i := by
@@ -911,7 +910,7 @@ theorem prob_gaps_eq (hp : 0 < p) (hp1 : p ≤ 1) (h : ℕ → ℕ) (hh : ∀ l,
       congr 1
       omega
   rw [measure_congr hae, M.prob_jumpTimes_cylinder ht ht0 n (t n) le_rfl]
-  simp_rw [sourceGeometricLaw_singleton, if_pos (hh _)]
+  simp_rw [sourceGeometricLaw_singleton, ite_eq_left (hh _)]
   have hsum : ∀ m, ∑ i ∈ Finset.range m, (h i - 1) = t m - m := by
     intro m
     induction m with
@@ -940,7 +939,7 @@ theorem gaps_iid [IsProbabilityMeasure P] (hp : 0 < p) (hp1 : p ≤ 1) :
           · exact (Classical.choose_spec (hall l hl)).1
           · exact le_rfl
         have hg : ∀ i < n, g i = hh i := by
-          intro i hi; simp only [hh, dif_pos hi]
+          intro i hi; simp only [hh, dite_eq_left hi]
           exact (Classical.choose_spec (hall i hi)).2
         have e1 : {ω | ∀ i < n, M.E (i + 1) ω = g i} = {ω | ∀ i < n, M.E (i + 1) ω = hh i} := by
           ext ω; simp only [Set.mem_ofPred_eq]
@@ -986,7 +985,7 @@ end SourceBernoulliModel
 theorem sourceBernoulliLaw_isProbability (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
     IsProbabilityMeasure (sourceBernoulliLaw p) := by
   constructor
-  simp only [sourceBernoulliLaw, Measure.add_apply, Measure.smul_apply, measure_univ,
+  simp only [sourceBernoulliLaw, add_apply, smul_apply, measure_univ,
     smul_eq_mul, mul_one]
   rw [← ENNReal.ofReal_add hp0 (by linarith)]
   simp

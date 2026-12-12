@@ -101,7 +101,7 @@ theorem source_nondiscrete_observation_can_have_all_point_masses_zero :
       dsimp [P, I]
       rw [Measure.restrict_apply (measurableSet_singleton y)]
       exact measure_mono_null Set.inter_subset_left Real.volume_singleton
-    simpa only [Set.setOf_eq_eq_singleton] using hsingleton
+    simpa only [Set.ofPred_eq_eq_singleton] using hsingleton
   · have hr : Set.range (fun x : ℝ => x) = Set.univ := by
       ext x
       simp

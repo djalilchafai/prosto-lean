@@ -53,7 +53,7 @@ theorem sourceConvexExtended_remainder_conditional_affine
       fun ω => sourceSignedConditionalCandidate P B hB (fun ω => φ (X ω)) hφX ω-
         ((sourceConvexExtendedSupport φ hφ).1*sourceSignedConditionalCandidate P B hB X hi ω+
           (sourceConvexExtendedSupport φ hφ).2) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hs := sourceSignedCandidate_sub P B hB (fun ω => φ (X ω))
     (fun ω => (sourceConvexExtendedSupport φ hφ).1*X ω+(sourceConvexExtendedSupport φ hφ).2)
     hφX ((hi.const_mul _).add (integrable_const _))

@@ -21,7 +21,7 @@ theorem donskerTailValue_eventually_zero (x : ℝ) : ∀ᶠ m : ℕ in atTop, do
   filter_upwards [(tendsto_natCast_atTop_atTop : Tendsto (fun m : ℕ => (m : ℝ)) atTop atTop).eventually_ge_atTop |x|]
     with m hm
   have hh : |x| ≤ donskerCutoff m := by unfold donskerCutoff; linarith
-  simp only [donskerTailValue, donskerTruncate, if_pos hh, sub_self]
+  simp only [donskerTailValue, donskerTruncate, ite_eq_left hh, sub_self]
 
 theorem donsker_tail_second_moment_zero {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (Y : Ω → ℝ) (hm : Measurable Y) (hL2 : MemLp Y 2 P) :

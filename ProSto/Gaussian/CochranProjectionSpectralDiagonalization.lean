@@ -62,9 +62,11 @@ theorem cochran_projection_spectral_diagonalization
       D x i = hT.eigenvalues hn i * x i := by
     have h := hT.eigenvectorBasis_apply_self_apply hn (O.symm x) i
     simpa [D, O, b, T, E] using h
-  have hConj (x : E) : P x = O.symm (D (O x)) := by
-    simp [D, O]
-  have hDiagonal (x : E) : D x = e.symm (cochranDiagonalProjection (e x)) := by
+  have hDiagonal (x : E) : D x = (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
+            finSumFinEquiv.symm).symm
+              (cochranDiagonalProjection
+                ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
+                  finSumFinEquiv.symm) x)) := by
     apply e.injective
     rw [e.apply_symm_apply]
     ext z
@@ -84,8 +86,11 @@ theorem cochran_projection_spectral_diagonalization
               T hT hIdem hn (Fin.natAdd d j) with hzero | hone
           · exact hzero
           · exact False.elim (hj ((hEval (Fin.natAdd d j)).1 hone))
-        rw [hCoordinates, hz]
-        simp
-  exact ⟨O, D, hConj, hDiagonal⟩
+        have hc := hCoordinates x (Fin.natAdd d j)
+        rw [hz, zero_mul] at hc
+        exact hc
+  refine ⟨O, D, fun x => ?_, fun x => ?_⟩
+  · simp [D, O]
+  · exact hDiagonal x
 
 end ProSto.Gaussian

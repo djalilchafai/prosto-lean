@@ -30,7 +30,7 @@ theorem tendstoInDistribution_of_limit_law {X : (i : ι) → Ω i → E} {l : Fi
     (hZ' : AEMeasurable Z' ν') (hlaw : ν.map Z = ν'.map Z') :
     TendstoInDistribution X l Z' μ ν' := by
   refine ⟨h.forall_aemeasurable, hZ', ?_⟩
-  have he : (⟨ν'.map Z', inferInstance⟩ : ProbabilityMeasure E) = ⟨ν.map Z, inferInstance⟩ :=
+  have he : (ν'.map Z').toProbabilityMeasure = (ν.map Z).toProbabilityMeasure :=
     Subtype.ext hlaw.symm
   rw [he]; exact h.tendsto
 
@@ -207,15 +207,14 @@ theorem source_slutsky_independent {Ω : ℕ → Type*} {m : ∀ n, MeasurableSp
     TendstoInDistribution (fun n ω => (X n ω, Y n ω)) atTop (fun ω => (Xl ω, Yl ω)) μ ν := by
   refine ⟨fun n => (hX.forall_aemeasurable n).prodMk (hY.forall_aemeasurable n),
     hX.aemeasurable_limit.prodMk hY.aemeasurable_limit, ?_⟩
-  have hn : ∀ n, (⟨(μ n).map (fun ω => (X n ω, Y n ω)), inferInstance⟩ :
-      ProbabilityMeasure (ℝ × ℝ)) =
-      ProbabilityMeasure.prod (⟨(μ n).map (X n), inferInstance⟩ : ProbabilityMeasure ℝ)
-        ⟨(μ n).map (Y n), inferInstance⟩ := fun n =>
+  have hn : ∀ n, ((μ n).map (fun ω => (X n ω, Y n ω))).toProbabilityMeasure =
+      ProbabilityMeasure.prod ((μ n).map (X n)).toProbabilityMeasure
+        ((μ n).map (Y n)).toProbabilityMeasure := fun n =>
     Subtype.ext ((indepFun_iff_map_prod_eq_prod_map_map (hX.forall_aemeasurable n)
       (hY.forall_aemeasurable n)).mp (hind n))
-  have hl : (⟨ν.map (fun ω => (Xl ω, Yl ω)), inferInstance⟩ : ProbabilityMeasure (ℝ × ℝ)) =
-      ProbabilityMeasure.prod (⟨ν.map Xl, inferInstance⟩ : ProbabilityMeasure ℝ)
-        ⟨ν.map Yl, inferInstance⟩ :=
+  have hl : (ν.map (fun ω => (Xl ω, Yl ω))).toProbabilityMeasure =
+      ProbabilityMeasure.prod (ν.map Xl).toProbabilityMeasure
+        (ν.map Yl).toProbabilityMeasure :=
     Subtype.ext ((indepFun_iff_map_prod_eq_prod_map_map hX.aemeasurable_limit
       hY.aemeasurable_limit).mp hindl)
   simp_rw [hn, hl]

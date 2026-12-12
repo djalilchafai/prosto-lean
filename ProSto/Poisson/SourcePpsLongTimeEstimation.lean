@@ -427,7 +427,6 @@ theorem source_pps_arrival_gamma_confidence {Ω : Type*} [MeasurableSpace Ω]
         rate ≤ b / sourcePoissonArrival (fun i => E i ω) (k+1)} =ᵐ[P]
         (fun ω => rate * sourcePoissonArrival (fun i => E i ω) (k+1)) ⁻¹' Icc a b := by
       filter_upwards [hpos] with ω hω
-      apply propext
       simp only [mem_preimage, mem_Icc]
       rw [div_le_iff₀ hω, le_div_iff₀ hω, mul_comm]
     rw [measure_congr hset, ← Measure.map_apply (by fun_prop) measurableSet_Icc, hg1'.map_eq]

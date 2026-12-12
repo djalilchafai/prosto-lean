@@ -36,9 +36,9 @@ lemma wienerRecapBoundaryInput_interval :
     change sourceWienerTimeVector 1 t = _
     by_cases hx : t ∈ Ioc (0 : ℝ) 1
     · simpa only [NNReal.coe_zero, NNReal.coe_one, Set.indicator_of_mem hx, ite_true,
-        sourceWienerTimeVector, sourceWienerInterval, if_pos hx] using ht
+        sourceWienerTimeVector, sourceWienerInterval, ite_eq_left hx] using ht
     · simpa only [NNReal.coe_zero, NNReal.coe_one, Set.indicator_of_notMem hx, ite_false,
-        sourceWienerTimeVector, sourceWienerInterval, if_neg hx] using ht
+        sourceWienerTimeVector, sourceWienerInterval, ite_eq_right hx] using ht
   filter_upwards [hi, Lp.coeFn_zero (α := ℝ) (E := ℝ) (p := 2)
     (μ := sourceWienerTimeMeasure)] with t ht hz
   apply PiLp.ext

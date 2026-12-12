@@ -27,7 +27,7 @@ theorem finite_positive_path_of_power (K : E → E → ℝ≥0∞) (n : ℕ) (x 
       push Not at hn
       have hz : ∀ z,countableKernelPower K n x z*K z y=0 :=
         fun z => le_antisymm (hn z) bot_le
-      have he : countableKernelPower K (n+1) x y=0 := ENNReal.tsum_eq_zero.mpr hz
+      have he : countableKernelPower K (n+1) x y=0 := tsum_eq_zero_iff.mpr hz
       rw [he] at hp
       exact (lt_irrefl _ hp)
     obtain ⟨z,hz⟩ := hex
@@ -90,7 +90,7 @@ theorem finiteSetTraceTransition_leads_of_path
     ∃ m : ℕ,0 < m ∧ 0<countableKernelPower (finiteSetTraceTransition K hK F) m x y := by
   classical
   induction n using Nat.strong_induction_on generalizing x y w with
-  | h n ih =>
+  | ind n ih =>
     have hex : ∃ t : ℕ,0<t ∧ w t∈F := ⟨n,hn,by rw [hwn]; exact y.prop⟩
     let t := Nat.find hex
     have ht : 0<t := (Nat.find_spec hex).1

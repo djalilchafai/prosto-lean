@@ -17,7 +17,7 @@ theorem qvPoisson_integrable_exp (r : ℝ≥0) :
   have he (n : ℕ) : Real.exp (-(r:ℝ))*(r:ℝ)^n/(n.factorial:ℝ)*‖Real.exp (n:ℝ)‖ =
       Real.exp (-(r:ℝ))*(((r:ℝ)*Real.exp 1)^n/(n.factorial:ℝ)) := by
     rw [Real.norm_eq_abs,abs_of_pos (Real.exp_pos _)]
-    have hx : Real.exp (n:ℝ) = (Real.exp 1)^n := by rw [← Real.exp_nat_mul];simp
+    have hx : Real.exp (n:ℝ) = (Real.exp 1)^n := by rw [← Real.exp_natCast_mul];simp
     rw [hx,mul_pow]
     ring
   simp_rw [he]

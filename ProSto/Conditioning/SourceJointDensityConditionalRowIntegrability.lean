@@ -37,10 +37,10 @@ theorem sourceJointDensityConditionalRow_integrable_ae
   have hMMeas : Measurable M := sourceJointDensityFirstAbsMoment_measurable f hf
   have hglobal : ∫⁻ z, ENNReal.ofReal |z.1| * f z ∂volume.prod volume < ∞ := by
     have hfinite := hFirst.hasFiniteIntegral
-    rw [hasFiniteIntegral_iff_enorm] at hfinite
+    rw [hasFiniteIntegral_iff_eNorm] at hfinite
     rw [lintegral_withDensity_eq_lintegral_mul (volume.prod volume) hf
       (by fun_prop)] at hfinite
-    simpa [Real.enorm_eq_ofReal_abs, mul_comm] using hfinite
+    simpa [Real.eNorm_eq_ofReal_abs, mul_comm] using hfinite
   have hsections : ∫⁻ y, M y ∂volume =
       ∫⁻ z, ENNReal.ofReal |z.1| * f z ∂volume.prod volume := by
     rw [lintegral_prod_symm (fun z : ℝ × ℝ =>
@@ -89,7 +89,7 @@ theorem sourceJointDensityConditionalRow_integrable_ae
       (ENNReal.inv_ne_top.mpr (ne_of_gt hyM.1)))
   have hrow : Integrable (fun x : ℝ => x) (volume.withDensity q) := by
     refine ⟨measurable_id.aestronglyMeasurable, ?_⟩
-    simpa [hasFiniteIntegral_iff_enorm, Real.enorm_eq_ofReal_abs]
+    simpa [hasFiniteIntegral_iff_eNorm, Real.eNorm_eq_ofReal_abs]
       using hrowMomentFinite
   simpa [q, m, sourceJointDensityConditionalRow] using hrow
 

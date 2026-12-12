@@ -26,7 +26,7 @@ theorem brownian_ratio_memLp
     (t : ℝ≥0) (ht : t ≠ 0) (p : ℝ) (hp : 0 < p) :
     MemLp (fun ω => B t ω / (t : ℝ)) (ENNReal.ofReal p) P := by
   let hPre := hB.toIsPreBrownianReal
-  letI : IsProbabilityMeasure P := hPre.isGaussianProcess.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hPre.isGaussianProcess.isProbabilityMeasure
   have htpos : 0 < (t : ℝ) := by exact_mod_cast (pos_iff_ne_zero.mpr ht)
   have hLaw : HasLaw (B t) (gaussianReal 0 t) P := hPre.hasLaw_eval t
   have hpq : ENNReal.ofReal p ≠ ∞ := by simp

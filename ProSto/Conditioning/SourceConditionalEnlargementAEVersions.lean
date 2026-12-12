@@ -16,7 +16,7 @@ namespace ProSto.Conditioning
     (P : Measure Ω) (B C : MeasurableSpace Ω) (X Y : Ω → E) (he : X =ᵐ[P] Y)
     (hIndep : Indep C (MeasurableSpace.comap X inferInstance ⊔ B) P) :
     Indep C (MeasurableSpace.comap Y inferInstance ⊔ B) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hp : @IndepFun Ω Ω (E × Ω) mΩ C (mE.prod B) id (fun ω => (X ω,ω)) P := by
     change Indep (MeasurableSpace.comap id C) ((mE.prod B).comap (fun ω => (X ω,ω))) P
     simpa only [MeasurableSpace.comap_prodMk,show (fun ω : Ω => ω)=id from rfl,MeasurableSpace.comap_id] using hIndep
@@ -36,7 +36,7 @@ namespace ProSto.Conditioning
       (sourcePositiveConditionalCandidate P (B ⊔ C) (sup_le hB hC) Y hY =ᵐ[P]
         sourcePositiveConditionalCandidate P B hB Y hY) ∧
       SourceConditionalIndependentOfSigma (mΩ:=mΩ) P B hB C hC X hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hy := hX.measurable_mk
   have he := hX.ae_eq_mk
   have hind := sourceEnlargement_indep_join_congr P B C X (hX.mk X) he hIndep
@@ -54,7 +54,7 @@ namespace ProSto.Conditioning
       (sourcePositiveConditionalCandidate P (B ⊔ C) (sup_le hB hC) Y hY =ᵐ[P]
         sourcePositiveConditionalCandidate P B hB Y hY) ∧
       SourceConditionalIndependentOfSigma (mΩ:=mΩ) P B hB C hC X hX := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hmBase : Measurable[MeasurableSpace.comap X inferInstance] X := Measurable.of_comap_le le_rfl
   have hmOf : Measurable[MeasurableSpace.comap X inferInstance] (fun ω => ENNReal.ofReal (X ω)) :=
     ENNReal.measurable_ofReal.comp hmBase

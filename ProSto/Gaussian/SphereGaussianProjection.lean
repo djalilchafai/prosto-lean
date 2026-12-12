@@ -19,7 +19,7 @@ theorem sphereGaussianProjection_measurable (k n : ℕ) :
     Measurable (sphereGaussianProjection k n) := by
   unfold sphereGaussianProjection
   apply (WithLp.measurable_toLp 2 _).comp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   split_ifs <;> fun_prop
 

@@ -27,7 +27,7 @@ def integerExponentialWeight (x : ℤ) : ℝ≥0∞ := ((2 : NNReal) ^ x : NNRea
 theorem biasedIntegerKernel_row_sum : ∀ x, ∑' y, biasedIntegerKernel x y = 1 := by
   intro x
   unfold biasedIntegerKernel
-  rw [ENNReal.tsum_add]
+  rw [tsum_add]
   simp only [tsum_ite_eq]
   norm_cast
   norm_num
@@ -39,7 +39,7 @@ theorem biasedIntegerKernel_action (μ : ℤ → ℝ≥0∞) (y : ℤ) :
         ((1 / 3 : NNReal) : ℝ≥0∞) * μ (y + 1) := by
   unfold biasedIntegerKernel
   simp_rw [add_mul, ite_mul, zero_mul]
-  rw [ENNReal.tsum_add]
+  rw [tsum_add]
   have hplus (x : ℤ) : y = x + 1 ↔ x = y - 1 := by omega
   have hminus (x : ℤ) : y = x - 1 ↔ x = y + 1 := by omega
   simp_rw [hplus, hminus]

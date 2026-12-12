@@ -28,12 +28,10 @@ theorem sourcePoisson_count_cdf_difference
   have hB : MeasurableSet B := measurableSet_le (hT _) measurable_const
   have hevent : {ω | sourcePoissonCount (fun i => E i ω) t = n+1} =ᵐ[P] A \ B := by
     filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind] with ω hw
-    apply propext
     simpa only [A, B, T, Set.mem_sdiff, Set.mem_ofPred_eq, not_le, Nat.add_assoc] using
       sourcePoissonCount_eq_iff_bracket (fun i => E i ω) t ht hw.1 hw.2 (n+1)
   have hinter : A ∩ B =ᵐ[P] B := by
     filter_upwards [sourcePoisson_clock_good_ae P E rate hr hlaw hind] with ω hw
-    apply propext
     constructor
     · exact fun h => h.2
     · intro h

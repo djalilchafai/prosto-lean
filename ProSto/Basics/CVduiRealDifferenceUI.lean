@@ -50,11 +50,11 @@ theorem hasUniformAbsoluteContinuity_real_error
   let D : ℕ → Ω → NNReal := fun n ω => ‖Xn n ω - X ω‖₊
   have hUmeas : ∀ n, Measurable (U n) := by
     intro n
-    exact measurable_nnnorm.comp (hXnmeas n)
-  have hVmeas : Measurable V := measurable_nnnorm.comp hXmeas
+    exact measurable_nnNorm.comp (hXnmeas n)
+  have hVmeas : Measurable V := measurable_nnNorm.comp hXmeas
   have hDmeas : ∀ n, Measurable (D n) := by
     intro n
-    exact measurable_nnnorm.comp ((hXnmeas n).sub hXmeas)
+    exact measurable_nnNorm.comp ((hXnmeas n).sub hXmeas)
   have htriangle : ∀ n ω, D n ω ≤ U n ω + V ω := by
     intro n ω
     exact nnnorm_sub_le_add _ _

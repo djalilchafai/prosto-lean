@@ -15,7 +15,7 @@ theorem sourceConvexArchive_conditional_moment_integrable
     (hφ : ConvexOn ℝ univ φ) (hX : Integrable X P)
     (hφX : Integrable (fun ω => φ (X ω)) P) :
     Integrable (fun ω => φ (sourceSignedConditionalCandidate P B hB X hX ω)) P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let S := sourceSignedConditionalCandidate P B hB X hX
   let T := sourceSignedConditionalCandidate P B hB (fun ω => φ (X ω)) hφX
   have hS : Integrable S P := (sourceSignedCandidate_properties P B hB X hX).2.1

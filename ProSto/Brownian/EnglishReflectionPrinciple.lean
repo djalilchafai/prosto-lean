@@ -79,17 +79,15 @@ theorem english_reflection_of_independent_symmetric_future {Ω : Type*} [Measura
   rw [Measure.map_apply_of_aemeasurable hX hK, Measure.map_apply_of_aemeasurable hZ hK] at he
   refine (measure_congr ?_).trans (he.trans (measure_congr ?_))
   · filter_upwards [hcont,hzero,hhit] with ω hω h0 hh
-    change (a ≤ pathSupremum (B := B) t ω ∧ B t ω ≤ b) = (T ω ≤ t ∧ Y ω (u (T ω)) ≤ b-a)
+    change (a ≤ pathSupremum (B := B) t ω ∧ B t ω ≤ b) ↔ (T ω ≤ t ∧ Y ω (u (T ω)) ≤ b-a)
     rw [← brownian_hit_le_iff_sup_of_zero B a ha ω t hω h0]
-    apply propext
     by_cases ht : T ω ≤ (t:ℝ≥0∞)
     · have hv : Y ω (u (T ω)) = B t ω-a := (scalarBrownianStoppedShift_reconstruct B T ω t ht).trans (by rw [hh])
       change (T ω ≤ t ∧ B t ω ≤ b) ↔ _
       rw [hv]; constructor <;> rintro ⟨h1,h2⟩ <;> exact ⟨h1,by linarith⟩
     · exact iff_of_false (fun h => ht h.1) (fun h => ht h.1)
   · filter_upwards [hcont,hzero,hhit] with ω hω h0 hh
-    change (T ω ≤ t ∧ -Y ω (u (T ω)) ≤ b-a) = (2*a-b ≤ B t ω)
-    apply propext
+    change (T ω ≤ t ∧ -Y ω (u (T ω)) ≤ b-a) ↔ (2*a-b ≤ B t ω)
     by_cases ht : T ω ≤ (t:ℝ≥0∞)
     · have hv : Y ω (u (T ω)) = B t ω-a := (scalarBrownianStoppedShift_reconstruct B T ω t ht).trans (by rw [hh])
       rw [hv]; constructor

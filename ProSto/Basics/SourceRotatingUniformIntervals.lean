@@ -37,7 +37,7 @@ private theorem blockNumber_at (b k : ℕ) (hk : k < b+1) : blockNumber (blockSt
   intro j hj
   exact not_lt.mpr ((blockStart_strict.monotone (show j+1≤b by omega)).trans (Nat.le_add_right _ _))
 
-private def rotatingCell (b k : ℕ) : Set ℝ :=
+private noncomputable def rotatingCell (b k : ℕ) : Set ℝ :=
   Ico ((k:ℝ)/((b:ℝ)+1)) (((k:ℝ)+1)/((b:ℝ)+1))
 
 /-- Rotate through b+1 consecutive half-open cells, then start the finer row. -/

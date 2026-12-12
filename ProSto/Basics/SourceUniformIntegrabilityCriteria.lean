@@ -60,6 +60,7 @@ theorem sourceAbsTail_antitone (P : Measure Ω) (X : Ω → ℝ) : Antitone (sou
   apply lintegral_mono
   intro ω
   exact Set.indicator_le_indicator_of_subset
+    (s := {ω | S ≤ |X ω|}) (t := {ω | R ≤ |X ω|})
     (fun ω (h : S ≤ |X ω|) => (show R ≤ |X ω| from hRS.trans h)) (fun _ => bot_le) ω
 
 /-- Unfolding of the limit in (i): for every `ε > 0` and every lower bound
@@ -94,7 +95,7 @@ theorem source_ui_moment_le_add_tail (P : Measure Ω) [IsProbabilityMeasure P]
     intro ω
     by_cases hω : R ≤ |X i ω|
     · rw [Set.indicator_of_mem (by exact hω)]; exact le_add_self
-    · rw [Set.indicator_of_notMem (by exact hω), add_zero, Real.enorm_eq_ofReal_abs]
+    · rw [Set.indicator_of_notMem (by exact hω), add_zero, Real.eNorm_eq_ofReal_abs]
       exact ENNReal.ofReal_le_ofReal (le_of_not_ge hω)
   calc ∫⁻ ω, ‖X i ω‖ₑ ∂P
       ≤ ∫⁻ ω, (ENNReal.ofReal R + {ω | R ≤ |X i ω|}.indicator (fun ω => ‖X i ω‖ₑ) ω) ∂P :=
@@ -123,7 +124,7 @@ theorem source_ui_event_le (P : Measure Ω) (X : Ω → ℝ) {A : Set Ω} (hA : 
     · rw [Set.indicator_of_mem hA', Set.indicator_of_mem hA']
       by_cases hω : R ≤ |X ω|
       · rw [Set.indicator_of_mem (by exact hω)]; exact le_add_self
-      · rw [Set.indicator_of_notMem (by exact hω), add_zero, Real.enorm_eq_ofReal_abs]
+      · rw [Set.indicator_of_notMem (by exact hω), add_zero, Real.eNorm_eq_ofReal_abs]
         exact ENNReal.ofReal_le_ofReal (le_of_not_ge hω)
     · rw [Set.indicator_of_notMem hA']; exact bot_le
   calc sourceAbsEvent P X A
@@ -166,10 +167,10 @@ theorem source_ui_markov (P : Measure Ω) (X : I → Ω → ℝ) (hX : ∀ i, AE
     P {ω | R ≤ |X j ω|} ≤ (⨆ i, ∫⁻ ω, ‖X i ω‖ₑ ∂P) / ENNReal.ofReal R := by
   have hset : {ω | R ≤ |X j ω|} = {ω | ENNReal.ofReal R ≤ ‖X j ω‖ₑ} := by
     ext ω
-    simp only [Set.mem_ofPred_eq, Real.enorm_eq_ofReal_abs]
+    simp only [Set.mem_ofPred_eq, Real.eNorm_eq_ofReal_abs]
     exact (ENNReal.ofReal_le_ofReal_iff (abs_nonneg _)).symm
   rw [hset]
-  exact (meas_ge_le_lintegral_div (hX j).enorm (ENNReal.ofReal_pos.2 hR).ne'
+  exact (meas_ge_le_lintegral_div (hX j).eNorm (ENNReal.ofReal_pos.2 hR).ne'
     ENNReal.ofReal_ne_top).trans
     (ENNReal.div_le_div_right (le_iSup (fun i => ∫⁻ ω, ‖X i ω‖ₑ ∂P) j) _)
 
@@ -229,10 +230,10 @@ theorem source_ui_potential_tail_bound (P : Measure Ω) (X : I → Ω → ℝ)
   obtain ⟨R₀, hR₀⟩ := (quantitative_superlinear_iff_ratio_tendsto φ).2 hφ ε.toNNReal
     (Real.toNNReal_pos.2 hε)
   have hpt : ∀ x : ℝ, (R₀ : ℝ) ≤ |x| → ‖x‖₊ ≤ ε.toNNReal * φ ‖x‖₊ := fun x hx =>
-    hR₀ _ (by rw [← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs]; exact hx)
+    hR₀ _ (by rw [← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs]; exact hx)
   refine ⟨R₀, R₀.2, fun x hx => ?_, ?_, ?_⟩
   · have := NNReal.coe_le_coe.2 (hpt x hx)
-    rwa [NNReal.coe_mul, Real.coe_toNNReal _ hε.le, coe_nnnorm, Real.norm_eq_abs] at this
+    rwa [NNReal.coe_mul, Real.coe_toNNReal _ hε.le, coe_nnNorm, Real.norm_eq_abs] at this
   · refine iSup_le fun i => ?_
     calc sourceAbsTail P (X i) R₀
         ≤ ∫⁻ ω, ENNReal.ofReal ε *
@@ -241,7 +242,7 @@ theorem source_ui_potential_tail_bound (P : Measure Ω) (X : I → Ω → ℝ)
           refine lintegral_mono fun ω => ?_
           by_cases hω : (R₀ : ℝ) ≤ |X i ω|
           · rw [Set.indicator_of_mem (by exact hω), Set.indicator_of_mem (by exact hω),
-              enorm_eq_nnnorm]
+              eNorm_eq_nnNorm]
             have := ENNReal.coe_le_coe.2 (hpt _ hω)
             rwa [ENNReal.coe_mul] at this
           · rw [Set.indicator_of_notMem (by exact hω)]; exact bot_le
@@ -286,7 +287,7 @@ theorem source_moment_le_add_potential (P : Measure Ω) [IsProbabilityMeasure P]
   refine ⟨R, fun Y => ?_⟩
   have hpt : ∀ ω, ‖Y ω‖ₑ ≤ (R : ℝ≥0∞) + (φ ‖Y ω‖₊ : ℝ≥0∞) := by
     intro ω
-    rw [enorm_eq_nnnorm, ← ENNReal.coe_add, ENNReal.coe_le_coe]
+    rw [eNorm_eq_nnNorm, ← ENNReal.coe_add, ENNReal.coe_le_coe]
     by_cases h : R ≤ ‖Y ω‖₊
     · exact (one_mul (φ _) ▸ hR _ h).trans le_add_self
     · exact (le_of_not_ge h).trans le_self_add
@@ -480,14 +481,14 @@ theorem source_hingeSum_moment_le_sum_tails (P : Measure Ω) (X : Ω → ℝ) (h
     ENNReal.coe_tsum (source_hingeSum_summable τ hτ _)
   simp_rw [heq]
   have hmeas : ∀ n, AEMeasurable (fun ω => (reLUTerm ‖X ω‖₊ (τ n) : ℝ≥0∞)) P := fun n =>
-    ((measurable_id.sub measurable_const).comp_aemeasurable hX.nnnorm).coe_nnreal_ennreal
+    ((measurable_id.sub measurable_const).comp_aemeasurable hX.nnNorm).coe_nnreal_ennreal
   rw [lintegral_tsum hmeas]
-  refine ENNReal.tsum_le_tsum fun n => lintegral_mono fun ω => ?_
+  refine tsum_le_tsum fun n => lintegral_mono fun ω => ?_
   by_cases hω : ((τ n : ℝ≥0) : ℝ) ≤ |X ω|
-  · rw [Set.indicator_of_mem (by exact hω), enorm_eq_nnnorm]
+  · rw [Set.indicator_of_mem (by exact hω), eNorm_eq_nnNorm]
     exact ENNReal.coe_le_coe.2 tsub_le_self
   · have : ‖X ω‖₊ ≤ τ n := by
-      rw [← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs]; exact (le_of_not_ge hω)
+      rw [← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs]; exact (le_of_not_ge hω)
     simp [reLUTerm, tsub_eq_zero_of_le this]
 
 /-- Lines 768–773: for any thresholds `x_m → +∞` whose tails are bounded by a
@@ -498,7 +499,7 @@ theorem source_hingeSum_sup_moment_le (P : Measure Ω) (X : I → Ω → ℝ)
     (a : ℕ → ℝ≥0∞) (ha : ∀ n i, sourceAbsTail P (X i) (τ n) ≤ a n) :
     (⨆ i, ∫⁻ ω, (sourcePotentialNN τ ‖X i ω‖₊ : ℝ≥0∞) ∂P) ≤ ∑' n, a n :=
   iSup_le fun i => (source_hingeSum_moment_le_sum_tails P (X i) (hX i) τ hτ).trans
-    (ENNReal.tsum_le_tsum fun n => ha n i)
+    (tsum_le_tsum fun n => ha n i)
 
 theorem source_geometric_sum : (∑' n : ℕ, (2⁻¹ : ℝ≥0∞) ^ (n + 1)) = 1 := by
   rw [ENNReal.tsum_geometric_add_one, ENNReal.one_sub_inv_two]

@@ -15,10 +15,10 @@ theorem stableLevyCompound_count_tail_bound (μ : Measure ℝ) [IsProbabilityMea
     (rate : ℝ) (hr : 0 < rate) (T : ℝ≥0) (k : ℕ) (hk : 0 < k) :
     stableLevyCompoundPathInput μ rate {ω | k < sourcePoissonCount ω.1.val T} ≤
       ENNReal.ofReal (rate*(T : ℝ)/(k : ℝ)) := by
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   let N := fun ω : StableLevyCompoundPathSample => (sourcePoissonCount ω.1.val T : ℝ)
   have hN : Measurable N :=
-    (measurable_of_countable (Nat.cast : ℕ → ℝ)).comp ((measurable_sourcePoissonCount (T : ℝ)).comp (measurable_subtype_coe.comp measurable_fst))
+    (measurable_of_countable (Nat.cast : ℕ → ℝ)).comp ((measurable_sourcePoissonCount (T : ℝ)).comp (measurable_subtypeVal.comp measurable_fst))
   have hNi : Integrable N (stableLevyCompoundPathInput μ rate) :=
     (stableLevyCompoundPath_count_memLp_two μ rate hr T).integrable (by norm_num)
   have hSub : {ω : StableLevyCompoundPathSample | k < sourcePoissonCount ω.1.val T} ⊆

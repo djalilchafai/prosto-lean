@@ -87,7 +87,6 @@ theorem actualFiniteSetExcursion_expectation_le
     exact hyz (Subtype.ext (hyt.symm.trans hzs))
   have hUnion : (⋃ y : F,H y)=ᵐ[S.measure] A := by
     filter_upwards [hgood] with ω hω
-    apply propext
     constructor
     · intro h
       obtain ⟨y,hy⟩ := Set.mem_iUnion.mp h
@@ -101,7 +100,7 @@ theorem actualFiniteSetExcursion_expectation_le
   have hsplit : A.indicator U=ᵐ[S.measure] fun ω => ∑' y : F,(H y).indicator U ω := by
     filter_upwards [hgood,hUnion] with ω hω hunion
     by_cases ha : ω∈A
-    · obtain ⟨y,hy⟩ := Set.mem_iUnion.mp (Eq.mpr hunion ha)
+    · obtain ⟨y,hy⟩ := Set.mem_iUnion.mp (hunion.mpr ha)
       rw [Set.indicator_of_mem ha]
       symm
       rw [tsum_eq_single y]
@@ -111,7 +110,7 @@ theorem actualFiniteSetExcursion_expectation_le
         simp [Set.indicator,hn]
     · rw [show A.indicator U ω=0 from by simp [Set.indicator,ha]]
       symm
-      apply ENNReal.tsum_eq_zero.mpr
+      apply tsum_eq_zero_iff.mpr
       intro y
       have hn : ω∉H y := fun hy => ha hy.1
       simp [Set.indicator,hn]
@@ -122,7 +121,7 @@ theorem actualFiniteSetExcursion_expectation_le
   calc
     (∑' y : F,S.measure (H y)*canonicalMeanPositiveSetHit K hK F y)≤
         ∑' y : F,M*S.measure (H y) := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro y
       simpa only [mul_comm] using mul_le_mul_of_nonneg_left (hM y y.prop) (show 0≤S.measure (H y) from bot_le)
     _=M*(∑' y : F,S.measure (H y)) := ENNReal.tsum_mul_left

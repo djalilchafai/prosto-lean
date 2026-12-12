@@ -18,7 +18,7 @@ theorem sourceQuadratic_integrand_not_deterministic_product_ae
         (fun q => f q.1) := by
   rintro ⟨f,hf⟩
   let μ : Measure ℝ := (volume : Measure ℝ).restrict (Ioo 0 T)
-  haveI : NeZero μ := ⟨by
+  have : NeZero μ := ⟨by
     intro hz
     have hu : μ Set.univ = 0 := by
       rw [hz]

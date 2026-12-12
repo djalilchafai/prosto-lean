@@ -21,7 +21,7 @@ noncomputable section
     (F : Filtration ℝ≥0 mΩ) (A : ℝ≥0 → Ω → ℝ) (ha : StronglyAdapted F A)
     (K : ℝ) (T : ℝ≥0) (s : ℝ) :
     Measurable[F T] (fun ω => continuousLocal_causalClockStieltjes A K T ω s) := by
-  letI : MeasurableSpace Ω := F T
+  let : MeasurableSpace Ω := F T
   apply measurable_of_tendsto_metrizable
     (f := fun n ω => continuousLocal_stoppedCausalEnvelope A K T ω (s+1/((n : ℝ)+1)))
   · intro n
@@ -36,7 +36,7 @@ noncomputable section
     (F : Filtration ℝ≥0 mΩ) (A : ℝ≥0 → Ω → ℝ) (ha : StronglyAdapted F A)
     (K : ℝ) (T : ℝ≥0) :
     Measurable[F T] (fun ω => (continuousLocal_causalClockStieltjes A K T ω).measure) := by
-  letI : ∀ ω, IsFiniteMeasure (continuousLocal_causalClockStieltjes A K T ω).measure :=
+  let : ∀ ω, IsFiniteMeasure (continuousLocal_causalClockStieltjes A K T ω).measure :=
     continuousLocal_causalClockStieltjes_finite A K T
   apply Measurable.measure_of_isPiSystem (borel_eq_generateFrom_Iic ℝ) isPiSystem_Iic
   · simp only [forall_mem_range]

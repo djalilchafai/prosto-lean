@@ -36,7 +36,7 @@ theorem source_table_discrete_expectation_bounded (S : SourceMarkovProcess Ω E)
     rw [Measure.map_apply hXm (measurableSet_singleton y)]
     exact sourceMarkovProcess_marginal S n y
   have htot : (∑' p : E × E, S.initialLaw p.1 * countableKernelPower S.transition n p.1 p.2) = 1 := by
-    rw [ENNReal.tsum_prod', ENNReal.tsum_comm]
+    rw [tsum_prod', tsum_comm]
     simp_rw [← hsingle]
     have h1 := lintegral_countable' (μ := S.measure.map (fun ω => S.trajectory ω n))
       (fun _ => (1 : ℝ≥0∞))
@@ -46,7 +46,7 @@ theorem source_table_discrete_expectation_bounded (S : SourceMarkovProcess Ω E)
   set a : E × E → ℝ := fun p => (S.initialLaw p.1 * countableKernelPower S.transition n p.1 p.2).toReal
   have hfin (p : E × E) : S.initialLaw p.1 * countableKernelPower S.transition n p.1 p.2 ≠ ∞ :=
     ne_top_of_le_ne_top (b := 1) ENNReal.one_ne_top
-      (htot ▸ ENNReal.le_tsum (f := fun p : E × E =>
+      (htot ▸ le_tsum (f := fun p : E × E =>
         S.initialLaw p.1 * countableKernelPower S.transition n p.1 p.2) p)
   have ha : Summable a := ENNReal.summable_toReal (by rw [htot]; exact ENNReal.one_ne_top)
   have hs : Summable (fun p : E × E => a p * f p.2) := by

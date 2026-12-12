@@ -14,7 +14,7 @@ theorem sourceConvexExtended_positive_mono
     (hU : AEMeasurable U P) (hV : AEMeasurable V P) (huv : U ≤ᵐ[P] V) :
     sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB U hU ≤ᵐ[P]
       sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB V hV := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   apply sourcePositiveCandidate_mono P B hB _ _ hU.measurable_mk hV.measurable_mk
   filter_upwards [hU.ae_eq_mk,hV.ae_eq_mk,huv] with ω hu hv huv
   rwa [←hu,←hv]
@@ -24,7 +24,7 @@ theorem sourceConvexExtended_positive_lintegral
     (B : MeasurableSpace Ω) (hB : B ≤ mΩ) (U : Ω → ℝ≥0∞)
     (hU : AEMeasurable U P) :
     (∫⁻ ω, sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB U hU ω ∂P)=∫⁻ ω,U ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have h := sourcePositiveAECandidate_multiplier_approximation P B hB U (fun _ => 1) hU measurable_const
   simpa only [mul_one] using h.symm
 
@@ -35,7 +35,7 @@ theorem sourceConvexExtended_signed_positive_order
     (huv : (fun ω => ENNReal.ofReal (u ω)) ≤ᵐ[P] V) :
     (fun ω => ENNReal.ofReal (sourceSignedConditionalCandidate P B hB u hi ω)) ≤ᵐ[P]
       sourcePositiveConditionalAECandidate (mΩ:=mΩ) P B hB V hV := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   let up := fun ω => max (u ω) 0
   have hip : Integrable up P := hi.pos_part
   have hnon : 0 ≤ᵐ[P] up := Eventually.of_forall fun _ => le_max_right _ _

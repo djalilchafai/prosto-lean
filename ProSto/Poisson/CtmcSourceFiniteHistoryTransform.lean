@@ -37,7 +37,7 @@ theorem sourceCtmc_history_laplace_transform (P : Measure Ω) [IsProbabilityMeas
     (∫⁻ ω in {ω | sourceCtmcHistory Z ω=z}, sourceCtmcFiniteWeight θ (sourceCtmcWaitVector (m := m) Z A ω) ∂P) =
       P {ω | sourceCtmcHistory Z ω=z} * sourceCtmcFiniteRateProduct θ rate z := by
   let μz := Measure.pi (fun i : Fin m => expMeasure (rate (z i)))
-  haveI : ∀ i : Fin m, IsProbabilityMeasure (expMeasure (rate (z i))) :=
+  have : ∀ i : Fin m, IsProbabilityMeasure (expMeasure (rate (z i))) :=
     fun i => isProbabilityMeasure_expMeasure (hr (z i))
   have hc : (∫⁻ v, sourceCtmcFiniteWeight θ v ∂μz) = sourceCtmcFiniteRateProduct θ rate z := by
     exact sourceCtmc_independent_finite_laplace μz (fun i v => v i)

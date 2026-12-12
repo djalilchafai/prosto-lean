@@ -12,10 +12,10 @@ variable {Ω E : Type*} [MeasurableSpace Ω] [Countable E] [MeasurableSpace E]
 
 theorem probabilityMeasure_atom_sum (μ : Measure E) (hprob : IsProbabilityMeasure μ) :
     ∑' y, μ {y} = 1 := by
-  letI := hprob
+  let := hprob
   have hh := congrArg (fun ν : Measure E => ν Set.univ) (Measure.sum_smul_dirac μ)
   rw [Measure.sum_apply _ MeasurableSet.univ] at hh
-  simpa only [Measure.smul_apply, smul_eq_mul, measure_univ, mul_one] using hh
+  simpa only [smul_apply, smul_eq_mul, measure_univ, mul_one] using hh
 
 def positiveEdgeProbabilityMeasure (K : E → E → ℝ≥0∞) (π : E → ℝ≥0∞) : Measure (PositiveEdge K) :=
   Measure.sum fun a => positiveEdgeWeight K π a • Measure.dirac a
@@ -29,7 +29,7 @@ theorem positiveEdgeProbabilityMeasure_probability (K : E → E → ℝ≥0∞)
     (hK : ∀ x, ∑' y, K x y = 1) (π : E → ℝ≥0∞) (hπ : ∑' x, π x = 1) :
     IsProbabilityMeasure (positiveEdgeProbabilityMeasure K π) := by
   constructor
-  simpa [positiveEdgeProbabilityMeasure, Measure.sum_apply, Measure.smul_apply] using
+  simpa [positiveEdgeProbabilityMeasure, Measure.sum_apply, smul_apply] using
     positiveEdgeWeight_sum K hK π hπ
 
 theorem positiveEdgeProbabilityMeasure_invariant (K : E → E → ℝ≥0∞)
@@ -48,7 +48,7 @@ theorem sourceMarkov_probability_state_frequency (S : SourceMarkovProcess Ω E)
     (hInv : InvariantENNWeight S.transition (fun y => μ {y})) (x : E) :
     ∀ᵐ ω ∂S.measure,
       Tendsto (fun n => (singletonVisitCount x (S.trajectory ω) n : ℝ)/(n : ℝ)) atTop (𝓝 (μ {x}).toReal) := by
-  letI := hprob
+  let := hprob
   let f : E → ℝ := ({x} : Set E).indicator (fun _ => 1)
   have hf : Integrable f μ := (integrable_const (1 : ℝ)).indicator (measurableSet_singleton x)
   have hh := (sourceMarkov_lgn_markov_full_source_theorem S hirr hrec).2.2

@@ -259,8 +259,8 @@ theorem source_geometric_exponential_sum_laplace
   let F : ℕ → (ℕ → ℝ) → ℝ := fun n x => Real.exp (-θ * ∑ i ∈ Finset.range n, x i)
   have hF : ∀ n, Measurable (F n) := fun n => by
     simp only [F]
-    exact Real.measurable_exp.comp (measurable_const.mul
-      (Finset.measurable_sum _ (fun i _ => measurable_pi_apply i)))
+    exact Real.measurable_exp.comp
+      ((Finset.measurable_sum (Finset.range n) (fun i _ => measurable_pi_apply i)).const_mul _)
   have hXnn : ∀ i, ∀ᵐ ω ∂P, 0 ≤ X i ω := by
     intro i
     exact exponential_law_nonnegative_ae P (X i) rate (hlaw i)

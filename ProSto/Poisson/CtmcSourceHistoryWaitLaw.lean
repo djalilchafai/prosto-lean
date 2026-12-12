@@ -32,7 +32,7 @@ theorem sourceCtmc_history_wait_restricted_law (P : Measure Ω) [IsProbabilityMe
   have hind := sourceCtmc_history_fixed_wait_independent P Z hZ A hZA z
   apply Measure.ext
   intro B hB
-  rw [Measure.map_apply hV hB, Measure.restrict_apply (hV hB), Measure.smul_apply,
+  rw [Measure.map_apply hV hB, Measure.restrict_apply (hV hB), smul_apply,
     smul_eq_mul, ← hl.map_eq, Measure.map_apply hF hB]
   have he : (sourceCtmcWaitVector (m := m) Z A) ⁻¹' B ∩ {ω | sourceCtmcHistory Z ω=z} =
       {ω | sourceCtmcHistory Z ω=z} ∩ (sourceCtmcFixedWaitVector A z) ⁻¹' B := by

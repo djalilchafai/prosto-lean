@@ -21,7 +21,7 @@ namespace ProSto.Conditioning
       (∀ᵐ ω ∂P, Integrable (fun v => f (X v,Y ω)) P) ∧
       sourceSignedConditionalCandidate P B hB (fun ω => f (X ω,Y ω)) hi =ᵐ[P]
         fun ω => sourceConditionalNoiseSignedAverage P X f (Y ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact ⟨(sourceConditionalNoiseSignedAverage_measurable P X hX f hf).comp hY,
     sourceConditionalNoise_signed_average_integrable P B hB X Y hX hY hIndep f hf hi,
     sourceConditionalNoise_signed_sections_integrable P B hB X Y hX hY hIndep f hf hi,
@@ -37,7 +37,7 @@ namespace ProSto.Conditioning
     sourcePositiveConditionalCandidate P B hB (fun ω => ENNReal.ofReal (f (X ω,Y ω)))
       (hf.ennreal_ofReal.comp (hX.prodMk (hY.mono hB le_rfl))) =ᵐ[P]
       fun ω => sourceConditionalNoisePositiveAverage P X (fun p => ENNReal.ofReal (f p)) (Y ω) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact sourceConditionalNoise_positive_source P B hB X Y hX hY hIndep _ hf.ennreal_ofReal
 
  theorem sourceConditionalNoise_signed_average_ignore_left

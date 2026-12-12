@@ -75,8 +75,8 @@ private theorem indep_pair_chain {E : Type*} [MeasurableSpace E] [MeasurableSing
       P.trajectory = (fun ω n => (A.trajectory ω n, B.trajectory ω n)) ∧
       P.transition = independentProductKernel A.transition ∧
       P.initialLaw = independentProductWeight A.initialLaw B.initialLaw := by
-  letI := A.probability
-  letI := B.probability
+  let := A.probability
+  let := B.probability
   have hpre (n : ℕ) (a : Fin (n+1) → E) : MeasurableSet {f : ℕ → E | ∀ i : Fin (n+1), f i.val = a i} := by
     have : {f : ℕ → E | ∀ i : Fin (n+1), f i.val = a i} = ⋂ i : Fin (n+1), (fun f : ℕ → E => f i.val) ⁻¹' {a i} := by
       ext f; simp
@@ -96,7 +96,7 @@ private theorem indep_pair_chain {E : Type*} [MeasurableSpace E] [MeasurableSing
           B.measure {ω | ∀ i : Fin (n+1), B.trajectory ω i.val = (a i).2} := by
     rw [hm]
     have := hinter _ _ (hpre n (fun i => (a i).1)) (hpre n (fun i => (a i).2))
-    simp only [Set.preimage_setOf_eq] at this
+    simp only [preimage_ofPred_eq] at this
     rw [← this]
     congr 1; ext ω; simp [Prod.ext_iff, forall_and]
   refine ⟨sourceMarkovProcess_of_markov_condition (fun n ω => (A.trajectory ω n, B.trajectory ω n)) hX
@@ -122,7 +122,7 @@ private theorem indep_pair_chain {E : Type*} [MeasurableSpace E] [MeasurableSing
           B.measure {ω | (∀ i : Fin (n+1), B.trajectory ω i.val = (a i).2) ∧ B.trajectory ω (n+1) = y.2} := by
       rw [hm]
       have := hinter _ _ (hpre' n (fun i => (a i).1) y.1) (hpre' n (fun i => (a i).2) y.2)
-      simp only [Set.preimage_setOf_eq] at this
+      simp only [preimage_ofPred_eq] at this
       rw [← this]
       congr 1; ext ω; simp [Prod.ext_iff, forall_and]; tauto
     rw [hjoint, sourceMarkovProcess_history_next_joint A, sourceMarkovProcess_history_next_joint B,
@@ -154,7 +154,7 @@ private theorem sum_chain (A B : SourceMarkovProcess Ω ℕ) (hm : B.measure = A
     rw [hPK, hA, pair_fiber, pair_fiber]; simp only at h; rw [h])
   refine ⟨T, hTm.trans hPm, by rw [hTt, hPt], ?_, ?_⟩
   · funext c
-    letI := A.probability
+    let := A.probability
     have hG : A.measure {ω | (A.trajectory ω 0, B.trajectory ω 0) = (α, β)} = 1 := by
       have := P.initial_atom (α, β)
       rw [hPm, hPt, hPi, hα, hβ] at this
@@ -171,11 +171,11 @@ private theorem sum_chain (A B : SourceMarkovProcess Ω ℕ) (hm : B.measure = A
       rw [← hG]
       apply measure_mono
       intro ω hω
-      simp only [mem_setOf_eq, Prod.ext_iff] at hω ⊢
+      simp only [mem_ofPred_eq, Prod.ext_iff] at hω ⊢
       rw [hω.1, hω.2, hc]
     · apply measure_mono_null _ hGc
       intro ω hω h
-      simp only [mem_setOf_eq, Prod.ext_iff] at hω h
+      simp only [mem_ofPred_eq, Prod.ext_iff] at hω h
       exact hc (by rw [← hω, h.1, h.2])
   · funext c y
     have := hTK (c, 0) y
@@ -200,7 +200,7 @@ private theorem zero_chain (Q : Measure Ω) [IsProbabilityMeasure Q] :
       intro i; by_contra h
       apply hpos
       have : {ω : Ω | ∀ i : Fin (n+1), (0:ℕ) = a i} = ∅ := by
-        ext ω; simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_forall]
+        ext ω; simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_forall]
         exact ⟨i, Ne.symm h⟩
       rw [this, measure_empty]
     have hu : {ω : Ω | ∀ i : Fin (n+1), (0:ℕ) = a i} = univ := by ext; simp [ha]
@@ -262,7 +262,7 @@ theorem source_galtonWatson_branching_property (S : SourceMarkovProcess Ω ℕ)
     (S.measure[|{ω | S.trajectory ω 0 = z}]).map S.trajectory =
       Q.map (fun ω n => ∑ j, Y j ω n) := by
   classical
-  letI := S.probability
+  let := S.probability
   set A := {ω | S.trajectory ω 0 = z}
   have hA : MeasurableSet A := (sourceMarkovProcess_coordinate_measurable S 0) (measurableSet_singleton z)
   obtain ⟨T, hTm, hTt, hTi, hTK⟩ := galtonWatson_sum_of_copies (μ := μ) Q Y hY hind Finset.univ
@@ -281,7 +281,7 @@ theorem source_galtonWatson_branching_property (S : SourceMarkovProcess Ω ℕ)
         rw [Set.inter_self, ENNReal.inv_mul_cancel hz hAfin]
         simp [constructCmPointInitialLaw]
       · have : A ∩ {ω | S.trajectory ω 0 = c} = ∅ := by
-          ext ω; simp only [A, mem_inter_iff, mem_setOf_eq, mem_empty_iff_false, iff_false, not_and]
+          ext ω; simp only [A, mem_inter_iff, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and]
           intro h1 h2; exact hc (h2 ▸ h1 ▸ rfl)
         rw [this]; simp [constructCmPointInitialLaw, hc])
     (by
@@ -292,17 +292,17 @@ theorem source_galtonWatson_branching_property (S : SourceMarkovProcess Ω ℕ)
         by_contra h
         apply hpos
         have : A ∩ {ω | ∀ i : Fin (n+1), S.trajectory ω i.val = a i} = ∅ := by
-          ext ω; simp only [A, mem_inter_iff, mem_setOf_eq, mem_empty_iff_false, iff_false, not_and]
+          ext ω; simp only [A, mem_inter_iff, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and]
           intro h1 h2; exact h (by rw [← h2 0]; simpa using h1)
         rw [this, measure_empty, mul_zero]
       have e1 : A ∩ {ω | ∀ i : Fin (n+1), S.trajectory ω i.val = a i} =
           {ω | ∀ i : Fin (n+1), S.trajectory ω i.val = a i} := by
         apply Set.inter_eq_right.mpr
-        intro ω h; simp only [A, mem_setOf_eq]; rw [← hsub]; simpa using h 0
+        intro ω h; simp only [A, mem_ofPred_eq]; rw [← hsub]; simpa using h 0
       have e2 : A ∩ {ω | (∀ i : Fin (n+1), S.trajectory ω i.val = a i) ∧ S.trajectory ω (n+1) = y} =
           {ω | (∀ i : Fin (n+1), S.trajectory ω i.val = a i) ∧ S.trajectory ω (n+1) = y} := by
         apply Set.inter_eq_right.mpr
-        intro ω h; simp only [A, mem_setOf_eq]; rw [← hsub]; simpa using h.1 0
+        intro ω h; simp only [A, mem_ofPred_eq]; rw [← hsub]; simpa using h.1 0
       rw [e1] at hpos ⊢
       rw [e2]
       have hpos' : S.measure {ω | ∀ i : Fin (n+1), S.trajectory ω i.val = a i} ≠ 0 := by
@@ -332,7 +332,7 @@ theorem galtonWatson_copies_exist (z : ℕ) :
     iIndepFun (fun (j : Fin z) (ω : Fin z → ℕ → ℕ) => ω j) Q := by
   intro Q
   set C := galtonWatsonCanonicalFromOne μ
-  haveI : IsProbabilityMeasure C.measure := C.probability
+  have : IsProbabilityMeasure C.measure := C.probability
   have hQ : IsProbabilityMeasure Q := by infer_instance
   refine ⟨hQ, fun j => ?_, ?_⟩
   · have hmp : MeasurePreserving (fun ω : Fin z → ℕ → ℕ => ω j) Q C.measure :=

@@ -80,7 +80,7 @@ theorem sourceConditionalKernel_boundedTest_integrable
     (C : ℝ) (hBound : ∀ x, ‖φ x‖ ≤ C) (y : F) :
     Integrable φ (K y) := by
   have hFiber : IsProbabilityMeasure (K y) := hK.isProbabilityMeasure y
-  letI : IsProbabilityMeasure (K y) := hFiber
+  let : IsProbabilityMeasure (K y) := hFiber
   exact (integrable_const C).mono' hφ.stronglyMeasurable.aestronglyMeasurable
     (ae_of_all (K y) hBound)
 

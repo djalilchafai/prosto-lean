@@ -23,7 +23,7 @@ theorem sourcePoissonPath_rightContinuous (w : ℕ → ℝ)
   have hb := (sourcePoissonCount_eq_iff_bracket w t t.prop hp hu _).mp rfl
   have hU : ∀ᶠ u : ℝ≥0 in 𝓝 t,
       (u : ℝ) < sourcePoissonArrival w (sourcePoissonCount w t+1) :=
-    continuous_subtype_val.continuousAt.preimage_mem_nhds (Iio_mem_nhds hb.2)
+    continuous_subtypeVal.continuousAt.preimage_mem_nhds (Iio_mem_nhds hb.2)
   have he : (fun _ : ℝ≥0 => sourcePoissonPath w t) =ᶠ[𝓝[Ici t] t] sourcePoissonPath w := by
     filter_upwards [nhdsWithin_le_nhds hU, self_mem_nhdsWithin] with u hu' htu
     exact (sourcePoissonCount_right_cell w t t.prop hp hu u (by exact_mod_cast htu) hu').symm

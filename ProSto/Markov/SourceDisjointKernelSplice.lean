@@ -53,12 +53,12 @@ theorem disjointKernelSplice_stochastic (P : E → E → ℝ≥0∞) (Q : F → 
     ∑' b, disjointKernelSplice P Q x y z ε a b = 1 := by
   let R := disjointKernelSplice P Q x y z ε
   change (∑' b, R a b) = 1
-  rw [Summable.tsum_sum (f := R a) ENNReal.summable ENNReal.summable]
+  rw [Summable.tsum_sum (f := R a) CompleteLattice.summable CompleteLattice.summable]
   rcases a with a | a
   · by_cases ha : a = x
     · subst a
       have first : (∑' b, R (.inl x) (.inl b)) = R (.inl x) (.inl y) +
-          ∑' b, if b = y then 0 else R (.inl x) (.inl b) := ENNReal.summable.tsum_eq_add_tsum_ite' y
+          ∑' b, if b = y then 0 else R (.inl x) (.inl b) := CompleteLattice.summable.tsum_eq_add_tsum_ite' y
       have rest : (∑' b, if b = y then 0 else R (.inl x) (.inl b)) =
           ∑' b, if b = y then 0 else P x b := by
         apply tsum_congr
@@ -69,7 +69,7 @@ theorem disjointKernelSplice_stochastic (P : E → E → ℝ≥0∞) (Q : F → 
       have combine : R (.inl x) (.inl y) + R (.inl x) (.inr z) = P x y :=
         disjointKernelSplice_split_mass P Q x y z ε hε
       rw [first, rest, cross, add_right_comm, combine]
-      exact (ENNReal.summable.tsum_eq_add_tsum_ite' (f := P x) y).symm.trans (hP x)
+      exact (CompleteLattice.summable.tsum_eq_add_tsum_ite' (f := P x) y).symm.trans (hP x)
     · simpa [R, disjointKernelSplice, ha] using hP a
   · simpa [R, disjointKernelSplice] using hQ a
 

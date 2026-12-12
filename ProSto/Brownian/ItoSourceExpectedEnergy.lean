@@ -17,7 +17,7 @@ def itoSourceTimeProbability (P : Measure Ω) (T : ℝ≥0) : Measure (ℝ × Ω
 
 instance itoSourceTimeProbability_finite (P : Measure Ω) [IsFiniteMeasure P] (T : ℝ≥0) :
     IsFiniteMeasure (itoSourceTimeProbability P T) := by
-  haveI : IsFiniteMeasure ((volume : Measure ℝ).restrict (Ioc 0 (T : ℝ))) :=
+  have : IsFiniteMeasure ((volume : Measure ℝ).restrict (Ioc 0 (T : ℝ))) :=
     ⟨by simp only [Measure.restrict_apply_univ, Real.volume_Ioc, ENNReal.ofReal_lt_top]⟩
   unfold itoSourceTimeProbability
   infer_instance

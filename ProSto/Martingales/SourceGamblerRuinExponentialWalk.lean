@@ -25,7 +25,7 @@ theorem source_ruin_exponential_walk (P : Measure Ω) [IsProbabilityMeasure P]
     simp [L,smul_eq_mul]
   have hpos : 0<L := hL ▸ mgf_pos hint
   have ratio (n : ℕ) (ω : Ω) : Real.exp (α*S n ω-(n:ℝ)*Real.log L)=Real.exp (α*S n ω)/L^n := by
-    rw [Real.exp_sub,Real.exp_nat_mul,Real.exp_log hpos]
+    rw [Real.exp_sub,Real.exp_natCast_mul,Real.exp_log hpos]
   have H := source_wald_exponential P Z hm hi (fun n => (hl n).identDistrib (hl 0)) 0 (-α)
     (by simpa only [neg_neg] using hint)
   have M : Martingale (fun n ω => Real.exp (α*S n ω-(n:ℝ)*Real.log L)) F P := by

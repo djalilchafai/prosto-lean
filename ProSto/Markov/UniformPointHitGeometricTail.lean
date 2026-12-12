@@ -25,7 +25,7 @@ theorem uniformPointHit_survival_recurrence_bound (K : E → E → ℝ≥0∞)
       calc
         (∑' y,K x y*(1-finiteHittingRecurrence K {z} n y))≤
             ∑' y,K x y*((1-(if y=z then 1 else 0 : ℝ≥0∞))*(1-δ)^n) := by
-          apply ENNReal.tsum_le_tsum
+          apply tsum_le_tsum
           intro y
           apply mul_le_mul' le_rfl
           by_cases hy : y=z

@@ -55,7 +55,7 @@ theorem return_occupation_nonpositive_generator (K : E → E → ℝ≥0∞)
     have hle : t ≤ v y := sub y
     have ht : t ≠ ⊤ := ne_top_of_le_ne_top (hf y) hle
     have hs := ENNReal.hasSum_toReal (f := fun z => v z*K z y) ht
-    rw [← ENNReal.tsum_toReal_eq (ENNReal.ne_top_of_tsum_ne_top ht)] at hs
+    rw [← ENNReal.tsum_toReal_eq (ne_top_of_tsum_ne_top ht)] at hs
     have hd : HasSum (fun z : E => (v z).toReal * (if z=y then 1 else 0)) (v y).toReal := by
       convert hasSum_ite_eq y (v y).toReal using 1
       funext z; by_cases he : z=y <;> simp [he]
@@ -63,6 +63,6 @@ theorem return_occupation_nonpositive_generator (K : E → E → ℝ≥0∞)
     simpa only [mul_sub,ENNReal.toReal_mul] using hs.sub hd
   · intro f
     rw [←transition_positive_function_duality]
-    exact ENNReal.tsum_le_tsum (fun y => mul_le_mul_left (sub y) _)
+    exact tsum_le_tsum (fun y => mul_le_mul_left (sub y) _)
 
 end ProSto.Markov

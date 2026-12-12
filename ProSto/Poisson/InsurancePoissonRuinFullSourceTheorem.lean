@@ -56,7 +56,7 @@ theorem insurancePoissonRuin_full_source_theorem
   have he : {ω | insuranceRuinTime (fun i => E i ω) (fun i => X i ω) c p < ⊤} =ᵐ[P]
       {ω | (c : EReal) < insuranceRuinWalkSup (fun i => E i ω) (fun i => X i ω) p} := by
     filter_upwards [hae] with ω hω
-    exact propext hω
+    exact hω
   have hm := measurableSet_insuranceRuinWalkSup_gt E X hE hX c p
   exact ⟨hae, hm.nullMeasurableSet.congr he.symm, measure_congr he⟩
 

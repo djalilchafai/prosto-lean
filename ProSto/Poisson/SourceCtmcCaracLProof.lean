@@ -532,7 +532,7 @@ theorem source_carac_L_proof_gamma_conditional (C : SourceCtmcOriginalConstructi
     rw [hG, Measure.prod_prod, ← Measure.map_apply (measurable_sourcePoissonArrival _) hA, hgamma]
   ext A hA
   rw [Measure.map_apply_of_aemeasurable hholdae.restrict hA, Measure.restrict_apply' hBm,
-    Set.inter_comm, key A hA, Measure.smul_apply, smul_eq_mul]
+    Set.inter_comm, key A hA, smul_apply, smul_eq_mul]
   have hBmass : μ {ω | sourceEmbeddedExitIncrement C n ω = m' + 1} =
       L {z | (sourceCtmcFirstExitCount z).pred + 1 = m' + 1} := by
     have := key Set.univ MeasurableSet.univ

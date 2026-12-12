@@ -47,9 +47,9 @@ private theorem expProduct_survival_shift_finiteSum
     Measure.pi (fun _ : Fin (n + 1) => ProbabilityTheory.expMeasure rate)
   let S : Set (Fin (n + 1) → ℝ) := {v | v 0 ∈ Ioi r}
   let D : Set (Fin (n + 1) → ℝ) := {v | ppsFiniteWaitSum v ≤ t}
-  letI : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
+  let : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
-  letI : IsProbabilityMeasure μ := by
+  let : IsProbabilityMeasure μ := by
     dsimp [μ]
     infer_instance
   have hD : MeasurableSet D := by
@@ -129,12 +129,12 @@ theorem pps_randomPrefix_event_factorization
   let S₀ : Set ((Fin m → ℝ) × (Fin (n + 1) → ℝ)) :=
     {z | z.1 ∈ A ∧ ppsRandomPrefixCountEvent s z}
   let D : Set (Fin (n + 1) → ℝ) := {v | ppsFiniteWaitSum v ≤ t}
-  letI : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
+  let : IsProbabilityMeasure (ProbabilityTheory.expMeasure rate) :=
     ProbabilityTheory.isProbabilityMeasure_expMeasure hrate
-  letI : IsProbabilityMeasure μpre := by
+  let : IsProbabilityMeasure μpre := by
     dsimp [μpre]
     infer_instance
-  letI : IsProbabilityMeasure μfuture := by
+  let : IsProbabilityMeasure μfuture := by
     dsimp [μfuture]
     infer_instance
   have hTime : Measurable

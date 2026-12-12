@@ -37,7 +37,7 @@ theorem independentMeeting_slice_coordinate_factorization
   have hh := congrArg (fun ν : Measure (ℕ → E×E) => ν D)
     (sourceMarkov_unnormalized_stopped_image Z T hT (z,z) A hA)
   have hm := measurable_generalPathRandomTimeShift Z.trajectory (sourceMarkovProcess_coordinate_measurable Z) T hT (z,z)
-  rw [Measure.map_apply hm hD, Measure.restrict_apply (hm hD), Measure.smul_apply, smul_eq_mul] at hh
+  rw [Measure.map_apply hm hD, Measure.restrict_apply (hm hD), smul_apply, smul_eq_mul] at hh
   have heH : generalPathStoppedAtEndpoint Z.trajectory T A (z,z)=independentMeetingEndpointSlice S R k z := by
     ext ω
     constructor
@@ -56,7 +56,7 @@ theorem independentMeeting_slice_coordinate_factorization
     · rintro ⟨hfuture,hω⟩
       have hshift : sourceMarkovStoppedShift Z T (z,z) ω (n-k)=independentProductTrajectory S R ω n := by
         simp [sourceMarkovStoppedShift,generalPathRandomTimeShift,T,hω.1,Z,independentProductSourceProcess,Nat.add_sub_of_le hkn]
-      exact ⟨hω,by simpa only [Set.mem_preimage,D,Set.mem_setOf_eq,hshift] using hfuture⟩
+      exact ⟨hω,by simpa only [Set.mem_preimage,D,Set.mem_ofPred_eq,hshift] using hfuture⟩
     · rintro ⟨hω,hfuture⟩
       refine ⟨?_,hω⟩
       change coord (sourceMarkovStoppedShift Z T (z,z) ω (n-k))∈C

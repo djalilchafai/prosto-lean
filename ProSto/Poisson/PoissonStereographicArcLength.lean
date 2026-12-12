@@ -36,7 +36,8 @@ theorem poissonStereographicArcLength_eq (s t : ℝ) (hst : s ≤ t) :
   simp_rw [poissonStereographicPoint_speed]
   rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le hst]
   have hc : Continuous (fun u : ℝ => 2/(1+u^2)) :=
-    continuous_const.div (by fun_prop) (fun u => by positivity)
+    Continuous.div continuous_const (continuous_const.add (continuous_pow 2))
+      (fun u => (by positivity : (1:ℝ) + u ^ 2 ≠ 0))
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt
     (fun u _ => poissonStereographicAngle_hasDerivAt u) (hc.intervalIntegrable s t)
 

@@ -55,7 +55,6 @@ lemma realPair_upper_lower_split (μ : Measure (ℝ × ℝ))
     μ (Ici a ×ˢ Iic b) = μ (Ici a ×ˢ Iic a) + μ (univ ×ˢ Ioc a b) := by
   have he : (Ici a ×ˢ Iic b) =ᵐ[μ] (Ici a ×ˢ Iic a) ∪ (univ ×ˢ Ioc a b) := by
     filter_upwards [hsupport] with p hp
-    apply propext
     simp only [mem_prod, mem_Ici, mem_Iic, mem_union, mem_univ, mem_Ioc, true_and]
     constructor
     · rintro ⟨hx, hy⟩

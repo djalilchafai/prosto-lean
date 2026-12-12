@@ -33,7 +33,8 @@ theorem source_exponential_nonDirac_criteria (P : Measure Ω) [IsProbabilityMeas
   let _ : IsProbabilityMeasure (P.map X) :=
     (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
   have ht : P.map X ≠ Measure.dirac 0 ↔ 0 < P {ω | 0 < X ω} := by
-    rw [show P {ω | 0 < X ω} = P.map X (Ioi 0) from (Measure.map_apply hm measurableSet_Ioi).symm]
+    rw [show P {ω | 0 < X ω} = P.map X (Ioi 0) by
+      rw [Measure.map_apply hm measurableSet_Ioi]; rfl]
     refine ⟨initial_tail_pos_of_nonnegative_nonDirac _ (exponential_nonnegative_law P X hm hx),?_⟩
     rintro hp hd
     simp [hd] at hp

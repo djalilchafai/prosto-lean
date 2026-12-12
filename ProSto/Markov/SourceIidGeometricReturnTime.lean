@@ -57,7 +57,7 @@ private theorem iid_return_survival (p : E → ℝ≥0∞) (hs : ∑' y, p y = 1
   change L.measure (A n) = _
   induction n with
   | zero =>
-    have : A 0 = univ := by ext w; simp [A, before_actualFirstReturn_iff]; omega
+    have : A 0 = univ := by ext w; simp [A, before_actualFirstReturn_iff]
     simp [this]
   | succ n ih =>
     let B := {w | w ∈ A n ∧ w (n+1) = x}
@@ -74,7 +74,7 @@ private theorem iid_return_survival (p : E → ℝ≥0∞) (hs : ∑' y, p y = 1
         · exact ha k hk h
         · have he : k = n+1 := by omega
           exact he ▸ fun hw => hb ⟨ha, hw⟩
-    rw [eqn, measure_sdiff (fun _ h => h.1) hB.nullMeasurableSet (measure_ne_top _ _)]
+    rw [eqn, measure_sdiff (show B ⊆ A n from fun _ h => h.1) hB.nullMeasurableSet (measure_ne_top _ _)]
     have step : L.measure B = L.measure (A n) * p x := iid_return_step p hs x n
     rw [step, ih, pow_succ, ENNReal.mul_sub (fun _ _ => ENNReal.pow_ne_top
       (ENNReal.sub_ne_top ENNReal.one_ne_top)), mul_one]

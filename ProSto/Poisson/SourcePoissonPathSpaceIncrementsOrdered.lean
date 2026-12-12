@@ -23,7 +23,7 @@ theorem source_cadlag_law_ext_ordered_increments (μ ν : Measure SourceCadlagSp
   apply source_cadlag_law_ext
   intro I
   have hr : Measurable (fun f : SourceCadlagSpace => I.restrict f.val) :=
-    (Finset.measurable_restrict I).comp measurable_subtype_coe
+    (Finset.measurable_restrict I).comp measurable_subtypeVal
   rcases Nat.eq_zero_or_pos I.card with h0 | hpos
   · -- empty set of times: only the total masses matter
     have hI : I = ∅ := Finset.card_eq_zero.mp h0
@@ -59,7 +59,7 @@ theorem source_cadlag_law_ext_ordered_increments (μ ν : Measure SourceCadlagSp
           (if hj : j < n then ((f.val (t (j+1)) : ℤ) - f.val (t j)) else 0) =
           ∑ j ∈ Finset.range (e.symm x).val, ((f.val (t (j+1)) : ℤ) - f.val (t j)) := by
         refine Finset.sum_congr rfl fun j hj => ?_
-        rw [dif_pos ((Finset.mem_range.mp hj).trans_le hi)]
+        rw [dite_eq_left ((Finset.mem_range.mp hj).trans_le hi)]
       have htel := Finset.sum_range_sub (fun j => (f.val (t j) : ℤ)) (e.symm x).val
       rw [hsum, htel]
       have htx : t (e.symm x).val = x := by

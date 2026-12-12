@@ -274,8 +274,8 @@ theorem ctmcMinKernel_le_of_backward {E : Type*} [Countable E] (rate : E → ℝ
         fun s hs => ?_)
       rw [← Finset.mul_sum]
       gcongr
-      rw [← Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]
-      refine ENNReal.tsum_le_tsum fun z => ?_
+      rw [← Summable.tsum_finsetSum (fun _ _ => CompleteLattice.summable)]
+      refine tsum_le_tsum fun z => ?_
       rw [← Finset.mul_sum]
       gcongr
       exact ih (t - s) (by linarith [hs.2]) z y
@@ -297,7 +297,7 @@ theorem immigrationDeathKernel_tsum_mul (lam mu : ℝ) (hl : 0 < lam) (hm : 0 �
         ENNReal.ofReal (n * mu / (lam + n * mu)) * g (n - 1) := by
   have hK := (source_immigrationDeath_kernel lam mu hl hm).2.2.1 n
   simp_rw [hK, add_mul, ite_mul, zero_mul]
-  rw [ENNReal.tsum_add, tsum_ite_eq]
+  rw [tsum_add, tsum_ite_eq]
   congr 1
   cases n with
   | zero => simp
@@ -338,7 +338,7 @@ theorem mmKer_backward_lintegral (lam mu : ℝ) (hl : 0 < lam) (hm : 0 < mu) {t 
     have hc2 : 0 ≤ n * mu / a := by positivity
     rw [← ENNReal.ofReal_mul hc1, ← ENNReal.ofReal_mul hc2,
       ← ENNReal.ofReal_add (mul_nonneg hc1 hk1) (mul_nonneg hc2 hk2),
-      ← ENNReal.ofReal_mul (by positivity)]
+      ← ENNReal.ofReal_mul (mul_nonneg (by simp only [immigrationDeathRate]; positivity) (Real.exp_pos _).le)]
     congr 1
     simp only [hh, immigrationDeathRate, ← ha]
     field_simp
@@ -357,13 +357,13 @@ theorem mmKer_backward_lintegral (lam mu : ℝ) (hl : 0 < lam) (hm : 0 < mu) {t 
 theorem ennreal_eq_of_le_of_tsum_eq_one (a b : ℕ → ℝ≥0∞) (hab : ∀ m, a m ≤ b m)
     (ha : ∑' m, a m = 1) (hb : ∑' m, b m = 1) (m : ℕ) : a m = b m := by
   have hsplit : ∑' m, b m = ∑' m, a m + ∑' m, (b m - a m) := by
-    rw [← ENNReal.tsum_add]
+    rw [← tsum_add]
     exact tsum_congr fun m => (add_tsub_cancel_of_le (hab m)).symm
   rw [ha, hb] at hsplit
   have h0 : ∑' m, (b m - a m) = 0 := by
     have h1 : (1 : ℝ≥0∞) + ∑' m, (b m - a m) = 1 + 0 := by rw [add_zero]; exact hsplit.symm
     exact (ENNReal.add_right_inj ENNReal.one_ne_top).1 h1
-  have := ENNReal.tsum_eq_zero.1 h0 m
+  have := tsum_eq_zero_iff.1 h0 m
   exact le_antisymm (hab m) (tsub_eq_zero_iff_le.1 this)
 
 theorem mmKer_ofReal_tsum (lam mu : ℝ) (hl : 0 < lam) (hm : 0 < mu) {t : ℝ} (ht : 0 ≤ t) (n : ℕ) :

@@ -19,7 +19,6 @@ theorem stableLevyPositiveMeasure_symmetric_small_second_moment (α c r : ℝ)
         exact stableLevyPositiveMeasure_nonpositive_zero α c)
     filter_upwards [ha] with x hx
     have hx0 : 0 < x := lt_of_not_ge hx
-    apply propext
     simp only [mem_Ioo]
     constructor
     · intro h

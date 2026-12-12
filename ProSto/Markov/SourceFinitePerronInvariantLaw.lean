@@ -37,7 +37,7 @@ theorem finite_left_and_right_eigenspaces_may_differ :
     change (fun _ : Fin 2 => (1:ℝ)) ∈ Module.End.eigenspace K.toLin' 1 at mem
     rw [eq,Module.End.mem_eigenspace_iff] at mem
     have h := congrFun mem (1 : Fin 2)
-    norm_num [K,Matrix.toLin'_apply,Matrix.mulVec,dotProduct,Fin.sum_univ_two] at h
+    norm_num [K,Matrix.mulVecLin_apply,Matrix.mulVec,dotProduct,Fin.sum_univ_two] at h
 
 theorem finite_left_eigenvector_absolute_residual (K : Matrix E E ℝ)
     (pos : ∀ x y,0≤K x y) (row : ∀ x,∑ y,K x y=1)
@@ -75,16 +75,16 @@ theorem finite_perron_absolute_invariant_law [MeasurableSpace E] [MeasurableSing
     (Finset.single_le_sum (f:=v) (fun y _ => norm_nonneg _) (Finset.mem_univ z))
   have fixed := (finite_left_eigenvector_absolute_residual K pos row u hu).2.2.2
   have eig : Module.End.HasEigenvector K.transpose.toLin' 1 v := by
-    refine ⟨Module.End.mem_eigenspace_iff.mpr (by simpa using fixed),fun h => vz.ne' (congrFun h z)⟩
+    refine ⟨Module.End.mem_eigenspace_iff.mpr (by simpa [Matrix.mulVec_transpose] using fixed),fun h => vz.ne' (congrFun h z)⟩
   have atom x : μ {x} = ENNReal.ofReal (v x/total) := sourceReversibleWeightMeasure_singleton _ x
   have posv x : 0 ≤ v x/total := div_nonneg (norm_nonneg _) totalpos.le
   have prob : IsProbabilityMeasure μ := by
     constructor
     change (Measure.sum _) univ=1
     rw [Measure.sum_apply _ MeasurableSet.univ,tsum_fintype]
-    simp only [Measure.smul_apply,smul_eq_mul,measure_univ,mul_one]
+    simp only [smul_apply,smul_eq_mul,measure_univ,mul_one]
     rw [←ENNReal.ofReal_sum_of_nonneg (fun x _ => posv x),←Finset.sum_div,div_self totalpos.ne',ENNReal.ofReal_one]
-  letI := prob
+  let := prob
   refine ⟨eig,totalpos,fun x => by rw [Measure.real,atom,ENNReal.toReal_ofReal (posv x)],prob,NeZero.ne _,fun _ => measure_ne_top _ _,?_⟩
   intro x
   simp only [atom,realKernelENN,tsum_fintype,←ENNReal.ofReal_mul (pos _ _)]

@@ -68,7 +68,7 @@ theorem poissonBus_real_poisson_second (r : ℝ≥0) :
 
 theorem poissonBus_real_poisson_variance (r : ℝ≥0) :
     Var[id;realPoissonUnitLaw r]=(r:ℝ) := by
-  letI : IsProbabilityMeasure (realPoissonUnitLaw r) := by unfold realPoissonUnitLaw; infer_instance
+  let : IsProbabilityMeasure (realPoissonUnitLaw r) := by unfold realPoissonUnitLaw; infer_instance
   have htwo : MemLp (id : ℝ → ℝ) 2 (realPoissonUnitLaw r) :=
     (memLp_two_iff_integrable_sq measurable_id.aestronglyMeasurable).mpr
       (poissonBus_real_poisson_second r).1

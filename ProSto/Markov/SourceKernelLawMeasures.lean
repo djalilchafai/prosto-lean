@@ -17,14 +17,14 @@ def sourceKernelLawMeasure (K : E → E → ℝ≥0∞) (ν : Measure E) (n : �
 theorem sourceKernelLawMeasure_singleton (K : E → E → ℝ≥0∞) (ν : Measure E) (n : ℕ) (y : E) :
     sourceKernelLawMeasure K ν n {y}=∑' x, ν {x}*countableKernelPower K n x y := by
   rw [sourceKernelLawMeasure,Measure.sum_apply _ (measurableSet_singleton y)]
-  simp only [Measure.smul_apply,smul_eq_mul,source_transitionRowMeasure_singleton]
+  simp only [smul_apply,smul_eq_mul,source_transitionRowMeasure_singleton]
 
 theorem sourceKernelLawMeasure_probability (K : E → E → ℝ≥0∞)
     (hK : ∀ x, ∑' y, K x y=1) (ν : Measure E) (hν : IsProbabilityMeasure ν) (n : ℕ) :
     IsProbabilityMeasure (sourceKernelLawMeasure K ν n) := by
   constructor
   rw [sourceKernelLawMeasure,Measure.sum_apply _ MeasurableSet.univ]
-  simp only [Measure.smul_apply,smul_eq_mul,transitionRowMeasure_univ,
+  simp only [smul_apply,smul_eq_mul,transitionRowMeasure_univ,
     sourceKernelPower_row_sum K hK n,mul_one]
   exact probabilityMeasure_atom_sum ν hν
 
@@ -67,7 +67,9 @@ theorem sourceKernelLawMeasure_tv_tendsto_of_eventualPositive
       Filter.atTop (nhds 0) := by
   let S := sourceMarkovProcess_from_initial_kernel (fun x => ν {x}) (probabilityMeasure_atom_sum ν hν) K hK
   let R := sourceMarkovProcess_from_initial_kernel (fun x => μ {x}) (probabilityMeasure_atom_sum μ hμ) K hK
-  have hh := independentMeeting_totalVariation_tendsto_zero S R rfl hpos μ hμ hInv z
+  have hSK : S.transition = K := rfl
+  have hRK : R.transition = K := rfl
+  have hh := independentMeeting_totalVariation_tendsto_zero S R (hRK.trans hSK.symm) hpos μ hμ hInv z
   have hs (n : ℕ) : Measure.map (fun ω => S.trajectory ω n) S.measure=sourceKernelLawMeasure K ν n :=
     sourceMarkov_timeLaw_eq_kernelLawMeasure S ν (fun _ => rfl) n
   have hr (n : ℕ) : Measure.map (fun ω => R.trajectory ω n) R.measure=μ :=

@@ -42,7 +42,7 @@ theorem canonicalSourceLaw_restrict_initial
       (L.measure.restrict I) (pathHistoryCylinder n a) =
         (ν x • R.measure) (pathHistoryCylinder n a) := by
     rw [Measure.restrict_apply (initialRestriction_history_measurable n a),
-      Measure.smul_apply, smul_eq_mul]
+      smul_apply, smul_eq_mul]
     by_cases ha : a 0 = x
     · have hinter : pathHistoryCylinder n a ∩ I = pathHistoryCylinder n a := by
         apply Set.inter_eq_left.mpr
@@ -75,7 +75,7 @@ theorem canonicalSourceLaw_initial_final_joint [DecidableEq E]
     (canonicalSourceLaw_restrict_initial ν hν K hK default x)
   have hs : MeasurableSet {ω : ℕ → E | ω n = y} :=
     (measurableSet_singleton y).preimage (measurable_pi_apply n)
-  rw [Measure.restrict_apply hs, Measure.smul_apply, smul_eq_mul,
+  rw [Measure.restrict_apply hs, smul_apply, smul_eq_mul,
     canonicalSourceLawFrom_marginal K hK x n y] at h
   have hset : {ω : ℕ → E | ω n = y} ∩ {ω | ω 0 = x} =
       {ω | ω 0 = x ∧ ω n = y} := by

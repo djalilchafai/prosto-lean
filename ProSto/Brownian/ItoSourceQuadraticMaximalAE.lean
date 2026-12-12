@@ -36,12 +36,12 @@ theorem itoSource_quadratic_maximal_bound_ae
   have hMax : {ω | ε ≤ pathSupremum (B := fun t ω => |M' t ω|) R ω} =ᵐ[P]
       {ω | ε ≤ pathSupremum (B := fun t ω => |M t ω|) R ω} := by
     filter_upwards [hsup] with ω hω
-    change (ε ≤ pathSupremum (B := fun t ω => |M' t ω|) R ω) =
+    change (ε ≤ pathSupremum (B := fun t ω => |M' t ω|) R ω) ↔
       (ε ≤ pathSupremum (B := fun t ω => |M t ω|) R ω)
     rw [hω]
   have hEnergy : {ω | b ≤ A' R ω} =ᵐ[P] {ω | b ≤ A R ω} := by
     filter_upwards [hAgree] with ω hω
-    change (b ≤ A' R ω)=(b ≤ A R ω)
+    change (b ≤ A' R ω) ↔ (b ≤ A R ω)
     rw [(hω R).2]
   rw [measure_congr hMax,measure_congr hEnergy] at hh
   exact hh

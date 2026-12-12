@@ -229,11 +229,11 @@ theorem altPot_expectation_le_tail_sum (hx : Tendsto x atTop atTop) (P : Measure
     ∫⁻ ω, ENNReal.ofReal (altPot x |X ω|) ∂P ≤ ∑' m, sourceAbsTail P X (x m) := by
   unfold sourceAbsTail
   rw [← lintegral_tsum (fun m =>
-    (hX.enorm.indicator (measurableSet_le measurable_const hX.abs)).aemeasurable)]
+    (hX.eNorm.indicator (measurableSet_le measurable_const hX.abs)).aemeasurable)]
   refine lintegral_mono fun ω => ?_
   rw [altPot_eq_tsum hx (abs_nonneg _),
     ENNReal.ofReal_tsum_of_nonneg (fun _ => le_max_right _ _) (altPot_summable hx _)]
-  refine ENNReal.tsum_le_tsum fun m => ?_
+  refine tsum_le_tsum fun m => ?_
   by_cases h : x m ≤ |X ω|
   · rw [Set.indicator_of_mem (by exact h), ← ofReal_norm, Real.norm_eq_abs]
     exact ENNReal.ofReal_le_ofReal
@@ -257,8 +257,8 @@ theorem source_archived_potential_family_bound {ι : Type*} (hx : Tendsto x atTo
       ∑' m, (⨆ i, sourceAbsTail P (X i) (x m)) ≤ ∑' m : ℕ, (2:ℝ≥0∞)⁻¹ ^ (m + 1) ∧
       ∑' m : ℕ, (2:ℝ≥0∞)⁻¹ ^ (m + 1) = 1 := by
   refine ⟨iSup_le fun i => (altPot_expectation_le_tail_sum hx P (X i) (hX i)).trans
-      (ENNReal.tsum_le_tsum fun m => le_iSup (fun i => sourceAbsTail P (X i) (x m)) i),
-    ENNReal.tsum_le_tsum htail, altPot_tsum_inv_two_pow_succ⟩
+      (tsum_le_tsum fun m => le_iSup (fun i => sourceAbsTail P (X i) (x m)) i),
+    tsum_le_tsum htail, altPot_tsum_inv_two_pow_succ⟩
 
 /-- Choice of `x_m ↗ +∞` "grâce à l'hypothèse" (property (i)), with `x_m ≥ m` (source
 indexing) and `sup_i E(|X_i| 1_{|X_i| ≥ x_m}) ≤ 2^{-m}`. -/
@@ -481,9 +481,9 @@ lemma altPot_le_G1 (hx : Tendsto x atTop atTop) {a : ℝ} (ha : 0 ≤ a) :
   have hN : 1 ≤ N := Nat.le_floor (by exact_mod_cast ha1)
   rw [Nat.sub_add_cancel hN]
   simp_rw [ofReal_altPotU hx]
-  rw [← Summable.tsum_finsetSum (fun _ _ => ENNReal.summable), altPot_eq_tsum hx ha,
+  rw [← Summable.tsum_finsetSum (fun _ _ => CompleteLattice.summable), altPot_eq_tsum hx ha,
     ENNReal.ofReal_tsum_of_nonneg (fun _ => le_max_right _ _) (altPot_summable hx a)]
-  refine ENNReal.tsum_le_tsum fun m => ?_
+  refine tsum_le_tsum fun m => ?_
   set k := altPotKnot x m with hkdef
   by_cases hk : (k:ℝ) ≤ a
   · have hkN : k ≤ N := Nat.le_floor hk
@@ -520,7 +520,7 @@ lemma altPot_G2_eq_G3 (hx : Tendsto x atTop atTop) (a : ℝ) :
     ∑' n : ℕ, ENNReal.ofReal (altPotU x (n + 1)) * altPotTail n a =
       ∑' m, ∑' n : ℕ, if x m ≤ (n:ℝ) + 1 then altPotTail n a else 0 := by
   simp_rw [ofReal_altPotU hx, ← ENNReal.tsum_mul_right]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   refine tsum_congr fun m => tsum_congr fun n => ?_
   push_cast
   split_ifs <;> simp
@@ -675,7 +675,7 @@ theorem source_archived_potential_chain (hx : Tendsto x atTop atTop) (P : Measur
       ∫⁻ ω, ∑' m, (if x m ≤ |X ω| then ENNReal.ofReal |X ω| else 0) ∂P := by
     unfold sourceAbsTail
     rw [← lintegral_tsum (fun m =>
-      (hX.enorm.indicator (measurableSet_le measurable_const hX.abs)).aemeasurable)]
+      (hX.eNorm.indicator (measurableSet_le measurable_const hX.abs)).aemeasurable)]
     refine lintegral_congr fun ω => tsum_congr fun m => ?_
     by_cases h : x m ≤ |X ω|
     · rw [Set.indicator_of_mem (by exact h), ← ofReal_norm, Real.norm_eq_abs, ite_eq_left h]
@@ -687,9 +687,9 @@ theorem source_archived_potential_chain (hx : Tendsto x atTop atTop) (P : Measur
   · rw [hL2, hL3]
     exact lintegral_congr fun ω => altPot_G2_eq_G3 hx _
   · rw [hL3, hL4]
-    exact lintegral_mono fun ω => ENNReal.tsum_le_tsum fun m => altPot_G3_le_G4 (abs_nonneg _) m
+    exact lintegral_mono fun ω => tsum_le_tsum fun m => altPot_G3_le_G4 (abs_nonneg _) m
   · rw [hL4, hL5]
-    exact lintegral_mono fun ω => ENNReal.tsum_le_tsum fun m => altPot_G4_le_G5 (abs_nonneg _) m
+    exact lintegral_mono fun ω => tsum_le_tsum fun m => altPot_G4_le_G5 (abs_nonneg _) m
 
 end chain
 

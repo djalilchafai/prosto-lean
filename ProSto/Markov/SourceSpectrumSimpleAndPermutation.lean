@@ -78,7 +78,7 @@ theorem source_eigenvalue_one_simple (K : E → E → ℝ)
     (finiteSourceComplexMatrix K).charpoly.rootMultiplicity 1=1 := by
   intro φ
   have happ (v : E → ℂ) (x : E) : φ v x=∑ y,(K x y : ℂ)*v y := by
-    simp [φ,Matrix.toLin'_apply,Matrix.mulVec,dotProduct,finiteSourceComplexMatrix]
+    simp [φ,Matrix.mulVecLin_apply,Matrix.mulVec,dotProduct,finiteSourceComplexMatrix]
   -- eigenspace = constants
   have heig : Module.End.eigenspace φ 1=Submodule.span ℂ {fun _ => (1 : ℂ)} := by
     ext v
@@ -141,11 +141,11 @@ theorem source_eigenvalue_one_simple (K : E → E → ℝ)
     induction k with
     | zero =>
       intro w hw
-      simp only [pow_zero,Module.End.one_apply] at hw
+      simp only [pow_zero,one_apply_eq_self] at hw
       rw [hw,map_zero]
     | succ k ih =>
       intro w hw
-      rw [pow_succ,Module.End.mul_apply] at hw
+      rw [pow_succ,mul_apply_eq_comp] at hw
       exact hkill w (ih (ψ w) hw)
   have hmax : Module.End.maxGenEigenspace φ 1=Module.End.eigenspace φ 1 := by
     apply le_antisymm
@@ -181,12 +181,12 @@ theorem source_permMatrix_spectrum (σ : Equiv.Perm E) :
     rfl
   ext ζ
   simp only [Set.mem_ofPred_eq]
-  rw [← Matrix.spectrum_toLin',← Module.End.hasEigenvalue_iff_mem_spectrum]
+  rw [← Matrix.spectrum_mulVecLin,← Module.End.hasEigenvalue_iff_mem_spectrum]
   constructor
   · intro h
     obtain ⟨v,hv,hne⟩ := h.exists_hasEigenvector
     have hv' : v ∘ σ=ζ • v := by
-      rw [← Matrix.permMatrix_mulVec,← Matrix.toLin'_apply]
+      rw [← Matrix.permMatrix_mulVec,← Matrix.mulVecLin_apply]
       exact Module.End.mem_eigenspace_iff.mp hv
     obtain ⟨x,hx⟩ : ∃ x,v x≠0 := by
       by_contra! hh
@@ -248,18 +248,18 @@ theorem source_permMatrix_spectrum (σ : Equiv.Perm E) :
         apply Finset.sum_congr rfl
         intro k _
         by_cases hk : (σ^[k]) x=y
-        · rw [if_pos ((hfst k).mpr hk),if_pos hk]
+        · rw [ite_eq_left ((hfst k).mpr hk),ite_eq_left hk]
           ring
-        · rw [if_neg (fun h => hk ((hfst k).mp h)),if_neg hk,mul_zero]
+        · rw [ite_eq_right (fun h => hk ((hfst k).mp h)),ite_eq_right hk,mul_zero]
       rw [hsum]
       congr 1
       simp only [Function.iterate_zero,id_eq,zero_add,pow_one]
       by_cases hy : (σ^[n]) x=y
-      · rw [if_pos (hwrap.mpr hy),if_pos hy,hζn,mul_one]
-      · rw [if_neg (fun h => hy (hwrap.mp h)),if_neg hy,mul_zero]
+      · rw [ite_eq_left (hwrap.mpr hy),ite_eq_left hy,hζn,mul_one]
+      · rw [ite_eq_right (fun h => hy (hwrap.mp h)),ite_eq_right hy,mul_zero]
     apply Module.End.hasEigenvalue_of_hasEigenvector (x := v)
     refine ⟨Module.End.mem_eigenspace_iff.mpr ?_,?_⟩
-    · rw [Matrix.toLin'_apply,Matrix.permMatrix_mulVec]
+    · rw [Matrix.mulVecLin_apply,Matrix.permMatrix_mulVec]
       ext y
       simp [hvσ y]
     · intro h

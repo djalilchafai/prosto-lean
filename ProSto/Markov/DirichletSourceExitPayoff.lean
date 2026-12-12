@@ -30,6 +30,7 @@ theorem measurable_sourceDirichletHitIndex (F : Set E) :
   apply measurable_find (fun ω => sourceDirichletHitSearch_exists F ω)
   intro n
   change MeasurableSet {ω : ℕ → E | ω n ∈ F ∨ (n = 0 ∧ ∀ k, ω k ∉ F)}
+  rw [Set.ofPred_or]
   apply MeasurableSet.union
   · exact (Set.to_countable F).measurableSet.preimage (measurable_pi_apply n)
   · by_cases hn : n = 0

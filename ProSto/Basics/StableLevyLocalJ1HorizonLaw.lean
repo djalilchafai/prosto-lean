@@ -12,7 +12,7 @@ namespace ProSto.Basics
 def stableLevyLocalJ1HorizonLaw : Measure ℝ≥0 := (expMeasure 1).map Real.toNNReal
 
 instance stableLevyLocalJ1HorizonLaw_probability : IsProbabilityMeasure stableLevyLocalJ1HorizonLaw := by
-  haveI := isProbabilityMeasure_expMeasure (by norm_num : (0 : ℝ) < 1)
+  have := isProbabilityMeasure_expMeasure (by norm_num : (0 : ℝ) < 1)
   unfold stableLevyLocalJ1HorizonLaw
   infer_instance
 
@@ -31,7 +31,7 @@ theorem stableLevyLocalJ1HorizonLaw_tail_pos (T : ℝ≥0) : 0 < stableLevyLocal
   exact ENNReal.ofReal_pos.mpr (Real.exp_pos _)
 
 theorem stableLevyLocalJ1HorizonLaw_singleton_zero : stableLevyLocalJ1HorizonLaw {0} = 0 := by
-  haveI := isProbabilityMeasure_expMeasure (by norm_num : (0 : ℝ) < 1)
+  have := isProbabilityMeasure_expMeasure (by norm_num : (0 : ℝ) < 1)
   rw [stableLevyLocalJ1HorizonLaw,Measure.map_apply (by fun_prop : Measurable Real.toNNReal) (measurableSet_singleton 0)]
   have he : Real.toNNReal ⁻¹' ({0} : Set ℝ≥0) = Iic (0 : ℝ) := by
     ext x

@@ -24,10 +24,10 @@ theorem iidRealLIL_random_level_isStoppingTime {Ω : Type*} [mΩ : MeasurableSpa
   · have hlo := brownian_pathInfimum_adapted P F hF B hm hc t
     have hhi := brownian_pathSupremum_adapted P F hF B hm hc t
     have hAt : Measurable[F t] A := hA.mono (F.mono (show (0 : ℝ≥0) ≤ t from zero_le)) le_rfl
-    letI : MeasurableSpace Ω := F t
+    let : MeasurableSpace Ω := F t
     exact (measurableSet_le hlo hAt).inter (measurableSet_le hAt hhi)
   · filter_upwards [hc] with ω hω
-    exact propext (brownianLevelHittingTime_le_iff_inf_sup B (A ω) ω t hω)
+    exact brownianLevelHittingTime_le_iff_inf_sup B (A ω) ω t hω
 
 theorem iidRealLIL_random_interval_isStoppingTime {Ω : Type*} [mΩ : MeasurableSpace Ω]
     (P : Measure Ω) (F : Filtration ℝ≥0 mΩ) (hF : BrownianCompleteFiltration P F)

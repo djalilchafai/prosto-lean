@@ -36,7 +36,7 @@ theorem countableKernelComp_assoc
       intro z
       rw [ENNReal.tsum_mul_right]
     _ = ∑' w, ∑' z, A x w * B w z * C z y := by
-      exact ENNReal.tsum_comm
+      exact tsum_comm
     _ = ∑' w, A x w * ∑' z, B w z * C z y := by
       apply tsum_congr
       intro w
@@ -81,7 +81,7 @@ theorem countableKernelPower_add_diagonal_lower_bound
     countableKernelPower K m x x * countableKernelPower K n x x ≤
       countableKernelPower K (m + n) x x := by
   rw [countableKernelPower_add]
-  exact ENNReal.le_tsum (f := fun z =>
+  exact le_tsum (f := fun z =>
     countableKernelPower K m x z * countableKernelPower K n z x) x
 
 /-- Positive return times at one state form an additive set, by the source's

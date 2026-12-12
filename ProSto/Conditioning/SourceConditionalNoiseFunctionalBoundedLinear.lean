@@ -13,7 +13,7 @@ namespace ProSto.Conditioning
     (P : Measure Ω) [IsProbabilityMeasure P] (B : MeasurableSpace Ω) (hB : B ≤ mΩ)
     (X : Ω → E) (Y : Ω → F) (c : ℝ) :
     SourceNoiseFunctionalBoundedClass (mΩ:=mΩ) P B hB X Y (fun _ => c) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   refine ⟨measurable_const,⟨‖c‖,fun _ => le_rfl⟩,integrable_const c,?_⟩
   simpa [sourceConditionalNoiseSignedAverage] using sourceSignedCandidate_const P B hB c
 
@@ -25,7 +25,7 @@ namespace ProSto.Conditioning
     (hF : SourceNoiseFunctionalBoundedClass (mΩ:=mΩ) P B hB X Y f)
     (hG : SourceNoiseFunctionalBoundedClass (mΩ:=mΩ) P B hB X Y g) :
     SourceNoiseFunctionalBoundedClass (mΩ:=mΩ) P B hB X Y (fun p => f p+g p) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨hf,⟨Cf,hbf⟩,hfi,hfe⟩ := hF
   obtain ⟨hg,⟨Cg,hbg⟩,hgi,hge⟩ := hG
   refine ⟨hf.add hg,⟨Cf+Cg,fun p => (norm_add_le _ _).trans (add_le_add (hbf p) (hbg p))⟩,
@@ -44,7 +44,7 @@ namespace ProSto.Conditioning
     (X : Ω → E) (Y : Ω → F) (c : ℝ) (f : E × F → ℝ)
     (hF : SourceNoiseFunctionalBoundedClass (mΩ:=mΩ) P B hB X Y f) :
     SourceNoiseFunctionalBoundedClass (mΩ:=mΩ) P B hB X Y (fun p => c*f p) := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨hf,⟨C,hb⟩,hi,he⟩ := hF
   refine ⟨measurable_const.mul hf,⟨‖c‖*C,?_⟩,hi.const_mul c,?_⟩
   · intro p

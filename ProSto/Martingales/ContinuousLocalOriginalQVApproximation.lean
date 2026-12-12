@@ -60,7 +60,7 @@ lemma continuousLocal_originalQVApprox_tendstoInMeasure {Ω : Type*} [mΩ : Meas
     have heq : continuousLocal_originalQVApprox M T=(fun n =>
         brownianPartitionQuadraticVariation (fun r => M r.toNNReal) (bmvarUniformPartition 0 (T : ℝ) hTp n)) := by
       funext n
-      simp only [continuousLocal_originalQVApprox,dif_neg hT]
+      simp only [continuousLocal_originalQVApprox,dite_eq_right hT]
     rw [heq]
     exact hs
 

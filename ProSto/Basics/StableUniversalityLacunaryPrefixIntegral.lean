@@ -33,9 +33,9 @@ lemma stableUniversalityPositiveLaw_integral_prefix (f : ℝ → ℝ) (k : ℕ) 
     rw [tsum_eq_sum (s := Finset.range (k+1))]
     · apply Finset.sum_congr rfl
       intro n hn
-      rw [if_pos ((stableUniversalityPosition_lt n k).mpr (by simpa using Finset.mem_range.mp hn))]
+      rw [ite_eq_left ((stableUniversalityPosition_lt n k).mpr (by simpa using Finset.mem_range.mp hn))]
     · intro n hn
-      rw [if_neg (fun h => hn (Finset.mem_range.mpr (by
+      rw [ite_eq_right (fun h => hn (Finset.mem_range.mpr (by
         have := (stableUniversalityPosition_lt n k).mp h
         omega))),mul_zero]
   rw [he, Finset.sum_range_succ']

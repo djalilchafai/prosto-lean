@@ -90,7 +90,7 @@ theorem bmprop_F0plus_event_ae_positive_process
       · simp [past, brownianPastPath, pastZero, ht]
     simp only [Apos, Set.mem_preimage]
     rw [← hAeq]
-    exact congrArg (fun path => path ∈ D) hPath
+    exact Iff.of_eq (congrArg (fun path => path ∈ D) hPath)
   exact ⟨Apos, hApos, hAe⟩
 
 /-- Direct zero-one conclusion using only the almost-sure value `B₀=0`

@@ -36,10 +36,10 @@ private theorem gaussian_affine_image_support {n : ℕ} (m : EuclideanSpace ℝ 
   change ((stdGaussian _).map T).support = {x | x - m ∈ V K}
   rw [← hV]
   apply Set.Subset.antisymm
-  · apply Measure.support_subset_of_isClosed ((V A).closed_of_finiteDimensional.preimage
+  · apply Measure.support_subset_of_isClosed ((V A).isClosed_of_finiteDimensional.preimage
       (continuous_id.sub continuous_const))
     apply (ae_map_iff hT.measurable.aemeasurable
-      ((V A).closed_of_finiteDimensional.measurableSet.preimage
+      ((V A).isClosed_of_finiteDimensional.measurableSet.preimage
         (measurable_id.sub measurable_const))).mpr
     exact Filter.Eventually.of_forall (fun z => ⟨z, by simp [T]⟩)
   · rintro x ⟨z, hz⟩

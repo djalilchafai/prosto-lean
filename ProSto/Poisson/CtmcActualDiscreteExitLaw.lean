@@ -42,7 +42,7 @@ theorem sourceCtmc_canonical_exit_good_ae (K : E → E → ℝ≥0∞)
     ∀ᵐ z ∂(canonicalSourceLawFrom K hK x).measure,
       z 0 = x ∧ sourceCtmcFirstExitIndex z ≠ ⊤ := by
   let L := canonicalSourceLawFrom K hK x
-  letI := L.probability
+  let := L.probability
   have hi : ∀ᵐ z ∂L.measure, z 0 = x := by
     rw [ae_iff]
     have hset : MeasurableSet {z : ℕ → E | z 0 = x} :=
@@ -96,7 +96,6 @@ theorem sourceCtmc_actual_exit_pair_atom (K : E → E → ℝ≥0∞)
       L.measure (sourceCtmcFirstExitAtom x y m) := by
     apply measure_congr
     filter_upwards [hgood] with z hz
-    apply propext
     change ((sourceCtmcFirstExitCount z).pred = m ∧ sourceCtmcFirstExitDestination z = y) ↔
       z 0 = x ∧ sourceCtmcFirstExitIndex z = ((m+1 : ℕ) : WithTop ℕ) ∧ z (m+1) = y
     have hp := sourceCtmcFirstExitCount_pos hz.2

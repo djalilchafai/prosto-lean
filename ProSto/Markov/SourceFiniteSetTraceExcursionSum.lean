@@ -38,7 +38,7 @@ private theorem visit_rank_identifies_time (F : Set E) (w : ℕ → E) (n : ℕ)
   | zero => omega
   | succ n =>
     have hcount := positiveSetVisitCount_succ F w n
-    rw [if_pos hm] at hcount
+    rw [ite_eq_left hm] at hcount
     refine ⟨by omega, (actualSuccessiveSetReturn_eq_some_iff F _ _ w).mpr ⟨le_rfl, ?_⟩⟩
     intro j hj
     exact (positiveSetVisitCount_monotone F w (Nat.le_of_lt_succ hj)).trans_lt (by omega)

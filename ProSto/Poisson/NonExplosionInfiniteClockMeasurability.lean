@@ -28,7 +28,7 @@ private theorem measurable_clock_evaluation
       ⋃ i : I, {q : I × (I → ℝ) | q.1 = i} ∩
         {q : I × (I → ℝ) | q.2 i ∈ (s : Set ℝ)} := by
     ext q
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff]
     constructor
     · intro h
       exact ⟨q.1, rfl, by simpa using h⟩

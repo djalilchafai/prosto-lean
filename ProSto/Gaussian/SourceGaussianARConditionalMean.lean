@@ -73,7 +73,7 @@ theorem sourceGaussianAR_currentInnovation_independent_history
       (MeasurableSpace.comap (sourceGaussianARInnovation d n) inferInstance)
       (sourceGaussianARFiltration d θ y₀ n)
       (sourceGaussianARLaw d) := by
-  letI : MeasurableSpace (SourceGaussianARPath d) := MeasurableSpace.pi
+  let : MeasurableSpace (SourceGaussianARPath d) := MeasurableSpace.pi
   let rowSigma : ℕ → MeasurableSpace (SourceGaussianARPath d) :=
     fun j => MeasurableSpace.comap (sourceGaussianARInnovation d j) inferInstance
   have hRows : iIndepFun (sourceGaussianARInnovation d) (sourceGaussianARLaw d) :=
@@ -126,8 +126,8 @@ theorem sourceGaussianAR_condExp_eq_theta_mul_state
   let ℱ := sourceGaussianARFiltration d θ y₀ n
   let Y := sourceGaussianARProcess d θ y₀ n
   let ε := sourceGaussianARInnovation d n
-  letI : MeasurableSpace (SourceGaussianARPath d) := MeasurableSpace.pi
-  letI : IsProbabilityMeasure P := sourceGaussianARLaw_isProbability d
+  let : MeasurableSpace (SourceGaussianARPath d) := MeasurableSpace.pi
+  let : IsProbabilityMeasure P := sourceGaussianARLaw_isProbability d
   have hHistLe : ℱ ≤ (MeasurableSpace.pi : MeasurableSpace (SourceGaussianARPath d)) := by
     unfold ℱ sourceGaussianARFiltration
     apply iSup_le

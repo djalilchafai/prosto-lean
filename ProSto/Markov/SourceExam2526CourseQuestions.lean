@@ -39,7 +39,7 @@ theorem source_exam2526_q1a_invariant_law (K : E → E → ℝ≥0∞) (hr : ∀
   · refine invariantENNWeight_pos_of_irreducible K μ hμ ?_ hirr.2 y
     by_contra hne
     simp only [not_exists, not_lt] at hne
-    have : ∑' y, μ y = 0 := ENNReal.tsum_eq_zero.mpr (fun z => le_antisymm (hne z) bot_le)
+    have : ∑' y, μ y = 0 := tsum_eq_zero_iff.mpr (fun z => le_antisymm (hne z) bot_le)
     rw [hsum] at this; exact one_ne_zero this
 
 /-- Solution of question 1(b) (lines 541–543): an irreducible null recurrent chain
@@ -93,7 +93,7 @@ theorem exam2526_integer_walk_count_invariant :
   intro y
   simp only [Measure.count_singleton, mul_one]
   simp_rw [exam2526_integer_walk_column]
-  rw [ENNReal.tsum_add]; simp [ENNReal.inv_two_add_inv_two]
+  rw [tsum_add]; simp [ENNReal.inv_two_add_inv_two]
 
 /-- Solution of question 1(b) (lines 541–545): the simple random walk on `ℤ` is
 irreducible and null recurrent; its invariant measures are exactly the (nonzero,
@@ -122,12 +122,12 @@ theorem source_exam2526_q1b_integer_walk :
       refine ⟨by simp [hc0], fun x => by simp [hct], ?_⟩
       intro y
       have := hcount.2.2 y
-      simp only [Measure.smul_apply, smul_eq_mul, Measure.count_singleton, mul_one] at this ⊢
+      simp only [smul_apply, smul_eq_mul, Measure.count_singleton, mul_one] at this ⊢
       rw [ENNReal.tsum_mul_right, this, one_mul]
   refine ⟨symmetric_integer_walk_irreducible, hnull, hiff, fun μ hμ => ?_, hgen.2.2⟩
   obtain ⟨c, hc0, hct, rfl⟩ := (hiff μ).1 hμ
   refine ⟨hμ.2.1, hμ.1, fun x y => ?_⟩
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.count_singleton, mul_one]
+  simp only [smul_apply, smul_eq_mul, Measure.count_singleton, mul_one]
   rw [exam2526_integer_walk_symm]
 
 /-- Question 1(c) (line 240) and solution (lines 546–549): the Derman chain on `ℕ`,

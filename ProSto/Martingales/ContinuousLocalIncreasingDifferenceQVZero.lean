@@ -30,7 +30,7 @@ noncomputable section
       · have hTp : (0 : ℝ)<(T : ℝ) := by exact_mod_cast pos_iff_ne_zero.mpr hT
         have hh := continuousLocal_increasingDifference_uniform_quadratic_zero
           (fun t => A t ω) (fun t => C t ω) (ha ω) (hc ω) (hma ω) (hmc ω) T hTp
-        simpa only [continuousLocal_originalQVApprox,dif_neg hT,D,
+        simpa only [continuousLocal_originalQVApprox,dite_eq_right hT,D,
           ProSto.Brownian.brownianPartitionQuadraticVariation] using hh
     have hm (n : ℕ) : AEStronglyMeasurable (continuousLocal_originalQVApprox D T n) P :=
       ((continuousLocal_originalQVApprox_stronglyMeasurable F D hd T n).mono (F.le T)).aestronglyMeasurable

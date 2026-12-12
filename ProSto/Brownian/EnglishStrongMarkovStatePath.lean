@@ -45,7 +45,7 @@ theorem english_stopped_state_uncentered_path {Ω : Type*} [mΩ : MeasurableSpac
   have hE : MeasurableSet[G] E := (measurableSet_singleton v).preimage hxm.measurable
   have hd : D =ᵐ[P] E ∩ H := by
     filter_upwards [hxe] with ω hω
-    change (T ω < ∞ ∧ sourceBrownianStoppedValue B T ω = v) = (x ω = v ∧ T ω < ∞)
+    change (T ω < ∞ ∧ sourceBrownianStoppedValue B T ω = v) ↔ (x ω = v ∧ T ω < ∞)
     rw [hω,and_comm]
   have hMe : MeasurableSet (E ∩ H) := (hG _ hE).inter hH
   have hNull : NullMeasurableSet D P := hMe.nullMeasurableSet.congr hd.symm

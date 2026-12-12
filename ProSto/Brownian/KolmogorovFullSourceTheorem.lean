@@ -46,7 +46,7 @@ theorem kolcon_full_nonnegative_moments
   refine ⟨Y, ⟨hYm, hYc, hYeq, hYHolder, ?_⟩⟩
   intro T γ hγ hγlt
   let W : Iic T → Ω → E := fun u ω => Y u ω
-  have hWc (ω : Ω) : Continuous (fun u => W u ω) := (hYc ω).comp continuous_subtype_val
+  have hWc (ω : Ω) : Continuous (fun u => W u ω) := (hYc ω).comp continuous_subtypeVal
   have hWm (s t : Iic T) : AEMeasurable (fun ω => edist (W s ω) (W t ω)) P := hYD s t
   have hWH : ∀ᵐ ω ∂P, ∃ C : ℝ≥0, HolderWith C γ.toNNReal (fun u => W u ω) := by
     filter_upwards [hYHolder] with ω hω

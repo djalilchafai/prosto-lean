@@ -39,15 +39,15 @@ theorem stableLevyJ1FiniteJumpPath_space_error {ι : Type*} [Fintype ι]
     simp only [stableLevyJ1CutJump,OrderIso.lt_iff_lt]
   change edist (∑ i, w i*stableLevyJ1CutJump (v i) (σ t)) (∑ i, z i*stableLevyJ1CutJump (u i) t) ≤ _
   simp_rw [hcut]
-  rw [edist_eq_enorm_sub,← Finset.sum_sub_distrib]
-  apply (enorm_sum_le Finset.univ _).trans
+  rw [eDist_eq_eNorm_sub,← Finset.sum_sub_distrib]
+  apply (eNorm_sum_le Finset.univ _).trans
   apply Finset.sum_le_sum
   intro i hi
   by_cases ht : t < u i
-  · simp only [stableLevyJ1CutJump,ite_eq_left ht,MulZeroClass.mul_zero,sub_self,enorm_zero]
+  · simp only [stableLevyJ1CutJump,ite_eq_left ht,MulZeroClass.mul_zero,sub_self,eNorm_zero]
     exact bot_le
   · simp only [stableLevyJ1CutJump,ite_eq_right ht,MulOneClass.mul_one]
-    rw [edist_eq_enorm_sub]
+    rw [eDist_eq_eNorm_sub]
 
 theorem stableLevyJ1FiniteJumpPath_edist_bound (k : ℕ)
     (u v : Fin k → StableLevyJ1Time) (z w : Fin k → ℝ)

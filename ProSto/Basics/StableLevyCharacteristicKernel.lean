@@ -27,7 +27,7 @@ theorem stableLevyCharacteristicKernel_bound (t x : ℝ) :
     simp [Complex.norm_mul,abs_mul]
   by_cases hx : |x| ≤ 1
   · have hs : x^2 ≤ 1 := by nlinarith [sq_abs x,abs_nonneg x]
-    rw [min_eq_right hs,stableLevyCharacteristicKernel,if_pos hx]
+    rw [min_eq_right hs,stableLevyCharacteristicKernel,ite_eq_left hx]
     have h := Complex.norm_exp_sub_sum_le_norm_mul_exp (((t*x : ℝ) : ℂ)*Complex.I) 2
     simp only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add,pow_zero,
       Nat.factorial_zero,Nat.cast_one,div_one,pow_one,Nat.factorial_one] at h
@@ -43,7 +43,7 @@ theorem stableLevyCharacteristicKernel_bound (t x : ℝ) :
       (|t| * |x|)^2*Real.exp (|t| * |x|) ≤ (|t| * |x|)^2*Real.exp |t| := by gcongr
       _ ≤ (t^2*Real.exp |t|+2)*x^2 := by rw [mul_pow,sq_abs,sq_abs]; nlinarith [sq_nonneg x]
   · have hs : 1 ≤ x^2 := by nlinarith [sq_abs x,abs_nonneg x,lt_of_not_ge hx]
-    rw [min_eq_left hs,stableLevyCharacteristicKernel,if_neg hx,sub_zero,mul_one]
+    rw [min_eq_left hs,stableLevyCharacteristicKernel,ite_eq_right hx,sub_zero,mul_one]
     have he : ‖Complex.exp (((t*x : ℝ) : ℂ)*Complex.I)‖ = 1 := by
       rw [Complex.norm_exp]; simp
     calc

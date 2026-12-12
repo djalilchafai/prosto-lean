@@ -27,7 +27,7 @@ theorem lazy_row_kernel_stochastic_irreducible (K : E → E → ℝ) (hk : ∀ x
       rw [hr] at this
       norm_num at this
     let diag := fun y : E => if x=y then ε x else 0
-    have ds : Summable diag := summable_of_ne_finset_zero (s:={x}) (by simp [diag];aesop)
+    have ds : Summable diag := summable_of_ne_finset_zero (s:={x}) (by simp [diag])
     change ∑' y, ((1-ε x)*K x y + diag y)=1
     rw [Summable.tsum_add (s.mul_left _) ds,tsum_mul_left,hr]
     simp [diag]

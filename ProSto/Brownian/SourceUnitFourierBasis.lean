@@ -101,9 +101,9 @@ private theorem orthogonal_trig_integrals {f : SourcePreBrownianHilbert}
       intervalIntegral.integral_neg, neg_eq_zero] using hpos i
 
 private theorem wave_product (k : ℤ) (x y : ℝ) :
-    fourier k (x : AddCircle ((1:ℝ)-0)) • (y:ℂ) =
+    AddCircle.fourier k (x : AddCircle ((1:ℝ)-0)) • (y:ℂ) =
       ((unitTrigCos k x * y : ℝ) : ℂ) + ((unitTrigSin k x * y : ℝ) : ℂ) * Complex.I := by
-  rw [fourier_coe_apply, smul_eq_mul]
+  rw [AddCircle.fourier_coe_apply, smul_eq_mul]
   have he : 2 * (π:ℂ) * Complex.I * k * (x:ℂ) / (((1:ℝ)-0:ℝ):ℂ) =
       (unitTrigAngle k x : ℂ) * Complex.I := by
     simp [unitTrigAngle]; ring
@@ -113,7 +113,7 @@ private theorem wave_product (k : ℤ) (x y : ℝ) :
 
 private theorem coeff_zero_of_orthogonal {f : SourcePreBrownianHilbert}
     (hf : ∀ i, inner ℝ (sourceUnitFourier i) f = 0) (n : ℤ) :
-    fourierCoeffOn zero_lt_one (fun x => (f x : ℂ)) n = 0 := by
+    AddCircle.fourierCoeffOn zero_lt_one (fun x => (f x : ℂ)) n = 0 := by
   have hi {g : ℝ → ℂ} (h : Integrable g unitFourierMeasure) : IntervalIntegrable g volume 0 1 :=
     (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).mpr
       (by change Integrable g (volume.restrict (Ioc 0 1))
@@ -122,7 +122,7 @@ private theorem coeff_zero_of_orthogonal {f : SourcePreBrownianHilbert}
     ((cosMem (-n)).integrable_mul (Lp.memLp f)).ofReal
   have hs : Integrable (fun x => ((unitTrigSin (-n) x * f x : ℝ):ℂ)) unitFourierMeasure :=
     ((sinMem (-n)).integrable_mul (Lp.memLp f)).ofReal
-  rw [fourierCoeffOn_eq_integral]
+  rw [AddCircle.fourierCoeffOn_eq_integral]
   simp_rw [wave_product]
   rw [intervalIntegral.integral_add (hi hc) (hi (hs.mul_const Complex.I)),
     intervalIntegral.integral_mul_const, intervalIntegral.integral_ofReal,
@@ -145,8 +145,8 @@ theorem source_unit_fourier_hilbert_basis :
       exact Submodule.subset_span ⟨Equiv.intEquivNat i, by simp⟩
     have hLp : MemLp (fun x => (f x:ℂ)) 2 (volume.restrict (Ioc (0:ℝ) 1)) := by
       rw [Measure.restrict_congr_set Ioc_ae_eq_Icc]; exact (Lp.memLp f).ofReal
-    have h := tsum_sq_fourierCoeffOn zero_lt_one hLp
-    have hc (i : ℤ) : fourierCoeffOn zero_lt_one (fun x => (f x:ℂ)) i = 0 :=
+    have h := AddCircle.tsum_sq_fourierCoeffOn zero_lt_one hLp
+    have hc (i : ℤ) : AddCircle.fourierCoeffOn zero_lt_one (fun x => (f x:ℂ)) i = 0 :=
       coeff_zero_of_orthogonal hinner i
     simp [hc, Complex.norm_real, Real.norm_eq_abs, sq_abs] at h
     change f = 0

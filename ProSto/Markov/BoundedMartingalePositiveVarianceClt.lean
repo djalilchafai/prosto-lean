@@ -40,7 +40,7 @@ theorem boundedMartingale_positiveVariance_clt (P : Measure Ω) [IsProbabilityMe
     exact ((((hM.stronglyMeasurable n).mono (ℱ.le n)).measurable.neg).div_const _).aemeasurable
   · filter_upwards [eventually_ge_atTop 1] with n hn
     filter_upwards [] with ω
-    rw [boundedMartingaleCltScale,if_neg (by omega : n≠0)]
+    rw [boundedMartingaleCltScale,ite_eq_right (by omega : n≠0)]
     have hsn : Real.sqrt (n : ℝ)≠0 := (Real.sqrt_pos.mpr (by exact_mod_cast (show 0<n by omega))).ne'
     have hsv : Real.sqrt v≠0 := (Real.sqrt_pos.mpr hv).ne'
     field_simp

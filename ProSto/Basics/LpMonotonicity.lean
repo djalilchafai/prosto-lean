@@ -28,8 +28,15 @@ theorem probability_lintegral_rpow_le_of_lt
     (∫⁻ _ω, f _ω ^ p ∂μ) ^ (1 / p) ≤
       (∫⁻ ω, f ω ^ q ∂μ) ^ (1 / q) *
     (∫⁻ _ : Ω, (1 : ENNReal) ^ r ∂μ) ^ (1 / r) := by
+  have hq : 0 < q := hp.trans hpq
+  have hr_inv : 0 < 1 / r := by
+    have : 1 / q < 1 / p := one_div_lt_one_div_of_lt hp hpq
+    linarith
+  have hr : 0 < r := by simpa using hr_inv
+  have hpqr : Real.HolderTriple q r p :=
+    ⟨by simpa [one_div] using h_exponents.symm, hq, hr⟩
   have h_holder :=
-    ENNReal.lintegral_Lp_mul_le_Lq_mul_Lr hp hpq h_exponents μ
+    ENNReal.lintegral_Lp_mul_le_Lq_mul_Lr hpqr μ
       (f := f) (g := fun _ => (1 : ENNReal)) hf aemeasurable_const
   simpa using h_holder
 

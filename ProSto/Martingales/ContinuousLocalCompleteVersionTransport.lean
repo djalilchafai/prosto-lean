@@ -19,7 +19,7 @@ noncomputable section
   have hpre (U : Set ℝ) (hU : IsOpen U) : MeasurableSet[F t] (g ⁻¹' U) := by
     apply brownian_completed_event_of_ae P F hF t (hf.measurable hU.measurableSet)
     exact he.mono (fun ω hω => by simp only [Set.mem_preimage,hω])
-  letI : MeasurableSpace Ω := F t
+  let : MeasurableSpace Ω := F t
   exact (measurable_of_isOpen hpre).stronglyMeasurable
 
  theorem continuousLocal_complete_isLocal_of_indistinguishable {Ω : Type*}

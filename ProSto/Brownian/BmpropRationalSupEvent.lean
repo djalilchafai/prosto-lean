@@ -23,7 +23,7 @@ open scoped NNReal
 namespace ProSto.Brownian
 
 /-- A path is positive at some nonnegative rational time not exceeding `t`. -/
-def rationalPositiveTimeEvent
+noncomputable def rationalPositiveTimeEvent
     {Ω : Type*} {B : ℝ≥0 → Ω → ℝ} (t : ℝ≥0) : Set Ω :=
   ⋃ q : ℚ, if 0 ≤ q ∧ Real.toNNReal q ≤ t
     then {ω | 0 < B (Real.toNNReal q) ω} else ∅
@@ -90,7 +90,7 @@ theorem exists_rational_positive_time_of_continuous
     ∃ q : ℚ, 0 ≤ q ∧ Real.toNNReal q ≤ t ∧ 0 < B (Real.toNNReal q) ω := by
   let f : ℝ≥0 → ℝ := fun u ↦ B u ω
   have hpositiveNhd : {u | 0 < f u} ∈ 𝓝 s :=
-    hcont.continuousAt.preimage_mem_nhds (isOpen_Ioi.mem_nhds hspos)
+    hcont.continuousAt.preimage_mem_nhds (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hspos))
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hpositiveNhd
   let δ : ℝ≥0 := Real.toNNReal ε
   have hδpos : 0 < δ := Real.toNNReal_pos.mpr hε
@@ -196,7 +196,7 @@ theorem measurable_rationalPositiveTimeEvent
   intro q
   by_cases hq : 0 ≤ q ∧ Real.toNNReal q ≤ t
   · rw [ite_eq_left hq]
-    exact measurableSet_Ioi.preimage
+    exact (measurableSet_Ioi (a := (0 : ℝ))).preimage
       ((hadapt (Real.toNNReal q)).mono (F.mono hq.2) le_rfl)
   · rw [ite_eq_right hq]
     simp

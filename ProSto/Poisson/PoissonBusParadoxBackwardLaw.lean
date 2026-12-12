@@ -30,26 +30,25 @@ theorem poissonBus_backward_upper_tail
   have hg := poissonBus_bounds_ae P E rate hr hlaw hind t ht
   rw [poissonBus_backward_law_Ici]
   by_cases hut : u ≤ t
-  · rw [if_pos hut]
+  · rw [ite_eq_left hut]
     by_cases hu : 0 ≤ u
-    · rw [poissonBus_exp_Ici rate u hr,if_pos hu]
+    · rw [poissonBus_exp_Ici rate u hr,ite_eq_left hu]
       have he : {ω | u ≤ poissonBusBackward t (fun i => E i ω)} =ᵐ[P]
           {ω | u ≤ poissonBusBackward t (fun i => E i ω) ∧
             0 < poissonBusForward t (fun i => E i ω)} := by
         filter_upwards [hg] with ω hω
-        exact propext ⟨fun h => ⟨h,hω.2.2⟩,And.left⟩
+        exact ⟨fun h => ⟨h,hω.2.2⟩,And.left⟩
       rw [measure_congr he]
       simpa using poissonBus_joint_tail P E hE rate hr hlaw hind t u 0 hu hut le_rfl
-    · rw [poissonBus_exp_Ici rate u hr,if_neg hu]
+    · rw [poissonBus_exp_Ici rate u hr,ite_eq_right hu]
       have he : {ω | u ≤ poissonBusBackward t (fun i => E i ω)} =ᵐ[P] univ := by
         filter_upwards [hg] with ω hω
-        exact propext (iff_true_intro ((le_of_not_ge hu).trans hω.1))
+        exact iff_true_intro ((le_of_not_ge hu).trans hω.1)
       exact (measure_congr he).trans measure_univ
-  · rw [if_neg hut]
+  · rw [ite_eq_right hut]
     have he : {ω | u ≤ poissonBusBackward t (fun i => E i ω)} =ᵐ[P] ∅ := by
       filter_upwards [hg] with ω hω
-      apply propext
-      simp only [mem_setOf_eq,mem_empty_iff_false,iff_false]
+      simp only [mem_ofPred_eq,mem_empty_iff_false,iff_false]
       intro hh
       exact hut (hh.trans hω.2.1)
     exact (measure_congr he).trans measure_empty

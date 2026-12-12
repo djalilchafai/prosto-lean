@@ -64,7 +64,7 @@ theorem source_borel_coding_conditional_laws
         P.map (fun ω => (Y ω, X ω)) = (P.map Y) ⊗ₘ K := by
   intro ρ
   have hZ : Measurable (fun ω => (h (X ω) : ℝ)) :=
-    measurable_subtype_coe.comp (h.measurable.comp hX)
+    measurable_subtypeVal.comp (h.measurable.comp hX)
   let _ : IsProbabilityMeasure ρ :=
     (Measure.isProbabilityMeasure_map_iff (hY.prodMk hZ).aemeasurable).mpr inferInstance
   have hsup : ρ ((Set.univ : Set F) ×ˢ Dᶜ) = 0 := by

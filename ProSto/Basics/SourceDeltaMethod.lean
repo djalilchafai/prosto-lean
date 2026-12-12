@@ -25,10 +25,11 @@ theorem tendstoInDistribution_of_laws {X : ℕ → Ω₁ → E} {X' : ℕ → Ω
     (hl : ∀ n, μ₁.map (X n) = μ₂.map (X' n)) (hlz : ν₁.map Z = ν₂.map Z') :
     TendstoInDistribution X' atTop Z' (fun _ => μ₂) ν₂ := by
   refine ⟨hX', hZ', ?_⟩
-  have h1 : (fun n => (⟨μ₂.map (X' n), inferInstance⟩ : ProbabilityMeasure E)) =
-      fun n => ⟨μ₁.map (X n), inferInstance⟩ := funext fun n => Subtype.ext (hl n).symm
-  have h2 : (⟨ν₂.map Z', inferInstance⟩ : ProbabilityMeasure E) = ⟨ν₁.map Z, inferInstance⟩ :=
-    Subtype.ext hlz.symm
+  have h1 : (fun n => (μ₂.map (X' n)).toProbabilityMeasure) =
+      fun n => (μ₁.map (X n)).toProbabilityMeasure := funext fun n =>
+    (Measure.toProbabilityMeasure_inj _ _).2 (hl n).symm
+  have h2 : (ν₂.map Z').toProbabilityMeasure = (ν₁.map Z).toProbabilityMeasure :=
+    (Measure.toProbabilityMeasure_inj _ _).2 hlz.symm
   rw [h1, h2]; exact h.tendsto
 
 omit [TopologicalSpace E] [OpensMeasurableSpace E] [IsProbabilityMeasure μ₁] in
@@ -90,8 +91,11 @@ theorem source_delta_first_order_proof_chain {Ω Ω' : Type*} [MeasurableSpace �
   have hd : Differentiable ℝ f := hf.differentiable one_ne_zero
   have hc : Continuous (deriv f) := hf.continuous_deriv le_rfl
   have hsel := source_delta_measurable_mean_value_selector f hf
-  have hY : ∀ n, Measurable (Y n) := fun n =>
-    hsel.1.comp ((hX n).prodMk measurable_const)
+  have hY : ∀ n, Measurable (Y n) := fun n => by
+    have h : Measurable ((fun p : ℝ × ℝ => minimalMeanValuePoint f p.1 p.2) ∘
+        fun ω => (X n ω, bs n)) :=
+      hsel.1.comp ((hX n).prodMk (measurable_const (a := bs n)))
+    exact h
   have h1 : ∀ n ω, min (X n ω) (bs n) ≤ Y n ω ∧ Y n ω ≤ max (X n ω) (bs n) ∧
       f (X n ω) - f (bs n) = deriv f (Y n ω) * (X n ω - bs n) := fun n ω =>
     (hsel.2 (X n ω) (bs n)).1

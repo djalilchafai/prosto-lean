@@ -48,7 +48,7 @@ def stableLevySeriesJ1Law (α p : ℝ) (hα2 : α < 2) (T : ℝ≥0) : Measure S
 theorem stableLevySeriesJ1Law_probability (α p : ℝ)
     (hα : 0 < α) (hα2 : α < 2) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (T : ℝ≥0) :
     IsProbabilityMeasure (stableLevySeriesJ1Law α p hα2 T) := by
-  haveI := stableLevySeriesProcessInput_probability α p hα hp0 hp1
+  have := stableLevySeriesProcessInput_probability α p hα hp0 hp1
   exact inferInstanceAs (IsProbabilityMeasure ((stableLevySeriesProcessInput α p).map (stableLevySeriesJ1Trajectory α p hα2 T)))
 
 end ProSto.Basics

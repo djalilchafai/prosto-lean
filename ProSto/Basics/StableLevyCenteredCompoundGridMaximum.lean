@@ -16,7 +16,7 @@ theorem stableLevyCenteredCompoundPath_grid_maximum_second (μ : Measure ℝ) [I
       (ProSto.Martingales.doobFiniteMaximum (fun j ω => |stableLevyCenteredCompoundPath μ rate ω (t (j+1))|) N ω)^2
       ∂stableLevyCompoundPathInput μ rate) ≤
       4*(rate*(t (N+1) : ℝ)*(∫ x : ℝ,x^2 ∂μ)) := by
-  haveI := stableLevyCompoundPathInput_probability μ rate hr
+  have := stableLevyCompoundPathInput_probability μ rate hr
   let Q := stableLevyCompoundPathInput μ rate
   let d : ℕ → StableLevyCompoundPathSample → ℝ := fun j ω =>
     stableLevyCenteredCompoundPath μ rate ω (t (j+1))-stableLevyCenteredCompoundPath μ rate ω (t j)

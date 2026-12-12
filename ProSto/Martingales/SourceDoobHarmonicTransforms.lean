@@ -384,7 +384,7 @@ theorem doobHeat_weak_subharmonic (d : ℕ) (F : EuclideanSpace ℝ (Fin d) → 
     have habs : |F y * hk d T' y| = |F y| * hk d T' y := by
       rw [abs_mul, abs_of_pos hT0]
     simp only [bound, habs]
-    calc |F y| * |(Δ (h R)) y| ≤ |F y| * (d * (4 * M * G)) :=
+    calc _ ≤ |F y| * (d * (4 * M * G)) :=
           mul_le_mul_of_nonneg_left (hlap.trans (mul_le_mul_of_nonneg_left hsum (by positivity)))
             (abs_nonneg _)
       _ ≤ |F y| * (d * (4 * M * (2 * (1 / τ + 1) ^ 2 * (2 * K) * hk d T' y))) := by

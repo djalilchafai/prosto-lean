@@ -27,9 +27,9 @@ theorem sourceCtmc_measure_split_last {Ω M : Type*} [MeasurableSpace Ω] [Measu
   have hdiff : P (G ⁻¹' D \ A) = P (G ⁻¹' D) - P (G ⁻¹' D ∩ A) := by
     have hs : G ⁻¹' D \ A = G ⁻¹' D \ (G ⁻¹' D ∩ A) := by ext ω; simp
     rw [hs]
-    exact measure_diff Set.inter_subset_left ((hD.preimage hG).inter hA).nullMeasurableSet (measure_ne_top _ _)
+    exact measure_sdiff Set.inter_subset_left ((hD.preimage hG).inter hA).nullMeasurableSet (measure_ne_top _ _)
   calc
-    P (F ⁻¹' D) = P (F ⁻¹' D ∩ A) + P (F ⁻¹' D \ A) := (measure_inter_add_diff _ hA).symm
+    P (F ⁻¹' D) = P (F ⁻¹' D ∩ A) + P (F ⁻¹' D \ A) := (measure_inter_add_sdiff _ hA).symm
     _ = _ := by rw [hdead,hdiff]
 
 variable {M : Type*} [MeasurableSpace M]

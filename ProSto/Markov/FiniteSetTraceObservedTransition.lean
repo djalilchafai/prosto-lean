@@ -60,7 +60,6 @@ theorem actualFiniteSetTraceInF_history_next_factorization
   have hgood := canonical_successiveSetReturns_finite_ae K hK F hmean root
   have hHA : H=ᵐ[S.measure] A := by
     filter_upwards [hgood] with ω hω
-    apply propext
     constructor
     · exact fun h => h.1
     · intro ha
@@ -74,7 +73,7 @@ theorem actualFiniteSetTraceInF_history_next_factorization
   have hm := measurable_generalPathRandomTimeShift S.trajectory
     (sourceMarkovProcess_coordinate_measurable S) T hTS (a (Fin.last k))
   have hmeas := congrArg (fun ρ : Measure (ℕ → E) => ρ C) hmap
-  rw [Measure.map_apply hm hC,Measure.restrict_apply (hm hC),Measure.smul_apply] at hmeas
+  rw [Measure.map_apply hm hC,Measure.restrict_apply (hm hC),smul_apply] at hmeas
   have hJ : {ω | (∀ i : Fin (k+1),actualFiniteSetTraceInF F root ω i.val=a i) ∧
       actualFiniteSetTraceInF F root ω (k+1)=y}=ᵐ[S.measure]
       (sourceMarkovStoppedShift S T (a (Fin.last k))) ⁻¹' C ∩ H := by
@@ -85,7 +84,6 @@ theorem actualFiniteSetTraceInF_history_next_factorization
       simp [sourceMarkovStoppedShift,generalPathRandomTimeShift,S,finiteSetCanonicalSourceProcess,
         T,actualSuccessiveSetReturnTime,ht]
     have he := actualFiniteSetTraceInF_next_endpoint_iff F root y ω k t ht (hω (k+1))
-    apply propext
     change (ω∈A ∧ actualFiniteSetTraceInF F root ω (k+1)=y) ↔
       (sourceMarkovStoppedShift S T (a (Fin.last k)) ω∈C ∧ ω∈H)
     rw [hshift]

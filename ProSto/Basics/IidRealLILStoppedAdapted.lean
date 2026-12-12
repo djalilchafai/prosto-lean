@@ -20,7 +20,7 @@ theorem iidRealLIL_stoppingSigma_le_of_bounded {Ω : Type*} [mΩ : MeasurableSpa
   have hh := hA.2 t
   have he : A ∩ {ω | T ω ≤ (t : ℝ≥0∞)} = A := by
     ext ω
-    simp only [mem_inter_iff, mem_setOf_eq, hb ω, and_true]
+    simp only [mem_inter_iff, mem_ofPred_eq, hb ω, and_true]
   rwa [he] at hh
 
 theorem iidRealLIL_bounded_stopped_value_measurable {Ω : Type*} [mΩ : MeasurableSpace Ω]
@@ -37,7 +37,8 @@ theorem iidRealLIL_bounded_stopped_value_measurable {Ω : Type*} [mΩ : Measurab
   apply brownian_completed_event_of_ae P F hF t (hg hA)
   filter_upwards [hh.ae_eq_mk] with ω hω
   have hf : T ω ≠ ∞ := ne_top_of_le_ne_top ENNReal.coe_ne_top (hb ω)
-  change (B (T ω).toNNReal ω ∈ A) = (hh.mk (sourceBrownianStoppedValue B T) ω ∈ A)
+  change (B (T ω).toNNReal ω ∈ A) ↔ (hh.mk (sourceBrownianStoppedValue B T) ω ∈ A)
+  refine Iff.of_eq ?_
   simpa only [sourceBrownianStoppedValue, sourceBrownianStoppedFuture,
     ite_eq_right hf, add_zero] using congrArg (fun x : ℝ => x ∈ A) hω
 

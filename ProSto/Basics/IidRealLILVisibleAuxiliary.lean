@@ -66,7 +66,7 @@ theorem iidRealLILVisibleAuxiliary_filtered_Brownian {Ω A V : Type*}
   refine ⟨?_, hh.continuous_ae, hh.zero_ae, hh.increment_law, ?_⟩
   · intro t
     have ha := iidRealLILVisibleAuxiliaryFiltration_adapted B hm L hL t
-    letI : MeasurableSpace (Ω × A) := iidRealLILVisibleAuxiliaryFiltration B hm L hL t
+    let : MeasurableSpace (Ω × A) := iidRealLILVisibleAuxiliaryFiltration B hm L hL t
     exact Measurable.of_eval fun _ => ha
   · intro s t hst
     exact indep_of_indep_of_le_right (hh.increment_indep s t hst)

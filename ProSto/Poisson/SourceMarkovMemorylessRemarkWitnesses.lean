@@ -32,7 +32,7 @@ theorem sourceRemarkWitnessKernel_row (x : ℤ) : ∑' y, sourceRemarkWitnessKer
   by_cases h0 : x = 0
   · simp [h0]
   · by_cases h1 : x = 1
-    · simp only [h1, if_true]
+    · simp only [h1, ite_true]
       simp only [one_ne_zero, ite_false]
       rw [tsum_eq_sum (s := {0, 1})]
       · rw [Finset.sum_pair (by norm_num)]

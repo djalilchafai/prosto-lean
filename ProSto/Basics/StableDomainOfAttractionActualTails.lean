@@ -29,7 +29,7 @@ theorem stableDomain_absolute_tail_split (μ : Measure ℝ) [IsProbabilityMeasur
     stableDomainAbsoluteTail μ x = stableDomainPositiveTail μ x+stableDomainNegativeTail μ x := by
   have he : {y : ℝ | x < |y|} = Ioi x ∪ Iio (-x) := by
     ext y
-    simp only [mem_setOf_eq,mem_union,mem_Ioi,mem_Iio]
+    simp only [mem_ofPred_eq,mem_union,mem_Ioi,mem_Iio]
     rw [lt_abs]
     constructor <;> intro h <;> rcases h with h | h
     · exact Or.inl h

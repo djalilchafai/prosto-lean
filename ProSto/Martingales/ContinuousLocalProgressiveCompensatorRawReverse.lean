@@ -18,7 +18,7 @@ noncomputable section
     (hA : IsSourceContinuousQuadraticVariation F P M A)
     (hu : IsStronglyProgressive F (fun t ω => (M t ω-M 0 ω)^2-A t ω)) :
     IsSourceContinuousBracket F P M A := by
-  letI : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
+  let : IsProbabilityMeasure P.completion := brownian_completion_isProbability P
   obtain ⟨X,C,hi,hq,hxc,hx0,hcc,hc0,hcm,heM⟩ := continuousLocal_completed_global_quadratic_pair P F M hM
   have hQA := continuousLocalNullAugmentation_quadraticVariation P.completion
     (continuousLocalCompletionFiltration P F) (continuousLocalCompletion_quadraticVariation P F hA)

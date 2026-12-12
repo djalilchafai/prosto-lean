@@ -26,7 +26,7 @@ theorem sourceCtmc_tsum_finite_product (r : ℕ) (f : Fin r → ℕ → ℝ≥0�
     rw [← (sourceCtmcNatTupleSuccEquiv r).symm.tsum_eq]
     change (∑' c : ℕ × (Fin r → ℕ), ∏ j, f j ((Fin.cons c.1 c.2 : Fin (r+1) → ℕ) j)) = _
     simp only [Fin.prod_univ_succ,Fin.cons_zero,Fin.cons_succ]
-    rw [ENNReal.tsum_prod (f := fun n (m : Fin r → ℕ) => f 0 n * ∏ j, f j.succ (m j))]
+    rw [tsum_prod (f := fun n (m : Fin r → ℕ) => f 0 n * ∏ j, f j.succ (m j))]
     simp_rw [ENNReal.tsum_mul_left]
     rw [ih]
     exact ENNReal.tsum_mul_right
@@ -46,7 +46,7 @@ theorem sourceCtmc_finite_geometric_gamma_mixture (r : ℕ) (p : Fin r → unitI
       (∏ j, ENNReal.ofReal ((1-(p j : ℝ))^(m j)*(p j : ℝ))) •
         Measure.pi (fun j => gammaMeasure ((m j : ℝ)+1) (rate j))) =
       Measure.pi (fun j => expMeasure ((p j : ℝ)*rate j)) := by
-  letI (j : Fin r) : IsProbabilityMeasure (expMeasure ((p j : ℝ)*rate j)) :=
+  let (j : Fin r) : IsProbabilityMeasure (expMeasure ((p j : ℝ)*rate j)) :=
     isProbabilityMeasure_expMeasure (mul_pos (by exact_mod_cast (pos_iff_ne_zero.mpr (hp j))) (hr j))
   symm
   apply Measure.pi_eq
@@ -61,8 +61,8 @@ theorem sourceCtmc_finite_geometric_gamma_mixture (r : ℕ) (p : Fin r → unitI
           gammaMeasure ((m j : ℝ)+1) (rate j) (s j) := by
       apply tsum_congr
       intro m
-      letI := hgamma m
-      rw [Measure.smul_apply,smul_eq_mul,Measure.pi_pi,Finset.prod_mul_distrib]
+      let := hgamma m
+      rw [smul_apply,smul_eq_mul,Measure.pi_pi,Finset.prod_mul_distrib]
     _ = ∏ j, ∑' n : ℕ, ENNReal.ofReal ((1-(p j : ℝ))^n*(p j : ℝ)) *
         gammaMeasure ((n : ℝ)+1) (rate j) (s j) := sourceCtmc_tsum_finite_product r (fun j (n : ℕ) =>
           ENNReal.ofReal ((1-(p j : ℝ))^n*(p j : ℝ)) * gammaMeasure ((n : ℝ)+1) (rate j) (s j))
@@ -71,15 +71,15 @@ theorem sourceCtmc_finite_geometric_gamma_mixture (r : ℕ) (p : Fin r → unitI
       intro j _
       have hm := congrArg (fun μ : Measure ℝ => μ (s j)) (sourceCtmc_geometric_gamma_measure_mixture (p j) (rate j) (hr j))
       rw [Measure.sum_apply _ (hs j)] at hm
-      simpa only [Measure.smul_apply,smul_eq_mul] using hm
+      simpa only [smul_apply,smul_eq_mul] using hm
 
 theorem sourceCtmc_sum_smul {I α : Type*} [MeasurableSpace α]
     (c : ℝ≥0∞) (M : I → Measure α) :
     Measure.sum (fun i => c • M i) = c • Measure.sum M := by
   apply Measure.ext
   intro D hD
-  rw [Measure.sum_apply _ hD,Measure.smul_apply,Measure.sum_apply _ hD]
-  simp only [Measure.smul_apply,smul_eq_mul]
+  rw [Measure.sum_apply _ hD,smul_apply,Measure.sum_apply _ hD]
+  simp only [smul_apply,smul_eq_mul]
   exact ENNReal.tsum_mul_left
 
 end ProSto.Poisson

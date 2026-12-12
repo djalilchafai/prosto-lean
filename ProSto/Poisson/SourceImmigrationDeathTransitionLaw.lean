@@ -451,7 +451,7 @@ theorem poissonMeasure_zero_eq_dirac : Po((0 : ℝ≥0)) = Measure.dirac 0 := by
   rw [poissonMeasure_singleton]
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · simp
-  · rw [(dirac_eq_zero_iff_not_mem (measurableSet_singleton k)).2 (by simp; omega)]
+  · rw [(dirac_eq_zero_iff_notMem (measurableSet_singleton k)).2 (by simp; omega)]
     simp [zero_pow hk.ne']
 
 theorem mmImmigrantsAux_law (lam mu : ℝ) (hl : 0 < lam) (hm : 0 < mu)
@@ -803,7 +803,7 @@ theorem X_zero_ae (M : SourceMMInfModel P lam mu) (hl : 0 < lam) (hm : 0 < mu) :
 theorem X_zero_event_ae (M : SourceMMInfModel P lam mu) (hl : 0 < lam) (hm : 0 < mu) (n : ℕ) :
     {ω | M.X 0 ω = n} =ᵐ[P] {ω | M.N0 ω = n} := by
   filter_upwards [M.X_zero_ae hl hm] with ω hω
-  simp only [eq_iff_iff]
+  change M.X 0 ω = n ↔ M.N0 ω = n
   rw [hω]
 
 /-- Lines 2171–2175: for every `t ≥ 0` and every state `n` charged by the law of
@@ -910,7 +910,8 @@ theorem poisson_stationary (M : SourceMMInfModel P lam mu) (hl : 0 < lam) (hm : 
       ext ω; simp [Sv]
     have hSn : ∀ n, Measurable (fun ω => survF t (n, fun k => M.V k ω)) := fun n =>
       (survF_measurable t).comp (measurable_const.prodMk hVv)
-    rw [hU, measure_iUnion (fun i j hij => Set.disjoint_left.2 fun ω h1 h2 =>
+    rw [hU, measure_iUnion (f := fun n => M.N0 ⁻¹' {n} ∩
+        (fun ω => survF t (n, fun k => M.V k ω)) ⁻¹' {m}) (fun i j hij => Set.disjoint_left.2 fun ω h1 h2 =>
       hij (h1.1.symm.trans h2.1)) (fun n => (M.measurable_N0 (measurableSet_singleton n)).inter
         (hSn n (measurableSet_singleton m)))]
     have hterm : ∀ n, P (M.N0 ⁻¹' {n} ∩ (fun ω => survF t (n, fun k => M.V k ω)) ⁻¹' {m}) =

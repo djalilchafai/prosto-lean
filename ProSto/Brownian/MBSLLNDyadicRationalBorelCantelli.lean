@@ -34,7 +34,7 @@ theorem ae_eventually_dyadicRationalBlockSup_le_reciprocal_sq
     calc
       ∑' n, P (bad n) ≤
           ∑' n, ENNReal.ofReal (8 / ε ^ 2) * (2 : ℝ≥0∞)⁻¹ ^ n :=
-        ENNReal.tsum_le_tsum hbadBound
+        tsum_le_tsum hbadBound
       _ = ENNReal.ofReal (8 / ε ^ 2) * 2 := by
         rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric_two]
   have hsumNeTop : ∑' n, P (bad n) ≠ ∞ := by

@@ -64,7 +64,7 @@ theorem disagreementMass_eq_one_sub_diagonalMass {α : Type*}
           ∑' z : α × α,
             (fun x y => if x = y then π (x, y) else 0) z.1 z.2 := by rfl
       _ = ∑' x, ∑' y, if x = y then π (x, y) else 0 :=
-        ENNReal.tsum_prod (f := fun x y => if x = y then π (x, y) else 0)
+        tsum_prod (f := fun x y => if x = y then π (x, y) else 0)
       _ = ∑' x, π (x, x) := by
         apply tsum_congr
         intro x
@@ -79,7 +79,7 @@ theorem disagreementMass_eq_one_sub_diagonalMass {α : Type*}
               rfl
       _ = ∑' z : α × α,
             ((if z.1 = z.2 then π z else 0) +
-              (if z.1 ≠ z.2 then π z else 0)) := by rw [ENNReal.tsum_add]
+              (if z.1 ≠ z.2 then π z else 0)) := by rw [tsum_add]
       _ = ∑' z : α × α, π z := by
             apply tsum_congr
             intro z
@@ -108,7 +108,7 @@ def normalizeCountableWeights {α : Type*}
       rw [hdiv, hsum]
       exact ENNReal.div_self hp0 hpTop
     rw [← htotal]
-    exact ENNReal.summable.hasSum⟩
+    exact CompleteLattice.summable.hasSum⟩
 
 @[simp]
 theorem normalizeCountableWeights_apply {α : Type*}
@@ -120,7 +120,7 @@ private theorem countableOverlap_le_one {α : Type*} (μ ν : PMF α) :
     overlapTotalENN μ ν ≤ 1 := by
   calc
     overlapTotalENN μ ν ≤ ∑' x, μ x :=
-      ENNReal.tsum_le_tsum fun x => min_le_left (μ x) (ν x)
+      tsum_le_tsum fun x => min_le_left (μ x) (ν x)
     _ = 1 := μ.tsum_coe
 
 private theorem firstResidual_total {α : Type*} (μ ν : PMF α) :
@@ -130,7 +130,7 @@ private theorem firstResidual_total {α : Type*} (μ ν : PMF α) :
     calc
       overlapTotalENN μ ν + (∑' x, countableFirstResidual μ ν x) =
           ∑' x, (countableOverlapMass μ ν x + countableFirstResidual μ ν x) := by
-            rw [ENNReal.tsum_add]
+            rw [tsum_add]
             rfl
       _ = ∑' x, μ x := by
         apply tsum_congr
@@ -238,7 +238,7 @@ theorem diagonalMass_le_overlap {α : Type*}
     (μ ν : PMF α) (π : PMF (α × α)) (hπ : IsCountableCoupling μ ν π) :
     diagonalMass π ≤ overlapTotalENN μ ν := by
   classical
-  apply ENNReal.tsum_le_tsum
+  apply tsum_le_tsum
   intro x
   have hfst_eq : (π.map Prod.fst) x = μ x := congrArg (fun ρ : PMF α => ρ x) hπ.1
   have hsnd_eq : (π.map Prod.snd) x = ν x := congrArg (fun ρ : PMF α => ρ x) hπ.2
@@ -248,7 +248,7 @@ theorem diagonalMass_le_overlap {α : Type*}
         calc
           π (x, x) = (if x = (x, x).1 then π (x, x) else 0) := by simp
           _ ≤ ∑' z : α × α, if x = z.1 then π z else 0 :=
-            ENNReal.le_tsum (f := fun z : α × α => if x = z.1 then π z else 0) (x, x)
+            le_tsum (f := fun z : α × α => if x = z.1 then π z else 0) (x, x)
       _ = (π.map Prod.fst) x := by rw [PMF.map_apply]
       _ = μ x := hfst_eq
   have hsnd : π (x, x) ≤ ν x := by
@@ -257,7 +257,7 @@ theorem diagonalMass_le_overlap {α : Type*}
         calc
           π (x, x) = (if x = (x, x).2 then π (x, x) else 0) := by simp
           _ ≤ ∑' z : α × α, if x = z.2 then π z else 0 :=
-            ENNReal.le_tsum (f := fun z : α × α => if x = z.2 then π z else 0) (x, x)
+            le_tsum (f := fun z : α × α => if x = z.2 then π z else 0) (x, x)
       _ = (π.map Prod.snd) x := by rw [PMF.map_apply]
       _ = ν x := hsnd_eq
   exact le_min_iff.mpr ⟨hfst, hsnd⟩
@@ -271,7 +271,7 @@ theorem countableCopiedCoupling_diagonalMass {α : Type*} (μ : PMF α) :
 private theorem overlapMass_eq_zero_of_total_eq_zero {α : Type*}
     (μ ν : PMF α) (hp : overlapTotalENN μ ν = 0) (x : α) :
     countableOverlapMass μ ν x = 0 := by
-  have h := (ENNReal.tsum_eq_zero.mp hp) x
+  have h := (tsum_eq_zero_iff.mp hp) x
   exact h
 
 /-- The independent coupling has zero diagonal mass when the supports are
@@ -279,7 +279,7 @@ disjoint, as in the source's p=0 case. -/
 theorem countableIndependentCoupling_diagonalMass_eq_zero {α : Type*}
     (μ ν : PMF α) (hp : overlapTotalENN μ ν = 0) :
     diagonalMass (countableIndependentCoupling μ ν) = 0 := by
-  apply ENNReal.tsum_eq_zero.mpr
+  apply tsum_eq_zero_iff.mpr
   intro x
   rw [countableIndependentCoupling_apply]
   have hmin := overlapMass_eq_zero_of_total_eq_zero μ ν hp x
@@ -376,7 +376,7 @@ private theorem countableMiddleCoupling_firstMarginal {α : Type*}
               by_cases h : x = a.1 <;> simp [h]
       _ = (∑' a, overlapTotalENN μ ν * (if x = a.1 then common a else 0)) +
           (∑' a, (1 - overlapTotalENN μ ν) * (if x = a.1 then residual a else 0)) :=
-            ENNReal.tsum_add
+            tsum_add
       _ = _ := by rw [ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
   rw [countableMiddleCoupling, hmap, hcommon, hresidual]
   ext x
@@ -420,7 +420,7 @@ private theorem countableMiddleCoupling_secondMarginal {α : Type*}
               by_cases h : x = a.2 <;> simp [h]
       _ = (∑' a, overlapTotalENN μ ν * (if x = a.2 then common a else 0)) +
           (∑' a, (1 - overlapTotalENN μ ν) * (if x = a.2 then residual a else 0)) :=
-            ENNReal.tsum_add
+            tsum_add
       _ = _ := by rw [ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
   rw [countableMiddleCoupling, hmap, hcommon, hresidual]
   ext x
@@ -434,7 +434,7 @@ private theorem countableResidualCoupling_diagonal_zero {α : Type*}
     (hd0 : 1 - overlapTotalENN μ ν ≠ 0)
     (hdTop : 1 - overlapTotalENN μ ν ≠ ∞) :
     diagonalMass (countableResidualCoupling μ ν hd0 hdTop) = 0 := by
-  apply ENNReal.tsum_eq_zero.mpr
+  apply tsum_eq_zero_iff.mpr
   intro x
   rw [countableResidualCoupling, countableIndependentCoupling_apply,
     countableFirstResidualLaw_apply, countableSecondResidualLaw_apply]
@@ -468,7 +468,7 @@ private theorem countableMiddleCoupling_diagonalMass {α : Type*}
           (∑' x, countableCommonPartCoupling μ ν hp0 hpTop (x, x)) +
         (1 - overlapTotalENN μ ν) *
           (∑' x, countableResidualCoupling μ ν hd0 hdTop (x, x)) := by
-          rw [ENNReal.tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
+          rw [tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
     _ = overlapTotalENN μ ν *
           diagonalMass (countableCommonPartCoupling μ ν hp0 hpTop) +
         (1 - overlapTotalENN μ ν) *
@@ -501,7 +501,7 @@ private theorem countableOverlap_pmfToReal_eq {α : Type*} [Countable α]
   have hfinite (x : α) : countableOverlapMass μ ν x ≠ ∞ := by
     apply ne_top_of_le_ne_top ENNReal.one_ne_top
     exact (min_le_left (μ x) (ν x)).trans (by
-      simpa [μ.tsum_coe] using (ENNReal.le_tsum (f := fun y => μ y) x))
+      simpa [μ.tsum_coe] using (le_tsum (f := fun y => μ y) x))
   have htsum : (overlapTotalENN μ ν).toReal =
       ∑' x, (countableOverlapMass μ ν x).toReal := by
     unfold overlapTotalENN

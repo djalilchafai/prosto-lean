@@ -18,7 +18,7 @@ def sourceSphere3Repair3OpenLongitude (n : ℕ) : Set sourceSphere3NullType :=
 private theorem sourceSphere3_coordinate_continuous (i : Fin 3) :
     Continuous (fun x : sourceSphere3NullType => x.1.ofLp i) :=
   (continuous_apply i).comp ((PiLp.continuous_ofLp 2 (fun _ : Fin 3 => ℝ)).comp
-    continuous_subtype_val)
+    continuous_subtypeVal)
 
 theorem sourceSphere3Repair3OpenLatitude_isOpen (n : ℕ) :
     IsOpen (sourceSphere3Repair3OpenLatitude n) := by

@@ -19,10 +19,10 @@ theorem transitionMLE_row_real_likelihood (η : ℕ → E) (n : ℕ) (x : E)
         (transitionMLECompletedKernel η n x (η (k+1))).toReal := by
   let s := transitionMLERowIndices η n x
   have hfinite (y : E) : Q x y ≠ ⊤ :=
-    ENNReal.ne_top_of_tsum_ne_top (by rw [hQ]; simp) y
+    ne_top_of_tsum_ne_top (by rw [hQ]; simp) y
   have hsum : ∑ y ∈ s.image (fun k => η (k+1)), (Q x y).toReal ≤ 1 := by
     have hle : (∑ y ∈ s.image (fun k => η (k+1)), Q x y) ≤ 1 :=
-      (ENNReal.sum_le_tsum _).trans_eq (hQ x)
+      (sum_le_tsum _).trans_eq (hQ x)
     have hh := ENNReal.toReal_mono (by simp : (1 : ℝ≥0∞) ≠ ⊤) hle
     simpa only [ENNReal.toReal_sum (fun y _ => hfinite y), ENNReal.toReal_one] using hh
   have hcat := transitionMLE_categorical_likelihood s (fun k => η (k+1))
@@ -32,7 +32,7 @@ theorem transitionMLE_row_real_likelihood (η : ℕ → E) (n : ℕ) (x : E)
   intro k hk
   have hn : transitionMLERowCount η n x ≠ 0 :=
     Nat.ne_of_gt (Finset.card_pos.mpr ⟨k,hk⟩)
-  rw [transitionMLECompletedKernel, if_neg hn]
+  rw [transitionMLECompletedKernel, ite_eq_right hn]
   simp only [ENNReal.toReal_div,
     ENNReal.toReal_natCast, transitionMLEPairCount, transitionMLERowCount, s]
 

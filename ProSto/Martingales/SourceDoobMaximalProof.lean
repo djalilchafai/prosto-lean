@@ -329,7 +329,7 @@ theorem source_doob_weighted_tail_tonelli
     exact Measurable.ite (measurableSet_le measurable_snd (hY.comp measurable_fst))
       measurable_const measurable_const
   have hw : Measurable (fun q : Ω × ℝ => ENNReal.ofReal (p * q.2 ^ (p - 2))) :=
-    ENNReal.measurable_ofReal.comp (measurable_const.mul (measurable_snd.pow_const _))
+    ENNReal.measurable_ofReal.comp (Measurable.const_mul (Measurable.pow_const (f := fun q : Ω × ℝ => q.2) measurable_snd (p - 2)) p)
   have hswap1 := lintegral_lintegral_swap (μ := μ) (ν := volume.restrict (Ioi (0 : ℝ)))
     (f := fun ω r => ENNReal.ofReal r *
       {ω | r ≤ doobFiniteMaximum X n ω}.indicator (fun _ => (1 : ℝ≥0∞)) ω *

@@ -27,11 +27,11 @@ theorem rappels_haar_unique {G : Type*} [Group G] [TopologicalSpace G]
     [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν]
     [IsMulLeftInvariant μ] [IsMulLeftInvariant ν] [NeZero μ] [NeZero ν] :
     ∃ c : NNReal, 0 < c ∧ ν = c • μ := by
-  letI : IsHaarMeasure μ :=
+  let : IsHaarMeasure μ :=
     { toIsFiniteMeasureOnCompacts := inferInstance
       toIsMulLeftInvariant := inferInstance
       toIsOpenPosMeasure := inferInstance }
-  letI : IsHaarMeasure ν :=
+  let : IsHaarMeasure ν :=
     { toIsFiniteMeasureOnCompacts := inferInstance
       toIsMulLeftInvariant := inferInstance
       toIsOpenPosMeasure := inferInstance }

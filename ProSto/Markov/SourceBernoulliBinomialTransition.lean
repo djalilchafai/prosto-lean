@@ -15,7 +15,7 @@ private theorem bernoulli_power_step (p : unitInterval) (n x y : ℕ) :
       ENNReal.ofReal (1-(p : ℝ)) * countableKernelPower (sourceBernoulliKernel p) n x y +
       ENNReal.ofReal p * countableKernelPower (sourceBernoulliKernel p) n (x+1) y := by
   rw [sourceKernelPower_left_recurrence]
-  simp [sourceBernoulliKernel, add_mul, ite_mul, ENNReal.tsum_add]
+  simp [sourceBernoulliKernel, add_mul, ite_mul, tsum_add]
 
 private theorem bernoulli_power_translate (p : unitInterval) (n x a b : ℕ) :
     countableKernelPower (sourceBernoulliKernel p) n (x+a) (x+b) =

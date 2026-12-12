@@ -186,7 +186,7 @@ theorem constructCmFirstReturnShift_map_prefixAtom
       (ProSto.Poisson.nonExplosionPathPrefixE (E := E) n) ⁻¹' {b} := by
     ext ω
     simp only [constructCmPrefixAtom, ProSto.Poisson.nonExplosionPathPrefixE,
-      Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff]
+      Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
     constructor
     · intro h
       funext j
@@ -275,7 +275,7 @@ theorem constructCmFirstReturnShift_map_prefixAtom_all
       (ProSto.Poisson.nonExplosionPathPrefixE (E := E) n) ⁻¹' {b} := by
     ext ω
     simp only [constructCmPrefixAtom, ProSto.Poisson.nonExplosionPathPrefixE,
-      Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff]
+      Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
     constructor
     · intro h
       funext j
@@ -292,7 +292,7 @@ theorem constructCmFirstReturnShift_map_prefixAtom_all
       ν hν K hK default x T hT A hA hFirst
     have hBad : (μ.restrict H) {ω | shift ω 0 ≠ x} = 0 := by
       rw [ae_iff] at hStart
-      simpa [μ, H, shift, Set.mem_setOf_eq] using hStart
+      simpa [μ, H, shift, Set.mem_ofPred_eq] using hStart
     have hShift : Measurable shift := measurable_constructCmRandomTimeShift T hT x
     have hPrefixMeas : MeasurableSet (constructCmPrefixAtom n b) := by
       rw [hPrefixSet]

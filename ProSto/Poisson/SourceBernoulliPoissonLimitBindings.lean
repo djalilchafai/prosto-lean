@@ -88,7 +88,7 @@ theorem source_bernoulli_poisson_heuristics (p : ℕ → unitInterval) (rate : �
     have := (tendsto_add_atTop_iff_nat 1).mpr hp
     simpa using this
   · have h := source_floor_binomial_poisson_limit 1 zero_le_one p rate hr hp
-    simpa using h
+    simpa only [one_mul, mul_one, Nat.floor_natCast] using h
 
 /-- Lines 1089–1090, literal reading: FALSE. With `r_n = 1` and `p_n = 1/2`,
 `r_n p_n → 1/2` but `Bin(1,1/2)` does not converge to `Poi(1/2)`. -/

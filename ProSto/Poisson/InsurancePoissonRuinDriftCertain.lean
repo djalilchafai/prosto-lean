@@ -48,7 +48,7 @@ theorem insurancePoissonRuinDrift_below_mean_certain
   have he : {ω | insuranceRuinTime (fun i => E i ω) (fun i => X i ω) capital premium < ⊤} =ᵐ[P]
       Set.univ := by
     filter_upwards [hae] with ω hω
-    exact propext (iff_true_intro hω)
+    exact (iff_true_intro hω)
   exact (measure_congr he).trans measure_univ
 
 end ProSto.Poisson

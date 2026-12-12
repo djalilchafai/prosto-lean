@@ -11,7 +11,7 @@ theorem galtonWatson_expected_population_eq_mean_pow
     (∫ ω, (galtonWatsonPopulation n ω : ℝ)
       ∂galtonWatsonOffspringArrayLaw μ) =
       (∫ k, (k : ℝ) ∂μ) ^ n := by
-  letI : IsProbabilityMeasure (galtonWatsonOffspringArrayLaw μ) :=
+  let : IsProbabilityMeasure (galtonWatsonOffspringArrayLaw μ) :=
     galtonWatson_arrayLaw_probability μ
   induction n with
   | zero =>

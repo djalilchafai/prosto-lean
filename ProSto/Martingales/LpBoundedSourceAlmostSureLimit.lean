@@ -33,8 +33,8 @@ theorem lpBounded_submartingale_source_ae_limit
     refine ⟨(C : ℝ), ?_⟩
     rintro r ⟨n, rfl⟩
     have hNorm : ENNReal.ofReal (∫ ω, |M n ω| ∂μ) = eLpNorm (M n) 1 μ := by
-      rw [eLpNorm_one_eq_lintegral_enorm (hM.integrable n).aestronglyMeasurable]
-      simpa [Real.norm_eq_abs] using ofReal_integral_norm_eq_lintegral_enorm (hM.integrable n)
+      rw [eLpNorm_one_eq_lintegral_eNorm (hM.integrable n).aestronglyMeasurable]
+      simpa [Real.norm_eq_abs] using ofReal_integral_norm_eq_lintegral_eNorm (hM.integrable n)
     apply (ENNReal.ofReal_le_ofReal_iff C.property).mp
     rw [hNorm]
     exact (eLpNorm_le_eLpNorm_of_exponent_le hp1).trans (by simpa using hC n)

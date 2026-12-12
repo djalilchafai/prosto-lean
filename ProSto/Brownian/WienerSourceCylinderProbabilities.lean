@@ -43,7 +43,7 @@ theorem sourceWienerCylinderPDFReal_integrable {d n : ℕ} (u : Fin n → ℝ≥
     (sourceWienerEvaluation d) (sourceWiener_canonical_Brownian d) u hu hpos
   have hm : Measurable (fun w : SourceWienerPath d => fun i => w (u i)) :=
     Measurable.of_eval (fun i => sourceWienerEvaluation_measurable d (u i))
-  haveI : IsProbabilityMeasure (volume.withDensity (sourceWienerCylinderDensity (d := d) u)) := by
+  have : IsProbabilityMeasure (volume.withDensity (sourceWienerCylinderDensity (d := d) u)) := by
     rw [← hd]
     exact (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
   have hfinite : ∀ᵐ x ∂(volume : Measure (Fin n → Fin d → ℝ)), sourceWienerCylinderDensity u x<∞ :=

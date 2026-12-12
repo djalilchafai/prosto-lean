@@ -25,7 +25,7 @@ lemma sourceItoLocalEnergy_adapted (F : Filtration ℝ≥0 mΩ)
     (H : ℝ≥0 → Ω → ℝ) (hH : Adapted F H) : Adapted F (sourceItoLocalEnergy H) := by
   have hp := sourceItoProgressiveRepresentative_progressive F H hH
   intro t
-  letI : MeasurableSpace Ω := F t
+  let : MeasurableSpace Ω := F t
   have hclock : Measurable (fun r : ℝ => (⟨min (Real.toNNReal r) t,show min (Real.toNNReal r) t ≤ t from min_le_right _ _⟩ : Iic t)) :=
     (measurable_real_toNNReal.min measurable_const).subtype_mk
   have hpair : Measurable (fun p : ℝ × Ω =>

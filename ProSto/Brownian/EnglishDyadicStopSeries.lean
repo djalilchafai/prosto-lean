@@ -49,7 +49,7 @@ theorem english_dyadic_stop_grid_fibers {Ω : Type*} (T : Ω → ℝ≥0∞) (n 
       change poissonStoppingDyadic T n ω = _ at hk
       obtain ⟨j,hj⟩ := cover ω (hk ▸ ENNReal.coe_lt_top)
       have he := ENNReal.coe_injective ((poissonStoppingDyadic_on_cell T n j ω hj).symm.trans hk)
-      have hnum := (div_left_inj' (show (2 : ℝ≥0)^n ≠ 0 by positivity)).mp he
+      have hnum := (div_left_inj₀ (show (2 : ℝ≥0)^n ≠ 0 by positivity)).mp he
       have hnat : j+1 = k+1 := by exact_mod_cast hnum
       exact Nat.add_right_cancel hnat ▸ hj
     · exact poissonStoppingDyadic_on_cell T n k ω

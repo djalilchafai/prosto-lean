@@ -44,15 +44,22 @@ theorem semigroupWalk_arbitrary_step_law (ν U : Measure G) [IsProbabilityMeasur
     have hm : Measurable (fun p : G × G => p.1 * p.2) := measurable_of_countable _
     exact hm.comp (ih.prodMk ((measurable_pi_apply n).comp measurable_snd))
 
+private theorem isProbabilityMeasure_uniformOfFinset {α : Type*} [MeasurableSpace α]
+    (s : Finset α) (hs : s.Nonempty) : IsProbabilityMeasure (Measure.uniformOfFinset s) := by
+  constructor
+  simp [Measure.uniformOfFinset]
+  exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr hs.card_pos.ne') (ENNReal.natCast_ne_top _)
+
 /-- A nonempty finite step set gives the uniform law on that subset. -/
 theorem semigroupWalk_uniform_steps [DecidableEq G] (ν : Measure G) [IsProbabilityMeasure ν]
     (s : Finset G) (hs : s.Nonempty) :
-    let U := (PMF.uniformOfFinset s hs).toMeasure
+    let U := Measure.uniformOfFinset s
     IsSemigroupIncrementWalk ν U ∧
     ∀ g : G, U {g} = if g ∈ s then (s.card : ℝ≥0∞)⁻¹ else 0 := by
+  have := isProbabilityMeasure_uniformOfFinset s hs
   refine ⟨semigroupWalk_arbitrary_step_law _ _, fun g => ?_⟩
-  rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-  by_cases hg : g ∈ s <;> simp [hg]
+  rw [Measure.uniformOfFinset_apply_singleton g]
+  congr 1
 
 /-- The finite symmetric group admits the walk with uniform transposition
 increments, and those increments generate the full permutation group. -/
@@ -61,7 +68,7 @@ theorem symmetricGroup_walk_uniform_transpositions {α : Type*} [Fintype α] [De
     (ν : Measure (Equiv.Perm α)) [IsProbabilityMeasure ν] :
     ∃ (s : Finset (Equiv.Perm α)) (hs : s.Nonempty),
       (∀ p, p ∈ s ↔ p.IsSwap) ∧ Subgroup.closure (s : Set (Equiv.Perm α)) = ⊤ ∧
-      IsSemigroupIncrementWalk ν (PMF.uniformOfFinset s hs).toMeasure := by
+      IsSemigroupIncrementWalk ν (Measure.uniformOfFinset s) := by
   classical
   let s := Finset.univ.filter (fun p : Equiv.Perm α => p.IsSwap)
   have hmem (p : Equiv.Perm α) : p ∈ s ↔ p.IsSwap := by simp [s]

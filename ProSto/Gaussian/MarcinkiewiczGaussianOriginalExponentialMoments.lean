@@ -32,7 +32,7 @@ theorem marcinkiewiczGaussian_original_integrable_exp
     (show Measurable (fun x : ℝ ↦ Real.exp (-c*x)) by fun_prop)
   have hleft : Integrable (fun ω : ℝ × ℝ ↦ Real.exp (c*ω.1)) (μ.prod μ) := by
     refine hEi.integrable_left_of_integrable_op (fun a b : ℝ ↦ a*b) 1 (by norm_num)
-      (by intro a b; simp [enorm_mul]) hprod (by fun_prop) (by fun_prop) ?_
+      (by intro a b; simp [eNorm_mul]) hprod (by fun_prop) (by fun_prop) ?_
     intro hz
     have hh : ∀ᵐ ω ∂μ.prod μ, False := hz.mono fun ω hω ↦ (Real.exp_ne_zero _) hω
     exact (IsProbabilityMeasure.ne_zero (μ.prod μ)) (by simpa using hh)

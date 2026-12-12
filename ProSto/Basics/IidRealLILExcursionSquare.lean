@@ -43,7 +43,7 @@ theorem iidRealLILScalarWiener_excursion_square_bound (a b : ℝ≥0) :
   have hm (t : ℝ≥0) : Measurable (B t) := ContinuousMap.measurable_eval t
   have hmX : Measurable (fun w : C(ℝ≥0, ℝ) => iidRealLILPathExcursionSquare (w, (a, b))) :=
     iidRealLILPathExcursionSquare_measurable.comp (measurable_id.prodMk measurable_const)
-  letI := brownian_completion_isProbability Q
+  let := brownian_completion_isProbability Q
   rw [← iidRealLIL_completion_lintegral Q _ hmX]
   exact iidRealLIL_stopped_exit_excursion_square_bound Q.completion B
     (brownian_completion_isBrownian Q iidRealLILScalarWiener_isBrownian)
@@ -56,7 +56,7 @@ theorem iidRealLIL_randomized_excursion_square_bound (ν : Measure ℝ) [IsProba
       ENNReal.ofReal (4 * Var[id; ν]) := by
   let G := iidRealLILIntervalMixture ν (iidRealLILCommonMagnitudeMean ν)
   have hh := iidRealLIL_centered_interval_kernel_representation ν hL2 hc hv
-  letI : IsProbabilityMeasure G := hh.1
+  let : IsProbabilityMeasure G := hh.1
   calc
     _ = ∫⁻ p, ∫⁻ w : C(ℝ≥0, ℝ), iidRealLILPathExcursionSquare (w, p) ∂iidRealLILScalarWienerMeasure ∂G :=
       lintegral_prod_symm _ iidRealLILPathExcursionSquare_measurable.aemeasurable

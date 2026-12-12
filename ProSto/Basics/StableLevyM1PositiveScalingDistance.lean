@@ -36,8 +36,8 @@ theorem stableLevyM1ParametricCost_valueScale {x y : StableLevyJ1Path}
 theorem stableLevyM1EDist_valueScale_bound (x y : StableLevyJ1Path) (c : ℝ) (hc : 0 < c) :
     stableLevyM1EDist (stableLevyM1ValueScale c x) (stableLevyM1ValueScale c y) ≤
       ENNReal.ofReal (max 1 c)*stableLevyM1EDist x y := by
-  haveI : Nonempty (StableLevyM1Parametrization x) := stableLevyM1Parametrization_nonempty x
-  haveI : Nonempty (StableLevyM1Parametrization y) := stableLevyM1Parametrization_nonempty y
+  have : Nonempty (StableLevyM1Parametrization x) := stableLevyM1Parametrization_nonempty x
+  have : Nonempty (StableLevyM1Parametrization y) := stableLevyM1Parametrization_nonempty y
   change _ ≤ ENNReal.ofReal (max 1 c)*(⨅ p : StableLevyM1Parametrization x,⨅ q : StableLevyM1Parametrization y,_)
   rw [ENNReal.mul_iInf (by simp)]
   apply le_iInf

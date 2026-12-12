@@ -16,7 +16,7 @@ theorem sourcePoisson_independent_restricted_law
     (P.restrict (g ⁻¹' H)).map f = P (g ⁻¹' H) • P.map f := by
   ext D hD
   rw [Measure.map_apply hf hD, Measure.restrict_apply (hD.preimage hf),
-    Measure.smul_apply, Measure.map_apply hf hD]
+    smul_apply, Measure.map_apply hf hD]
   simpa only [smul_eq_mul, mul_comm] using
     hi.measure_inter_preimage_eq_mul D H hD hH
 

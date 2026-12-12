@@ -9,7 +9,7 @@ open scoped ENNReal
 
 namespace ProSto.Conditioning.SphereSameCAngularMoments
 
-private abbrev latitudes := Ioo (-(Real.pi / 2)) (Real.pi / 2)
+private noncomputable abbrev latitudes := Ioo (-(Real.pi / 2)) (Real.pi / 2)
 
 private theorem integral_latitudes (f : ℝ → ℝ) :
     (∫ φ in latitudes, f φ) = ∫ φ in -(Real.pi / 2)..Real.pi / 2, f φ := by

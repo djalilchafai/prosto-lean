@@ -21,7 +21,7 @@ noncomputable section
     IsStronglyProgressive F (continuousLocal_originalProgressiveVersion M) := by
   intro T
   have hs (n : ℕ) := continuousLocal_pastStep_progressive F M hm n T
-  letI : MeasurableSpace Ω := F T
+  let : MeasurableSpace Ω := F T
   change StronglyMeasurable (fun p : Iic T × Ω => (liminf
     (fun n => (continuousLocal_pastStep M n p.1 p.2 : EReal)) atTop).toReal)
   have he (n : ℕ) : Measurable (fun p : Iic T × Ω =>

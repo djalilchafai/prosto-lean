@@ -34,8 +34,8 @@ theorem stableLevySeriesTruncation_J1_law_eq_compound (α p : ℝ)
     (hα : 0 < α) (hα2 : α < 2) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (N : ℕ) (T : ℝ≥0) :
     (stableLevySeriesProcessInput α p).map (stableLevySeriesTruncationJ1Trajectory α p N T) =
       (stableLevyLargeJumpInput α p (stableLevyDyadicRadius N)).map (stableLevyLargeJumpJ1Trajectory α p (stableLevyDyadicRadius N) T) := by
-  haveI := stableLevySeriesProcessInput_probability α p hα hp0 hp1
-  haveI := stableLevyLargeJumpInput_probability α p (stableLevyDyadicRadius N) hα hp0 hp1 (stableLevyDyadicRadius_pos N)
+  have := stableLevySeriesProcessInput_probability α p hα hp0 hp1
+  have := stableLevyLargeJumpInput_probability α p (stableLevyDyadicRadius N) hα hp0 hp1 (stableLevyDyadicRadius_pos N)
   apply stableLevyJ1_process_law_eq_of_joint_fourier
     (stableLevySeriesProcessInput α p) (stableLevyLargeJumpInput α p (stableLevyDyadicRadius N))
     (stableLevySeriesTruncation α p N) (fun t ω => stableLevyLargeJumpProcess α p (stableLevyDyadicRadius N) ω t)
@@ -54,8 +54,8 @@ theorem stableLevy_dyadic_compound_J1_canonical_distribution (α p : ℝ)
     TendstoInDistribution (fun N => stableLevyLargeJumpJ1Trajectory α p (stableLevyDyadicRadius N) T) atTop
       (stableLevyCanonicalJ1Trajectory α p hα hα2 hp0 hp1 T)
       (fun N => stableLevyLargeJumpInput α p (stableLevyDyadicRadius N)) (stableLevyCanonicalLaw α p hα hα2 hp0 hp1) := by
-  letI (N : ℕ) := stableLevyLargeJumpInput_probability α p (stableLevyDyadicRadius N) hα hp0 hp1 (stableLevyDyadicRadius_pos N)
-  haveI := stableLevySeriesProcessInput_probability α p hα hp0 hp1
+  let (N : ℕ) := stableLevyLargeJumpInput_probability α p (stableLevyDyadicRadius N) hα hp0 hp1 (stableLevyDyadicRadius_pos N)
+  have := stableLevySeriesProcessInput_probability α p hα hp0 hp1
   have hs := stableLevySeriesTruncation_J1_canonical_distribution α p hα hα2 hp0 hp1 T
   refine ⟨fun N => (stableLevyLargeJumpJ1Trajectory_measurable α p (stableLevyDyadicRadius N) T).aemeasurable,hs.aemeasurable_limit,?_⟩
   apply hs.tendsto.congr'

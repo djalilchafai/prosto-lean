@@ -208,7 +208,6 @@ theorem source_setIntegral_partition (μ : Measure Ω) (S : Ω → WithTop ℕ)
     ∫ ω in A, f ω ∂μ = ∑ n ∈ Finset.range (N + 1), ∫ ω in A ∩ {ω | S ω = n}, f ω ∂μ := by
   have hae : A =ᵐ[μ] ⋃ n ∈ Finset.range (N + 1), A ∩ {ω | S ω = n} := by
     filter_upwards [hSN] with ω hω
-    apply propext
     simp only [mem_iUnion, mem_inter_iff, mem_ofPred_eq, Finset.mem_range, exists_prop]
     constructor
     · intro hA

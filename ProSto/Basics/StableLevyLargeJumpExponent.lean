@@ -23,7 +23,7 @@ theorem stableLevyLargeJumpExponent_normalized (α p ε θ : ℝ)
       (charFun (stableLevyTruncatedJumpLaw α p ε) θ-1-
         (((θ*stableLevyLargeJumpDrift α p ε : ℝ) : ℂ)*Complex.I)) =
       stableLevyLargeJumpExponent α p ε θ := by
-  haveI := stableLevyTruncatedJumpLaw_probability α p ε hα hp0 hp1 hε
+  have := stableLevyTruncatedJumpLaw_probability α p ε hα hp0 hp1 hε
   have hmass : (stableLevyTruncatedJumpMeasure α p ε univ).toReal = stableLevyLargeJumpRate α ε := by
     rw [stableLevyTruncatedJumpMeasure_mass α p ε hα hp0 hp1 hε,ENNReal.toReal_ofReal (rpow_pos_of_pos hε _).le]
     rfl
@@ -44,7 +44,7 @@ theorem stableLevySmallLargeExponent_partition (α p θ : ℝ)
   let ν := stableLevyJumpMeasure α p
   let S : Set ℝ := {x | |x| ≤ 1/2}
   have hS : MeasurableSet S := by measurability
-  have he : Sᶜ = {x : ℝ | 1/2 < |x|} := by ext x;simp only [S,mem_compl_iff,mem_setOf_eq,not_le]
+  have he : Sᶜ = {x : ℝ | 1/2 < |x|} := by ext x;simp only [S,mem_compl_iff,mem_ofPred_eq,not_le]
   have hm : ν.restrict S+stableLevyTruncatedJumpMeasure α p (1/2) = ν := by
     rw [stableLevyTruncatedJumpMeasure,← he,Measure.restrict_add_restrict_compl hS]
   have hi := stableLevyContinuousCharacteristicKernel_integrable α p θ hα hα2 hp0 hp1

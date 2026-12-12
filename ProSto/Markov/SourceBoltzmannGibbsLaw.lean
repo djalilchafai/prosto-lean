@@ -26,7 +26,7 @@ theorem gibbs_probability_and_atoms (V : E → ℝ) (finite : Summable (fun x =>
   refine ⟨pos, ⟨?_⟩,fun x => ?_⟩
   · change Measure.sum _ Set.univ = 1
     rw [Measure.sum_apply _ MeasurableSet.univ]
-    simp only [Measure.smul_apply,Measure.dirac_apply_of_mem (Set.mem_univ _),smul_eq_mul,mul_one]
+    simp only [smul_apply,Measure.dirac_apply_of_mem (Set.mem_univ _),smul_eq_mul,mul_one]
     change (∑' x, ENNReal.ofReal (Real.exp (-V x) / z)) = 1
     rw [← ENNReal.ofReal_tsum_of_nonneg (fun x => (qpos x).le) hsum.summable,hsum.tsum_eq,ENNReal.ofReal_one]
   · have eq : (gibbsMeasure V).real {x} = Real.exp (-V x) / z := by

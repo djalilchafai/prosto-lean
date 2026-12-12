@@ -68,7 +68,7 @@ theorem source_lp_bounded_moment_facts
     refine le_trans (eLpNorm_le_eLpNorm_of_exponent_le ?_) (hC n)
     simpa using (ENNReal.one_le_ofReal.mpr hp.le)
   have hE : ∫ ω, |M n ω| ∂μ = (eLpNorm (M n) 1 μ).toReal := by
-    rw [eLpNorm_one_eq_lintegral_enorm, ← integral_norm_eq_lintegral_enorm (hMeas n)]
+    rw [eLpNorm_one_eq_lintegral_eNorm, ← integral_norm_eq_lintegral_eNorm (hMeas n)]
     simp [Real.norm_eq_abs]
     all_goals exact hMeas n
   rw [hE]

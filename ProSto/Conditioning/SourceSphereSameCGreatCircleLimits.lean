@@ -158,7 +158,7 @@ private theorem limit_on_circle (A : ℕ → Set S) (hpos : ∀ n, 0 < P (A n))
     (fun x => sq_nonneg _) (BoundedContinuousFunction.integrable _ _)).mp hi
   have hfull : sourceSphere3Repair3GreatCircle =ᵐ[(μ : Measure S)] univ := by
     filter_upwards [hae] with x hx
-    change (x.1.ofLp 2 = 0) = True
+    change (x.1.ofLp 2 = 0) ↔ True
     change (x.1.ofLp 2)^2 = 0 at hx
     simp [pow_eq_zero_iff'.mp hx |>.1]
   rw [measure_congr hfull, measure_univ]

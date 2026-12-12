@@ -144,11 +144,11 @@ theorem stoppingUI_finiteAtom_lintegral_abs_le
   have hMNorm : ENNReal.ofReal (∫ ω in B, |M n ω| ∂μ) =
       ∫⁻ ω in B, ‖M n ω‖ₑ ∂μ := by
     simpa [Real.norm_eq_abs] using
-      (ofReal_integral_norm_eq_lintegral_enorm hMRestricted)
+      (ofReal_integral_norm_eq_lintegral_eNorm hMRestricted)
   have hLimitNorm : ENNReal.ofReal (∫ ω in B, |Mlimit ω| ∂μ) =
       ∫⁻ ω in B, ‖Mlimit ω‖ₑ ∂μ := by
     simpa [Real.norm_eq_abs] using
-      (ofReal_integral_norm_eq_lintegral_enorm hLimitRestricted)
+      (ofReal_integral_norm_eq_lintegral_eNorm hLimitRestricted)
   have hReal := stoppingUI_finiteAtom_absIntegral_le μ ℱ M Mlimit T hT
     A hA n hClosed
   have hENN := ENNReal.ofReal_le_ofReal hReal
@@ -217,7 +217,7 @@ theorem stoppingUIValue_integrable_of_closed
         exact le_of_eq <| by
           simpa [stoppingUIClosedAtom, Set.univ_inter, B] using
             (lintegral_congr_ae hNormEq)
-  have hSumBound := ENNReal.tsum_le_tsum hAtomBound
+  have hSumBound := tsum_le_tsum hAtomBound
   have hStoppedSum := stoppingUIClosedAtom_lintegral_decomposition
     μ ℱ T hT Set.univ MeasurableSet.univ
       (fun ω => ‖stoppingUIValue M Mlimit T ω‖ₑ)
@@ -236,10 +236,10 @@ theorem stoppingUIValue_integrable_of_closed
       _ = ∫⁻ ω, ‖Mlimit ω‖ₑ ∂μ := by
         simpa using hLimitSum.symm
   have hFinite : ∫⁻ ω, ‖stoppingUIValue M Mlimit T ω‖ₑ ∂μ < ⊤ := by
-    exact lt_of_le_of_lt hBound (hasFiniteIntegral_iff_enorm.mp hMlimit.2)
+    exact lt_of_le_of_lt hBound (hasFiniteIntegral_iff_eNorm.mp hMlimit.2)
   have hStoppedMeasAmbient : AEStronglyMeasurable (stoppingUIValue M Mlimit T) μ :=
     hStoppedMeas.mono hT.measurableSpace_le
-  exact ⟨hStoppedMeasAmbient, (hasFiniteIntegral_iff_enorm).2 hFinite⟩
+  exact ⟨hStoppedMeasAmbient, (hasFiniteIntegral_iff_eNorm).2 hFinite⟩
 
 /-- Summing the finite-atom identities and the `{T=∞}` identity gives the
 source's integral test for the stopped value on every event in `F_T`. -/

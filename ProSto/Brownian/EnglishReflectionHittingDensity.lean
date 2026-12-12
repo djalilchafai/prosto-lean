@@ -87,7 +87,7 @@ theorem english_hit_cutoff_equalities {Ω : Type*} [MeasurableSpace Ω]
   refine ⟨fun ha => ?_, ?_, fun ha => ?_, ?_, ?_⟩
   · refine measure_congr ((hB.cont.and hB.toIsPreBrownianReal.eval_zero_ae_eq_zero).mono ?_)
     intro ω hω
-    exact propext (brownian_hit_le_iff_sup_of_zero B a ha ω t hω.1 hω.2)
+    exact (brownian_hit_le_iff_sup_of_zero B a ha ω t hω.1 hω.2)
   · let := brownian_completion_isProbability P
     have hs := congrArg (fun μ : Measure ℝ => μ (Ici a))
       (bmreflec_supremum_abs_law P.completion B (brownian_completion_isBrownian P hB)
@@ -102,7 +102,7 @@ theorem english_hit_cutoff_equalities {Ω : Type*} [MeasurableSpace Ω]
     simpa [abs_of_nonneg ha] using habs (B t ω)
   · have hs : {ω | |a| ≤ |B t ω|} = {ω | a^2 ≤ (B t ω)^2} := Set.ext fun ω => habs _
     exact (congrArg P hs.symm).trans ((bmdens_scaled_endpoint_tail hB hm t |a|).trans (congrArg P harg))
-  · exact measure_congr (hZ.mono fun ω hω => propext (div_le_iff₀ (sq_pos_of_ne_zero hω)).symm)
+  · exact measure_congr (hZ.mono fun ω hω => (div_le_iff₀ (sq_pos_of_ne_zero hω)).symm)
 
 /-- At a negative level the transition from the absolute-endpoint threshold
 to its squared threshold already fails at time zero. -/

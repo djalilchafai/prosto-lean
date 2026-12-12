@@ -44,7 +44,7 @@ theorem IsSourceFilteredBrownianFromStart.increment_indep_le
 theorem IsSourceFilteredBrownianFromStart.coordinate_increment_law
     (hB : IsSourceFilteredBrownianFromStart d P F B) (s t : ℝ≥0) (hst : s ≤ t) (j : Fin d) :
     HasLaw (fun ω => B t ω j-B s ω j) (gaussianReal 0 (t-s)) P := by
-  haveI : ∀ i : Fin d, IsProbabilityMeasure (gaussianReal 0 (t-s)) := fun _ => inferInstance
+  have : ∀ i : Fin d, IsProbabilityMeasure (gaussianReal 0 (t-s)) := fun _ => inferInstance
   exact (measurePreserving_eval (fun _ : Fin d => gaussianReal 0 (t-s)) j).hasLaw.comp
     (hB.increment_law_le s t hst)
 

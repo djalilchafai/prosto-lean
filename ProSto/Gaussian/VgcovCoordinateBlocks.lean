@@ -49,7 +49,7 @@ theorem vgcov_coordinate_blocks
         covariance (X (coordinate i k)) (X (coordinate j l)) P = 0 := by
   classical
   let select := coordinateBlockMap coordinate
-  haveI : IsProbabilityMeasure P := hX.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hX.isProbabilityMeasure
   have hBlocks : HasGaussianLaw (fun ω i k ↦ X (coordinate i k) ω) P := by
     have hmap := hX.map select
     change HasGaussianLaw (select ∘ (fun ω a ↦ X a ω)) P

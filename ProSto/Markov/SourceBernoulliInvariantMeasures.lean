@@ -12,7 +12,7 @@ namespace ProSto.Markov
 private theorem bernoulli_mass_column (p : ℝ) (v : ℕ → ℝ≥0∞) (n : ℕ) :
     (∑' x, sourceBernoulliKernel p x n * v x) =
       ENNReal.ofReal (1-p) * v n + (if n=0 then 0 else ENNReal.ofReal p * v (n-1)) := by
-  simp only [sourceBernoulliKernel,add_mul,ite_mul,zero_mul,ENNReal.tsum_add,tsum_ite_eq]
+  simp only [sourceBernoulliKernel,add_mul,ite_mul,zero_mul,tsum_add,tsum_ite_eq]
   cases n with
   | zero => simp
   | succ n => simp

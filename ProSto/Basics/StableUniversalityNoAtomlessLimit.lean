@@ -26,9 +26,11 @@ theorem stableUniversality_no_atomless_full_sequence_limit
     ⟨P.map (stableUniversalityNormalizedSum X a b (nseq k)),
       (Measure.isProbabilityMeasure_map_iff (stableUniversalityNormalizedSum_measurable X hm a b (nseq k)).aemeasurable).mpr inferInstance⟩
   let N : ProbabilityMeasure ℝ := ⟨ν,inferInstance⟩
-  letI : NullSingletonClass (N : Measure ℝ) := by change NullSingletonClass ν;infer_instance
+  let : NullSingletonClass (N : Measure ℝ) := by change NullSingletonClass ν;infer_instance
   have hweak : Tendsto M atTop (𝓝 N) := by
-    simpa only [M,N,Measure.map_id,Function.comp_def] using hconv.tendsto.comp hnseq
+    have hN : N = (ν.map id).toProbabilityMeasure := Subtype.ext Measure.map_id.symm
+    rw [hN]
+    exact hconv.tendsto.comp hnseq
   let c : ℕ → ℝ := fun k => -b (nseq k)/a (nseq k)
   let s : ℕ → ℝ := fun k => stableUniversalityAtom (k+1)/a (nseq k)
   let e : ℕ → ℝ := fun k => 1/((k : ℝ)+1)

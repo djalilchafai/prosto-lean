@@ -34,7 +34,7 @@ noncomputable section
   have hi : s ∩ {x | μ {x}=0}=s ∩ {x | ν {x}=0} := by
     ext x
     by_cases hx : x ∈ s
-    · simp only [mem_inter_iff,mem_setOf_eq,hpoint x hx]
+    · simp only [mem_inter_iff,mem_ofPred_eq,hpoint x hx]
     · simp only [mem_inter_iff,hx,false_and]
   rw [continuousLocal_diffuseMeasure,continuousLocal_diffuseMeasure,
     Measure.restrict_apply hs,Measure.restrict_apply hs]

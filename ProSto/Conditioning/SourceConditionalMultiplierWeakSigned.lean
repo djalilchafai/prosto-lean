@@ -17,7 +17,7 @@ namespace ProSto.Conditioning
     Integrable (fun ω => X ω*Z ω) P ∧
       Integrable (fun ω => sourceSignedConditionalCandidate P B hB X hX ω*Z ω) P ∧
       (∫ ω, X ω*Z ω ∂P) = ∫ ω, sourceSignedConditionalCandidate P B hB X hX ω*Z ω ∂P := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   obtain ⟨C,hC⟩ := hbound
   have hz : MemLp Z ∞ P := MemLp.of_bound (hZ.mono hB le_rfl).aestronglyMeasurable C
     (Eventually.of_forall hC)

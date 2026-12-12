@@ -21,7 +21,7 @@ theorem finiteMarkov_zeroVariance_clt (S : SourceMarkovProcess Ω E)
     letI := S.probability
     TendstoInDistribution (finiteMarkovNormalizedSum S μ f) atTop id (fun _ => S.measure)
       (gaussianReal 0 (Real.toNNReal (finiteMarkovPoissonVariance K μ g))) := by
-  letI := S.probability
+  let := S.probability
   have hM := finiteMarkov_zeroVariance_martingale S K hK hrow htransition hirr μ hμ hInv g hv
   have he (n : ℕ) : finiteMarkovBoundaryTerm S g n=ᵐ[S.measure] finiteMarkovNormalizedSum S μ f n := by
     filter_upwards [hM] with ω hω

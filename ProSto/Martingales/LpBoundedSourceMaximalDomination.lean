@@ -38,7 +38,7 @@ theorem lpBounded_maximal_real_dominates
   have hSMeas : Measurable (lpSourceMaximalReal M) :=
     ENNReal.measurable_toReal.comp hEMeas
   have hMem : MemLp (lpSourceMaximalReal M) (ENNReal.ofReal p) μ := by
-    apply hMax.mono'_enorm hSMeas.aestronglyMeasurable
+    apply hMax.mono'_eNorm hSMeas.aestronglyMeasurable
     filter_upwards with ω
     change ‖(E ω).toReal‖ₑ ≤ E ω
     rw [← ofReal_norm, Real.norm_of_nonneg ENNReal.toReal_nonneg]
